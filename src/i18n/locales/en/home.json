@@ -8,5 +8,19 @@
   "days": "Days",
   "spotsLeft": "spots left",
   "next": "Next",
-  "fullyBooked": "Fully Booked"
+  "fullyBooked": "Fully Booked",
+  "searchTitle": "Search Tours",
+  "searchPlaceholder": "Tour name or keyword...",
+  "destination": "Destination",
+  "allDestinations": "All destinations",
+  "year": "Year",
+  "allYears": "All years",
+  "month": "Month",
+  "allMonths": "All months",
+  "difficulty": "Difficulty",
+  "allDifficulties": "All levels",
+  "searchNow": "Search Now",
+  "clearFilters": "Clear filters",
+  "toursFound": "{{count}} tours found",
+  "noToursFound": "No tours match your search. Try adjusting your filters."
 }

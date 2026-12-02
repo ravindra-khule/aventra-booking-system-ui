@@ -41,13 +41,14 @@ class EmailTemplateService {
         },
       });
 
+      const data = await response.json().catch(() => null);
+
       if (!response.ok) {
-        throw new Error(`API Error: ${response.status} ${response.statusText}`);
+        throw new Error(data?.error || `API Error: ${response.status} ${response.statusText}`);
       }
 
-      const data = await response.json();
-      if (!data.success) {
-        throw new Error(data.error || 'API returned error');
+      if (!data?.success) {
+        throw new Error(data?.error || 'API returned error');
       }
 
       return data.data;

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe, Stripe } from '@stripe/stripe-js';
 import { BookingWizard } from './BookingWizard';
-import { useCurrency } from '../../src/shared/hooks';
+import { useCurrency, useTheme } from '../../src/shared/hooks';
 
 /**
  * Wrapper for BookingWizard that provides Stripe Elements context
@@ -11,6 +11,7 @@ import { useCurrency } from '../../src/shared/hooks';
 export const BookingWizardWithStripe: React.FC = () => {
   const stripeKey = import.meta.env.VITE_REACT_APP_STRIPE_KEY;
   const currency = useCurrency();
+  const { theme } = useTheme();
   const [stripe, setStripe] = useState<Stripe | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -65,12 +66,14 @@ export const BookingWizardWithStripe: React.FC = () => {
     currency: currency.toLowerCase(),
     amount: 50000, // 500 in default currency for testing - will be replaced with actual booking amount
     appearance: {
-      theme: 'stripe' as const,
+      theme: theme === 'dark' ? ('night' as const) : ('stripe' as const),
+      variables: theme === 'dark' ? { colorBackground: '#1f2937' } : undefined,
     }
   };
 
   return (
-    <Elements stripe={stripe} options={elementsOptions}>
+    // key remounts the Elements tree so the appearance theme applies on toggle
+    <Elements key={theme} stripe={stripe} options={elementsOptions}>
       {wizardElement}
     </Elements>
   );

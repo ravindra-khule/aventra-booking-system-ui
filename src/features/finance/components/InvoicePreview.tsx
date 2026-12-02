@@ -88,7 +88,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
           <div className="max-w-3xl mx-auto bg-white">
             {/* Company Header */}
             <div className="mb-8">
-              <h1 className="text-3xl font-bold text-blue-600 mb-2">Swett Tours</h1>
+              <img src="/logo.png" alt="Booking by PrismaDot" className="h-12 w-auto mb-2" />
               <p className="text-gray-600">Your Adventure Awaits</p>
             </div>
 

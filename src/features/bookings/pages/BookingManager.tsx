@@ -7,8 +7,10 @@ import { validateBookingEdit } from '../services/booking.validation';
 import { Search, Filter, MoreHorizontal, Download, Eye, X, CreditCard, User, Users, Calendar, Edit2, Save, Trash, Mail, CheckSquare, Square } from 'lucide-react';
 import { Button, Badge, Input, Select } from '../../../shared/components/ui';
 import { BulkActionsToolbar, BulkAction } from '../../../shared/components/BulkActionsToolbar';
+import { Pagination } from '../../../shared/components/Pagination';
 import { useBulkSelection } from '../../../shared/hooks/useBulkSelection';
 import { useCurrency } from '../../../shared/hooks/useCurrency';
+import { usePagination } from '../../../shared/hooks/usePagination';
 import { formatCurrency, formatDate } from '../../../shared/utils';
 import { useToast } from '../../../shared/context/ToastContext';
 
@@ -133,6 +135,22 @@ export const BookingManager = () => {
     setFilteredBookings(result);
   }, [search, statusFilter, paymentFilter, tourFilter, dateFromFilter, dateToFilter, bookings]);
 
+  // Pagination over the filtered result set (resets to page 1 when filters change)
+  const {
+    paginatedItems: paginatedBookings,
+    currentPage,
+    perPage,
+    totalPages,
+    totalItems,
+    startIndex,
+    endIndex,
+    setCurrentPage,
+    setPerPage,
+  } = usePagination(filteredBookings, {
+    perPage: 10,
+    resetDeps: [search, statusFilter, paymentFilter, tourFilter, dateFromFilter, dateToFilter],
+  });
+
   // Get unique tour titles for filter dropdown
   const uniqueTours = Array.from(new Set(bookings.map(b => b.tourTitle))).sort();
 
@@ -248,7 +266,7 @@ export const BookingManager = () => {
         padding: '16px'
       }}>
         <div style={{
-          backgroundColor: '#fff',
+          backgroundColor: 'var(--color-surface)',
           borderRadius: '8px',
           boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
           maxWidth: '600px',
@@ -260,13 +278,13 @@ export const BookingManager = () => {
           {/* Header */}
           <div style={{
             padding: '24px',
-            borderBottom: '1px solid #e5e7eb',
+            borderBottom: '1px solid var(--color-border)',
             flexShrink: 0
           }}>
             <h2 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '8px' }}>
               Send Email to {customerCount} Customer(s)
             </h2>
-            <p style={{ fontSize: '14px', color: '#6b7280' }}>
+            <p style={{ fontSize: '14px', color: 'var(--color-text-muted)' }}>
               {selectedCount} booking(s) selected
             </p>
           </div>
@@ -279,7 +297,7 @@ export const BookingManager = () => {
           }}>
             {/* Email Subject */}
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', marginBottom: '8px', color: '#374151' }}>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', marginBottom: '8px', color: 'var(--color-text-body)' }}>
                 Email Subject
               </label>
               <input
@@ -292,7 +310,7 @@ export const BookingManager = () => {
                 style={{
                   width: '100%',
                   padding: '10px',
-                  border: '1px solid #d1d5db',
+                  border: '1px solid var(--color-border-light)',
                   borderRadius: '6px',
                   fontSize: '14px',
                   boxSizing: 'border-box',
@@ -303,7 +321,7 @@ export const BookingManager = () => {
 
             {/* Email Message */}
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', marginBottom: '8px', color: '#374151' }}>
+              <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', marginBottom: '8px', color: 'var(--color-text-body)' }}>
                 Email Message
               </label>
               <textarea
@@ -316,7 +334,7 @@ export const BookingManager = () => {
                 style={{
                   width: '100%',
                   padding: '10px',
-                  border: '1px solid #d1d5db',
+                  border: '1px solid var(--color-border-light)',
                   borderRadius: '6px',
                   fontSize: '14px',
                   boxSizing: 'border-box',
@@ -328,12 +346,12 @@ export const BookingManager = () => {
 
             {/* Recipients Info */}
             <div style={{
-              backgroundColor: '#eff6ff',
-              border: '1px solid #bfdbfe',
+              backgroundColor: 'var(--tint-blue-50)',
+              border: '1px solid var(--tint-blue-200)',
               borderRadius: '6px',
               padding: '16px',
               fontSize: '14px',
-              color: '#1e40af'
+              color: 'var(--tint-blue-text-800)'
             }}>
               <strong>Recipients:</strong> {customerCount} unique customer(s) will receive this email.
             </div>
@@ -342,8 +360,8 @@ export const BookingManager = () => {
           {/* Footer */}
           <div style={{
             padding: '24px',
-            borderTop: '1px solid #e5e7eb',
-            backgroundColor: '#f9fafb',
+            borderTop: '1px solid var(--color-border)',
+            backgroundColor: 'var(--color-surface-muted)',
             display: 'flex',
             justifyContent: 'flex-end',
             gap: '12px',
@@ -356,9 +374,9 @@ export const BookingManager = () => {
               style={{
                 padding: '10px 16px',
                 borderRadius: '6px',
-                border: '1px solid #d1d5db',
-                backgroundColor: '#fff',
-                color: '#374151',
+                border: '1px solid var(--color-border-light)',
+                backgroundColor: 'var(--color-surface)',
+                color: 'var(--color-text-body)',
                 fontWeight: '500',
                 cursor: sendingEmail ? 'not-allowed' : 'pointer',
                 opacity: sendingEmail ? 0.5 : 1
@@ -798,7 +816,7 @@ export const BookingManager = () => {
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-              {filteredBookings.length > 0 ? filteredBookings.map((booking) => (
+              {paginatedBookings.length > 0 ? paginatedBookings.map((booking) => (
                 <tr 
                   key={booking.id} 
                   className={`hover:bg-gray-50 transition ${bulkSelection.isSelected(booking.id) ? 'bg-blue-50' : ''}`}
@@ -873,9 +891,16 @@ export const BookingManager = () => {
             </tbody>
           </table>
         </div>
-        <div className="bg-gray-50 px-6 py-3 border-t border-gray-200">
-            <p className="text-xs text-gray-500">Showing {filteredBookings.length} results</p>
-        </div>
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          perPage={perPage}
+          startIndex={startIndex}
+          endIndex={endIndex}
+          onPageChange={setCurrentPage}
+          onPerPageChange={setPerPage}
+        />
       </div>
 
       {/* Slide-over Modal */}

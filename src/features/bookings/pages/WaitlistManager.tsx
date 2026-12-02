@@ -4,7 +4,9 @@ import { WaitlistService } from '../services/booking.service';
 import { Users, Mail, Phone, MessageSquare, X, Edit2, Save, Search, ListFilter, CheckSquare, Square } from 'lucide-react';
 import { Button, Badge, Input, Select } from '../../../shared/components/ui';
 import { BulkActionsToolbar } from '../../../shared/components/BulkActionsToolbar';
+import { Pagination } from '../../../shared/components/Pagination';
 import { useBulkSelection } from '../../../shared/hooks/useBulkSelection';
+import { usePagination } from '../../../shared/hooks/usePagination';
 import { formatDate } from '../../../shared/utils';
 import { useTranslation } from 'react-i18next';
 
@@ -61,6 +63,22 @@ export const WaitlistManager = () => {
 
     setFilteredWaitlist(result);
   }, [selectedTour, selectedStatus, waitlist, search]);
+
+  // Pagination over the filtered result set (resets to page 1 when filters change)
+  const {
+    paginatedItems: paginatedWaitlist,
+    currentPage,
+    perPage,
+    totalPages,
+    totalItems,
+    startIndex,
+    endIndex,
+    setCurrentPage,
+    setPerPage,
+  } = usePagination(filteredWaitlist, {
+    perPage: 10,
+    resetDeps: [search, selectedTour, selectedStatus],
+  });
 
   const uniqueTours = Array.from(new Set(waitlist.map(w => JSON.stringify({ id: w.tourId, title: w.tourTitle }))))
     .map((str: string) => JSON.parse(str) as { id: string; title: string });
@@ -424,7 +442,7 @@ export const WaitlistManager = () => {
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-              {filteredWaitlist.length > 0 ? filteredWaitlist.map((entry) => (
+              {paginatedWaitlist.length > 0 ? paginatedWaitlist.map((entry) => (
                 <tr 
                   key={entry.id} 
                   className={`hover:bg-gray-50 transition cursor-pointer ${bulkSelection.isSelected(entry.id) ? 'bg-blue-50' : ''}`}
@@ -484,9 +502,16 @@ export const WaitlistManager = () => {
             </tbody>
           </table>
         </div>
-        <div className="bg-gray-50 px-6 py-3 border-t border-gray-200">
-          <p className="text-xs text-gray-500">{t('admin:showingEntries').replace('{count}', filteredWaitlist.length.toString()).replace('{total}', waitlist.length.toString())}</p>
-        </div>
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          perPage={perPage}
+          startIndex={startIndex}
+          endIndex={endIndex}
+          onPageChange={setCurrentPage}
+          onPerPageChange={setPerPage}
+        />
       </div>
 
       {selectedEntry && <WaitlistDetailsPanel entry={selectedEntry} onClose={() => setSelectedEntry(null)} />}

@@ -2,15 +2,15 @@
   max-width: 900px;
   margin: 0 auto;
   padding: 3rem 1.5rem;
-  background: white;
-  color: #111827;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
 }
 
 .header {
   text-align: center;
   margin-bottom: 3rem;
   padding-bottom: 2rem;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid var(--color-border);
 }
 
 .header h1 {
@@ -22,7 +22,7 @@
 
 .description {
   font-size: 1.125rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin: 0 0 1rem 0;
   line-height: 1.6;
 }
@@ -33,7 +33,7 @@
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
   font-size: 0.95rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .meta span {
@@ -48,8 +48,8 @@
   margin: 0 0 1.5rem 0;
   font-size: 1.75rem;
   font-weight: 700;
-  color: #111827;
-  border-bottom: 2px solid #e5e7eb;
+  color: var(--color-text-primary);
+  border-bottom: 2px solid var(--color-border);
   padding-bottom: 0.75rem;
 }
 
@@ -64,7 +64,7 @@
 
 .highlights li {
   padding: 1rem;
-  background: #f9fafb;
+  background: var(--color-surface-muted);
   border-left: 3px solid #7c3aed;
   border-radius: 0.375rem;
   font-weight: 500;
@@ -78,17 +78,17 @@
   margin: 0 0 2rem 0;
   font-size: 1.75rem;
   font-weight: 700;
-  color: #111827;
-  border-bottom: 2px solid #e5e7eb;
+  color: var(--color-text-primary);
+  border-bottom: 2px solid var(--color-border);
   padding-bottom: 0.75rem;
 }
 
 .dayBlock {
   margin-bottom: 3rem;
   padding: 2rem;
-  background: #f9fafb;
+  background: var(--color-surface-muted);
   border-radius: 0.5rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
 }
 
 .dayHeader {
@@ -99,7 +99,7 @@
   gap: 0.5rem;
   margin-bottom: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid var(--color-border);
 }
 
 .dayHeader h3 {
@@ -114,7 +114,7 @@
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .dayStats span {
@@ -124,17 +124,17 @@
 .dayDescription {
   margin: 1rem 0;
   font-size: 1rem;
-  color: #374151;
+  color: var(--color-text-body);
   line-height: 1.6;
 }
 
 .highlight {
   padding: 1rem;
-  background: #fef3c7;
+  background: var(--tint-amber-100);
   border-left: 3px solid #f59e0b;
   border-radius: 0.375rem;
   margin: 1rem 0;
-  color: #92400e;
+  color: var(--tint-amber-text-800);
   font-size: 0.95rem;
 }
 
@@ -151,7 +151,7 @@
   margin: 0 0 1rem 0;
   font-size: 1.125rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--color-text-body);
 }
 
 .activitiesList {
@@ -162,7 +162,7 @@
 
 .activityBlock {
   padding: 1rem;
-  background: white;
+  background: var(--color-surface);
   border-radius: 0.375rem;
   border-left: 3px solid #7c3aed;
 }
@@ -181,7 +181,7 @@
   margin: 0.25rem 0 0 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 .location {
@@ -189,14 +189,14 @@
   align-items: center;
   gap: 0.35rem;
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin: 0.5rem 0;
 }
 
 .activityDescription {
   margin: 0.5rem 0 0 0;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   line-height: 1.5;
 }
 
@@ -208,7 +208,7 @@
 
 .mealBlock {
   padding: 1rem;
-  background: white;
+  background: var(--color-surface);
   border-radius: 0.375rem;
   border-left: 3px solid #f59e0b;
 }
@@ -216,8 +216,8 @@
 .mealType {
   display: inline-block;
   padding: 0.25rem 0.5rem;
-  background: #fed7aa;
-  color: #92400e;
+  background: var(--tint-orange-200);
+  color: var(--tint-amber-text-800);
   border-radius: 0.25rem;
   font-size: 0.75rem;
   font-weight: 600;
@@ -228,18 +228,18 @@
   margin: 0.5rem 0 0 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 .restaurant {
   margin: 0.25rem 0 0 0;
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .accommodationBlock {
   padding: 1.5rem;
-  background: white;
+  background: var(--color-surface);
   border-radius: 0.375rem;
 }
 
@@ -247,19 +247,19 @@
   margin: 0 0 0.25rem 0;
   font-size: 1.125rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 .accommodationType {
   font-size: 0.85rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   text-transform: capitalize;
   margin: 0;
 }
 
 .accommodationBlock p {
   margin: 0.5rem 0;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .amenities {
@@ -272,8 +272,8 @@
 .amenityTag {
   display: inline-block;
   padding: 0.35rem 0.75rem;
-  background: #e5e7eb;
-  color: #374151;
+  background: var(--color-surface-hover);
+  color: var(--color-text-body);
   border-radius: 0.375rem;
   font-size: 0.8rem;
   font-weight: 500;
@@ -287,7 +287,7 @@
 
 .transportBlock {
   padding: 1rem;
-  background: white;
+  background: var(--color-surface);
   border-radius: 0.375rem;
   border-left: 3px solid #3b82f6;
 }
@@ -295,19 +295,19 @@
 .transportDescription {
   margin: 0 0 0.25rem 0;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 .route {
   margin: 0.25rem 0;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .time {
   margin: 0.25rem 0 0 0;
   font-size: 0.85rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
 }
 
 .gallery {
@@ -320,7 +320,7 @@
   margin: 0;
   border-radius: 0.5rem;
   overflow: hidden;
-  background: #e5e7eb;
+  background: var(--color-surface-hover);
 }
 
 .galleryItem img {
@@ -332,9 +332,9 @@
 
 .galleryItem figcaption {
   padding: 0.75rem;
-  background: white;
+  background: var(--color-surface);
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-align: center;
 }
 

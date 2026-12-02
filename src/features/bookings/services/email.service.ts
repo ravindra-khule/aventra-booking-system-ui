@@ -29,7 +29,7 @@ export interface RemainingPaymentReminderData {
 }
 
 class EmailServiceClass {
-  private apiBaseUrl = import.meta.env.VITE_REACT_APP_API_BASE_URL || 'http://localhost:3001';
+  private apiBaseUrl = import.meta.env.VITE_REACT_APP_API_URL || 'http://localhost:5500';
 
   /**
    * Send remaining payment reminder email

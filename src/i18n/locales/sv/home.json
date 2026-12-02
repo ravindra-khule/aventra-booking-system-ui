@@ -8,5 +8,19 @@
   "days": "Dagar",
   "spotsLeft": "platser kvar",
   "next": "Nästa",
-  "fullyBooked": "Fullbokad"
+  "fullyBooked": "Fullbokad",
+  "searchTitle": "Sök turer",
+  "searchPlaceholder": "Turnamn eller nyckelord...",
+  "destination": "Destination",
+  "allDestinations": "Alla destinationer",
+  "year": "År",
+  "allYears": "Alla år",
+  "month": "Månad",
+  "allMonths": "Alla månader",
+  "difficulty": "Svårighetsgrad",
+  "allDifficulties": "Alla nivåer",
+  "searchNow": "Sök nu",
+  "clearFilters": "Rensa filter",
+  "toursFound": "{{count}} turer hittades",
+  "noToursFound": "Inga turer matchar din sökning. Försök ändra dina filter."
 }

@@ -11,4 +11,6 @@ export type { UseFetchResult } from './useFetch';
 export { useToggle } from './useToggle';
 export type { UseToggleResult } from './useToggle';
 export { useBulkSelection } from './useBulkSelection';
+export { usePagination } from './usePagination';
+export type { UsePaginationOptions, UsePaginationResult } from './usePagination';
 export { useCurrency } from './useCurrency';

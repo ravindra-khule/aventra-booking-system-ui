@@ -4,6 +4,7 @@ import type { StripeCardElement } from '@stripe/stripe-js';
 import { createPaymentIntent } from '../services/stripe.service';
 import { Booking, BookingStatus, PaymentStatus } from '../types/booking.types';
 import { formatCurrency, getActiveCurrency } from '../../../shared/utils';
+import { useTheme } from '../../../shared/hooks';
 import { Button } from '../../../shared/components/ui/Button';
 
 interface PaymentUIProps {
@@ -14,6 +15,7 @@ interface PaymentUIProps {
 const ADVANCE_PERCENTAGE = 0.2; // 20% advance
 
 export const PaymentUI: React.FC<PaymentUIProps> = ({ booking, onPaymentSuccess }) => {
+  const { theme } = useTheme();
   const [paymentType, setPaymentType] = useState<'FULL' | 'ADVANCE'>('FULL');
   // Only Card is supported with Stripe Elements
     const stripe = useStripe();
@@ -134,7 +136,18 @@ export const PaymentUI: React.FC<PaymentUIProps> = ({ booking, onPaymentSuccess 
       <div className="mb-6">
         <label className="block font-semibold mb-2 text-gray-700">Card Details:</label>
         <div className="border rounded p-3 bg-white">
-          <CardElement options={{ hidePostalCode: true }} />
+          <CardElement
+            options={{
+              hidePostalCode: true,
+              style: {
+                base: {
+                  color: theme === 'dark' ? '#f9fafb' : '#111827',
+                  iconColor: theme === 'dark' ? '#f9fafb' : '#111827',
+                  '::placeholder': { color: '#9ca3af' },
+                },
+              },
+            }}
+          />
         </div>
       </div>
       {/* Payable Amount */}

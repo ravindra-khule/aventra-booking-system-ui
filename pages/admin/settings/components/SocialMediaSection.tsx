@@ -18,7 +18,7 @@ const socialPlatforms = [
   { id: 'facebook', name: 'Facebook', icon: Facebook, color: '#1877F2' },
   { id: 'instagram', name: 'Instagram', icon: Instagram, color: '#E4405F' },
   { id: 'linkedin', name: 'LinkedIn', icon: Linkedin, color: '#0A66C2' },
-  { id: 'twitter', name: 'Twitter / X', icon: Twitter, color: '#000000' },
+  { id: 'twitter', name: 'Twitter / X', icon: Twitter, color: 'var(--color-text-primary)' },
   { id: 'youtube', name: 'YouTube', icon: Youtube, color: '#FF0000' },
 ] as const;
 

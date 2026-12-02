@@ -56,8 +56,8 @@ const MobileSidebar: React.FC<MobileSidebarProps> = ({ isOpen, onClose }) => {
         {/* Header */}
         <div className="p-6 border-b border-gray-200 flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold text-purple-600">Swett Admin</h2>
-            <p className="text-sm text-gray-500 mt-1">{t('admin:managementPortal')}</p>
+            <img src="/logo.png" alt="Booking by PrismaDot" className="h-9 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t('admin:managementPortal')}</p>
           </div>
           <button
             onClick={onClose}
@@ -75,8 +75,8 @@ const MobileSidebar: React.FC<MobileSidebarProps> = ({ isOpen, onClose }) => {
             onClick={onClose}
             className={`flex items-center gap-3 px-6 py-3 mb-2 transition-colors ${
               isActive('/admin')
-                ? 'bg-purple-50 text-purple-700 border-r-4 border-purple-600'
-                : 'text-gray-700 hover:bg-gray-50'
+                ? 'bg-red-50 dark:bg-red-500/15 text-[#ff1b00] dark:text-red-400 border-r-4 border-[#ff1b00]'
+                : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800'
             }`}
           >
             <LayoutDashboard className="w-5 h-5" />
@@ -95,8 +95,8 @@ const MobileSidebar: React.FC<MobileSidebarProps> = ({ isOpen, onClose }) => {
                     onClick={() => toggleCategory(category.label)}
                     className={`w-full flex items-center justify-between px-6 py-3 transition-colors ${
                       hasActiveItem
-                        ? 'bg-purple-50 text-purple-700'
-                        : 'text-gray-700 hover:bg-gray-50'
+                        ? 'bg-red-50 dark:bg-red-500/15 text-[#ff1b00] dark:text-red-400'
+                        : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -119,14 +119,14 @@ const MobileSidebar: React.FC<MobileSidebarProps> = ({ isOpen, onClose }) => {
                           onClick={onClose}
                           className={`flex items-center gap-3 px-6 py-2.5 pl-12 transition-colors ${
                             isActive(item.path)
-                              ? 'bg-purple-100 text-purple-700 border-r-4 border-purple-600'
-                              : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                              ? 'bg-red-100 dark:bg-red-500/20 text-[#ff1b00] dark:text-red-400 border-r-4 border-[#ff1b00]'
+                              : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-gray-100'
                           }`}
                         >
                           {item.icon}
                           <span className="text-sm">{item.label}</span>
                           {item.badge && (
-                            <span className="ml-auto text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full">
+                            <span className="ml-auto text-xs bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 px-2 py-0.5 rounded-full">
                               {item.badge}
                             </span>
                           )}
@@ -149,9 +149,9 @@ const MobileSidebar: React.FC<MobileSidebarProps> = ({ isOpen, onClose }) => {
             <ArrowLeft className="w-5 h-5" />
             <span className="text-sm font-medium">{t('admin:backToSite')}</span>
           </Link>
-          <div className="bg-purple-50 rounded-lg p-3">
-            <p className="text-xs text-purple-700 font-medium">{t('admin:needHelp')}</p>
-            <p className="text-xs text-gray-600 mt-1">
+          <div className="bg-red-50 dark:bg-red-500/15 rounded-lg p-3">
+            <p className="text-xs text-[#ff1b00] dark:text-red-400 font-medium">{t('admin:needHelp')}</p>
+            <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
               {t('admin:helpText')}
             </p>
           </div>

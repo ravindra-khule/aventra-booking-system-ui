@@ -10,7 +10,7 @@
 }
 
 .modal {
-  background: white;
+  background: var(--color-surface);
   border-radius: 0.5rem;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
   max-width: 600px;
@@ -26,30 +26,30 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border);
   position: sticky;
   top: 0;
-  background: white;
+  background: var(--color-surface);
 }
 
 .header h2 {
   margin: 0;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 .closeBtn {
   background: none;
   border: none;
-  color: #6b7280;
+  color: var(--color-text-muted);
   cursor: pointer;
   padding: 0;
   transition: color 0.2s;
 }
 
 .closeBtn:hover {
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 .content {
@@ -60,7 +60,7 @@
 
 .subtitle {
   font-size: 0.95rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin: 0 0 1.5rem 0;
 }
 
@@ -72,7 +72,7 @@
   margin: 0 0 1rem 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--color-text-body);
 }
 
 .checkboxes {
@@ -88,7 +88,7 @@
   gap: 0.5rem;
   cursor: pointer;
   font-size: 0.9rem;
-  color: #374151;
+  color: var(--color-text-body);
 }
 
 .checkbox input {
@@ -103,18 +103,18 @@
   display: block;
   font-size: 0.85rem;
   font-weight: 500;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin-bottom: 0.5rem;
 }
 
 .input {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   border-radius: 0.375rem;
   font-family: inherit;
   font-size: 0.875rem;
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 .input:focus {
@@ -131,11 +131,11 @@
 .linkInput {
   flex: 1;
   padding: 0.75rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   border-radius: 0.375rem;
   font-family: monospace;
   font-size: 0.8rem;
-  background: #f9fafb;
+  background: var(--color-surface-muted);
 }
 
 .linkInput:focus {
@@ -170,7 +170,7 @@
 .hint {
   margin: 0.75rem 0 0 0;
   font-size: 0.8rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
 }
 
 .emailInput {
@@ -203,11 +203,11 @@
 .empty {
   padding: 1rem;
   text-align: center;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   font-size: 0.875rem;
-  background: #f9fafb;
+  background: var(--color-surface-muted);
   border-radius: 0.375rem;
-  border: 1px dashed #d1d5db;
+  border: 1px dashed var(--color-border-light);
   margin-bottom: 1rem;
 }
 
@@ -223,16 +223,16 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background: #e5e7eb;
+  background: var(--color-surface-hover);
   border-radius: 0.375rem;
   font-size: 0.85rem;
-  color: #374151;
+  color: var(--color-text-body);
 }
 
 .emailTag button {
   background: none;
   border: none;
-  color: #6b7280;
+  color: var(--color-text-muted);
   cursor: pointer;
   font-size: 1.125rem;
   padding: 0;
@@ -244,7 +244,7 @@
 }
 
 .emailTag button:hover {
-  color: #374151;
+  color: var(--color-text-body);
 }
 
 .footer {
@@ -252,6 +252,6 @@
   justify-content: flex-end;
   gap: 0.75rem;
   padding: 1.5rem;
-  border-top: 1px solid #e5e7eb;
-  background: white;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
 }

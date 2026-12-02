@@ -18,7 +18,7 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
   const [selectedLanguage, setSelectedLanguage] = useState<TemplateLanguage>('en');
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<{
-    type: 'success' | 'error';
+    type: 'success' | 'error' | 'warning';
     message: string;
   } | null>(null);
 
@@ -63,7 +63,12 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
         testData: SAMPLE_TEMPLATE_DATA
       });
 
-      if (response.success) {
+      if (response.success && response.simulated) {
+        setResult({
+          type: 'warning',
+          message: 'Email was NOT sent - SMTP is not configured on the server. The rendered email was saved to storage/emails instead. Configure SMTP in Settings > Email.'
+        });
+      } else if (response.success) {
         setResult({
           type: 'success',
           message: response.message || `Test email sent successfully to ${email}`
@@ -171,18 +176,24 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
               className={`p-4 rounded-lg ${
                 result.type === 'success'
                   ? 'bg-green-50 border border-green-200'
-                  : 'bg-red-50 border border-red-200'
+                  : result.type === 'warning'
+                    ? 'bg-amber-50 border border-amber-200'
+                    : 'bg-red-50 border border-red-200'
               }`}
             >
               <div className="flex items-start gap-3">
                 {result.type === 'success' ? (
                   <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
                 ) : (
-                  <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                  <AlertCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${result.type === 'warning' ? 'text-amber-600' : 'text-red-600'}`} />
                 )}
                 <p
                   className={`text-sm ${
-                    result.type === 'success' ? 'text-green-800' : 'text-red-800'
+                    result.type === 'success'
+                      ? 'text-green-800'
+                      : result.type === 'warning'
+                        ? 'text-amber-800'
+                        : 'text-red-800'
                   }`}
                 >
                   {result.message}

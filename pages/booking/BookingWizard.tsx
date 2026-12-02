@@ -152,17 +152,17 @@ export const BookingWizard = () => {
         }, 8000);
 
         try {
-          const t = await TourService.getById(tourId);
+          const tourData = await TourService.getById(tourId);
           clearTimeout(timeoutId);
 
           if (!isMounted) return;
 
-          if (!t) {
-            setLoadError(`Tour not found. Please check the tour ID: ${tourId}`);
+          if (!tourData) {
+            setLoadError(t('booking:errors.tourNotFound', { tourId }));
             setTour(null);
           } else {
-            setTour(t);
-            setDate(t.nextDate);
+            setTour(tourData);
+            setDate(tourData.nextDate);
           }
         } catch (fetchError) {
           clearTimeout(timeoutId);
@@ -597,7 +597,7 @@ export const BookingWizard = () => {
 
       <div className="bg-white rounded-lg p-4 mb-4 border border-green-100">
         <p className="text-xs text-gray-500 mb-1">{t('booking:confirmation.referenceNumber')}</p>
-        <p className="text-xl font-mono font-bold text-gray-900">{createdBooking?.transactionId || createdBooking?.id || '—'}</p>
+        <p className="text-xl font-mono font-bold text-gray-900 break-all">{createdBooking?.transactionId || createdBooking?.id || '—'}</p>
       </div>
 
       <div className="space-y-3 mb-4">
@@ -666,7 +666,7 @@ export const BookingWizard = () => {
 
   // Reusable Order Summary Component
   const OrderSummary = () => (
-    <div className="bg-orange-50/50 p-6 rounded-xl border border-orange-100 sticky top-24">
+    <div className="bg-[#60a5fa59] p-6 rounded-xl border border-blue-200 sticky top-24">
       <h3 className="text-xl font-bold text-gray-900 mb-4">{t('booking:summary.title')}</h3>
       
       <div className="space-y-3 mb-6">
@@ -684,7 +684,7 @@ export const BookingWizard = () => {
         </div>
       </div>
 
-      <div className="border-t border-orange-200 py-4 space-y-2">
+      <div className="border-t border-blue-200 py-4 space-y-2">
         <div className="flex justify-between text-sm">
            <span className="text-gray-600">{t('booking:summary.basePrice')}</span>
            <span className="text-gray-900">{baseAmount.toLocaleString()} {currency}</span>
@@ -693,7 +693,7 @@ export const BookingWizard = () => {
         {/* Show add-ons if any selected */}
         {selectedAddOns.size > 0 && (
           <>
-            <div className="pt-2 pb-1 border-t border-orange-100">
+            <div className="pt-2 pb-1 border-t border-blue-100">
               <span className="text-xs font-semibold text-gray-600 uppercase">{t('booking:summary.addons')}</span>
             </div>
             {Array.from(selectedAddOns.values()).map(({ addOn, quantity }) => {
@@ -710,7 +710,7 @@ export const BookingWizard = () => {
                 </div>
               );
             })}
-            <div className="flex justify-between text-sm font-medium pt-2 border-t border-orange-100">
+            <div className="flex justify-between text-sm font-medium pt-2 border-t border-blue-100">
                <span className="text-gray-700">{t('booking:summary.subtotal')}</span>
                <span className="text-gray-900">{subtotal.toLocaleString()} {currency}</span>
             </div>
@@ -733,7 +733,7 @@ export const BookingWizard = () => {
           </>
         )}
         
-        <div className="flex justify-between text-sm font-semibold text-gray-900 pt-2 border-t border-orange-200">
+        <div className="flex justify-between text-sm font-semibold text-gray-900 pt-2 border-t border-blue-200">
            <span>{paymentType === 'FULL' ? t('booking:payment.payNowFull') : t('booking:payment.payNowDeposit')}</span>
            <span>{payNowAmount.toLocaleString()} {currency}</span>
         </div>
@@ -743,7 +743,7 @@ export const BookingWizard = () => {
         </div>
       </div>
 
-      <div className="border-t border-orange-200 pt-4 mb-2">
+      <div className="border-t border-blue-200 pt-4 mb-2">
          <div className="flex justify-between items-end">
             <span className="font-bold text-lg text-gray-900">{t('booking:summary.toPay')}</span>
             <span className="font-bold text-2xl text-blue-600">{payNowAmount.toLocaleString()} {currency}</span>
@@ -828,12 +828,12 @@ export const BookingWizard = () => {
                         </div>
                     ))}
                 </div>
-                <div className="w-16"></div> {/* Spacer for centering */}
+                <div className="hidden md:block w-16"></div> {/* Spacer for centering */}
             </div>
         </div>
 
       <div className="max-w-7xl mx-auto px-4 py-8 lg:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
           
           {/* Main Form Area */}
           <div className="lg:col-span-2 flex flex-col lg:min-h-screen">
@@ -1170,14 +1170,14 @@ export const BookingWizard = () => {
                           key={addOn.id}
                           className={`border rounded-xl p-6 transition ${
                             quantity > 0 
-                              ? 'border-orange-500 bg-orange-50/50' 
-                              : 'border-gray-200 bg-white hover:border-orange-300'
+                              ? 'border-blue-500 bg-[#60a5fa59]' 
+                              : 'border-gray-200 bg-white hover:border-blue-300'
                           }`}
                         >
                           <div className="flex items-start gap-4">
                             {/* Icon/Image */}
                             <div className={`w-16 h-16 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                              quantity > 0 ? 'bg-orange-100' : 'bg-gray-100'
+                              quantity > 0 ? 'bg-blue-100' : 'bg-gray-100'
                             }`}>
                               {addOn.imageUrl ? (
                                 <img 
@@ -1190,7 +1190,7 @@ export const BookingWizard = () => {
                                   }}
                                 />
                               ) : (
-                                <div className={quantity > 0 ? 'text-orange-600' : 'text-gray-400'}>
+                                <div className={quantity > 0 ? 'text-blue-600' : 'text-gray-400'}>
                                   {ADDON_TYPE_ICONS[addOn.type]}
                                 </div>
                               )}
@@ -1203,7 +1203,7 @@ export const BookingWizard = () => {
                                   <h3 className="text-lg font-semibold text-gray-900">{addOn.name}</h3>
                                   <span className="text-xs text-gray-500 uppercase">{addOn.type.replace('_', ' ')}</span>
                                   {addOn.isMandatory && (
-                                    <span className="ml-2 text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-medium">
+                                    <span className="ml-2 text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">
                                       {t('booking:addons.required')}
                                     </span>
                                   )}
@@ -1221,7 +1221,7 @@ export const BookingWizard = () => {
                               <p className="text-sm text-gray-600 mb-4">{addOn.description}</p>
                               
                               {/* Quantity Selector */}
-                              <div className="flex items-center justify-between">
+                              <div className="flex items-center justify-between flex-wrap gap-3">
                                 <div className="flex items-center gap-3">
                                   <button
                                     onClick={() => handleAddOnQuantityChange(addOn, quantity - 1)}
@@ -1229,7 +1229,7 @@ export const BookingWizard = () => {
                                     className={`w-8 h-8 rounded-full flex items-center justify-center transition ${
                                       quantity === 0
                                         ? 'bg-gray-100 text-gray-300 cursor-not-allowed'
-                                        : 'bg-orange-100 text-orange-600 hover:bg-orange-200'
+                                        : 'bg-blue-100 text-blue-600 hover:bg-blue-200'
                                     }`}
                                   >
                                     <Minus className="h-4 w-4" />
@@ -1245,7 +1245,7 @@ export const BookingWizard = () => {
                                     className={`w-8 h-8 rounded-full flex items-center justify-center transition ${
                                       addOn.maxQuantity > 0 && quantity >= addOn.maxQuantity
                                         ? 'bg-gray-100 text-gray-300 cursor-not-allowed'
-                                        : 'bg-orange-100 text-orange-600 hover:bg-orange-200'
+                                        : 'bg-blue-100 text-blue-600 hover:bg-blue-200'
                                     }`}
                                   >
                                     <Plus className="h-4 w-4" />
@@ -1255,7 +1255,7 @@ export const BookingWizard = () => {
                                 {quantity > 0 && (
                                   <div className="text-right">
                                     <div className="text-sm text-gray-600">{t('booking:addons.totalForItem')}</div>
-                                    <div className="text-lg font-bold text-orange-600">
+                                    <div className="text-lg font-bold text-blue-600">
                                       {formatCurrency(
                                         addOn.pricePerPerson 
                                           ? addOn.price * quantity * participants 
@@ -1283,7 +1283,7 @@ export const BookingWizard = () => {
                     
                     {/* Add-ons Summary */}
                     {selectedAddOns.size > 0 && (
-                      <div className="bg-gradient-to-r from-orange-50 to-red-50 border border-orange-200 rounded-xl p-6 mt-6">
+                      <div className="bg-[#60a5fa59] border border-blue-200 rounded-xl p-6 mt-6">
                         <h3 className="text-lg font-bold text-gray-900 mb-3">{t('booking:addons.selectedSummary')}</h3>
                         <div className="space-y-2 mb-4">
                           {Array.from(selectedAddOns.values()).map(({ addOn, quantity }) => (
@@ -1300,9 +1300,9 @@ export const BookingWizard = () => {
                             </div>
                           ))}
                         </div>
-                        <div className="border-t border-orange-300 pt-3 flex justify-between">
+                        <div className="border-t border-blue-300 pt-3 flex justify-between">
                           <span className="font-bold text-gray-900">{t('booking:addons.totalAddons')}</span>
-                          <span className="font-bold text-xl text-orange-600">
+                          <span className="font-bold text-xl text-blue-600">
                             {formatCurrency(addOnsTotal, currency)}
                           </span>
                         </div>
@@ -1437,7 +1437,7 @@ export const BookingWizard = () => {
                         <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
                             <CheckCircle2 className="h-14 w-14 text-green-600" />
                         </div>
-                        <h2 className="text-4xl font-bold text-gray-900 mb-3">{t('booking:confirmation.title')}</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">{t('booking:confirmation.title')}</h2>
                         <p className="text-xl text-gray-600">
                             {t('booking:confirmation.thankYou')}, <span className="font-semibold text-gray-900">{payer.firstName}!</span> {t('booking:confirmation.yourAdventureAwaits')}
                         </p>
@@ -1450,7 +1450,7 @@ export const BookingWizard = () => {
                                 <p className="text-sm text-gray-600 mb-1">{t('booking:confirmation.ref')}</p>
                                 <p className="text-2xl sm:text-3xl font-mono font-bold text-gray-900 break-all">{createdBooking?.transactionId || '—'}</p>
                             </div>
-                            <div className="text-right">
+                            <div className="text-left sm:text-right">
                                 <p className="text-sm text-gray-600 mb-1">{t('booking:confirmation.bookingDate')}</p>
                                 <p className="text-lg font-semibold text-gray-900">{new Date().toLocaleDateString()}</p>
                             </div>

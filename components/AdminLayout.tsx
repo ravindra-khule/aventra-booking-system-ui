@@ -54,7 +54,7 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-h-screen">
+      <div className="flex-1 flex flex-col min-h-screen min-w-0">
         {/* Top Header */}
         <header className="bg-white border-b sticky top-0 z-30" style={{ borderColor: '#e5e7eb' }}>
           <div className="px-4 sm:px-6 lg:px-8">
@@ -65,7 +65,7 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
                 
                 {/* Logo - visible on mobile when sidebar is hidden */}
                 <div className="lg:hidden">
-                  <span className="text-xl font-bold" style={{ color: '#ff1b00' }}>Swett</span>
+                  <img src="/logo.png" alt="Booking by PrismaDot" className="h-8 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
                 </div>
               </div>
 
@@ -78,10 +78,10 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
 
               {/* Right Side - User Actions */}
               <div className="flex items-center gap-3">
-                {/* Back to Site */}
+                {/* Back to Site - hidden on phones; mobile drawer has the same link */}
                 <Link
                   to="/"
-                  className="btn btn-primary btn-sm"
+                  className="btn btn-primary btn-sm hidden sm:inline-flex"
                   title={t('admin:backToSite')}
                 >
                   <ArrowLeft className="h-4 w-4" />
@@ -116,8 +116,8 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
                       <span className="text-xs" style={{ color: '#6b7280' }}>{user.role}</span>
                     </div>
                     
-                    {/* User Avatar */}
-                    <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: '#fff1ed' }}>
+                    {/* User Avatar - hidden on phones to keep the header from overflowing */}
+                    <div className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center bg-red-50 dark:bg-red-500/15">
                       <UserIcon className="w-4 h-4" style={{ color: '#ff1b00' }} />
                     </div>
 

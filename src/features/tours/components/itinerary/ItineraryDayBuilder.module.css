@@ -1,7 +1,7 @@
 .container {
   padding: 1.5rem;
-  background: white;
-  border-top: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
 }
 
 .builderHeader {
@@ -12,14 +12,14 @@
   gap: 0.75rem;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid var(--color-border);
 }
 
 .builderHeader h3 {
   margin: 0;
   font-size: 1.125rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 .buttons {
@@ -35,7 +35,7 @@
 }
 
 .section {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   overflow: hidden;
 }
@@ -46,17 +46,17 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 1.5rem;
-  background: linear-gradient(to right, #f9fafb, #ffffff);
+  background: linear-gradient(to right, var(--color-surface-muted), var(--color-surface));
   border: none;
   cursor: pointer;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-text-primary);
   transition: background 0.2s;
 }
 
 .sectionHeader:hover {
-  background: linear-gradient(to right, #f3f4f6, #f9fafb);
+  background: linear-gradient(to right, var(--color-surface-hover), var(--color-surface-muted));
 }
 
 .sectionHeader svg {
@@ -69,8 +69,8 @@
 
 .sectionContent {
   padding: 1.5rem;
-  background: white;
-  border-top: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
 }
 
 .formGroup {
@@ -85,7 +85,7 @@
   display: block;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--color-text-body);
   margin-bottom: 0.5rem;
 }
 
@@ -93,11 +93,11 @@
 .textarea {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   border-radius: 0.375rem;
   font-family: inherit;
   font-size: 0.875rem;
-  color: #111827;
+  color: var(--color-text-primary);
   transition: border-color 0.2s;
 }
 
@@ -117,11 +117,11 @@
 .empty {
   padding: 1rem;
   text-align: center;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   font-size: 0.875rem;
-  background: #f9fafb;
+  background: var(--color-surface-muted);
   border-radius: 0.375rem;
-  border: 1px dashed #d1d5db;
+  border: 1px dashed var(--color-border-light);
   margin-bottom: 1rem;
 }
 
@@ -139,15 +139,15 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 1rem;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
   border-radius: 0.375rem;
   transition: all 0.2s;
 }
 
 .listItem:hover {
-  background: #f3f4f6;
-  border-color: #d1d5db;
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-light);
 }
 
 .listItemContent {
@@ -169,7 +169,7 @@
 
 .listItemName {
   font-weight: 600;
-  color: #111827;
+  color: var(--color-text-primary);
   font-size: 0.9rem;
   margin-bottom: 0.25rem;
 }
@@ -179,7 +179,7 @@
   align-items: center;
   gap: 0.35rem;
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .mealType,
@@ -194,13 +194,13 @@
 }
 
 .mealType {
-  background: #fed7aa;
-  color: #92400e;
+  background: var(--tint-orange-200);
+  color: var(--tint-amber-text-800);
 }
 
 .transportType {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--tint-blue-100);
+  color: var(--tint-blue-text-800);
 }
 
 .listItemActions {
@@ -213,8 +213,8 @@
 .deleteBtn {
   padding: 0.4rem 0.6rem;
   border: none;
-  background: white;
-  border: 1px solid #d1d5db;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
   border-radius: 0.375rem;
   cursor: pointer;
   font-size: 0.8rem;
@@ -222,13 +222,13 @@
 }
 
 .editBtn:hover {
-  background: #f3f4f6;
-  border-color: #9ca3af;
+  background: var(--color-surface-hover);
+  border-color: var(--color-text-muted);
 }
 
 .deleteBtn:hover {
-  background: #fee2e2;
-  border-color: #fecaca;
+  background: var(--tint-red-100);
+  border-color: var(--tint-red-200);
 }
 
 .addButton {
@@ -237,9 +237,9 @@
 
 .accommodationDisplay {
   padding: 1rem;
-  background: #fafbfc;
+  background: var(--color-surface-muted);
   border-radius: 0.375rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   margin-bottom: 1rem;
 }
 
@@ -247,19 +247,19 @@
   margin: 0 0 0.25rem 0;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 .type {
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   text-transform: capitalize;
   margin: 0 0 0.25rem 0;
 }
 
 .accommodationDisplay p {
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin: 0.25rem 0;
 }
 
@@ -272,8 +272,8 @@
 .buttonGroup button {
   flex: 1;
   padding: 0.5rem 1rem;
-  border: 1px solid #d1d5db;
-  background: white;
+  border: 1px solid var(--color-border-light);
+  background: var(--color-surface);
   border-radius: 0.375rem;
   cursor: pointer;
   font-size: 0.85rem;
@@ -282,14 +282,14 @@
 }
 
 .buttonGroup .editBtn:hover {
-  background: #f3f4f6;
-  border-color: #9ca3af;
+  background: var(--color-surface-hover);
+  border-color: var(--color-text-muted);
 }
 
 .buttonGroup .deleteBtn:hover {
-  background: #fee2e2;
-  border-color: #fecaca;
-  color: #dc2626;
+  background: var(--tint-red-100);
+  border-color: var(--tint-red-200);
+  color: var(--tint-red-text-600);
 }
 
 .gallery {
@@ -303,7 +303,7 @@
   position: relative;
   border-radius: 0.375rem;
   overflow: hidden;
-  background: #e5e7eb;
+  background: var(--color-surface-hover);
 }
 
 .galleryItem img {

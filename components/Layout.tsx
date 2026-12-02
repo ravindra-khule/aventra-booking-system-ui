@@ -59,21 +59,13 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
           <div className="flex justify-between h-16">
             <div className="flex">
               <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => navigate('/')}>
-                <span className="text-2xl font-bold tracking-tight" style={{ color: '#000' }}>SWE<span style={{ color: '#ff1b00' }}>TT</span></span>
+                <img src="/logo.png" alt="Booking by PrismaDot" className="h-10 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
               </div>
               <div className="hidden sm:ml-6 sm:flex sm:space-x-8">
-                <Link to="/" className="border-transparent hover:border-gray-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" style={{ color: '#6b7280' }}>
-                  {t('nav:tours')}
-                </Link>
                 {user?.role === UserRole.CUSTOMER && (
                    <Link to="/my-bookings" className="border-transparent hover:border-gray-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" style={{ color: '#6b7280' }}>
                      {t('nav:myPages')}
                    </Link>
-                )}
-                {isAdmin && (
-                  <Link to="/admin" className="border-transparent hover:border-gray-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" style={{ color: '#6b7280' }}>
-                    {t('nav:admin')}
-                  </Link>
                 )}
               </div>
             </div>
@@ -132,9 +124,6 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
         {isMenuOpen && (
           <div className="sm:hidden">
             <div className="pt-2 pb-3 space-y-1">
-              <Link to="/" className="border-l-4 block pl-3 pr-4 py-2 text-base font-medium" style={{ backgroundColor: '#fff1ed', borderColor: '#ff1b00', color: '#ff1b00' }}>
-                {t('nav:tours')}
-              </Link>
               {user?.role === UserRole.CUSTOMER && (
                 <Link to="/my-bookings" className="border-transparent border-l-4 block pl-3 pr-4 py-2 text-base font-medium hover:bg-gray-50" style={{ color: '#6b7280' }}>
                   {t('nav:myPages')}
@@ -148,8 +137,7 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
               )}
               <button 
                 onClick={toggleLanguage} 
-                className="w-full text-left border-transparent border-l-4 block pl-3 pr-4 py-2 text-base font-medium flex items-center gap-2 hover:bg-gray-50"
-                style={{ color: '#6b7280' }}
+                className="w-full text-left border-transparent border-l-4 pl-3 pr-4 py-2 text-base font-medium flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400"
               >
                 <Globe className="h-4 w-4" />
                 {isSwedish ? t('nav:switchToEnglish') : t('nav:switchToSwedish')}
@@ -157,8 +145,7 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
               {!user && (
                 <button 
                   onClick={() => setShowLoginModal(true)}
-                  className="w-full text-left border-transparent border-l-4 block pl-3 pr-4 py-2 text-base font-medium flex items-center gap-2 hover:bg-gray-50"
-                  style={{ color: '#6b7280' }}
+                  className="w-full text-left border-transparent border-l-4 pl-3 pr-4 py-2 text-base font-medium flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400"
                 >
                   <UserIcon className="h-4 w-4" />
                   {t('nav:signIn')}
@@ -167,7 +154,7 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
               {user && (
                 <button 
                   onClick={handleLogout}
-                  className="w-full text-left border-l-4 border-transparent block pl-3 pr-4 py-2 text-base font-medium flex items-center gap-2"
+                  className="w-full text-left border-l-4 border-transparent pl-3 pr-4 py-2 text-base font-medium flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-800"
                   style={{ color: '#dc2626' }}
                 >
                   <LogOut className="h-4 w-4" />
@@ -194,7 +181,7 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
         <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <h3 className="text-xl font-bold mb-4">SWETT</h3>
+              <img src="/logo.png" alt="Booking by PrismaDot" className="h-9 w-auto mb-4 rounded-md bg-white dark:bg-white px-2 py-1" />
               <p className="text-sm" style={{ color: '#9ca3af' }}>
                 {t('footer:tagline')}
               </p>

@@ -152,6 +152,7 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
                 className={`bg-white shadow-lg transition-all duration-300 ${
                   viewMode === 'desktop' ? 'w-full max-w-4xl' : 'w-full max-w-md'
                 }`}
+                style={{ backgroundColor: '#ffffff', color: '#111827' }}
               >
                 {/* Email Header - Subject Line */}
                 <div className="border-b border-gray-200 bg-gray-50 p-4">

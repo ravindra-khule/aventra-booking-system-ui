@@ -10,19 +10,19 @@
   align-items: center;
   gap: var(--spacing-sm);
   padding: var(--spacing-xs) var(--spacing-md);
-  background-color: #f3f4f6;
-  border: 1px solid #e5e7eb;
+  background-color: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   transition: all var(--transition-fast);
   font-size: 14px;
 }
 
 .filterToggle:hover {
-  background-color: #e5e7eb;
-  border-color: #d1d5db;
+  background-color: var(--color-border);
+  border-color: var(--color-border-light);
 }
 
 .filterBadge {
@@ -46,8 +46,8 @@
   left: 0;
   right: 0;
   margin-top: var(--spacing-sm);
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: var(--spacing-md);
   box-shadow: var(--shadow-lg);
@@ -63,7 +63,7 @@
 .filterSection {
   margin-bottom: var(--spacing-md);
   padding-bottom: var(--spacing-md);
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .filterSection:last-child {
@@ -75,7 +75,7 @@
 .sectionTitle {
   font-size: 13px;
   font-weight: 600;
-  color: #374151;
+  color: var(--color-text-body);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin: 0 0 var(--spacing-sm) 0;
@@ -89,19 +89,19 @@
 
 .viewModeBtn {
   padding: var(--spacing-sm);
-  background-color: #f3f4f6;
-  border: 1px solid #e5e7eb;
+  background-color: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
-  color: #374151;
+  color: var(--color-text-body);
   transition: all var(--transition-fast);
 }
 
 .viewModeBtn:hover {
-  background-color: #e5e7eb;
-  border-color: #d1d5db;
+  background-color: var(--color-border);
+  border-color: var(--color-border-light);
 }
 
 .viewModeBtn.active {
@@ -122,7 +122,7 @@
   gap: 8px;
   cursor: pointer;
   font-size: 13px;
-  color: #374151;
+  color: var(--color-text-body);
 }
 
 .filterCheckbox input[type="checkbox"] {
@@ -132,16 +132,16 @@
 }
 
 .filterCheckbox:hover {
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .searchInput {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   font-size: 13px;
-  color: #1f2937;
+  color: var(--color-text-primary);
   font-family: inherit;
 }
 
@@ -158,8 +158,8 @@
   gap: 6px;
   width: 100%;
   padding: 8px 12px;
-  background-color: #fee2e2;
-  border: 1px solid #fecaca;
+  background-color: var(--tint-red-100);
+  border: 1px solid var(--tint-red-200);
   border-radius: 6px;
   color: #ef4444;
   font-weight: 600;
@@ -170,7 +170,7 @@
 }
 
 .clearButton:hover {
-  background-color: #fecaca;
+  background-color: var(--tint-red-200);
   border-color: #ef4444;
 }
 
@@ -180,7 +180,7 @@
   .filterPanel {
     position: static;
     box-shadow: none;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--color-border);
     border-radius: 0;
     margin-top: 0;
     max-height: none;
