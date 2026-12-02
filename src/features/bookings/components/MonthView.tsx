@@ -96,8 +96,8 @@ export const MonthView: React.FC<MonthViewProps> = ({
                         key={event.id}
                         className={styles.eventBadge}
                         style={{
-                          backgroundColor: event.booking.status === 'CANCELLED' ? '#fee2e2' : event.color,
-                          color: event.booking.status === 'CANCELLED' ? '#ef4444' : '#4c1d95',
+                          backgroundColor: event.booking.status === 'CANCELLED' ? 'var(--tint-red-100)' : event.color,
+                          color: event.booking.status === 'CANCELLED' ? 'var(--tint-red-text-600)' : '#ffffff',
                         }}
                         onClick={(e) => {
                           e.stopPropagation();

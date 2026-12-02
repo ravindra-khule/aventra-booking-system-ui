@@ -19,17 +19,40 @@ export const TestEmail: React.FC = () => {
     setSendStatus('idle');
     setErrorMessage('');
 
-    // Simulate sending test email
-    setTimeout(() => {
-      if (Math.random() > 0.2) {
+    try {
+      const API_URL = (import.meta.env.VITE_REACT_APP_API_URL || 'http://127.0.0.1:5500') as string;
+      const response = await fetch(`${API_URL}/api/emails/send.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          to: testEmail,
+          subject: 'Test Email - SMTP Configuration',
+          data: {
+            message: 'This is a test email from your Aventra Booking System.',
+            sentAt: new Date().toISOString(),
+          },
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (response.ok && data?.success) {
         setSendStatus('success');
         setTestEmail('');
       } else {
         setSendStatus('error');
-        setErrorMessage('Failed to send test email. Please check your configuration and try again.');
+        setErrorMessage(
+          data?.error || `Failed to send test email (HTTP ${response.status})`
+        );
       }
+    } catch (err) {
+      setSendStatus('error');
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Failed to send test email. Please check your configuration and try again.'
+      );
+    } finally {
       setIsSending(false);
-    }, 1500);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {

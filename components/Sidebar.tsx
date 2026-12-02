@@ -32,9 +32,9 @@ const Sidebar: React.FC = () => {
   return (
     <aside className="w-64 bg-white border-r min-h-screen flex flex-col" style={{ borderColor: '#e5e7eb' }}>
       {/* Header */}
-      <div className="p-6 border-b" style={{ borderColor: '#e5e7eb' }}>
-        <h2 className="text-xl font-bold" style={{ color: '#ff1b00' }}>Swett Admin</h2>
-        <p className="text-sm mt-1" style={{ color: '#6b7280' }}>{t('admin:managementPortal')}</p>
+      <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+        <img src="/logo.png" alt="Booking by PrismaDot" className="h-9 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
+        <p className="text-sm mt-1 text-gray-500 dark:text-gray-400">{t('admin:managementPortal')}</p>
       </div>
 
       {/* Navigation */}
@@ -44,14 +44,9 @@ const Sidebar: React.FC = () => {
           to="/admin"
           className={`flex items-center gap-3 px-6 py-3 mb-2 transition-colors ${
             isActive('/admin')
-              ? 'border-r-4'
-              : ''
+              ? 'border-r-4 border-[#ff1b00] bg-red-50 text-[#ff1b00] dark:bg-red-500/15 dark:text-red-400'
+              : 'text-gray-700 dark:text-gray-200'
           }`}
-          style={
-            isActive('/admin')
-              ? { backgroundColor: '#fff1ed', color: '#ff1b00', borderColor: '#ff1b00' }
-              : { color: '#374151' }
-          }
         >
           <LayoutDashboard className="w-5 h-5" />
           <span className="font-medium">{t('admin:dashboard')}</span>
@@ -68,12 +63,11 @@ const Sidebar: React.FC = () => {
               {/* Category Header */}
               <button
                 onClick={() => toggleCategory(category.label)}
-                className="w-full flex items-center justify-between px-6 py-3 transition-colors"
-                style={
+                className={`w-full flex items-center justify-between px-6 py-3 transition-colors ${
                   hasActiveItem
-                    ? { backgroundColor: '#fff1ed', color: '#ff1b00' }
-                    : { color: '#374151' }
-                }
+                    ? 'bg-red-50 text-[#ff1b00] dark:bg-red-500/15 dark:text-red-400'
+                    : 'text-gray-700 dark:text-gray-200'
+                }`}
               >
                 <div className="flex items-center gap-3">
                   {category.icon}
@@ -95,19 +89,14 @@ const Sidebar: React.FC = () => {
                       to={item.path}
                       className={`flex items-center gap-3 px-6 py-2.5 pl-12 transition-colors ${
                         isActive(item.path)
-                          ? 'border-r-4'
-                          : ''
+                          ? 'border-r-4 border-[#ff1b00] bg-red-100 text-[#ff1b00] dark:bg-red-500/20 dark:text-red-400'
+                          : 'text-gray-500 dark:text-gray-400'
                       }`}
-                      style={
-                        isActive(item.path)
-                          ? { backgroundColor: '#ffe5df', color: '#ff1b00', borderColor: '#ff1b00' }
-                          : { color: '#6b7280' }
-                      }
                     >
                       {item.icon}
                       <span className="text-sm">{item.label}</span>
                       {item.badge && (
-                        <span className="ml-auto text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#fee2e2', color: '#dc2626' }}>
+                        <span className="ml-auto text-xs px-2 py-0.5 rounded-full bg-red-100 text-[#dc2626] dark:bg-red-500/20 dark:text-red-400">
                           {item.badge}
                         </span>
                       )}
@@ -130,9 +119,9 @@ const Sidebar: React.FC = () => {
           <ArrowLeft className="w-5 h-5" />
           <span className="text-sm font-medium">{t('admin:backToSite')}</span>
         </Link>
-        <div className="rounded-lg p-3" style={{ backgroundColor: '#fff1ed' }}>
-          <p className="text-xs font-medium" style={{ color: '#ff1b00' }}>{t('admin:needHelp')}</p>
-          <p className="text-xs mt-1" style={{ color: '#6b7280' }}>
+        <div className="rounded-lg p-3 bg-red-50 dark:bg-red-500/15">
+          <p className="text-xs font-medium text-[#ff1b00] dark:text-red-400">{t('admin:needHelp')}</p>
+          <p className="text-xs mt-1 text-gray-500 dark:text-gray-400">
             {t('admin:helpText')}
           </p>
         </div>

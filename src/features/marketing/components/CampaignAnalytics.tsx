@@ -197,15 +197,15 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
           <h3>Performance Trend</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={hourlyData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
               <XAxis
                 dataKey="timestamp"
-                stroke="#9ca3af"
+                stroke="var(--color-text-muted)"
                 tickFormatter={date => new Date(date).toLocaleDateString()}
               />
-              <YAxis stroke="#9ca3af" />
+              <YAxis stroke="var(--color-text-muted)" />
               <Tooltip
-                contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb' }}
+                contentStyle={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
                 formatter={(value: number) => value.toLocaleString()}
               />
               <Legend />
@@ -246,11 +246,11 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
         <h3>Channel Performance Comparison</h3>
         <ResponsiveContainer width="100%" height={350}>
           <BarChart data={channelData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis dataKey="channel" stroke="#9ca3af" />
-            <YAxis stroke="#9ca3af" />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+            <XAxis dataKey="channel" stroke="var(--color-text-muted)" />
+            <YAxis stroke="var(--color-text-muted)" />
             <Tooltip
-              contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb' }}
+              contentStyle={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
               formatter={(value: number) => value.toLocaleString()}
             />
             <Legend />

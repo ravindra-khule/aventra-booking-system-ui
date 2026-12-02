@@ -123,7 +123,7 @@ export const MyPages = () => {
 
         {/* Bookings List */}
         {bookings.length === 0 ? (
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-12 text-center">
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-12 text-center">
             <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <Calendar className="h-10 w-10 text-gray-400" />
             </div>
@@ -167,7 +167,7 @@ export const MyPages = () => {
                           <MapPin className="h-12 w-12 text-white opacity-50" />
                         </div>
                       )}
-                      <div className="absolute top-3 right-3 flex gap-2 items-center">
+                      <div className="absolute top-3 right-3 flex flex-wrap justify-end gap-2 items-center">
                         <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full border ${getStatusColor(booking.status)}`}>
                           {booking.status}
                         </span>
@@ -202,7 +202,7 @@ export const MyPages = () => {
                             </div>
                           </div>
                         </div>
-                        <div className="flex items-center gap-3 ml-4">
+                        <div className="flex items-center gap-3 sm:ml-4">
                           {/* Download PDF button */}
                           <button
                             title={t('myPages:downloadPDF')}

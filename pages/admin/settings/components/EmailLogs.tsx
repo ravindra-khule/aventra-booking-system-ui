@@ -159,7 +159,7 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-6">
           <div className="bg-green-50 rounded-lg p-3">
             <p className="text-xs text-gray-600">Sent</p>
             <p className="text-lg font-bold text-green-700">

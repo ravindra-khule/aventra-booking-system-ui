@@ -65,7 +65,7 @@ export const PermissionManagerTab: React.FC<PermissionManagerTabProps> = ({
         <div className="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-lg p-6">
           <h3 className="text-lg font-bold text-gray-900 mb-2">{currentRole.name}</h3>
           <p className="text-gray-600 mb-4">{currentRole.description}</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             <StatItem label="Permissions" value={currentRole.permissions.length} />
             <StatItem label="Users" value={currentRole.userCount} />
             <StatItem label="Type" value={currentRole.isBuiltIn ? 'Built-in' : 'Custom'} />

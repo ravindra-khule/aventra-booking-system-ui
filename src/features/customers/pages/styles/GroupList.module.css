@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: var(--spacing-lg);
   padding: var(--component-padding-lg);
-  background-color: #f9fafb;
+  background-color: var(--color-surface-muted);
   border-radius: 12px;
 }
 
@@ -18,12 +18,12 @@
   font-size: 24px;
   font-weight: 600;
   margin: 0 0 var(--spacing-xs) 0;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .header-title p {
   font-size: 14px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin: 0;
 }
 
@@ -38,14 +38,14 @@
   align-items: center;
   gap: var(--spacing-sm);
   padding: var(--spacing-sm) var(--spacing-md);
-  background-color: white;
-  border: 1px solid #e5e7eb;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   box-shadow: var(--shadow-sm);
 }
 
 .search-icon {
-  color: #9ca3af;
+  color: var(--color-text-muted);
   flex-shrink: 0;
 }
 
@@ -54,15 +54,16 @@
   border: none;
   outline: none;
   font-size: 14px;
-  color: #1f2937;
+  color: var(--color-text-primary);
+  background-color: transparent;
 }
 
 .search-input::placeholder {
-  color: #9ca3af;
+  color: var(--color-text-muted);
 }
 
 .group-list-container {
-  background-color: white;
+  background-color: var(--color-surface);
   border-radius: 12px;
   box-shadow: var(--shadow-md);
   overflow-x: auto;
@@ -76,7 +77,7 @@
   justify-content: center;
   padding: var(--spacing-2xl) var(--spacing-lg);
   text-align: center;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .empty-state {
@@ -86,7 +87,7 @@
 .empty-state h3 {
   font-size: 18px;
   font-weight: 500;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0;
 }
 
@@ -106,11 +107,11 @@
   grid-template-columns: 40px 1fr 120px 100px 180px 100px 150px;
   gap: var(--spacing-md);
   padding: var(--spacing-md) var(--spacing-lg);
-  background-color: #f9fafb;
-  border-bottom: 1px solid #e5e7eb;
+  background-color: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
   font-weight: 600;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -125,13 +126,13 @@
   grid-template-columns: 40px 1fr 120px 100px 180px 100px 150px;
   gap: var(--spacing-md);
   padding: var(--spacing-md) var(--spacing-lg);
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border);
   align-items: center;
   transition: background-color var(--transition-fast);
 }
 
 .table-row:hover {
-  background-color: #f9fafb;
+  background-color: var(--color-surface-muted);
 }
 
 .cell {
@@ -144,7 +145,7 @@
   width: 18px;
   height: 18px;
   border-radius: 4px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   accent-color: #3b82f6;
 }
 
@@ -168,13 +169,13 @@
 
 .group-name {
   font-weight: 500;
-  color: #1f2937;
+  color: var(--color-text-primary);
   font-size: 14px;
 }
 
 .group-description {
   font-size: 12px;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   margin-top: 2px;
 }
 
@@ -187,18 +188,18 @@
 }
 
 .badge-manual {
-  background-color: #dbeafe;
-  color: #0c4a6e;
+  background-color: var(--tint-blue-100);
+  color: var(--tint-sky-text-900);
 }
 
 .badge-smart {
-  background-color: #fef3c7;
-  color: #78350f;
+  background-color: var(--tint-amber-100);
+  color: var(--tint-amber-text-900);
 }
 
 .member-count {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   font-size: 14px;
 }
 
@@ -214,8 +215,8 @@
   align-items: center;
   gap: 4px;
   padding: 4px 8px;
-  background-color: #e0e7ff;
-  color: #3730a3;
+  background-color: var(--tint-indigo-100);
+  color: var(--tint-indigo-text-800);
   border-radius: 4px;
   font-size: 12px;
   white-space: nowrap;
@@ -223,7 +224,7 @@
 
 .tag-more {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   padding: 4px 4px;
 }
 
@@ -236,13 +237,13 @@
 }
 
 .status.active {
-  background-color: #dcfce7;
-  color: #166534;
+  background-color: var(--tint-green-100);
+  color: var(--tint-green-text-800);
 }
 
 .status.inactive {
-  background-color: #fee2e2;
-  color: #991b1b;
+  background-color: var(--tint-red-100);
+  color: var(--tint-red-text-800);
 }
 
 .action-buttons {
@@ -259,18 +260,18 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background-color: white;
-  color: #6b7280;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .action-btn:hover {
-  border-color: #d1d5db;
-  background-color: #f9fafb;
-  color: #1f2937;
+  border-color: var(--color-border-light);
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-primary);
 }
 
 .dropdown {
@@ -282,8 +283,8 @@
   position: absolute;
   top: 100%;
   right: 0;
-  background-color: white;
-  border: 1px solid #e5e7eb;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   z-index: 10;
@@ -302,7 +303,7 @@
   padding: 10px 16px;
   border: none;
   background: none;
-  color: #dc2626;
+  color: var(--tint-red-text-600);
   cursor: pointer;
   font-size: 14px;
   text-align: left;
@@ -310,7 +311,7 @@
 }
 
 .delete-option:hover {
-  background-color: #fee2e2;
+  background-color: var(--tint-red-100);
 }
 
 .delete-confirm {
@@ -319,10 +320,10 @@
   align-items: center;
   flex-direction: column;
   padding: 12px;
-  background-color: #fee2e2;
+  background-color: var(--tint-red-100);
   border-radius: 6px;
   font-size: 12px;
-  color: #991b1b;
+  color: var(--tint-red-text-800);
 }
 
 .delete-confirm p {
@@ -353,13 +354,13 @@
 }
 
 .btn-secondary {
-  background-color: white;
-  color: #1f2937;
-  border: 1px solid #d1d5db;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-light);
 }
 
 .btn-secondary:hover {
-  background-color: #f9fafb;
+  background-color: var(--color-surface-muted);
 }
 
 .btn-danger {

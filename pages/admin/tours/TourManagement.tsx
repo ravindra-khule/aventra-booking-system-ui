@@ -8,8 +8,9 @@ import {
   Users, DollarSign, TrendingUp, Star, Tag, Folder
 } from 'lucide-react';
 import { Button } from '../../../src/shared/components/ui';
+import { Pagination } from '../../../src/shared/components/Pagination';
 import { formatCurrency, formatDate } from '../../../src/shared/utils';
-import { useCurrency } from '../../../src/shared/hooks';
+import { useCurrency, usePagination } from '../../../src/shared/hooks';
 import { useToast } from '../../../src/shared/context/ToastContext';
 import { useTranslation } from 'react-i18next';
 
@@ -108,6 +109,22 @@ export const TourManagement: React.FC = () => {
     setFilteredTours(result);
   }, [search, statusFilter, difficultyFilter, categoryFilter, tours]);
 
+  // Pagination over the filtered result set (resets to page 1 when filters change)
+  const {
+    paginatedItems: paginatedTours,
+    currentPage,
+    perPage,
+    totalPages,
+    totalItems,
+    startIndex,
+    endIndex,
+    setCurrentPage,
+    setPerPage,
+  } = usePagination(filteredTours, {
+    perPage: 12,
+    resetDeps: [search, statusFilter, difficultyFilter, categoryFilter],
+  });
+
   const handleView = (tour: Tour) => {
     setSelectedTour(tour);
   };
@@ -186,7 +203,7 @@ export const TourManagement: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="p-8 max-w-7xl mx-auto">
+      <div className="p-4 sm:p-8 max-w-7xl mx-auto">
         <div className="flex items-center justify-center h-64">
           <div className="text-gray-500">{t('admin:loadingTours')}</div>
         </div>
@@ -357,18 +374,32 @@ export const TourManagement: React.FC = () => {
           <p className="text-gray-500">{t('admin:tryAdjustingSearchFilters')}</p>
         </div>
       ) : viewMode === 'grid' ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredTours.map(tour => (
-            <TourCard
-              key={tour.id}
-              tour={tour}
-              onView={handleView}
-              onEdit={handleEdit}
-              onDuplicate={handleDuplicate}
-              onDelete={handleDelete}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {paginatedTours.map(tour => (
+              <TourCard
+                key={tour.id}
+                tour={tour}
+                onView={handleView}
+                onEdit={handleEdit}
+                onDuplicate={handleDuplicate}
+                onDelete={handleDelete}
+              />
+            ))}
+          </div>
+          <Pagination
+            className="mt-6 rounded-xl border border-gray-200 shadow-sm"
+            currentPage={currentPage}
+            totalPages={totalPages}
+            totalItems={totalItems}
+            perPage={perPage}
+            startIndex={startIndex}
+            endIndex={endIndex}
+            onPageChange={setCurrentPage}
+            onPerPageChange={setPerPage}
+            perPageOptions={[12, 24, 48, 96]}
+          />
+        </>
       ) : (
         /* List View */
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
@@ -387,7 +418,7 @@ export const TourManagement: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
-                {filteredTours.map(tour => (
+                {paginatedTours.map(tour => (
                   <tr key={tour.id} className="hover:bg-gray-50 transition">
                     <td className="px-6 py-4">
                       <div className="flex items-center">
@@ -462,6 +493,17 @@ export const TourManagement: React.FC = () => {
               </tbody>
             </table>
           </div>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            totalItems={totalItems}
+            perPage={perPage}
+            startIndex={startIndex}
+            endIndex={endIndex}
+            onPageChange={setCurrentPage}
+            onPerPageChange={setPerPage}
+            perPageOptions={[12, 24, 48, 96]}
+          />
         </div>
       )}
 

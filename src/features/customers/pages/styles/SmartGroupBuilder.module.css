@@ -13,7 +13,7 @@
 .templates-section h3 {
   font-size: 14px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -27,9 +27,9 @@
 
 .template-card {
   padding: 16px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--color-border);
   border-radius: 8px;
-  background-color: white;
+  background-color: var(--color-surface);
   cursor: pointer;
   transition: all 0.2s;
   text-align: left;
@@ -42,19 +42,19 @@
 
 .template-card.selected {
   border-color: #3b82f6;
-  background-color: #eff6ff;
+  background-color: rgba(59, 130, 246, 0.12);
 }
 
 .template-name {
   font-size: 14px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin-bottom: 4px;
 }
 
 .template-desc {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .rules-section {
@@ -72,7 +72,7 @@
 .section-header h3 {
   font-size: 14px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -93,14 +93,14 @@
 }
 
 .btn-secondary {
-  background-color: white;
-  color: #1f2937;
-  border: 1px solid #d1d5db;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-light);
 }
 
 .btn-secondary:hover {
-  background-color: #f9fafb;
-  border-color: #d1d5db;
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-border-light);
 }
 
 .btn-sm {
@@ -110,11 +110,11 @@
 
 .no-rules {
   padding: 24px;
-  background-color: #f9fafb;
-  border: 1px dashed #d1d5db;
+  background-color: var(--color-surface-muted);
+  border: 1px dashed var(--color-border-light);
   border-radius: 8px;
   text-align: center;
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 14px;
 }
 
@@ -139,10 +139,11 @@
 .operator-select {
   width: 100%;
   padding: 8px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   border-radius: 6px;
   font-size: 13px;
-  background-color: white;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 
@@ -155,16 +156,17 @@
 
 .field-select {
   padding: 8px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   border-radius: 6px;
   font-size: 13px;
-  background-color: white;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 
 .form-input {
   padding: 8px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   border-radius: 6px;
   font-size: 13px;
   font-family: inherit;
@@ -183,7 +185,7 @@
 }
 
 .range-separator {
-  color: #9ca3af;
+  color: var(--color-text-muted);
   font-size: 12px;
   flex-shrink: 0;
 }
@@ -195,10 +197,10 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid #fee2e2;
+  border: 1px solid var(--tint-red-100);
   border-radius: 6px;
-  background-color: white;
-  color: #dc2626;
+  background-color: var(--color-surface);
+  color: var(--tint-red-text-600);
   cursor: pointer;
   transition: all 0.2s;
   flex-shrink: 0;
@@ -206,19 +208,19 @@
 
 .delete-rule-btn:hover {
   border-color: #dc2626;
-  background-color: #fef2f2;
+  background-color: var(--tint-red-50);
 }
 
 .builder-info {
   padding: 12px;
-  background-color: #eff6ff;
+  background-color: var(--tint-blue-50);
   border-left: 4px solid #3b82f6;
   border-radius: 6px;
 }
 
 .builder-info p {
   font-size: 13px;
-  color: #1e40af;
+  color: var(--tint-blue-text-800);
   margin: 0;
   line-height: 1.5;
 }

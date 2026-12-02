@@ -13,7 +13,7 @@
 }
 
 .form-dialog {
-  background-color: white;
+  background-color: var(--color-surface);
   border-radius: 12px;
   box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
   max-width: 600px;
@@ -40,14 +40,14 @@
   justify-content: space-between;
   align-items: center;
   padding: 24px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .form-header h2 {
   font-size: 20px;
   font-weight: 600;
   margin: 0;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .close-btn {
@@ -57,33 +57,33 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background-color: white;
-  color: #6b7280;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .close-btn:hover {
-  border-color: #d1d5db;
-  color: #1f2937;
-  background-color: #f9fafb;
+  border-color: var(--color-border-light);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-muted);
 }
 
 .form-tabs {
   display: flex;
   gap: 24px;
   padding: 0 24px;
-  border-bottom: 1px solid #e5e7eb;
-  background-color: #fafbfc;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface-muted);
 }
 
 .tab {
   padding: 16px 0;
   border: none;
   background: none;
-  color: #6b7280;
+  color: var(--color-text-muted);
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
@@ -93,7 +93,7 @@
 }
 
 .tab:hover {
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .tab.active {
@@ -129,14 +129,14 @@
 .form-group label {
   font-size: 14px;
   font-weight: 500;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .form-input,
 .form-dialog textarea,
 .form-dialog select {
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   border-radius: 6px;
   font-size: 14px;
   font-family: inherit;
@@ -190,7 +190,7 @@
 }
 
 .color-option.selected {
-  border-color: #1f2937;
+  border-color: var(--color-text-primary);
   box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.1);
 }
 
@@ -232,20 +232,20 @@
 }
 
 .btn-secondary {
-  background-color: white;
-  color: #1f2937;
-  border: 1px solid #d1d5db;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-light);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: #f9fafb;
-  border-color: #d1d5db;
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-border-light);
 }
 
 .btn-secondary:disabled {
-  background-color: #f9fafb;
-  border-color: #e5e7eb;
-  color: #9ca3af;
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
   cursor: not-allowed;
 }
 
@@ -260,8 +260,8 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background-color: #e0e7ff;
-  color: #3730a3;
+  background-color: var(--tint-indigo-100);
+  color: var(--tint-indigo-text-800);
   border-radius: 6px;
   font-size: 13px;
 }
@@ -281,7 +281,7 @@
 }
 
 .remove-tag:hover {
-  color: #1f2937;
+  color: var(--tint-gray-text-800);
 }
 
 .checkbox-label {
@@ -301,14 +301,14 @@
 
 .info-box {
   padding: 16px;
-  background-color: #eff6ff;
+  background-color: var(--tint-blue-50);
   border-left: 4px solid #3b82f6;
   border-radius: 6px;
 }
 
 .info-box p {
   font-size: 14px;
-  color: #1e40af;
+  color: var(--tint-blue-text-800);
   margin: 0;
   line-height: 1.5;
 }
@@ -325,8 +325,8 @@
 .error-message {
   margin: 0 24px;
   padding: 12px;
-  background-color: #fee2e2;
-  color: #991b1b;
+  background-color: var(--tint-red-100);
+  color: var(--tint-red-text-800);
   border-radius: 6px;
   font-size: 13px;
 }
@@ -336,8 +336,8 @@
   justify-content: flex-end;
   gap: 12px;
   padding: 24px;
-  border-top: 1px solid #e5e7eb;
-  background-color: #fafbfc;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface-muted);
 }
 
 .form-footer .btn {

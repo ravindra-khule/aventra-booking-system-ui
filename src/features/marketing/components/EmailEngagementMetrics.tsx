@@ -72,7 +72,7 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
 
       <div className={styles.metricsGrid}>
         <div className={styles.metricCard}>
-          <div className={styles.metricIcon} style={{ backgroundColor: '#dbeafe' }}>
+          <div className={styles.metricIcon} style={{ backgroundColor: 'var(--tint-blue-100)' }}>
             <Send size={24} color="#2563eb" />
           </div>
           <div className={styles.metricContent}>
@@ -82,7 +82,7 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
         </div>
 
         <div className={styles.metricCard}>
-          <div className={styles.metricIcon} style={{ backgroundColor: '#dcfce7' }}>
+          <div className={styles.metricIcon} style={{ backgroundColor: 'var(--tint-green-100)' }}>
             <Eye size={24} color="#10b981" />
           </div>
           <div className={styles.metricContent}>
@@ -93,7 +93,7 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
         </div>
 
         <div className={styles.metricCard}>
-          <div className={styles.metricIcon} style={{ backgroundColor: '#fef3c7' }}>
+          <div className={styles.metricIcon} style={{ backgroundColor: 'var(--tint-amber-100)' }}>
             <MousePointerClick size={24} color="#f59e0b" />
           </div>
           <div className={styles.metricContent}>
@@ -131,15 +131,15 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
           </div>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={sortedCampaigns}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
               <XAxis
                 dataKey="campaignName"
-                stroke="#6b7280"
+                stroke="var(--color-text-muted)"
                 angle={-45}
                 textAnchor="end"
                 height={100}
               />
-              <YAxis stroke="#6b7280" />
+              <YAxis stroke="var(--color-text-muted)" />
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#1f2937',
@@ -190,9 +190,9 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
         <h4>Email Engagement Trend</h4>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={data.data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis dataKey="date" stroke="#6b7280" />
-            <YAxis stroke="#6b7280" />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+            <XAxis dataKey="date" stroke="var(--color-text-muted)" />
+            <YAxis stroke="var(--color-text-muted)" />
             <Tooltip
               contentStyle={{
                 backgroundColor: '#1f2937',

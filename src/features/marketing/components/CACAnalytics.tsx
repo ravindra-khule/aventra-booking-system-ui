@@ -77,10 +77,10 @@ export const CACTrackingAnalytics: React.FC<CACAnalyticsProps> = ({
         <>
           <ResponsiveContainer width="100%" height={300}>
             <ComposedChart data={sortedChannels}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis dataKey="channel" stroke="#6b7280" />
-              <YAxis yAxisId="left" stroke="#6b7280" />
-              <YAxis yAxisId="right" orientation="right" stroke="#6b7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+              <XAxis dataKey="channel" stroke="var(--color-text-muted)" />
+              <YAxis yAxisId="left" stroke="var(--color-text-muted)" />
+              <YAxis yAxisId="right" orientation="right" stroke="var(--color-text-muted)" />
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#1f2937',
@@ -132,9 +132,9 @@ export const CACTrackingAnalytics: React.FC<CACAnalyticsProps> = ({
       ) : (
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={data.data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis dataKey="date" stroke="#6b7280" />
-            <YAxis stroke="#6b7280" />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+            <XAxis dataKey="date" stroke="var(--color-text-muted)" />
+            <YAxis stroke="var(--color-text-muted)" />
             <Tooltip
               contentStyle={{
                 backgroundColor: '#1f2937',

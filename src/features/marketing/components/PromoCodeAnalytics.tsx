@@ -66,7 +66,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
     {
       name: 'Inactive',
       value: data.totalCodesCreated - data.activeCodesCount,
-      color: '#e5e7eb',
+      color: 'var(--color-border)',
     },
   ];
 
@@ -78,7 +78,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
 
       <div className={styles.summaryGrid}>
         <div className={styles.summaryCard}>
-          <div className={styles.cardIcon} style={{ backgroundColor: '#dbeafe' }}>
+          <div className={styles.cardIcon} style={{ backgroundColor: 'var(--tint-blue-100)' }}>
             <Gift size={24} color="#2563eb" />
           </div>
           <div className={styles.cardContent}>
@@ -89,7 +89,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
         </div>
 
         <div className={styles.summaryCard}>
-          <div className={styles.cardIcon} style={{ backgroundColor: '#fee2e2' }}>
+          <div className={styles.cardIcon} style={{ backgroundColor: 'var(--tint-red-100)' }}>
             <Percent size={24} color="#ef4444" />
           </div>
           <div className={styles.cardContent}>
@@ -100,7 +100,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
         </div>
 
         <div className={styles.summaryCard}>
-          <div className={styles.cardIcon} style={{ backgroundColor: '#dcfce7' }}>
+          <div className={styles.cardIcon} style={{ backgroundColor: 'var(--tint-green-100)' }}>
             <TrendingUp size={24} color="#10b981" />
           </div>
           <div className={styles.cardContent}>
@@ -144,9 +144,9 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
           <h4>Top Promo Codes by Usage</h4>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={sortedCodes.slice(0, 6)}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis dataKey="code" stroke="#6b7280" angle={-45} textAnchor="end" height={80} />
-              <YAxis stroke="#6b7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+              <XAxis dataKey="code" stroke="var(--color-text-muted)" angle={-45} textAnchor="end" height={80} />
+              <YAxis stroke="var(--color-text-muted)" />
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#1f2937',
@@ -166,10 +166,10 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
         <h4>Promo Usage Trend</h4>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={data.data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis dataKey="date" stroke="#6b7280" />
-            <YAxis yAxisId="left" stroke="#6b7280" />
-            <YAxis yAxisId="right" orientation="right" stroke="#6b7280" />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+            <XAxis dataKey="date" stroke="var(--color-text-muted)" />
+            <YAxis yAxisId="left" stroke="var(--color-text-muted)" />
+            <YAxis yAxisId="right" orientation="right" stroke="var(--color-text-muted)" />
             <Tooltip
               contentStyle={{
                 backgroundColor: '#1f2937',

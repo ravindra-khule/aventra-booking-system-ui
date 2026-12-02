@@ -69,7 +69,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
 
       <div className={styles.summaryCards}>
         <div className={styles.summaryCard}>
-          <div className={styles.cardIcon} style={{ backgroundColor: '#dbeafe' }}>
+          <div className={styles.cardIcon} style={{ backgroundColor: 'var(--tint-blue-100)' }}>
             <Eye size={24} color="#2563eb" />
           </div>
           <div className={styles.cardContent}>
@@ -79,7 +79,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
         </div>
 
         <div className={styles.summaryCard}>
-          <div className={styles.cardIcon} style={{ backgroundColor: '#dcfce7' }}>
+          <div className={styles.cardIcon} style={{ backgroundColor: 'var(--tint-green-100)' }}>
             <Users size={24} color="#10b981" />
           </div>
           <div className={styles.cardContent}>
@@ -89,7 +89,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
         </div>
 
         <div className={styles.summaryCard}>
-          <div className={styles.cardIcon} style={{ backgroundColor: '#fef3c7' }}>
+          <div className={styles.cardIcon} style={{ backgroundColor: 'var(--tint-amber-100)' }}>
             <Zap size={24} color="#f59e0b" />
           </div>
           <div className={styles.cardContent}>
@@ -128,9 +128,9 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
               <h4>Top Sources by Conversions</h4>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={sortedByConversions.slice(0, 6)}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="source" stroke="#6b7280" />
-                  <YAxis stroke="#6b7280" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+                  <XAxis dataKey="source" stroke="var(--color-text-muted)" />
+                  <YAxis stroke="var(--color-text-muted)" />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: '#1f2937',
@@ -180,9 +180,9 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
         <>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={data.data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis dataKey="date" stroke="#6b7280" />
-              <YAxis stroke="#6b7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+              <XAxis dataKey="date" stroke="var(--color-text-muted)" />
+              <YAxis stroke="var(--color-text-muted)" />
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#1f2937',

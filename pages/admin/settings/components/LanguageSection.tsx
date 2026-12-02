@@ -157,7 +157,7 @@ export const LanguageSection: React.FC<LanguageSectionProps> = ({
               </button>
 
               {/* Dropdown */}
-              <div className="absolute left-0 mt-1 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden group-hover:block min-w-max">
+              <div className="absolute left-0 mt-1 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden group-hover:block min-w-max max-w-[90vw]">
                 {availableLanguagesToAdd.map(lang => (
                   <button
                     key={lang.code}

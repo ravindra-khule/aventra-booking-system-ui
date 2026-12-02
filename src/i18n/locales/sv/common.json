@@ -9,5 +9,10 @@
   "close": "Stäng",
   "processing": "Bearbetar...",
   "error": "Fel",
-  "logout": "Logga ut"
+  "logout": "Logga ut",
+  "paginationShowing": "Visar {start}–{end} av {total} resultat",
+  "paginationPageOf": "Sida {current} av {total}",
+  "paginationPerPage": "per sida",
+  "paginationPrevious": "Föregående",
+  "paginationNext": "Nästa"
 }

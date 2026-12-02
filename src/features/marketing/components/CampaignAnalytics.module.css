@@ -12,9 +12,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px;
-  background: white;
+  background: var(--color-surface);
   border-radius: 12px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
 }
 
 .dateSelector {
@@ -24,19 +24,19 @@
 
 .dateBtn {
   padding: 8px 16px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   border-radius: 6px;
-  background: white;
+  background: var(--color-surface);
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
-  color: #6b7280;
+  color: var(--color-text-muted);
   transition: all 0.3s ease;
 }
 
 .dateBtn:hover {
-  border-color: #9ca3af;
-  color: #374151;
+  border-color: var(--color-text-muted);
+  color: var(--color-text-body);
 }
 
 .dateBtn.active {
@@ -57,14 +57,14 @@
   align-items: flex-start;
   gap: 16px;
   padding: 20px;
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   transition: all 0.3s ease;
 }
 
 .metricCard:hover {
-  border-color: #d1d5db;
+  border-color: var(--color-border-light);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
@@ -93,7 +93,7 @@
   margin: 0;
   font-size: 12px;
   font-weight: 600;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -102,13 +102,13 @@
   margin: 8px 0 4px 0;
   font-size: 24px;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .metricSubValue {
   margin: 0;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 /* Charts */
@@ -120,8 +120,8 @@
 
 .chart,
 .chartFull {
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 20px;
 }
@@ -135,13 +135,13 @@
   margin: 0 0 16px 0;
   font-size: 15px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 /* ROI Summary */
 .roiSummary {
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 24px;
 }
@@ -150,7 +150,7 @@
   margin: 0 0 20px 0;
   font-size: 15px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .roiGrid {
@@ -162,16 +162,16 @@
 .roiItem {
   text-align: center;
   padding: 16px;
-  background-color: #f9fafb;
+  background-color: var(--color-surface-muted);
   border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
 }
 
 .roiItem span {
   display: block;
   font-size: 12px;
   font-weight: 600;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
@@ -181,7 +181,7 @@
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .positive {
@@ -197,16 +197,16 @@
 .empty {
   padding: 60px 20px;
   text-align: center;
-  background: white;
-  border: 1px dashed #d1d5db;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-light);
   border-radius: 12px;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .error {
-  background-color: #fef2f2;
-  border-color: #fecaca;
-  color: #7f1d1d;
+  background-color: var(--tint-red-50);
+  border-color: var(--tint-red-200);
+  color: var(--tint-red-text-900);
 }
 
 /* Responsive */

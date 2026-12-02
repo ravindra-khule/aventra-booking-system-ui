@@ -3,8 +3,8 @@
  */
 
 .container {
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 24px;
 }
@@ -15,14 +15,14 @@
   align-items: center;
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .header h3 {
   margin: 0;
   font-size: 18px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .winnerBadge {
@@ -30,8 +30,8 @@
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background-color: #dcfce7;
-  color: #166534;
+  background-color: var(--tint-green-100);
+  color: var(--tint-green-text-800);
   border-radius: 6px;
   font-size: 13px;
   font-weight: 600;
@@ -44,10 +44,10 @@
 
 .error {
   padding: 12px 16px;
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
+  background-color: var(--tint-red-50);
+  border: 1px solid var(--tint-red-200);
   border-radius: 8px;
-  color: #7f1d1d;
+  color: var(--tint-red-text-900);
   font-size: 13px;
   margin-bottom: 16px;
 }
@@ -55,7 +55,7 @@
 .loading {
   padding: 40px 20px;
   text-align: center;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 /* Active Test */
@@ -66,8 +66,8 @@
 
 .testInfo {
   padding: 16px;
-  background-color: #f0f9ff;
-  border: 1px solid #bae6fd;
+  background-color: var(--tint-sky-50);
+  border: 1px solid var(--tint-sky-200);
   border-radius: 8px;
 }
 
@@ -75,7 +75,7 @@
   margin: 0 0 12px 0;
   font-size: 15px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--tint-gray-text-800);
 }
 
 .testInfo p {
@@ -90,23 +90,23 @@
   font-size: 12px;
   padding: 2px 6px;
   border-radius: 3px;
-  background-color: #dbeafe;
-  color: #0c4a6e;
+  background-color: var(--tint-blue-100);
+  color: var(--tint-sky-text-900);
 }
 
 .testInfo span.active {
-  background-color: #dcfce7;
-  color: #166534;
+  background-color: var(--tint-green-100);
+  color: var(--tint-green-text-800);
 }
 
 .testInfo span.paused {
-  background-color: #fed7aa;
-  color: #92400e;
+  background-color: var(--tint-orange-200);
+  color: var(--tint-amber-text-800);
 }
 
 .testInfo span.completed {
-  background-color: #dbeafe;
-  color: #0c4a6e;
+  background-color: var(--tint-blue-100);
+  color: var(--tint-sky-text-900);
 }
 
 /* Variants Grid */
@@ -118,20 +118,20 @@
 
 .variantCard {
   padding: 16px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--color-border);
   border-radius: 8px;
-  background: white;
+  background: var(--color-surface);
   transition: all 0.3s ease;
 }
 
 .variantCard:hover {
-  border-color: #d1d5db;
+  border-color: var(--color-border-light);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .variantCard.winner {
   border-color: #10b981;
-  background-color: #f0fdf4;
+  background-color: var(--tint-green-50);
 }
 
 .variantHeader {
@@ -140,14 +140,14 @@
   align-items: center;
   margin-bottom: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .variantHeader h5 {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .control,
@@ -161,13 +161,13 @@
 }
 
 .control {
-  background-color: #e0e7ff;
-  color: #3730a3;
+  background-color: var(--tint-indigo-100);
+  color: var(--tint-indigo-text-800);
 }
 
 .winnerLabel {
-  background-color: #dcfce7;
-  color: #166534;
+  background-color: var(--tint-green-100);
+  color: var(--tint-green-text-800);
 }
 
 .metrics {
@@ -180,7 +180,7 @@
 .metric {
   text-align: center;
   padding: 8px;
-  background-color: #f9fafb;
+  background-color: var(--color-surface-muted);
   border-radius: 6px;
 }
 
@@ -188,7 +188,7 @@
   display: block;
   font-size: 11px;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   margin-bottom: 4px;
 }
@@ -197,7 +197,7 @@
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .applyBtn {
@@ -225,7 +225,7 @@
 
 .resultsSummary {
   padding: 20px;
-  background-color: #f0fdf4;
+  background-color: var(--tint-green-50);
   border: 2px solid #10b981;
   border-radius: 8px;
 }
@@ -242,7 +242,7 @@
   margin: 0 0 16px 0;
   font-size: 16px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--tint-gray-text-800);
 }
 
 .winnerInfo,
@@ -251,7 +251,7 @@
   align-items: flex-start;
   gap: 16px;
   padding: 16px;
-  background: white;
+  background: var(--color-surface);
   border-radius: 6px;
 }
 
@@ -275,7 +275,7 @@
   margin: 0 0 4px 0;
   font-size: 14px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .improvement {
@@ -288,7 +288,7 @@
 .confidence {
   margin: 0;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .inconclusive p {
@@ -301,14 +301,14 @@
 .noTest {
   text-align: center;
   padding: 40px 20px;
-  background-color: #f9fafb;
-  border: 1px dashed #d1d5db;
+  background-color: var(--color-surface-muted);
+  border: 1px dashed var(--color-border-light);
   border-radius: 8px;
 }
 
 .noTest p {
   margin: 0 0 16px 0;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .createBtn {
@@ -332,7 +332,7 @@
 
 /* Test Form */
 .testForm {
-  background-color: #f9fafb;
+  background-color: var(--color-surface-muted);
   padding: 20px;
   border-radius: 8px;
   margin-top: 16px;
@@ -346,14 +346,14 @@
   display: block;
   font-size: 13px;
   font-weight: 600;
-  color: #374151;
+  color: var(--color-text-body);
   margin-bottom: 6px;
 }
 
 .input {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   border-radius: 6px;
   font-size: 13px;
   font-family: inherit;
@@ -369,16 +369,16 @@
 .variantsSection {
   margin: 24px 0;
   padding: 16px;
-  background: white;
+  background: var(--color-surface);
   border-radius: 6px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
 }
 
 .variantsSection h4 {
   margin: 0 0 12px 0;
   font-size: 13px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .variantsList {
@@ -401,9 +401,9 @@
   width: 40px;
   height: 36px;
   padding: 0;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   border-radius: 6px;
-  background: white;
+  background: var(--color-surface);
   cursor: pointer;
   transition: all 0.3s ease;
   color: #ef4444;
@@ -411,7 +411,7 @@
 
 .removeBtn:hover:not(:disabled) {
   border-color: #ef4444;
-  background-color: #fef2f2;
+  background-color: var(--tint-red-50);
 }
 
 .removeBtn:disabled {
@@ -424,9 +424,9 @@
   align-items: center;
   gap: 6px;
   padding: 8px 12px;
-  background-color: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-body);
+  border: 1px solid var(--color-border-light);
   border-radius: 6px;
   font-size: 13px;
   font-weight: 600;
@@ -435,7 +435,7 @@
 }
 
 .addVariantBtn:hover {
-  background-color: #e5e7eb;
+  background-color: var(--color-surface-hover);
 }
 
 .formActions {
@@ -444,7 +444,7 @@
   gap: 12px;
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--color-border);
 }
 
 .cancelBtn,
@@ -459,13 +459,13 @@
 }
 
 .cancelBtn {
-  background-color: white;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  background-color: var(--color-surface);
+  color: var(--color-text-body);
+  border: 1px solid var(--color-border-light);
 }
 
 .cancelBtn:hover {
-  background-color: #f9fafb;
+  background-color: var(--color-surface-muted);
 }
 
 .submitBtn {

@@ -62,7 +62,7 @@ export const TourDetails = () => {
               <Badge variant="info" size="md" className="mb-2">
                 {tour.difficulty} {t('home:level')}
               </Badge>
-              <h1 className="text-4xl font-bold text-white">{tour.title}</h1>
+              <h1 className="text-3xl md:text-4xl font-bold text-white">{tour.title}</h1>
               <div className="flex items-center mt-2 space-x-4" style={{ color: '#e5e7eb' }}>
                 <span className="flex items-center"><Calendar className="h-4 w-4 mr-1"/> {tour.durationDays} {t('home:days')}</span>
                 <span className="flex items-center"><Users className="h-4 w-4 mr-1"/> {t('tourDetails:maxPeople')}</span>
@@ -80,15 +80,15 @@ export const TourDetails = () => {
         {/* Main Content */}
         <div className="lg:col-span-2 space-y-8">
           <section>
-            <h2 className="text-2xl font-bold mb-4" style={{ color: '#000' }}>{t('tourDetails:about')}</h2>
-            <p className="leading-relaxed text-lg" style={{ color: '#6b7280' }}>{tour.description}</p>
+            <h2 className="text-2xl font-bold mb-4" style={{ color: 'var(--color-text-primary)' }}>{t('tourDetails:about')}</h2>
+            <p className="leading-relaxed text-lg" style={{ color: 'var(--color-text-muted)' }}>{tour.description}</p>
           </section>
 
           <section>
-            <h3 className="text-xl font-bold mb-4" style={{ color: '#000' }}>{t('tourDetails:highlights')}</h3>
+            <h3 className="text-xl font-bold mb-4" style={{ color: 'var(--color-text-primary)' }}>{t('tourDetails:highlights')}</h3>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {[1, 2, 3, 4].map((i) => (
-                <li key={i} className="flex items-center" style={{ color: '#374151' }}>
+                <li key={i} className="flex items-center" style={{ color: 'var(--color-text-body)' }}>
                   <Check className="h-5 w-5 mr-2" style={{ color: '#16a34a' }} />
                   <span>{t('tourDetails:guideIncluded')}</span>
                 </li>
@@ -97,16 +97,16 @@ export const TourDetails = () => {
           </section>
 
           <section>
-            <h3 className="text-xl font-bold mb-4" style={{ color: '#000' }}>{t('tourDetails:itinerary')}</h3>
-            <div className="border-l-2 pl-8 space-y-8" style={{ borderColor: '#ffe5df' }}>
+            <h3 className="text-xl font-bold mb-4" style={{ color: 'var(--color-text-primary)' }}>{t('tourDetails:itinerary')}</h3>
+            <div className="border-l-2 pl-8 space-y-8" style={{ borderColor: 'rgba(255,27,0,0.25)' }}>
                {/* Mock Itinerary */}
                {[1, 2, 3].map((day) => (
                  <div key={day} className="relative">
-                   <div className="absolute -left-[41px] p-1.5 rounded-full border-4 border-white" style={{ backgroundColor: '#ffe5df' }}>
+                   <div className="absolute -left-[41px] p-1.5 rounded-full border-4" style={{ backgroundColor: 'rgba(255,27,0,0.15)', borderColor: 'var(--color-surface)' }}>
                       <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#ff1b00' }}></div>
                    </div>
-                   <h4 className="font-bold" style={{ color: '#000' }}>{t('tourDetails:day')} {day}</h4>
-                   <p className="text-sm mt-1" style={{ color: '#6b7280' }}>Hiking through the valley, setting up camp, and dinner by the fire.</p>
+                   <h4 className="font-bold" style={{ color: 'var(--color-text-primary)' }}>{t('tourDetails:day')} {day}</h4>
+                   <p className="text-sm mt-1" style={{ color: 'var(--color-text-muted)' }}>Hiking through the valley, setting up camp, and dinner by the fire.</p>
                  </div>
                ))}
             </div>
@@ -116,13 +116,13 @@ export const TourDetails = () => {
         {/* Sidebar / Booking Card */}
         <div className="lg:col-span-1">
           <Card shadow="lg" className="sticky top-24">
-            <h3 className="text-xl font-bold mb-6" style={{ color: '#000' }}>{t('tourDetails:bookCardTitle')}</h3>
+            <h3 className="text-xl font-bold mb-6" style={{ color: 'var(--color-text-primary)' }}>{t('tourDetails:bookCardTitle')}</h3>
             
             <div className="space-y-4 mb-6">
-               <div className={`p-4 rounded-lg border ${isFullyBooked ? '' : ''}`} style={isFullyBooked ? { backgroundColor: '#fff7ed', borderColor: '#fed7aa' } : { backgroundColor: '#f9fafb', borderColor: '#e5e7eb' }}>
-                 <p className="text-sm mb-1" style={{ color: '#6b7280' }}>{t('tourDetails:nextDeparture')}</p>
+               <div className={`p-4 rounded-lg border ${isFullyBooked ? 'bg-orange-50 border-orange-200' : 'bg-gray-50 border-gray-200'}`}>
+                 <p className="text-sm mb-1 text-gray-500">{t('tourDetails:nextDeparture')}</p>
                  <div className="flex justify-between items-center">
-                    <span className="font-semibold" style={{ color: '#000' }}>{formatDate(tour.nextDate)}</span>
+                    <span className="font-semibold text-gray-900">{formatDate(tour.nextDate)}</span>
                     {isFullyBooked ? (
                       <Badge variant="warning" size="sm" className="uppercase">
                         <AlertCircle className="h-3 w-3 mr-1" />
@@ -137,8 +137,8 @@ export const TourDetails = () => {
 
             {isFullyBooked ? (
               <>
-                <div className="border rounded-lg p-4 mb-4" style={{ backgroundColor: '#fff7ed', borderColor: '#fed7aa' }}>
-                  <p className="text-sm" style={{ color: '#9a3412' }}>
+                <div className="border rounded-lg p-4 mb-4 bg-orange-50 border-orange-200">
+                  <p className="text-sm text-orange-800">
                     <strong>{t('tourDetails:fullyBookedInfo')}</strong> {t('tourDetails:joinWaitlistInfo')}
                   </p>
                 </div>
@@ -163,12 +163,12 @@ export const TourDetails = () => {
             )}
 
             <div className="mt-6 space-y-3">
-              <div className="flex items-center text-sm" style={{ color: '#6b7280' }}>
-                <Shield className="h-4 w-4 mr-2" style={{ color: '#9ca3af' }} />
+              <div className="flex items-center text-sm" style={{ color: 'var(--color-text-muted)' }}>
+                <Shield className="h-4 w-4 mr-2" style={{ color: 'var(--color-text-muted)' }} />
                 <span>{t('tourDetails:securePayment')}</span>
               </div>
-              <div className="flex items-center text-sm" style={{ color: '#6b7280' }}>
-                <Check className="h-4 w-4 mr-2" style={{ color: '#9ca3af' }} />
+              <div className="flex items-center text-sm" style={{ color: 'var(--color-text-muted)' }}>
+                <Check className="h-4 w-4 mr-2" style={{ color: 'var(--color-text-muted)' }} />
                 <span>{t('tourDetails:freeCancel')}</span>
               </div>
             </div>

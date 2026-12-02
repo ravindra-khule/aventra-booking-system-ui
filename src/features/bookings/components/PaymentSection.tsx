@@ -100,8 +100,8 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
                 key={type}
                 className="flex items-start space-x-3 p-4 border-2 rounded-lg cursor-pointer transition-all"
                 style={{
-                  borderColor: paymentType === type ? '#3b82f6' : '#e5e7eb',
-                  backgroundColor: paymentType === type ? '#eff6ff' : 'white',
+                  borderColor: paymentType === type ? '#3b82f6' : 'var(--color-border)',
+                  backgroundColor: paymentType === type ? 'var(--tint-blue-50)' : 'var(--color-surface)',
                 }}
               >
                 <input

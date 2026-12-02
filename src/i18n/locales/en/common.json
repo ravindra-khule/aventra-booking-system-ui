@@ -9,5 +9,10 @@
   "close": "Close",
   "processing": "Processing...",
   "error": "Error",
-  "logout": "Logout"
+  "logout": "Logout",
+  "paginationShowing": "Showing {start}–{end} of {total} results",
+  "paginationPageOf": "Page {current} of {total}",
+  "paginationPerPage": "per page",
+  "paginationPrevious": "Previous",
+  "paginationNext": "Next"
 }

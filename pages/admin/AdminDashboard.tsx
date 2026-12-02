@@ -51,26 +51,25 @@ const AlertWidget: React.FC<{ alert: Alert }> = ({ alert }) => {
   const bgColor = {
     warning: 'bg-amber-50 border-amber-200',
     danger: 'bg-red-50 border-red-200',
-    info: 'border-blue-200',
+    info: 'bg-blue-50 border-blue-200',
     success: 'bg-green-50 border-green-200',
   }[alert.type];
 
   const iconColor = {
     warning: 'text-amber-600',
     danger: 'text-red-600',
-    info: '',
+    info: 'text-blue-600',
     success: 'text-green-600',
   }[alert.type];
 
   const Icon = alert.type === 'danger' || alert.type === 'warning' ? AlertCircle : CheckCircle;
 
   return (
-    <div 
+    <div
       className={`p-4 rounded-lg border ${bgColor} flex items-start justify-between group hover:shadow-sm transition-shadow`}
-      style={alert.type === 'info' ? { backgroundColor: '#eff6ff' } : {}}
     >
       <div className="flex items-start gap-3">
-        <Icon className={`h-5 w-5 mt-0.5 flex-shrink-0 ${iconColor}`} style={alert.type === 'info' ? { color: '#3b82f6' } : {}} />
+        <Icon className={`h-5 w-5 mt-0.5 flex-shrink-0 ${iconColor}`} />
         <div>
           <p className="font-medium text-gray-900 text-sm">{alert.title}</p>
           <p className="text-xs text-gray-600 mt-1">{alert.message}</p>
@@ -336,9 +335,9 @@ export const AdminDashboard = () => {
   ];
 
   return (
-    <div className="p-8 max-w-7xl mx-auto bg-gray-50 min-h-screen">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto bg-gray-50 min-h-screen">
       {/* Header */}
-      <div className="mb-8 flex items-start justify-between">
+      <div className="mb-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold text-gray-900 mb-2">{t('admin:dashboardOverview')}</h1>
           <p className="text-gray-600 flex items-center gap-2">
@@ -420,10 +419,10 @@ export const AdminDashboard = () => {
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={revenueData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
-                <XAxis dataKey="name" stroke="#6b7280" />
-                <YAxis stroke="#6b7280" />
-                <Tooltip contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb' }} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-border)" />
+                <XAxis dataKey="name" stroke="var(--color-text-muted)" />
+                <YAxis stroke="var(--color-text-muted)" />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', color: 'var(--color-text-primary)', borderRadius: '8px' }} />
                 <Bar dataKey="revenue" fill="#3b82f6" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -450,7 +449,7 @@ export const AdminDashboard = () => {
                     <Cell key={`cell-${index}`} fill={entry.fill} />
                   ))}
                 </Pie>
-                <Tooltip />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', color: 'var(--color-text-primary)', borderRadius: '8px' }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -472,10 +471,10 @@ export const AdminDashboard = () => {
         <div className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={customerAcquisitionData}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
-              <XAxis dataKey="name" stroke="#6b7280" />
-              <YAxis stroke="#6b7280" allowDecimals={false} />
-              <Tooltip contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb' }} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-border)" />
+              <XAxis dataKey="name" stroke="var(--color-text-muted)" />
+              <YAxis stroke="var(--color-text-muted)" allowDecimals={false} />
+              <Tooltip contentStyle={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', color: 'var(--color-text-primary)', borderRadius: '8px' }} />
               <Line type="monotone" dataKey="customers" stroke="#3b82f6" strokeWidth={2} name={t('admin:newCustomers')} />
             </LineChart>
           </ResponsiveContainer>

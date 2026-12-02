@@ -28,7 +28,7 @@ export const PricingAvailability: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="p-8 max-w-7xl mx-auto">
+      <div className="p-4 sm:p-8 max-w-7xl mx-auto">
         <div className="flex items-center justify-center h-64">
           <div className="text-gray-500">Loading tours...</div>
         </div>
@@ -38,7 +38,7 @@ export const PricingAvailability: React.FC = () => {
 
   if (tours.length === 0) {
     return (
-      <div className="p-8 max-w-7xl mx-auto">
+      <div className="p-4 sm:p-8 max-w-7xl mx-auto">
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
           <h3 className="font-semibold text-yellow-900">No tours available</h3>
           <p className="text-yellow-800 mt-1">Please create a tour first before configuring pricing.</p>

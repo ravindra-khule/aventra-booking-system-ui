@@ -62,7 +62,7 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
 
       <div className={styles.summaryCards}>
         <div className={styles.summaryCard}>
-          <div className={styles.cardIcon} style={{ backgroundColor: '#dbeafe' }}>
+          <div className={styles.cardIcon} style={{ backgroundColor: 'var(--tint-blue-100)' }}>
             <DollarSign size={24} color="#2563eb" />
           </div>
           <div className={styles.cardContent}>
@@ -72,7 +72,7 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
         </div>
 
         <div className={styles.summaryCard}>
-          <div className={styles.cardIcon} style={{ backgroundColor: '#dcfce7' }}>
+          <div className={styles.cardIcon} style={{ backgroundColor: 'var(--tint-green-100)' }}>
             <Users size={24} color="#10b981" />
           </div>
           <div className={styles.cardContent}>
@@ -82,7 +82,7 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
         </div>
 
         <div className={styles.summaryCard}>
-          <div className={styles.cardIcon} style={{ backgroundColor: '#fef3c7' }}>
+          <div className={styles.cardIcon} style={{ backgroundColor: 'var(--tint-amber-100)' }}>
             <TrendingUp size={24} color="#f59e0b" />
           </div>
           <div className={styles.cardContent}>
@@ -99,9 +99,9 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
           <h4>CLV by Segment</h4>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={segmentChartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis dataKey="name" stroke="#6b7280" />
-              <YAxis stroke="#6b7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+              <XAxis dataKey="name" stroke="var(--color-text-muted)" />
+              <YAxis stroke="var(--color-text-muted)" />
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#1f2937',
@@ -121,9 +121,9 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
           <h4>Acquisition Cost vs CLV</h4>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={segmentChartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis dataKey="name" stroke="#6b7280" />
-              <YAxis stroke="#6b7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+              <XAxis dataKey="name" stroke="var(--color-text-muted)" />
+              <YAxis stroke="var(--color-text-muted)" />
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#1f2937',

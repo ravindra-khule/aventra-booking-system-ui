@@ -15,7 +15,7 @@
 }
 
 .modalContent {
-  background-color: #ffffff;
+  background-color: var(--color-surface);
   border-radius: 12px;
   max-width: 600px;
   width: 100%;
@@ -31,7 +31,7 @@
   justify-content: space-between;
   align-items: flex-start;
   padding: var(--component-padding-lg);
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border);
   gap: var(--spacing-sm);
 }
 
@@ -45,7 +45,7 @@
 .modalTitle {
   font-size: 18px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0;
 }
 
@@ -62,7 +62,7 @@
   background-color: transparent;
   border: none;
   cursor: pointer;
-  color: #6b7280;
+  color: var(--color-text-muted);
   padding: var(--spacing-xs);
   display: flex;
   align-items: center;
@@ -72,8 +72,8 @@
 }
 
 .closeButton:hover {
-  color: #1f2937;
-  background-color: #f3f4f6;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-hover);
   border-radius: 6px;
 }
 
@@ -86,7 +86,7 @@
 .section {
   margin-bottom: 20px;
   padding-bottom: 20px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .section:last-child {
@@ -98,7 +98,7 @@
 .sectionTitle {
   font-size: 14px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin: 0 0 12px 0;
@@ -126,7 +126,7 @@
   display: block;
   font-size: 11px;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -134,14 +134,14 @@
 .value {
   display: block;
   font-size: 14px;
-  color: #1f2937;
+  color: var(--color-text-primary);
   font-weight: 500;
   margin-top: 4px;
 }
 
 .requestText {
   font-size: 13px;
-  color: #374151;
+  color: var(--color-text-body);
   line-height: 1.6;
   margin: 0;
 }
@@ -150,8 +150,8 @@
   display: flex;
   gap: 8px;
   padding: 16px 20px;
-  border-top: 1px solid #e5e7eb;
-  background-color: #f9fafb;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface-muted);
   justify-content: flex-end;
   flex-wrap: wrap;
 }
@@ -177,21 +177,21 @@
 }
 
 .secondaryButton {
-  background-color: #e5e7eb;
-  color: #1f2937;
+  background-color: var(--color-border);
+  color: var(--color-text-primary);
 }
 
 .secondaryButton:hover {
-  background-color: #d1d5db;
+  background-color: var(--color-border-light);
 }
 
 .dangerButton {
-  background-color: #fee2e2;
-  color: #dc2626;
+  background-color: var(--tint-red-100);
+  color: var(--tint-red-text-600);
 }
 
 .dangerButton:hover {
-  background-color: #fecaca;
+  background-color: var(--tint-red-200);
 }
 
 /* Responsive Design */

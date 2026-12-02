@@ -118,7 +118,7 @@ const AdminSearch: React.FC<AdminSearchProps> = ({ autoFocus = false, onNavigate
     <div ref={containerRef} className="relative w-full">
       <Search
         className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
-        style={{ color: '#9ca3af' }}
+        style={{ color: 'var(--color-text-muted)' }}
       />
       <input
         type="text"
@@ -139,7 +139,7 @@ const AdminSearch: React.FC<AdminSearchProps> = ({ autoFocus = false, onNavigate
           activeIndex >= 0 ? `admin-search-option-${activeIndex}` : undefined
         }
         className="w-full pl-9 pr-8 py-2 text-sm border rounded-lg bg-gray-50 focus:bg-white focus:outline-none transition-colors"
-        style={{ borderColor: '#e5e7eb', color: '#111827' }}
+        style={{ borderColor: 'var(--color-border)', color: 'var(--color-text-primary)' }}
       />
       {query && (
         <button
@@ -148,14 +148,14 @@ const AdminSearch: React.FC<AdminSearchProps> = ({ autoFocus = false, onNavigate
           aria-label={t('admin:clearSearch')}
           className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-gray-200 transition-colors"
         >
-          <X className="w-3.5 h-3.5" style={{ color: '#6b7280' }} />
+          <X className="w-3.5 h-3.5" style={{ color: 'var(--color-text-muted)' }} />
         </button>
       )}
 
       {showDropdown && (
         <div
           className="absolute left-0 right-0 mt-2 bg-white border rounded-lg shadow-lg overflow-hidden z-50"
-          style={{ borderColor: '#e5e7eb' }}
+          style={{ borderColor: 'var(--color-border)' }}
         >
           {results.length > 0 ? (
             <ul
@@ -178,24 +178,24 @@ const AdminSearch: React.FC<AdminSearchProps> = ({ autoFocus = false, onNavigate
                     onMouseEnter={() => setActiveIndex(index)}
                     className="w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors"
                     style={
-                      index === activeIndex ? { backgroundColor: '#fff1ed' } : undefined
+                      index === activeIndex ? { backgroundColor: 'rgba(255,27,0,0.1)' } : undefined
                     }
                   >
                     <span
                       className="flex-shrink-0"
-                      style={{ color: index === activeIndex ? '#ff1b00' : '#6b7280' }}
+                      style={{ color: index === activeIndex ? '#ff1b00' : 'var(--color-text-muted)' }}
                     >
                       {result.icon}
                     </span>
                     <span className="flex-1 min-w-0">
                       <span
                         className="block text-sm font-medium truncate"
-                        style={{ color: '#111827' }}
+                        style={{ color: 'var(--color-text-primary)' }}
                       >
                         {highlightMatch(result.label, trimmedQuery)}
                       </span>
                       {result.category && (
-                        <span className="block text-xs truncate" style={{ color: '#9ca3af' }}>
+                        <span className="block text-xs truncate" style={{ color: 'var(--color-text-muted)' }}>
                           {result.category}
                         </span>
                       )}
@@ -203,7 +203,7 @@ const AdminSearch: React.FC<AdminSearchProps> = ({ autoFocus = false, onNavigate
                     {index === activeIndex && (
                       <CornerDownLeft
                         className="w-3.5 h-3.5 flex-shrink-0"
-                        style={{ color: '#9ca3af' }}
+                        style={{ color: 'var(--color-text-muted)' }}
                       />
                     )}
                   </button>
@@ -212,10 +212,10 @@ const AdminSearch: React.FC<AdminSearchProps> = ({ autoFocus = false, onNavigate
             </ul>
           ) : (
             <div className="flex flex-col items-center gap-2 px-4 py-6 text-center">
-              <SearchX className="w-6 h-6" style={{ color: '#9ca3af' }} />
-              <p className="text-sm" style={{ color: '#6b7280' }}>
+              <SearchX className="w-6 h-6" style={{ color: 'var(--color-text-muted)' }} />
+              <p className="text-sm" style={{ color: 'var(--color-text-muted)' }}>
                 {t('admin:noSearchResults')}{' '}
-                <span className="font-medium" style={{ color: '#111827' }}>
+                <span className="font-medium" style={{ color: 'var(--color-text-primary)' }}>
                   &ldquo;{trimmedQuery}&rdquo;
                 </span>
               </p>

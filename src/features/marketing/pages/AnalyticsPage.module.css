@@ -19,13 +19,13 @@
 .headerContent h1 {
   font-size: 28px;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0 0 var(--spacing-xs) 0;
 }
 
 .headerContent p {
   font-size: 14px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin: 0;
 }
 
@@ -40,16 +40,16 @@
   align-items: center;
   gap: var(--spacing-sm);
   padding: var(--spacing-xs) var(--spacing-md);
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .dateSelect {
   border: none;
   background: none;
-  color: #1f2937;
+  color: var(--color-text-primary);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -62,10 +62,10 @@
   align-items: center;
   gap: var(--spacing-sm);
   padding: var(--spacing-xs) var(--spacing-md);
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -75,8 +75,8 @@
 }
 
 .refreshBtn:hover:not(:disabled) {
-  border-color: #d1d5db;
-  color: #374151;
+  border-color: var(--color-border-light);
+  color: var(--color-text-body);
   box-shadow: var(--shadow-md);
 }
 
@@ -103,10 +103,10 @@
   justify-content: space-between;
   align-items: center;
   padding: var(--component-padding-md);
-  background-color: #fee2e2;
-  border: 1px solid #fecaca;
+  background-color: var(--tint-red-100);
+  border: 1px solid var(--tint-red-200);
   border-radius: 8px;
-  color: #991b1b;
+  color: var(--tint-red-text-800);
   margin-bottom: var(--spacing-lg);
 }
 
@@ -119,7 +119,7 @@
   padding: var(--spacing-xs) var(--spacing-sm);
   border: none;
   background: rgba(0, 0, 0, 0.1);
-  color: #991b1b;
+  color: var(--tint-red-text-800);
   border-radius: 4px;
   cursor: pointer;
   font-size: 12px;
@@ -142,10 +142,10 @@
 .sectionTitle {
   font-size: 20px;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0 0 var(--spacing-lg) 0;
   padding-bottom: var(--spacing-sm);
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid var(--color-border);
 }
 
 /* Responsive Design */

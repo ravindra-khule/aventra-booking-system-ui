@@ -5,8 +5,10 @@ import { CustomerService } from '../services/customer.service';
 import { Search, User, Mail, Phone, MapPin, DollarSign, ShoppingBag, Calendar, Edit2, Save, X, Eye, ChevronDown, ChevronUp, CheckSquare, Square } from 'lucide-react';
 import { Button, Badge, Card, Input } from '../../../shared/components/ui';
 import { BulkActionsToolbar } from '../../../shared/components/BulkActionsToolbar';
+import { Pagination } from '../../../shared/components/Pagination';
 import { useBulkSelection } from '../../../shared/hooks/useBulkSelection';
 import { useCurrency } from '../../../shared/hooks/useCurrency';
+import { usePagination } from '../../../shared/hooks/usePagination';
 import { formatCurrency, formatDate } from '../../../shared/utils';
 import { useTranslation } from 'react-i18next';
 
@@ -61,6 +63,22 @@ export const CustomerManager = () => {
       setFilteredCustomers(customers);
     }
   }, [search, customers]);
+
+  // Pagination over the filtered result set (resets to page 1 when search changes)
+  const {
+    paginatedItems: paginatedCustomers,
+    currentPage,
+    perPage,
+    totalPages,
+    totalItems,
+    startIndex,
+    endIndex,
+    setCurrentPage,
+    setPerPage,
+  } = usePagination(filteredCustomers, {
+    perPage: 10,
+    resetDeps: [search],
+  });
 
   const handleViewCustomer = async (customer: Customer) => {
     setSelectedCustomer(customer);
@@ -220,7 +238,7 @@ export const CustomerManager = () => {
               </div>
 
               {/* Stats Cards */}
-              <div className="grid grid-cols-2 gap-4 p-6 bg-gray-50 border-b">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-6 bg-gray-50 border-b">
                 <div className="bg-white p-4 rounded-lg shadow-sm border">
                   <div className="flex items-center text-gray-500 text-sm mb-1">
                     <ShoppingBag className="h-4 w-4 mr-1" />
@@ -628,14 +646,14 @@ export const CustomerManager = () => {
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-              {filteredCustomers.length === 0 ? (
+              {paginatedCustomers.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="px-6 py-8 text-center text-gray-500">
                     {t('admin:noCustomersFound')}
                   </td>
                 </tr>
               ) : (
-                filteredCustomers.map(customer => (
+                paginatedCustomers.map(customer => (
                   <tr 
                     key={customer.id} 
                     className={`hover:bg-gray-50 transition-colors ${bulkSelection.isSelected(customer.id) ? 'bg-blue-50' : ''}`}
@@ -709,6 +727,16 @@ export const CustomerManager = () => {
             </tbody>
           </table>
         </div>
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          perPage={perPage}
+          startIndex={startIndex}
+          endIndex={endIndex}
+          onPageChange={setCurrentPage}
+          onPerPageChange={setPerPage}
+        />
       </div>
 
       {/* Customer Details Panel */}

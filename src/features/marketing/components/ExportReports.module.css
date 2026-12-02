@@ -3,8 +3,8 @@
  */
 
 .container {
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 24px;
@@ -61,7 +61,7 @@
   display: block;
   font-size: 13px;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text-primary);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 12px;
@@ -75,29 +75,38 @@
 
 .formatCard {
   padding: 16px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--color-border);
   border-radius: 8px;
   cursor: pointer;
   text-align: center;
   transition: all 0.3s ease;
-  background: white;
+  background: var(--color-surface);
 }
 
 .formatCard:hover {
-  border-color: #d1d5db;
+  border-color: var(--color-border-light);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .formatCard.selected {
   border-color: #2563eb;
-  background-color: #eff6ff;
+  background-color: var(--tint-blue-50);
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+/* Keep dark text on the light selected tint in dark mode */
+.formatCard.selected .formatName {
+  color: var(--tint-gray-text-800);
+}
+
+.formatCard.selected .formatDesc {
+  color: #6b7280;
 }
 
 .formatIcon {
   display: flex;
   justify-content: center;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin-bottom: 8px;
 }
 
@@ -108,13 +117,13 @@
 .formatName {
   font-size: 13px;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin-bottom: 4px;
 }
 
 .formatDesc {
   font-size: 11px;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .dateRangeButtons {
@@ -125,9 +134,9 @@
 
 .rangeBtn {
   padding: 8px 16px;
-  border: 1px solid #d1d5db;
-  background: white;
-  color: #6b7280;
+  border: 1px solid var(--color-border-light);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
   font-size: 12px;
   font-weight: 600;
   border-radius: 6px;
@@ -138,8 +147,8 @@
 }
 
 .rangeBtn:hover {
-  border-color: #9ca3af;
-  color: #374151;
+  border-color: var(--color-text-muted);
+  color: var(--color-text-body);
 }
 
 .rangeBtn.active {
@@ -163,7 +172,7 @@
 .dateInput label {
   font-size: 12px;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -171,10 +180,10 @@
 
 .dateInput input {
   padding: 8px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-light);
   border-radius: 6px;
   font-size: 13px;
-  color: #1f2937;
+  color: var(--color-text-primary);
   transition: all 0.3s ease;
 }
 
@@ -196,7 +205,7 @@
   gap: 8px;
   cursor: pointer;
   font-size: 13px;
-  color: #374151;
+  color: var(--color-text-body);
 }
 
 .checkbox input {
@@ -208,10 +217,10 @@
 
 .errorMessage {
   padding: 12px 16px;
-  background-color: #fee2e2;
-  border: 1px solid #fecaca;
+  background-color: var(--tint-red-100);
+  border: 1px solid var(--tint-red-200);
   border-radius: 6px;
-  color: #991b1b;
+  color: var(--tint-red-text-800);
   font-size: 13px;
   margin-bottom: 16px;
 }
@@ -260,10 +269,10 @@
 
 .footer {
   padding: 12px 24px;
-  background-color: #f9fafb;
-  border-top: 1px solid #e5e7eb;
+  background-color: var(--color-surface-muted);
+  border-top: 1px solid var(--color-border);
   font-size: 11px;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .footer p {
