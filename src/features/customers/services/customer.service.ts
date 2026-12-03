@@ -195,10 +195,12 @@ export const CustomerService = {
   delete: async (id: string): Promise<void> => {
     try {
       const API_BASE = (import.meta.env.VITE_REACT_APP_API_URL || 'http://localhost:5500') as string;
+      const token = localStorage.getItem('auth_token');
       const response = await fetch(`${API_BASE}/api/customers-delete.php`, {
         method: 'DELETE',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          ...(token && { 'Authorization': `Bearer ${token}` })
         },
         body: JSON.stringify({ id })
       });

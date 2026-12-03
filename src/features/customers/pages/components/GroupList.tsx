@@ -16,6 +16,7 @@ import { GroupForm } from './GroupForm';
 import { GroupAnalyticsDialog } from './GroupAnalytics';
 import { BulkActionsDialog } from './BulkActions';
 import styles from '../styles/GroupList.module.css';
+import { useAuth } from '../../../../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 
 interface GroupListProps {
@@ -50,6 +51,7 @@ const downloadCSV = (csv: string, filename: string) => {
 
 export const GroupList: React.FC<GroupListProps> = ({ onRefresh }) => {
   const { t } = useTranslation();
+  const { isSuperAdmin } = useAuth();
   const [groups, setGroups] = useState<CustomerGroup[]>([]);
   const [filteredGroups, setFilteredGroups] = useState<CustomerGroup[]>([]);
   const [loading, setLoading] = useState(false);
@@ -321,7 +323,10 @@ export const GroupList: React.FC<GroupListProps> = ({ onRefresh }) => {
                       <div className={styles['dropdown-menu']}>
                         <button
                           onClick={() => setDeleteConfirm(group.id)}
+                          disabled={!isSuperAdmin}
                           className={styles['delete-option']}
+                          style={!isSuperAdmin ? { opacity: 0.4, cursor: 'not-allowed' } : undefined}
+                          title={isSuperAdmin ? undefined : t('admin:onlySuperAdminCanDelete')}
                         >
                           <Trash2 size={16} />
                           {t('admin:deleteGroupButton')}

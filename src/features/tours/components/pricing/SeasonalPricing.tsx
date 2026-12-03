@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { SeasonalPeriod } from '../../types/pricing.types';
 import { Plus, Edit2, Trash2, Calendar, TrendingUp, X, Check } from 'lucide-react';
 import { formatCurrency } from '../../../../shared/utils';
+import { useAuth } from '../../../../../context/AuthContext';
 
 interface SeasonalPricingProps {
   periods: SeasonalPeriod[];
@@ -12,6 +13,7 @@ interface SeasonalPricingProps {
 }
 
 export const SeasonalPricing: React.FC<SeasonalPricingProps> = ({ periods, onUpdate }) => {
+  const { isSuperAdmin } = useAuth();
   const [isEditingId, setIsEditingId] = useState<string | null>(null);
   const [isAdding, setIsAdding] = useState(false);
   const [editingPeriod, setEditingPeriod] = useState<SeasonalPeriod | null>(null);
@@ -201,8 +203,9 @@ export const SeasonalPricing: React.FC<SeasonalPricingProps> = ({ periods, onUpd
                 </button>
                 <button
                   onClick={() => handleDelete(period.id)}
-                  className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                  title="Delete"
+                  disabled={!isSuperAdmin}
+                  className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                  title={isSuperAdmin ? "Delete" : "Only Super Admin can delete records"}
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

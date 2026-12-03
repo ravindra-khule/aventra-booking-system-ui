@@ -23,6 +23,7 @@ import { Invoice, InvoiceStatus, InvoiceFilters } from '../types/invoice.types';
 import { InvoiceService } from '../services/invoice.service';
 import { getActiveCurrency } from '../../../shared/utils';
 import { useCurrency } from '../../../shared/hooks';
+import { useAuth } from '../../../../context/AuthContext';
 
 interface InvoiceListProps {
   onSelectInvoice?: (invoice: Invoice) => void;
@@ -40,6 +41,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [loading, setLoading] = useState(true);
   useCurrency(); // re-render when the site currency changes
+  const { isSuperAdmin } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<InvoiceStatus[]>([]);
   const [selectedInvoices, setSelectedInvoices] = useState<Set<string>>(new Set());
@@ -449,7 +451,9 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                                       handleDeleteInvoice(invoice);
                                       setActionMenuOpen(null);
                                     }}
-                                    className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
+                                    disabled={!isSuperAdmin}
+                                    className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                                    title={isSuperAdmin ? undefined : "Only Super Admin can delete records"}
                                   >
                                     <Trash2 className="w-4 h-4" />
                                     Delete

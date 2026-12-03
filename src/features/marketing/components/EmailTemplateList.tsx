@@ -28,6 +28,7 @@ import {
   TemplateFilter
 } from '../types/email.types';
 import { emailTemplateService } from '../services/email.service';
+import { useAuth } from '../../../../context/AuthContext';
 
 interface EmailTemplateListProps {
   onCreateNew: () => void;
@@ -43,6 +44,7 @@ export const EmailTemplateList: React.FC<EmailTemplateListProps> = ({
   onSendTest
 }) => {
   const { t } = useTranslation();
+  const { isSuperAdmin } = useAuth();
   const [templates, setTemplates] = useState<EmailTemplate[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -330,7 +332,9 @@ export const EmailTemplateList: React.FC<EmailTemplateListProps> = ({
                         </button>
                         <button
                           onClick={() => handleDelete(template)}
-                          className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors rounded-b-lg"
+                          disabled={!isSuperAdmin}
+                          className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors rounded-b-lg disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                          title={isSuperAdmin ? undefined : t('admin:onlySuperAdminCanDelete')}
                         >
                           <Trash2 className="w-4 h-4" />
                           {t('admin:deleteTemplate')}

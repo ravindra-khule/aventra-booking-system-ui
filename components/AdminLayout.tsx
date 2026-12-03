@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { UserRole } from '../types';
 import { LogOut, Globe, User as UserIcon, Search, X, ArrowLeft } from 'lucide-react';
+import { ThemeToggle } from '../src/shared/components/ui/ThemeToggle';
 import Sidebar from './Sidebar';
 import { MobileSidebar, MenuButton } from './MobileSidebar';
 import AdminSearch from './AdminSearch';
@@ -56,7 +57,7 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-h-screen min-w-0">
         {/* Top Header */}
-        <header className="bg-white border-b sticky top-0 z-30" style={{ borderColor: '#e5e7eb' }}>
+        <header className="bg-white border-b border-gray-200 sticky top-0 z-30">
           <div className="px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-center h-16">
               {/* Left Side - Mobile Menu & Breadcrumb */}
@@ -91,12 +92,14 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
                 {/* Mobile Search Toggle */}
                 <button
                   onClick={() => setIsMobileSearchOpen((prev) => !prev)}
-                  className="sm:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-                  style={{ color: '#6b7280' }}
+                  className="sm:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-500"
                   aria-label={t('admin:search')}
                 >
                   {isMobileSearchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
                 </button>
+
+                {/* Theme Toggle */}
+                <ThemeToggle />
 
                 {/* Language Toggle */}
                 <button
@@ -110,10 +113,10 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
 
                 {/* User Info */}
                 {user && (
-                  <div className="flex items-center gap-3 pl-3 border-l" style={{ borderColor: '#e5e7eb' }}>
+                  <div className="flex items-center gap-3 pl-3 border-l border-gray-200">
                     <div className="hidden md:flex flex-col text-right">
-                      <span className="text-sm font-medium" style={{ color: '#000' }}>{user.name}</span>
-                      <span className="text-xs" style={{ color: '#6b7280' }}>{user.role}</span>
+                      <span className="text-sm font-medium text-black">{user.name}</span>
+                      <span className="text-xs text-gray-500">{user.role}</span>
                     </div>
                     
                     {/* User Avatar - hidden on phones to keep the header from overflowing */}
@@ -124,8 +127,7 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
                     {/* Logout Button */}
                     <button
                       onClick={handleLogout}
-                      className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
-                      style={{ color: '#6b7280' }}
+                      className="p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-500"
                       title={t('common:logout')}
                     >
                       <LogOut className="h-5 w-5" />
@@ -137,7 +139,7 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
 
             {/* Mobile Search Row */}
             {isMobileSearchOpen && (
-              <div className="sm:hidden py-3 border-t" style={{ borderColor: '#e5e7eb' }}>
+              <div className="sm:hidden py-3 border-t border-gray-200">
                 <AdminSearch autoFocus onNavigate={() => setIsMobileSearchOpen(false)} />
               </div>
             )}
@@ -150,9 +152,9 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
         </main>
 
         {/* Footer */}
-        <footer className="bg-white border-t py-4" style={{ borderColor: '#e5e7eb' }}>
+        <footer className="bg-white border-t border-gray-200 py-4">
           <div className="px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row justify-between items-center text-sm" style={{ color: '#6b7280' }}>
+            <div className="flex flex-col sm:flex-row justify-between items-center text-sm text-gray-500">
               <div className="mb-2 sm:mb-0">
                 &copy; {new Date().getFullYear()} {t('admin:footer.copyright')}
               </div>

@@ -50,7 +50,7 @@ export class CampaignService {
         {
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+            Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
           },
         }
       );
@@ -70,7 +70,7 @@ export class CampaignService {
     try {
       const response = await fetch(`${API_BASE_URL}/marketing/campaigns/${id}`, {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
       });
 
@@ -91,7 +91,7 @@ export class CampaignService {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -113,7 +113,7 @@ export class CampaignService {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -134,7 +134,7 @@ export class CampaignService {
       const response = await fetch(`${API_BASE_URL}/marketing/campaigns/${id}`, {
         method: 'DELETE',
         headers: {
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
       });
 
@@ -154,7 +154,7 @@ export class CampaignService {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
         body: JSON.stringify({ status }),
       });
@@ -176,7 +176,7 @@ export class CampaignService {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
         body: JSON.stringify({ scheduledFor }),
       });
@@ -198,7 +198,7 @@ export class CampaignService {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
       });
 
@@ -219,7 +219,7 @@ export class CampaignService {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
       });
 
@@ -243,7 +243,7 @@ export class AudienceSegmentService {
     try {
       const response = await fetch(`${API_BASE_URL}/marketing/segments`, {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
       });
 
@@ -262,7 +262,7 @@ export class AudienceSegmentService {
     try {
       const response = await fetch(`${API_BASE_URL}/marketing/segments/${id}`, {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
       });
 
@@ -283,7 +283,7 @@ export class AudienceSegmentService {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -305,7 +305,7 @@ export class AudienceSegmentService {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -326,7 +326,7 @@ export class AudienceSegmentService {
       const response = await fetch(`${API_BASE_URL}/marketing/segments/${id}`, {
         method: 'DELETE',
         headers: {
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
       });
 
@@ -344,7 +344,7 @@ export class AudienceSegmentService {
     try {
       const response = await fetch(`${API_BASE_URL}/marketing/segments/${id}/count`, {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
       });
 
@@ -369,7 +369,7 @@ export class CampaignTemplateService {
     try {
       const response = await fetch(`${API_BASE_URL}/marketing/templates`, {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
       });
 
@@ -388,7 +388,7 @@ export class CampaignTemplateService {
     try {
       const response = await fetch(`${API_BASE_URL}/marketing/templates/${id}`, {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
       });
 
@@ -409,7 +409,7 @@ export class CampaignTemplateService {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+          Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -443,7 +443,7 @@ export class CampaignAnalyticsService {
         `${API_BASE_URL}/marketing/campaigns/${request.campaignId}/analytics?${params.toString()}`,
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+            Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
           },
         }
       );
@@ -465,7 +465,7 @@ export class CampaignAnalyticsService {
         `${API_BASE_URL}/marketing/campaigns/${campaignId}/metrics`,
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+            Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
           },
         }
       );
@@ -487,7 +487,7 @@ export class CampaignAnalyticsService {
         `${API_BASE_URL}/marketing/campaigns/${campaignId}/roi`,
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+            Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
           },
         }
       );
@@ -509,7 +509,7 @@ export class CampaignAnalyticsService {
         `${API_BASE_URL}/marketing/campaigns/${campaignId}/ab-test`,
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+            Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
           },
         }
       );
@@ -533,7 +533,7 @@ export class CampaignAnalyticsService {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+            Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
           },
           body: JSON.stringify({ variantId }),
         }
@@ -563,7 +563,7 @@ export class CampaignPromoCodeService {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+            Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
           },
           body: JSON.stringify({ promoCodeId }),
         }
@@ -586,7 +586,7 @@ export class CampaignPromoCodeService {
         `${API_BASE_URL}/marketing/campaigns/${campaignId}/promo-code/usage`,
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+            Authorization: `Bearer ${localStorage.getItem('auth_token')}`,
           },
         }
       );

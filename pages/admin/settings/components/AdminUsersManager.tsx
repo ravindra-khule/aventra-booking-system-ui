@@ -25,6 +25,7 @@ import { BulkActionsModal } from './BulkActionsModal';
 import { PasswordPoliciesPanel } from './PasswordPoliciesPanel';
 import { UserStatusIndicator } from './UserStatusIndicator';
 import { UserPermissionsModal, PermissionModule } from './UserPermissionsModal';
+import { useAuth } from '../../../../context/AuthContext';
 
 
 const API_URL = (import.meta.env.VITE_REACT_APP_API_URL || 'http://127.0.0.1:5500') as string;
@@ -75,9 +76,13 @@ const dbUserToAdminUser = (row: any): AdminUser => ({
 });
 
 const apiPost = async (endpoint: string, body: unknown) => {
+  const token = localStorage.getItem('auth_token');
   const response = await fetch(`${API_URL}/api/${endpoint}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token && { 'Authorization': `Bearer ${token}` })
+    },
     body: JSON.stringify(body),
   });
   const data = await response.json();
@@ -90,6 +95,7 @@ const apiPost = async (endpoint: string, body: unknown) => {
 const ROWS_PER_PAGE = 10;
 
 export const AdminUsersManager: React.FC = () => {
+  const { isSuperAdmin } = useAuth();
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -255,6 +261,10 @@ export const AdminUsersManager: React.FC = () => {
 
     try {
       if (action.action === 'delete') {
+        if (!isSuperAdmin) {
+          setShowBulkActionsModal(false);
+          return;
+        }
         if (!window.confirm(`Are you sure you want to delete ${userIds.length} users?`)) {
           setShowBulkActionsModal(false);
           return;

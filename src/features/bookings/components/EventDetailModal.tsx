@@ -6,6 +6,7 @@
 import React from 'react';
 import { CalendarEvent } from '../types/calendar.types';
 import { X, Calendar, Users, DollarSign, User, Phone, Mail } from 'lucide-react';
+import { useAuth } from '../../../../context/AuthContext';
 import styles from './EventDetailModal.module.css';
 
 interface EventDetailModalProps {
@@ -25,6 +26,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
   onDelete,
   onReschedule,
 }) => {
+  const { isSuperAdmin } = useAuth();
   if (!isOpen || !event) return null;
 
   const getStatusColor = (status: string): string => {
@@ -196,6 +198,8 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
             <button
               className={`${styles.button} ${styles.dangerButton}`}
               onClick={() => onDelete(event.id)}
+              disabled={!isSuperAdmin}
+              title={isSuperAdmin ? undefined : "Only Super Admin can delete records"}
             >
               Cancel Booking
             </button>

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { UserRole } from '../types';
 import { Menu, X, User as UserIcon, LogOut, Globe, LayoutDashboard } from 'lucide-react';
 import { DemoLoginModal } from './DemoLoginModal';
+import { ThemeToggle } from '../src/shared/components/ui/ThemeToggle';
 
 export const Layout = ({ children }: { children?: React.ReactNode }) => {
   const { user, logout, login, isAdmin } = useAuth();
@@ -79,6 +80,9 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
                  </Link>
                )}
 
+               {/* Theme Toggle */}
+               <ThemeToggle />
+
                {/* Language Toggle */}
                <button 
                  onClick={toggleLanguage}
@@ -142,6 +146,9 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
                 <Globe className="h-4 w-4" />
                 {isSwedish ? t('nav:switchToEnglish') : t('nav:switchToSwedish')}
               </button>
+              <div className="border-transparent border-l-4 pl-3 pr-4 py-2">
+                <ThemeToggle />
+              </div>
               {!user && (
                 <button 
                   onClick={() => setShowLoginModal(true)}

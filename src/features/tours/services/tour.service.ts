@@ -1200,10 +1200,12 @@ export const TourService = {
     try {
       const API_URL = (import.meta.env.VITE_REACT_APP_API_URL || 'http://127.0.0.1:5500') as string;
       
+      const token = localStorage.getItem('auth_token');
       const response = await fetch(`${API_URL}/api/tours-delete.php`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          ...(token && { 'Authorization': `Bearer ${token}` })
         },
         body: JSON.stringify({ id, _method: 'DELETE' })
       });

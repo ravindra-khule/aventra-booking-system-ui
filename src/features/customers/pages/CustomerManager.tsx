@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Customer } from '../types/customer.types';
 import { Booking } from '../../bookings/types/booking.types';
 import { CustomerService } from '../services/customer.service';
-import { Search, User, Mail, Phone, MapPin, DollarSign, ShoppingBag, Calendar, Edit2, Save, X, Eye, ChevronDown, ChevronUp, CheckSquare, Square } from 'lucide-react';
+import { Search, User, Mail, Phone, MapPin, DollarSign, ShoppingBag, Calendar, Edit2, Save, X, Eye, ChevronDown, ChevronUp, CheckSquare, Square, Trash2 } from 'lucide-react';
 import { Button, Badge, Card, Input } from '../../../shared/components/ui';
 import { BulkActionsToolbar } from '../../../shared/components/BulkActionsToolbar';
 import { Pagination } from '../../../shared/components/Pagination';
@@ -10,10 +10,12 @@ import { useBulkSelection } from '../../../shared/hooks/useBulkSelection';
 import { useCurrency } from '../../../shared/hooks/useCurrency';
 import { usePagination } from '../../../shared/hooks/usePagination';
 import { formatCurrency, formatDate } from '../../../shared/utils';
+import { useAuth } from '../../../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 
 export const CustomerManager = () => {
   const { t } = useTranslation();
+  const { isSuperAdmin } = useAuth();
   const currency = useCurrency();
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [filteredCustomers, setFilteredCustomers] = useState<Customer[]>([]);
@@ -95,6 +97,24 @@ export const CustomerManager = () => {
     } catch (error) {
       console.error('Failed to update customer', error);
       alert(t('admin:failedToUpdateCustomer'));
+    }
+  };
+
+  const handleDeleteCustomer = async (customer: Customer) => {
+    if (!isSuperAdmin) return;
+    if (!window.confirm(t('admin:confirmDeleteCustomer', { name: `${customer.firstName} ${customer.lastName}` }))) {
+      return;
+    }
+    try {
+      await CustomerService.delete(customer.id);
+      if (selectedCustomer?.id === customer.id) {
+        setSelectedCustomer(null);
+        setCustomerBookings([]);
+      }
+      await fetchCustomers();
+    } catch (error) {
+      console.error('Failed to delete customer', error);
+      alert(error instanceof Error ? error.message : t('admin:failedToDeleteCustomer'));
     }
   };
 
@@ -713,6 +733,7 @@ export const CustomerManager = () => {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleViewCustomer(customer)}
                         className="flex items-center gap-2 px-3 py-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
@@ -720,6 +741,16 @@ export const CustomerManager = () => {
                         <Eye className="h-4 w-4" />
                         {t('admin:view')}
                       </button>
+                      <button
+                        onClick={() => handleDeleteCustomer(customer)}
+                        disabled={!isSuperAdmin}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-600"
+                        title={isSuperAdmin ? t('admin:deleteCustomer') : t('admin:onlySuperAdminCanDelete')}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        Delete
+                      </button>
+                      </div>
                     </td>
                   </tr>
                 ))

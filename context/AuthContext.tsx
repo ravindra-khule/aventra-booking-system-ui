@@ -8,6 +8,7 @@ interface AuthContextType {
   logout: () => Promise<void>;
   isAuthenticated: boolean;
   isAdmin: boolean;
+  isSuperAdmin: boolean;
   isLoading: boolean;
 }
 
@@ -99,8 +100,10 @@ export const AuthProvider = ({ children }: { children?: ReactNode }) => {
                   user?.role === UserRole.ACCOUNTANT ||
                   user?.role === UserRole.DEVELOPER;
 
+  const isSuperAdmin = user?.role === UserRole.SUPER_ADMIN;
+
   return (
-    <AuthContext.Provider value={{ user, login, logout, isAuthenticated: !!user, isAdmin, isLoading }}>
+    <AuthContext.Provider value={{ user, login, logout, isAuthenticated: !!user, isAdmin, isSuperAdmin, isLoading }}>
       {children}
     </AuthContext.Provider>
   );

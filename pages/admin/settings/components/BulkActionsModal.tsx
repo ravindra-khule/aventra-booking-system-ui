@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, AlertCircle, Shield } from 'lucide-react';
+import { useAuth } from '../../../../context/AuthContext';
 
 interface BulkActionsModalProps {
   selectedCount: number;
@@ -15,6 +16,7 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
   onAction,
   onClose,
 }) => {
+  const { isSuperAdmin } = useAuth();
   const [selectedAction, setSelectedAction] = useState<
     'activate' | 'deactivate' | 'delete' | 'assignRole' | null
   >(null);
@@ -129,12 +131,20 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
                 <span className="text-sm text-gray-700">Assign Role</span>
               </label>
 
-              <label className="flex items-center gap-3 p-3 border border-red-200 rounded-lg hover:bg-red-50 cursor-pointer">
+              <label
+                className={`flex items-center gap-3 p-3 border border-red-200 rounded-lg ${
+                  isSuperAdmin
+                    ? 'hover:bg-red-50 cursor-pointer'
+                    : 'opacity-40 cursor-not-allowed'
+                }`}
+                title={isSuperAdmin ? undefined : 'Only Super Admin can delete records'}
+              >
                 <input
                   type="radio"
                   name="action"
                   value="delete"
                   checked={selectedAction === 'delete'}
+                  disabled={!isSuperAdmin}
                   onChange={(e) => setSelectedAction(e.target.value as any)}
                   className="w-4 h-4 text-red-600"
                 />

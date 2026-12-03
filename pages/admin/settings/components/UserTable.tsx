@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Square, CheckSquare, Edit2, Trash2, Eye, Lock, Unlock, Clock, Shield } from 'lucide-react';
 import { AdminUser, UserRole, UserStatus } from '../types/userManagementTypes';
 import { UserStatusIndicator } from './UserStatusIndicator';
+import { useAuth } from '../../../../context/AuthContext';
 
 interface UserTableProps {
   users: AdminUser[];
@@ -34,6 +35,7 @@ export const UserTable: React.FC<UserTableProps> = ({
 }) => {
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
   const [actionMenuOpen, setActionMenuOpen] = useState<string | null>(null);
+  const { isSuperAdmin } = useAuth();
 
   const toggleRowExpansion = (userId: string) => {
     const newExpanded = new Set(expandedRows);
@@ -197,8 +199,9 @@ export const UserTable: React.FC<UserTableProps> = ({
                       )}
                       <button
                         onClick={() => onDeleteUser(user.id)}
-                        className="p-2 hover:bg-red-100 text-red-600 rounded-lg transition"
-                        title="Delete user"
+                        disabled={!isSuperAdmin}
+                        className="p-2 hover:bg-red-100 text-red-600 rounded-lg transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                        title={isSuperAdmin ? "Delete user" : "Only Super Admin can delete records"}
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -332,7 +335,9 @@ export const UserTable: React.FC<UserTableProps> = ({
               </button>
               <button
                 onClick={() => onDeleteUser(user.id)}
-                className="flex-1 px-3 py-2 bg-red-100 text-red-600 text-sm rounded hover:bg-red-200 transition font-medium"
+                disabled={!isSuperAdmin}
+                className="flex-1 px-3 py-2 bg-red-100 text-red-600 text-sm rounded hover:bg-red-200 transition font-medium disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-100"
+                title={isSuperAdmin ? undefined : "Only Super Admin can delete records"}
               >
                 Delete
               </button>

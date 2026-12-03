@@ -13,6 +13,7 @@ import { useCurrency } from '../../../shared/hooks/useCurrency';
 import { usePagination } from '../../../shared/hooks/usePagination';
 import { formatCurrency, formatDate } from '../../../shared/utils';
 import { useToast } from '../../../shared/context/ToastContext';
+import { useAuth } from '../../../../context/AuthContext';
 
 export const BookingManager = () => {
     useCurrency(); // re-render when the site currency changes
@@ -67,6 +68,7 @@ export const BookingManager = () => {
       toast.success('CSV exported!');
     };
   const toast = useToast();
+  const { isSuperAdmin } = useAuth();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [filteredBookings, setFilteredBookings] = useState<Booking[]>([]);
   const [search, setSearch] = useState('');
@@ -99,6 +101,24 @@ export const BookingManager = () => {
   useEffect(() => {
     fetchBookings();
   }, []);
+
+  const handleDeleteBooking = async (booking: Booking) => {
+    if (!isSuperAdmin) return;
+    if (!window.confirm(`Are you sure you want to delete booking ${booking.id}? This action cannot be undone.`)) {
+      return;
+    }
+    try {
+      await BookingService.delete(booking.id);
+      if (selectedBooking?.id === booking.id) {
+        setSelectedBooking(null);
+      }
+      fetchBookings();
+      toast.success('Booking deleted successfully.');
+    } catch (error) {
+      console.error('Failed to delete booking:', error);
+      toast.error(error instanceof Error ? error.message : 'Failed to delete booking.');
+    }
+  };
 
   useEffect(() => {
     let result = bookings;
@@ -487,9 +507,20 @@ export const BookingManager = () => {
                                         </Button>
                                     </>
                                 ) : (
-                                    <Button onClick={() => setIsEditing(true)} variant="secondary" size="sm" icon={<Edit2 className="h-4 w-4" />}>
-                                        Edit Booking
-                                    </Button>
+                                    <>
+                                        <button
+                                            onClick={() => handleDeleteBooking(formData)}
+                                            disabled={!isSuperAdmin}
+                                            className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-50"
+                                            title={isSuperAdmin ? "Delete booking" : "Only Super Admin can delete records"}
+                                        >
+                                            <Trash className="h-4 w-4" />
+                                            Delete
+                                        </button>
+                                        <Button onClick={() => setIsEditing(true)} variant="secondary" size="sm" icon={<Edit2 className="h-4 w-4" />}>
+                                            Edit Booking
+                                        </Button>
+                                    </>
                                 )}
                             </div>
 
@@ -812,7 +843,7 @@ export const BookingManager = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Payment</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Paid / Total</th>
-                <th className="relative px-6 py-3"><span className="sr-only">Actions</span></th>
+                <th className="relative px-6 py-3 sticky right-0 z-10 bg-gray-50"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -875,10 +906,25 @@ export const BookingManager = () => {
                       )}
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <Button variant="secondary" size="sm" className="text-gray-400 hover:text-blue-600 !p-1" onClick={(e) => { e.stopPropagation(); setSelectedBooking(booking); }}>
-                      <Eye className="h-5 w-5" />
-                    </Button>
+                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium sticky right-0 bg-white border-l border-gray-200">
+                    <div className="flex items-center justify-end gap-2">
+                    <button
+                      className="p-1.5 text-blue-500 hover:bg-blue-50 rounded-lg transition-colors"
+                      title="View booking"
+                      onClick={(e) => { e.stopPropagation(); setSelectedBooking(booking); }}
+                    >
+                      <Eye className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={(e) => { e.stopPropagation(); handleDeleteBooking(booking); }}
+                      disabled={!isSuperAdmin}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-600"
+                      title={isSuperAdmin ? "Delete booking" : "Only Super Admin can delete records"}
+                    >
+                      <Trash className="h-3.5 w-3.5" />
+                      Delete
+                    </button>
+                    </div>
                   </td>
                 </tr>
               )) : (
