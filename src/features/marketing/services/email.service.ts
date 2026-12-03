@@ -33,10 +33,12 @@ class EmailTemplateService {
     console.log(`[EmailTemplateService] Calling API: ${url}`, options);
     
     try {
+      const token = localStorage.getItem('auth_token');
       const response = await fetch(url, {
         ...options,
         headers: {
           'Content-Type': 'application/json',
+          ...(token && { 'Authorization': `Bearer ${token}` }),
           ...options?.headers,
         },
       });

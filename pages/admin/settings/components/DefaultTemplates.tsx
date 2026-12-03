@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { EmailTemplate } from '../types/emailSettings';
 import { EditTemplateModal } from './EditTemplateModal';
+import { useAuth } from '../../../../context/AuthContext';
 
 interface DefaultTemplatesProps {
   templates: EmailTemplate[];
@@ -15,6 +16,7 @@ export const DefaultTemplates: React.FC<DefaultTemplatesProps> = ({
 }) => {
   const [selectedTemplate, setSelectedTemplate] = useState<EmailTemplate | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { isSuperAdmin } = useAuth();
 
   const handleEdit = (template: EmailTemplate) => {
     setSelectedTemplate(template);
@@ -96,7 +98,9 @@ export const DefaultTemplates: React.FC<DefaultTemplatesProps> = ({
                     </button>
                     <button
                       onClick={() => handleDelete(template.id)}
-                      className="px-3 py-1 bg-red-50 text-red-600 rounded hover:bg-red-100 text-sm font-medium transition"
+                      disabled={!isSuperAdmin}
+                      className="px-3 py-1 bg-red-50 text-red-600 rounded hover:bg-red-100 text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-50"
+                      title={isSuperAdmin ? undefined : "Only Super Admin can delete records"}
                     >
                       Delete
                     </button>

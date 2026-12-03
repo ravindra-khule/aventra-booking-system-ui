@@ -12,6 +12,7 @@ import { Pagination } from '../../../src/shared/components/Pagination';
 import { formatCurrency, formatDate } from '../../../src/shared/utils';
 import { useCurrency, usePagination } from '../../../src/shared/hooks';
 import { useToast } from '../../../src/shared/context/ToastContext';
+import { useAuth } from '../../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 
 type ViewMode = 'grid' | 'list';
@@ -19,6 +20,7 @@ type ViewMode = 'grid' | 'list';
 export const TourManagement: React.FC = () => {
   const toast = useToast();
   const { t } = useTranslation();
+  const { isSuperAdmin } = useAuth();
   useCurrency(); // re-render when the site currency changes
   const [tours, setTours] = useState<Tour[]>([]);
   const [filteredTours, setFilteredTours] = useState<Tour[]>([]);
@@ -481,8 +483,9 @@ export const TourManagement: React.FC = () => {
                         </button>
                         <button
                           onClick={() => handleDelete(tour)}
-                          className="text-red-600 hover:text-red-900"
-                          title="Delete"
+                          disabled={!isSuperAdmin}
+                          className="text-red-600 hover:text-red-900 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-red-600"
+                          title={isSuperAdmin ? "Delete" : "Only Super Admin can delete records"}
                         >
                           <Trash2 className="h-5 w-5" />
                         </button>

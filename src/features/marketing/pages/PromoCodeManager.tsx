@@ -7,10 +7,12 @@ import { Search, Plus, Edit2, Trash2, X, Save, Tag, Calendar, TrendingUp, AlertC
 import { Button, Badge, Input, Select, Modal } from '../../../shared/components/ui';
 import { formatCurrency, formatDate } from '../../../shared/utils';
 import { useCurrency } from '../../../shared/hooks/useCurrency';
+import { useAuth } from '../../../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 
 export const PromoCodeManager = () => {
   const { t } = useTranslation();
+  const { isSuperAdmin } = useAuth();
   const currency = useCurrency();
   const [promoCodes, setPromoCodes] = useState<PromoCode[]>([]);
   const [tours, setTours] = useState<Tour[]>([]);
@@ -293,8 +295,9 @@ export const PromoCodeManager = () => {
                           </button>
                           <button
                             onClick={() => handleDelete(promoCode.id)}
-                            className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition"
-                            title={t('admin:deletePromo')}
+                            disabled={!isSuperAdmin}
+                            className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                            title={isSuperAdmin ? t('admin:deletePromo') : t('admin:onlySuperAdminCanDelete')}
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>

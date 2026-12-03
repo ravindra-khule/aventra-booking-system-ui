@@ -67,9 +67,14 @@ const mapCommunicationFromApi = (data: any): CommunicationLog => ({
 });
 
 const request = async (path: string, options: RequestInit = {}): Promise<any> => {
+  const token = localStorage.getItem('auth_token');
   const response = await fetch(`${API_BASE()}/api/${path}`, {
-    headers: { 'Content-Type': 'application/json' },
     ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token && { 'Authorization': `Bearer ${token}` }),
+      ...options.headers,
+    },
   });
 
   const result = await response.json().catch(() => ({}));

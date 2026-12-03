@@ -217,6 +217,18 @@ class EmailServiceClass {
           throw new Error(data.error || `Notify API error: ${response.status}`);
         }
 
+        // Surface real send results: bookings-notify returns success even
+        // when every recipient failed (SMTP errors live in data.results)
+        const sent = data.data?.sent ?? 0;
+        const failed = data.data?.failed ?? 0;
+        if (sent === 0 && failed > 0) {
+          const firstError = data.data?.results?.find((r: any) => r.error)?.error;
+          return {
+            success: false,
+            error: firstError || 'Email delivery failed for all recipients',
+          };
+        }
+
         return {
           success: true,
           messageId: `notify-${event}-${bookingId}-${Date.now()}`,
@@ -269,13 +281,7 @@ class EmailServiceClass {
         return { success: result.success, error: result.error };
       }
 
-      // In dev mode
-      if (import.meta.env.DEV) {
-        console.log('[EmailService] DEV MODE - Would schedule reminder email for:', scheduledFor);
-        return { success: true, scheduledFor };
-      }
-
-      // In production, call backend to schedule email
+      // Call backend to schedule email
       const endpoint = `${this.apiBaseUrl}/api/emails/schedule-reminder`;
 
       const response = await fetch(endpoint, {
@@ -321,7 +327,7 @@ class EmailServiceClass {
   private getAuthToken(): string | null {
     try {
       // Try to get from localStorage first
-      const authData = localStorage.getItem('authToken');
+      const authData = localStorage.getItem('auth_token');
       if (authData) return authData;
 
       // You could also check your auth context here

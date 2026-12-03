@@ -6,6 +6,7 @@ import { CreateRoleModal } from './modals/CreateRoleModal';
 import { EditRoleModal } from './modals/EditRoleModal';
 import { ConfirmDeleteModal } from './modals/ConfirmDeleteModal';
 import { DuplicateRoleModal } from './modals/DuplicateRoleModal';
+import { useAuth } from '../../../../context/AuthContext';
 
 interface RoleManagementTabProps {
   roles: Role[];
@@ -209,7 +210,9 @@ interface RoleCardProps {
   onDuplicate: (role: Role) => void;
 }
 
-const RoleCard: React.FC<RoleCardProps> = ({ role, onEdit, onDelete, onDuplicate }) => (
+const RoleCard: React.FC<RoleCardProps> = ({ role, onEdit, onDelete, onDuplicate }) => {
+  const { isSuperAdmin } = useAuth();
+  return (
   <div className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
     {/* Header */}
     <div className="flex items-start justify-between mb-4">
@@ -257,7 +260,9 @@ const RoleCard: React.FC<RoleCardProps> = ({ role, onEdit, onDelete, onDuplicate
           </button>
           <button
             onClick={() => onDelete(role)}
-            className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg font-medium transition-colors"
+            disabled={!isSuperAdmin}
+            className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-50"
+            title={isSuperAdmin ? undefined : "Only Super Admin can delete records"}
           >
             <Trash2 className="h-4 w-4" />
             Delete
@@ -273,4 +278,5 @@ const RoleCard: React.FC<RoleCardProps> = ({ role, onEdit, onDelete, onDuplicate
       </button>
     </div>
   </div>
-);
+  );
+};

@@ -32,6 +32,7 @@ import { StripePaymentSettings } from './pages/admin/settings/StripeSettings';
 import { MyPages } from './pages/MyPages';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './src/shared/context/ToastContext';
+import { ThemeProvider } from './src/shared/context/ThemeContext';
 import { ensureCurrencyLoaded } from './src/shared/services/currency.service';
 import { UserRole } from './types';
 
@@ -221,14 +222,16 @@ function App() {
   }, []);
 
   return (
-    <AuthProvider>
-      <ToastProvider>
-        <Router>
-            <ScrollToTop />
-            <AppRoutes />
-        </Router>
-      </ToastProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <ToastProvider>
+          <Router>
+              <ScrollToTop />
+              <AppRoutes />
+          </Router>
+        </ToastProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

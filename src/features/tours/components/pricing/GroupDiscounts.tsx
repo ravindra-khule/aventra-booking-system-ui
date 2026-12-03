@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { GroupDiscountTier } from '../../types/pricing.types';
 import { Plus, Edit2, Trash2, Users, X, Check } from 'lucide-react';
 import { formatCurrency } from '../../../../shared/utils';
+import { useAuth } from '../../../../../context/AuthContext';
 
 interface GroupDiscountsProps {
   discounts: GroupDiscountTier[];
@@ -17,6 +18,7 @@ export const GroupDiscounts: React.FC<GroupDiscountsProps> = ({
   basePrice,
   onUpdate,
 }) => {
+  const { isSuperAdmin } = useAuth();
   const [isEditingId, setIsEditingId] = useState<string | null>(null);
   const [isAdding, setIsAdding] = useState(false);
   const [editingDiscount, setEditingDiscount] = useState<GroupDiscountTier | null>(null);
@@ -228,8 +230,9 @@ export const GroupDiscounts: React.FC<GroupDiscountsProps> = ({
                 </button>
                 <button
                   onClick={() => handleDelete(discount.id)}
-                  className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                  title="Delete"
+                  disabled={!isSuperAdmin}
+                  className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                  title={isSuperAdmin ? "Delete" : "Only Super Admin can delete records"}
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

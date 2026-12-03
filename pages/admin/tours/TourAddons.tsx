@@ -22,6 +22,7 @@ import { AddOnService } from '../../../src/features/tours/services/addon.service
 import { Button, Input, Select } from '../../../src/shared/components/ui';
 import { formatCurrency, getActiveCurrency, SUPPORTED_CURRENCIES } from '../../../src/shared/utils';
 import { useCurrency } from '../../../src/shared/hooks';
+import { useAuth } from '../../../context/AuthContext';
 
 const ADDON_TYPE_ICONS: Record<AddOnType, React.ReactNode> = {
   [AddOnType.EXTRA_NIGHT]: <Bed className="h-5 w-5" />,
@@ -52,6 +53,7 @@ const EMPTY_ADDON: Omit<TourAddOn, 'id' | 'createdAt' | 'updatedAt'> = {
 
 export const TourAddons: React.FC = () => {
   useCurrency(); // re-render when the site currency changes
+  const { isSuperAdmin } = useAuth();
   const [addOns, setAddOns] = useState<TourAddOn[]>([]);
   const [filteredAddOns, setFilteredAddOns] = useState<TourAddOn[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -282,8 +284,9 @@ export const TourAddons: React.FC = () => {
                 </button>
                 <button
                   onClick={() => handleDelete(addOn.id, addOn.name)}
-                  className="p-1 hover:bg-red-50 rounded"
-                  title="Delete"
+                  disabled={!isSuperAdmin}
+                  className="p-1 hover:bg-red-50 rounded disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                  title={isSuperAdmin ? "Delete" : "Only Super Admin can delete records"}
                 >
                   <Trash2 className="h-4 w-4 text-red-600" />
                 </button>

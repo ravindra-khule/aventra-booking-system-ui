@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, AlertCircle, Check } from 'lucide-react';
 import { CustomerGroupService } from '../../services/group.service';
+import { useAuth } from '../../../../../context/AuthContext';
 import styles from '../styles/BulkActions.module.css';
 
 interface BulkActionsDialogProps {
@@ -12,6 +13,7 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
   groupIds,
   onClose,
 }) => {
+  const { isSuperAdmin } = useAuth();
   const [action, setAction] = useState<
     'activate' | 'deactivate' | 'delete' | 'addTag' | 'applyDiscount' | null
   >(null);
@@ -149,6 +151,9 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
                   type="button"
                   className={`${styles['action-card']} ${styles.delete}`}
                   onClick={() => setAction('delete')}
+                  disabled={!isSuperAdmin}
+                  style={!isSuperAdmin ? { opacity: 0.4, cursor: 'not-allowed' } : undefined}
+                  title={isSuperAdmin ? undefined : 'Only Super Admin can delete records'}
                 >
                   <div className={`${styles['action-icon']} ${styles.delete}`}>🗑</div>
                   <div className={styles['action-name']}>Delete</div>

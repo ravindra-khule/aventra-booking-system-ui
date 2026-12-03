@@ -1,17 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { Waitlist } from '../types/booking.types';
-import { WaitlistService } from '../services/booking.service';
-import { Users, Mail, Phone, MessageSquare, X, Edit2, Save, Search, ListFilter, CheckSquare, Square } from 'lucide-react';
+import { WaitlistService, BookingService } from '../services/booking.service';
+import { Users, Mail, Phone, MessageSquare, X, Edit2, Save, Search, ListFilter, CheckSquare, Square, Trash2 } from 'lucide-react';
 import { Button, Badge, Input, Select } from '../../../shared/components/ui';
 import { BulkActionsToolbar } from '../../../shared/components/BulkActionsToolbar';
 import { Pagination } from '../../../shared/components/Pagination';
 import { useBulkSelection } from '../../../shared/hooks/useBulkSelection';
 import { usePagination } from '../../../shared/hooks/usePagination';
 import { formatDate } from '../../../shared/utils';
+import { useAuth } from '../../../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 
 export const WaitlistManager = () => {
   const { t } = useTranslation();
+  const { isSuperAdmin } = useAuth();
   const [waitlist, setWaitlist] = useState<Waitlist[]>([]);
   const [filteredWaitlist, setFilteredWaitlist] = useState<Waitlist[]>([]);
   const [selectedTour, setSelectedTour] = useState<string>('ALL');
@@ -26,6 +28,28 @@ export const WaitlistManager = () => {
   useEffect(() => {
     loadWaitlist();
   }, []);
+
+  const handleDeleteEntry = async (entry: Waitlist) => {
+    if (!isSuperAdmin) return;
+    if (!window.confirm(t('admin:confirmDeleteWaitlistEntry', { name: `${entry.firstName} ${entry.lastName}` }))) {
+      return;
+    }
+    try {
+      if (entry.bookingId) {
+        // Entry derived from a real booking - deleting removes the booking record
+        await BookingService.delete(entry.bookingId);
+      } else {
+        await WaitlistService.delete(entry.id);
+      }
+      if (selectedEntry?.id === entry.id) {
+        setSelectedEntry(null);
+      }
+      await loadWaitlist();
+    } catch (error) {
+      console.error('Failed to delete waitlist entry', error);
+      alert(error instanceof Error ? error.message : t('admin:failedToDeleteWaitlistEntry'));
+    }
+  };
 
   const loadWaitlist = async () => {
     try {
@@ -439,6 +463,7 @@ export const WaitlistManager = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{t('admin:participants')}</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{t('admin:submitted')}</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{t('admin:status')}</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sticky right-0 z-10 bg-gray-50">{t('admin:actions')}</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -491,10 +516,24 @@ export const WaitlistManager = () => {
                       {entry.status}
                     </span>
                   </td>
+                  <td className="px-6 py-4 whitespace-nowrap sticky right-0 bg-white border-l border-gray-200">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDeleteEntry(entry);
+                      }}
+                      disabled={!isSuperAdmin}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-600"
+                      title={isSuperAdmin ? t('admin:deleteWaitlistEntry') : t('admin:onlySuperAdminCanDelete')}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      Delete
+                    </button>
+                  </td>
                 </tr>
               )) : (
                 <tr>
-                  <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
+                  <td colSpan={8} className="px-6 py-12 text-center text-gray-500">
                     {t('admin:noWaitlistEntries')}
                   </td>
                 </tr>

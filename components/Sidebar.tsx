@@ -30,7 +30,7 @@ const Sidebar: React.FC = () => {
   };
 
   return (
-    <aside className="w-64 bg-white border-r min-h-screen flex flex-col" style={{ borderColor: '#e5e7eb' }}>
+    <aside className="w-64 bg-white border-r border-gray-200 min-h-screen flex flex-col">
       {/* Header */}
       <div className="p-6 border-b border-gray-200 dark:border-gray-700">
         <img src="/logo.png" alt="Booking by PrismaDot" className="h-9 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
@@ -82,7 +82,7 @@ const Sidebar: React.FC = () => {
 
               {/* Submenu Items */}
               {isExpanded && (
-                <div style={{ backgroundColor: '#f9fafb' }}>
+                <div className="bg-gray-50">
                   {category.items.map((item) => (
                     <Link
                       key={item.path}
@@ -110,11 +110,10 @@ const Sidebar: React.FC = () => {
       </nav>
 
       {/* Footer */}
-      <div className="p-4 border-t" style={{ borderColor: '#e5e7eb' }}>
+      <div className="p-4 border-t border-gray-200">
         <Link
           to="/"
-          className="flex items-center gap-3 px-3 py-2.5 mb-3 rounded-lg transition-colors hover:bg-gray-100"
-          style={{ color: '#374151' }}
+          className="flex items-center gap-3 px-3 py-2.5 mb-3 rounded-lg transition-colors hover:bg-gray-100 text-gray-700"
         >
           <ArrowLeft className="w-5 h-5" />
           <span className="text-sm font-medium">{t('admin:backToSite')}</span>

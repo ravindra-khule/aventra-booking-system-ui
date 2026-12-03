@@ -3,6 +3,7 @@ import { Tour } from '../types/tour.types';
 import { TourStatusBadge } from './TourStatusBadge';
 import { MapPin, Calendar, Users, Star, Copy, Edit2, Trash2, Eye } from 'lucide-react';
 import { formatCurrency, formatDate } from '../../../shared/utils';
+import { useAuth } from '../../../../context/AuthContext';
 
 interface TourCardProps {
   tour: Tour;
@@ -19,6 +20,7 @@ export const TourCard: React.FC<TourCardProps> = ({
   onDuplicate, 
   onDelete 
 }) => {
+  const { isSuperAdmin } = useAuth();
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
       {/* Image */}
@@ -118,8 +120,9 @@ export const TourCard: React.FC<TourCardProps> = ({
           </button>
           <button
             onClick={() => onDelete(tour)}
-            className="flex items-center justify-center px-3 py-2 text-sm bg-red-50 text-red-600 rounded hover:bg-red-100 transition-colors"
-            title="Delete Tour"
+            disabled={!isSuperAdmin}
+            className="flex items-center justify-center px-3 py-2 text-sm bg-red-50 text-red-600 rounded hover:bg-red-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-50"
+            title={isSuperAdmin ? "Delete Tour" : "Only Super Admin can delete records"}
           >
             <Trash2 className="h-4 w-4" />
           </button>

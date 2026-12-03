@@ -25,12 +25,14 @@ import { AddUserModal } from './AddUserModal';
 import { EditUserModal } from './EditUserModal';
 import { InviteUserModal } from './InviteUserModal';
 import { UserDetailsModal } from './UserDetailsModal';
+import { useAuth } from '../../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 
 interface UserManagementProps {}
 
 export const UserManagement: React.FC<UserManagementProps> = () => {
   const { t } = useTranslation();
+  const { isSuperAdmin } = useAuth();
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -388,8 +390,9 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
                         </button>
                         <button
                           onClick={() => handleDeleteUser(user.id)}
-                          className="text-red-600 hover:text-red-900"
-                          title={t('admin:deleteUser')}
+                          disabled={!isSuperAdmin}
+                          className="text-red-600 hover:text-red-900 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-red-600"
+                          title={isSuperAdmin ? t('admin:deleteUser') : t('admin:onlySuperAdminCanDelete')}
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

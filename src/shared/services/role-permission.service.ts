@@ -37,9 +37,13 @@ const mapDbRole = (row: any): Role => ({
 });
 
 const apiPost = async (endpoint: string, body: unknown): Promise<any> => {
+  const token = localStorage.getItem('auth_token');
   const response = await fetch(`${API_URL}/api/${endpoint}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token && { 'Authorization': `Bearer ${token}` })
+    },
     body: JSON.stringify(body),
   });
   const data = await response.json();

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Campaign, CampaignStatus } from '../types/campaign.types';
 import { useCampaignContext } from '../context/CampaignContext';
+import { useAuth } from '../../../../context/AuthContext';
 import styles from './CampaignList.module.css';
 
 interface CampaignListProps {
@@ -36,6 +37,7 @@ export const CampaignList: React.FC<CampaignListProps> = ({
   isLoading = false,
 }) => {
   const { updateCampaignStatus, sendCampaignNow, duplicateCampaign } = useCampaignContext();
+  const { isSuperAdmin } = useAuth();
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
 
@@ -207,6 +209,8 @@ export const CampaignList: React.FC<CampaignListProps> = ({
                 </button>
                 <button
                   className={`${styles.actionBtn} ${styles.dangerBtn}`}
+                  disabled={!isSuperAdmin}
+                  title={isSuperAdmin ? undefined : "Only Super Admin can delete records"}
                   onClick={() => {
                     if (
                       window.confirm(

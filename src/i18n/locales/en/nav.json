@@ -9,5 +9,8 @@
   "switchAdmin": "Demo: Login as Admin",
   "loggedInAs": "Logged in as",
   "switchToSwedish": "Svenska (SV)",
-  "switchToEnglish": "English (EN)"
+  "switchToEnglish": "English (EN)",
+  "toggleTheme": "Toggle theme",
+  "lightMode": "Light Mode",
+  "darkMode": "Dark Mode"
 }
