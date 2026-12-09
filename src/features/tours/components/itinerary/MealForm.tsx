@@ -3,6 +3,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Meal } from '../../types/itinerary.types';
 import { Button } from '../../../../shared/components/ui';
 import { Save, X } from 'lucide-react';
@@ -19,6 +20,7 @@ export const MealForm: React.FC<MealFormProps> = ({
   onSave,
   onCancel
 }) => {
+  const { t } = useTranslation('admin');
   const [formData, setFormData] = useState<Meal>(
     meal || {
       id: Math.random().toString(36).substr(2, 9),
@@ -36,7 +38,7 @@ export const MealForm: React.FC<MealFormProps> = ({
 
   const handleSave = () => {
     if (!formData.name.trim()) {
-      alert('Please enter meal name');
+      alert(t('toursDetail.itinerary.mealForm.enterName'));
       return;
     }
     onSave(formData);
@@ -62,74 +64,74 @@ export const MealForm: React.FC<MealFormProps> = ({
   return (
     <div className={styles.form}>
       <div className={styles.formHeader}>
-        <h4>{meal ? 'Edit Meal' : 'Add Meal'}</h4>
+        <h4>{meal ? t('toursDetail.itinerary.mealForm.edit') : t('toursDetail.itinerary.mealForm.add')}</h4>
       </div>
 
       <div className={styles.formContent}>
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
-            <label>Meal Type *</label>
+            <label>{t('toursDetail.itinerary.mealForm.type')}</label>
             <select
               value={formData.type}
               onChange={(e) => setFormData(prev => ({ ...prev, type: e.target.value as any }))}
               className={styles.select}
             >
-              <option value="breakfast">Breakfast</option>
-              <option value="lunch">Lunch</option>
-              <option value="dinner">Dinner</option>
-              <option value="snack">Snack</option>
+              <option value="breakfast">{t('toursDetail.itinerary.mealTypes.breakfast')}</option>
+              <option value="lunch">{t('toursDetail.itinerary.mealTypes.lunch')}</option>
+              <option value="dinner">{t('toursDetail.itinerary.mealTypes.dinner')}</option>
+              <option value="snack">{t('toursDetail.itinerary.mealTypes.snack')}</option>
             </select>
           </div>
 
           <div className={styles.formGroup}>
-            <label>Meal Name *</label>
+            <label>{t('toursDetail.itinerary.mealForm.name')}</label>
             <input
               type="text"
               value={formData.name}
               onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
               className={styles.input}
-              placeholder="e.g., Traditional Thai Breakfast"
+              placeholder={t('toursDetail.itinerary.mealForm.namePlaceholder')}
             />
           </div>
         </div>
 
         <div className={styles.formGroup}>
-          <label>Description</label>
+          <label>{t('toursDetail.itinerary.labels.description')}</label>
           <textarea
             value={formData.description || ''}
             onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
             className={styles.textarea}
             rows={2}
-            placeholder="Describe the meal"
+            placeholder={t('toursDetail.itinerary.mealForm.descriptionPlaceholder')}
           />
         </div>
 
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
-            <label>Restaurant Name (optional)</label>
+            <label>{t('toursDetail.itinerary.mealForm.restaurant')}</label>
             <input
               type="text"
               value={formData.restaurant || ''}
               onChange={(e) => setFormData(prev => ({ ...prev, restaurant: e.target.value }))}
               className={styles.input}
-              placeholder="Restaurant or venue name"
+              placeholder={t('toursDetail.itinerary.mealForm.restaurantPlaceholder')}
             />
           </div>
 
           <div className={styles.formGroup}>
-            <label>Location (optional)</label>
+            <label>{t('toursDetail.itinerary.mealForm.location')}</label>
             <input
               type="text"
               value={formData.location || ''}
               onChange={(e) => setFormData(prev => ({ ...prev, location: e.target.value }))}
               className={styles.input}
-              placeholder="Address or location"
+              placeholder={t('toursDetail.itinerary.mealForm.locationPlaceholder')}
             />
           </div>
         </div>
 
         <div className={styles.formGroup}>
-          <label>Dietary Options</label>
+          <label>{t('toursDetail.itinerary.mealForm.dietary')}</label>
           <div className={styles.dietaryInput}>
             <input
               type="text"
@@ -137,7 +139,7 @@ export const MealForm: React.FC<MealFormProps> = ({
               onChange={(e) => setDietaryInput(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && addDietaryOption()}
               className={styles.input}
-              placeholder="Add dietary option (e.g., Vegetarian)"
+              placeholder={t('toursDetail.itinerary.mealForm.dietaryPlaceholder')}
             />
             <button onClick={addDietaryOption} className={styles.addBtn}>+</button>
           </div>
@@ -160,17 +162,17 @@ export const MealForm: React.FC<MealFormProps> = ({
               checked={formData.included}
               onChange={(e) => setFormData(prev => ({ ...prev, included: e.target.checked }))}
             />
-            <span>Included in tour price</span>
+            <span>{t('toursDetail.itinerary.labels.includedInPrice')}</span>
           </label>
         </div>
       </div>
 
       <div className={styles.formActions}>
         <Button onClick={onCancel} variant="secondary-dark" icon={<X className="h-4 w-4" />}>
-          Cancel
+          {t('cancel')}
         </Button>
         <Button onClick={handleSave} variant="primary" icon={<Save className="h-4 w-4" />}>
-          Save Meal
+          {t('toursDetail.itinerary.mealForm.save')}
         </Button>
       </div>
     </div>

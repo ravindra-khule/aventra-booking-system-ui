@@ -57,7 +57,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         )}
         <select
           ref={ref}
-          className={`block w-full rounded-lg border ${errorClass} px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:bg-gray-50 disabled:text-gray-500 ${className}`}
+          className={`block w-full rounded-lg border ${errorClass} pl-3 pr-8 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:bg-gray-50 disabled:text-gray-500 ${className}`}
           {...props}
         >
           {placeholder && (

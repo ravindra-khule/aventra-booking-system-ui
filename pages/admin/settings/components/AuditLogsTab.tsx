@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { History, RefreshCw, Filter, ChevronDown } from 'lucide-react';
 import { PermissionAuditLog } from '../../../../types';
+import { useTranslation } from 'react-i18next';
 
 interface AuditLogsTabProps {
   auditLogs: PermissionAuditLog[];
@@ -10,6 +11,7 @@ interface AuditLogsTabProps {
 type FilterAction = 'all' | 'ROLE_CREATED' | 'ROLE_UPDATED' | 'PERMISSION_GRANTED' | 'ROLE_ASSIGNED';
 
 export const AuditLogsTab: React.FC<AuditLogsTabProps> = ({ auditLogs, onRefresh }) => {
+  const { t } = useTranslation('settings');
   const [searchTerm, setSearchTerm] = useState('');
   const [filterAction, setFilterAction] = useState<FilterAction>('all');
   const [expandedLog, setExpandedLog] = useState<string | null>(null);
@@ -53,8 +55,19 @@ export const AuditLogsTab: React.FC<AuditLogsTabProps> = ({ auditLogs, onRefresh
     return icons[action] || '•';
   };
 
+  const actionKeyMap: Record<string, string> = {
+    ROLE_CREATED: 'roleCreated',
+    ROLE_UPDATED: 'roleUpdated',
+    ROLE_DELETED: 'roleDeleted',
+    PERMISSION_GRANTED: 'permissionGranted',
+    PERMISSION_REVOKED: 'permissionRevoked',
+    ROLE_ASSIGNED: 'roleAssigned',
+    ROLE_UNASSIGNED: 'roleUnassigned',
+  };
+
   const formatAction = (action: string) => {
-    return action.split('_').join(' ');
+    const key = actionKeyMap[action];
+    return key ? t(`roles.audit.actions.${key}`) : action.split('_').join(' ');
   };
 
   return (
@@ -65,7 +78,7 @@ export const AuditLogsTab: React.FC<AuditLogsTabProps> = ({ auditLogs, onRefresh
           <div className="flex-1">
             <input
               type="text"
-              placeholder="Search by target, user, or details..."
+              placeholder={t('roles.audit.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
@@ -74,10 +87,10 @@ export const AuditLogsTab: React.FC<AuditLogsTabProps> = ({ auditLogs, onRefresh
           <button
             onClick={onRefresh}
             className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-            title="Refresh audit logs"
+            title={t('roles.audit.refreshTooltip')}
           >
             <RefreshCw className="h-5 w-5" />
-            Refresh
+            {t('roles.audit.refresh')}
           </button>
         </div>
 
@@ -96,7 +109,7 @@ export const AuditLogsTab: React.FC<AuditLogsTabProps> = ({ auditLogs, onRefresh
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
-                  {action === 'all' ? 'All Actions' : formatAction(action)}
+                  {action === 'all' ? t('roles.audit.allActions') : formatAction(action)}
                 </button>
               )
             )}
@@ -133,13 +146,13 @@ export const AuditLogsTab: React.FC<AuditLogsTabProps> = ({ auditLogs, onRefresh
                       </div>
 
                       <div className="flex items-center gap-2 text-sm text-gray-600 flex-wrap mb-2">
-                        <span className="font-medium">by {log.changedByName}</span>
+                        <span className="font-medium">{t('roles.audit.by', { name: log.changedByName })}</span>
                         <span className="text-xs text-gray-500">
-                          {formatDate(log.timestamp)}
+                          {formatDate(log.timestamp, t)}
                         </span>
                         {log.affectedUsers && (
                           <span className="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded">
-                            Affected {log.affectedUsers} {log.affectedUsers === 1 ? 'user' : 'users'}
+                            {t('roles.audit.affectedUsers', { count: log.affectedUsers })}
                           </span>
                         )}
                       </div>
@@ -161,21 +174,21 @@ export const AuditLogsTab: React.FC<AuditLogsTabProps> = ({ auditLogs, onRefresh
               {expandedLog === log.id && (
                 <div className="border-t border-gray-200 bg-gray-50 p-4 space-y-3">
                   <div>
-                    <p className="text-xs font-semibold text-gray-600 uppercase mb-1">Timestamp</p>
+                    <p className="text-xs font-semibold text-gray-600 uppercase mb-1">{t('roles.audit.details.timestamp')}</p>
                     <p className="text-sm text-gray-900">
                       {log.timestamp.toLocaleString()}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold text-gray-600 uppercase mb-1">Target</p>
+                    <p className="text-xs font-semibold text-gray-600 uppercase mb-1">{t('roles.audit.details.target')}</p>
                     <p className="text-sm text-gray-900">
                       {log.targetName} (ID: {log.targetId})
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold text-gray-600 uppercase mb-1">Changed By</p>
+                    <p className="text-xs font-semibold text-gray-600 uppercase mb-1">{t('roles.audit.details.changedBy')}</p>
                     <p className="text-sm text-gray-900">
                       {log.changedByName} (ID: {log.changedBy})
                     </p>
@@ -184,14 +197,14 @@ export const AuditLogsTab: React.FC<AuditLogsTabProps> = ({ auditLogs, onRefresh
                   {log.affectedUsers !== undefined && (
                     <div>
                       <p className="text-xs font-semibold text-gray-600 uppercase mb-1">
-                        Affected Users
+                        {t('roles.audit.details.affectedUsers')}
                       </p>
                       <p className="text-sm text-gray-900">{log.affectedUsers}</p>
                     </div>
                   )}
 
                   <div>
-                    <p className="text-xs font-semibold text-gray-600 uppercase mb-1">Full Details</p>
+                    <p className="text-xs font-semibold text-gray-600 uppercase mb-1">{t('roles.audit.details.fullDetails')}</p>
                     <p className="text-sm text-gray-900">{log.details}</p>
                   </div>
                 </div>
@@ -202,23 +215,23 @@ export const AuditLogsTab: React.FC<AuditLogsTabProps> = ({ auditLogs, onRefresh
       ) : (
         <div className="text-center py-12">
           <History className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">No audit logs found</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">{t('roles.audit.emptyTitle')}</h3>
           <p className="text-gray-600">
             {searchTerm || filterAction !== 'all'
-              ? 'Try adjusting your search or filters'
-              : 'Changes to roles and permissions will appear here'}
+              ? t('roles.audit.emptyTryAdjust')
+              : t('roles.audit.emptyWillAppear')}
           </p>
         </div>
       )}
 
       {/* Info Box */}
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-        <h4 className="font-semibold text-blue-900 mb-3">About Audit Logs</h4>
+        <h4 className="font-semibold text-blue-900 mb-3">{t('roles.audit.aboutTitle')}</h4>
         <ul className="text-sm text-blue-800 space-y-2">
-          <li>✓ All role and permission changes are logged automatically</li>
-          <li>✓ Audit logs help you track who made what changes and when</li>
-          <li>✓ You can see how many users were affected by each change</li>
-          <li>✓ Logs are retained for compliance and security purposes</li>
+          <li>✓ {t('roles.audit.aboutLogged')}</li>
+          <li>✓ {t('roles.audit.aboutTrack')}</li>
+          <li>✓ {t('roles.audit.aboutAffected')}</li>
+          <li>✓ {t('roles.audit.aboutRetained')}</li>
         </ul>
       </div>
     </div>
@@ -226,17 +239,20 @@ export const AuditLogsTab: React.FC<AuditLogsTabProps> = ({ auditLogs, onRefresh
 };
 
 // Helper function to format dates
-function formatDate(date: Date): string {
+function formatDate(
+  date: Date,
+  t: (key: string, options?: Record<string, unknown>) => string
+): string {
   const now = new Date();
   const diffMs = now.getTime() - date.getTime();
   const diffMins = Math.floor(diffMs / 60000);
   const diffHours = Math.floor(diffMs / 3600000);
   const diffDays = Math.floor(diffMs / 86400000);
 
-  if (diffMins < 1) return 'Just now';
-  if (diffMins < 60) return `${diffMins}m ago`;
-  if (diffHours < 24) return `${diffHours}h ago`;
-  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffMins < 1) return t('roles.audit.time.justNow');
+  if (diffMins < 60) return t('roles.audit.time.minutesAgo', { count: diffMins });
+  if (diffHours < 24) return t('roles.audit.time.hoursAgo', { count: diffHours });
+  if (diffDays < 7) return t('roles.audit.time.daysAgo', { count: diffDays });
 
   return date.toLocaleDateString();
 }

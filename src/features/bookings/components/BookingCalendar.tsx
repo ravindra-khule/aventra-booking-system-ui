@@ -21,6 +21,7 @@ import {
 } from '../services/calendar.utils';
 import { exportCalendarEvents } from '../services/calendar-export.service';
 import { Download, Plus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import styles from './BookingCalendar.module.css';
 
 interface BookingCalendarProps {
@@ -40,6 +41,7 @@ export const BookingCalendar: React.FC<BookingCalendarProps> = ({
   onDeleteBooking,
   onRescheduleBooking,
 }) => {
+  const { t } = useTranslation('admin');
   // State management
   const [currentDate, setCurrentDate] = useState(new Date());
   const [viewMode, setViewMode] = useState<CalendarViewMode>(CalendarViewMode.MONTH);
@@ -206,9 +208,9 @@ export const BookingCalendar: React.FC<BookingCalendarProps> = ({
       {/* Header */}
       <div className={styles.header}>
         <div className={styles.titleSection}>
-          <h1 className={styles.title}>Booking Calendar</h1>
+          <h1 className={styles.title}>{t('bookingCal.title')}</h1>
           <p className={styles.subtitle}>
-            Manage and visualize all tour bookings across different views
+            {t('bookingCal.subtitle')}
           </p>
         </div>
 
@@ -229,7 +231,7 @@ export const BookingCalendar: React.FC<BookingCalendarProps> = ({
           {onQuickBooking && (
             <button className={styles.primaryButton} onClick={() => setShowQuickBooking(true)}>
               <Plus size={18} />
-              Quick Booking
+              {t('bookingCal.quickBooking')}
             </button>
           )}
         </div>

@@ -64,7 +64,7 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
               </div>
               <div className="hidden sm:ml-6 sm:flex sm:space-x-8">
                 {user?.role === UserRole.CUSTOMER && (
-                   <Link to="/my-bookings" className="border-transparent hover:border-gray-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" style={{ color: '#6b7280' }}>
+                   <Link to="/my-bookings" className="border-transparent hover:border-gray-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" style={{ color: 'var(--color-text-muted)' }}>
                      {t('nav:myPages')}
                    </Link>
                 )}
@@ -96,10 +96,10 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
                {user ? (
                  <div className="flex items-center space-x-3">
                    <div className="flex flex-col text-right">
-                      <span className="text-sm font-medium" style={{ color: '#000' }}>{user.name}</span>
-                      <span className="text-xs" style={{ color: '#6b7280' }}>{t('nav:loggedInAs')} {user.role}</span>
+                      <span className="text-sm font-medium" style={{ color: 'var(--color-text-primary)' }}>{user.name}</span>
+                      <span className="text-xs" style={{ color: 'var(--color-text-muted)' }}>{t('nav:loggedInAs')} {user.role}</span>
                    </div>
-                   <button onClick={handleLogout} className="p-2 rounded-full hover:bg-gray-100" style={{ color: '#6b7280' }}>
+                   <button onClick={handleLogout} className="p-2 rounded-full hover:bg-gray-100" style={{ color: 'var(--color-text-muted)' }}>
                      <LogOut className="h-5 w-5" />
                    </button>
                  </div>
@@ -129,7 +129,7 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
           <div className="sm:hidden">
             <div className="pt-2 pb-3 space-y-1">
               {user?.role === UserRole.CUSTOMER && (
-                <Link to="/my-bookings" className="border-transparent border-l-4 block pl-3 pr-4 py-2 text-base font-medium hover:bg-gray-50" style={{ color: '#6b7280' }}>
+                <Link to="/my-bookings" className="border-transparent border-l-4 block pl-3 pr-4 py-2 text-base font-medium hover:bg-gray-50" style={{ color: 'var(--color-text-muted)' }}>
                   {t('nav:myPages')}
                 </Link>
               )}
@@ -162,7 +162,7 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
                 <button 
                   onClick={handleLogout}
                   className="w-full text-left border-l-4 border-transparent pl-3 pr-4 py-2 text-base font-medium flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-800"
-                  style={{ color: '#dc2626' }}
+                  style={{ color: 'var(--tint-red-text-600)' }}
                 >
                   <LogOut className="h-4 w-4" />
                   {t('common:logout')} ({user.name})

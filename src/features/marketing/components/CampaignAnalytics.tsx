@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   BarChart,
   Bar,
@@ -42,6 +43,7 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
   campaign,
   isLoading = false,
 }) => {
+  const { t } = useTranslation('admin');
   const [analytics, setAnalytics] = useState<CampaignAnalytics | null>(null);
   const [dateRange, setDateRange] = useState<'7d' | '30d' | '90d' | 'all'>('30d');
   const [loading, setLoading] = useState(true);
@@ -75,14 +77,14 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
 
       setAnalytics(data);
     } catch (error) {
-      setError(error instanceof Error ? error.message : 'Failed to load analytics');
+      setError(error instanceof Error ? error.message : t('marketingPage.campaigns.analytics.loadFailed'));
     } finally {
       setLoading(false);
     }
   };
 
   if (loading) {
-    return <div className={styles.loading}>Loading analytics...</div>;
+    return <div className={styles.loading}>{t('marketingPage.campaigns.analytics.loading')}</div>;
   }
 
   if (error) {
@@ -90,7 +92,7 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
   }
 
   if (!analytics) {
-    return <div className={styles.empty}>No analytics data available</div>;
+    return <div className={styles.empty}>{t('marketingPage.campaigns.analytics.empty')}</div>;
   }
 
   const { metrics, roiMetrics, hourlyData, channelPerformance } = analytics;
@@ -98,44 +100,62 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
   const metricCards = [
     {
       icon: Users,
-      label: 'Delivered',
+      label: t('marketingPage.common.delivered'),
       value: metrics.delivered.toLocaleString(),
-      subValue: `${metrics.deliveryRate.toFixed(1)}% delivery rate`,
+      subValue: t('marketingPage.campaigns.analytics.deliveryRateSub', {
+        rate: metrics.deliveryRate.toFixed(1),
+      }),
       color: '#3b82f6',
     },
     {
       icon: Eye,
-      label: 'Opened',
+      label: t('marketingPage.common.opened'),
       value: metrics.opened?.toLocaleString() || '—',
-      subValue: metrics.openRate ? `${metrics.openRate.toFixed(1)}% open rate` : '—',
+      subValue: metrics.openRate
+        ? t('marketingPage.campaigns.analytics.openRateSub', {
+            rate: metrics.openRate.toFixed(1),
+          })
+        : '—',
       color: '#8b5cf6',
     },
     {
       icon: MousePointerClick,
-      label: 'Clicked',
+      label: t('marketingPage.common.clicked'),
       value: metrics.clicked?.toLocaleString() || '—',
-      subValue: metrics.clickRate ? `${metrics.clickRate.toFixed(1)}% click rate` : '—',
+      subValue: metrics.clickRate
+        ? t('marketingPage.campaigns.analytics.clickRateSub', {
+            rate: metrics.clickRate.toFixed(1),
+          })
+        : '—',
       color: '#ec4899',
     },
     {
       icon: CheckCircle,
-      label: 'Converted',
+      label: t('marketingPage.common.converted'),
       value: metrics.converted.toLocaleString(),
-      subValue: `${metrics.conversionRate.toFixed(1)}% conversion rate`,
+      subValue: t('marketingPage.campaigns.analytics.conversionRateSub', {
+        rate: metrics.conversionRate.toFixed(1),
+      }),
       color: '#10b981',
     },
     {
       icon: DollarSign,
-      label: 'Revenue',
+      label: t('marketingPage.common.revenue'),
       value: `$${metrics.revenue.toFixed(2)}`,
-      subValue: `${metrics.avgOrderValue ? `$${metrics.avgOrderValue.toFixed(2)} AOV` : ''}`,
+      subValue: metrics.avgOrderValue
+        ? t('marketingPage.campaigns.analytics.aovSub', {
+            amount: metrics.avgOrderValue.toFixed(2),
+          })
+        : '',
       color: '#f59e0b',
     },
     {
       icon: TrendingUp,
       label: 'ROI',
       value: `${roiMetrics.roi.toFixed(1)}%`,
-      subValue: `$${roiMetrics.profit.toFixed(2)} profit`,
+      subValue: t('marketingPage.campaigns.analytics.profitSub', {
+        amount: roiMetrics.profit.toFixed(2),
+      }),
       color: '#06b6d4',
     },
   ];
@@ -166,7 +186,7 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
               className={`${styles.dateBtn} ${dateRange === range ? styles.active : ''}`}
               onClick={() => setDateRange(range)}
             >
-              {range === '7d' ? 'Last 7 days' : range === '30d' ? 'Last 30 days' : range === '90d' ? 'Last 90 days' : 'All time'}
+              {t(`marketingPage.analytics.dateRanges.${range}`)}
             </button>
           ))}
         </div>
@@ -194,7 +214,7 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
       {/* Charts Row 1: Trends and Distribution */}
       <div className={styles.chartsRow}>
         <div className={styles.chart}>
-          <h3>Performance Trend</h3>
+          <h3>{t('marketingPage.campaigns.analytics.performanceTrend')}</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={hourlyData}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
@@ -209,16 +229,16 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
                 formatter={(value: number) => value.toLocaleString()}
               />
               <Legend />
-              <Line type="monotone" dataKey="sent" stroke="#3b82f6" strokeWidth={2} />
-              <Line type="monotone" dataKey="opened" stroke="#8b5cf6" strokeWidth={2} />
-              <Line type="monotone" dataKey="clicked" stroke="#ec4899" strokeWidth={2} />
-              <Line type="monotone" dataKey="converted" stroke="#10b981" strokeWidth={2} />
+              <Line type="monotone" dataKey="sent" name={t('sent')} stroke="#3b82f6" strokeWidth={2} />
+              <Line type="monotone" dataKey="opened" name={t('marketingPage.common.opened')} stroke="#8b5cf6" strokeWidth={2} />
+              <Line type="monotone" dataKey="clicked" name={t('marketingPage.common.clicked')} stroke="#ec4899" strokeWidth={2} />
+              <Line type="monotone" dataKey="converted" name={t('marketingPage.common.converted')} stroke="#10b981" strokeWidth={2} />
             </LineChart>
           </ResponsiveContainer>
         </div>
 
         <div className={styles.chart}>
-          <h3>Channel Distribution</h3>
+          <h3>{t('marketingPage.campaigns.analytics.channelDistribution')}</h3>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -243,7 +263,7 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
 
       {/* Charts Row 2: Channel Performance */}
       <div className={styles.chartFull}>
-        <h3>Channel Performance Comparison</h3>
+        <h3>{t('marketingPage.campaigns.analytics.channelPerformance')}</h3>
         <ResponsiveContainer width="100%" height={350}>
           <BarChart data={channelData}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
@@ -254,28 +274,28 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
               formatter={(value: number) => value.toLocaleString()}
             />
             <Legend />
-            <Bar dataKey="sent" fill="#3b82f6" name="Sent" />
-            <Bar dataKey="delivered" fill="#8b5cf6" name="Delivered" />
-            <Bar dataKey="clicked" fill="#ec4899" name="Clicked" />
-            <Bar dataKey="converted" fill="#10b981" name="Converted" />
+            <Bar dataKey="sent" fill="#3b82f6" name={t('sent')} />
+            <Bar dataKey="delivered" fill="#8b5cf6" name={t('marketingPage.common.delivered')} />
+            <Bar dataKey="clicked" fill="#ec4899" name={t('marketingPage.common.clicked')} />
+            <Bar dataKey="converted" fill="#10b981" name={t('marketingPage.common.converted')} />
           </BarChart>
         </ResponsiveContainer>
       </div>
 
       {/* ROI Summary */}
       <div className={styles.roiSummary}>
-        <h3>ROI Summary</h3>
+        <h3>{t('marketingPage.campaigns.analytics.roiSummary')}</h3>
         <div className={styles.roiGrid}>
           <div className={styles.roiItem}>
-            <span>Campaign Cost</span>
+            <span>{t('marketingPage.campaigns.analytics.campaignCost')}</span>
             <p>${roiMetrics.campaignCost.toFixed(2)}</p>
           </div>
           <div className={styles.roiItem}>
-            <span>Revenue Generated</span>
+            <span>{t('marketingPage.campaigns.analytics.revenueGenerated')}</span>
             <p>${roiMetrics.revenue.toFixed(2)}</p>
           </div>
           <div className={styles.roiItem}>
-            <span>Gross Profit</span>
+            <span>{t('grossProfit')}</span>
             <p className={styles.positive}>${roiMetrics.profit.toFixed(2)}</p>
           </div>
           <div className={styles.roiItem}>
@@ -289,7 +309,7 @@ export const CampaignAnalyticsDashboard: React.FC<CampaignAnalyticsDashboardProp
             <p>{roiMetrics.roas.toFixed(2)}x</p>
           </div>
           <div className={styles.roiItem}>
-            <span>Cost per Conversion</span>
+            <span>{t('marketingPage.campaigns.analytics.costPerConversion')}</span>
             <p>${roiMetrics.costPerConversion.toFixed(2)}</p>
           </div>
         </div>

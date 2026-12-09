@@ -5,6 +5,7 @@ import { PaymentUI } from './PaymentUI';
 import { Booking } from '../types/booking.types';
 import { formatCurrency } from '../../../shared/utils';
 import { useCurrency } from '../../../shared/hooks';
+import { useTranslation } from 'react-i18next';
 
 interface StripeWrapperProps {
   booking: Booking;
@@ -16,6 +17,7 @@ interface StripeWrapperProps {
  * In development mode without a valid Stripe key, renders without Elements
  */
 export const StripeWrapper: React.FC<StripeWrapperProps> = ({ booking, onPaymentSuccess }) => {
+  const { t } = useTranslation('admin');
   const stripeKey = process.env.REACT_APP_STRIPE_KEY || 'pk_test_YourStripeKeyHere';
   const isProductionKey = stripeKey && !stripeKey.includes('YourStripeKeyHere');
   useCurrency(); // re-render when the site currency changes
@@ -39,9 +41,9 @@ export const StripeWrapper: React.FC<StripeWrapperProps> = ({ booking, onPayment
   if (isProductionKey === false) {
     return (
       <div className="border border-yellow-200 bg-yellow-50 rounded-lg p-4">
-        <p className="text-sm font-semibold text-yellow-800 mb-1">Stripe not configured</p>
+        <p className="text-sm font-semibold text-yellow-800 mb-1">{t('payForm.stripeNotConfigured')}</p>
         <p className="text-xs text-yellow-700 mb-3">
-          Set a publishable key to enable card payments. You can still simulate a payment in development.
+          {t('payForm.stripeKeyHelp')}
         </p>
         <button
           type="button"
@@ -55,7 +57,7 @@ export const StripeWrapper: React.FC<StripeWrapperProps> = ({ booking, onPayment
             });
           }}
         >
-          Simulate Full Payment ({formatCurrency(booking.totalAmount - booking.paidAmount)})
+          {t('payForm.simulatePayment', { amount: formatCurrency(booking.totalAmount - booking.paidAmount) })}
         </button>
       </div>
     );

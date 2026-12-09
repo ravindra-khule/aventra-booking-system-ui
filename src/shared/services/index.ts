@@ -17,6 +17,8 @@ export { AddOnService } from '../../features/tours/services/addon.service';
 export { BookingService, WaitlistService } from '../../features/bookings/services/booking.service';
 export { CustomerService } from '../../features/customers/services/customer.service';
 export { PromoCodeService } from '../../features/marketing/services/promo.service';
+export { GuideService } from '../../features/people/services/guide.service';
+export { TeamService } from '../../features/people/services/team.service';
 export { emailTemplateService } from '../../features/marketing/services/email.service';
 export { AuthService } from './auth.service';
 export { UserService } from './user.service';

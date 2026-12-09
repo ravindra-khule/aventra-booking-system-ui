@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   BarChart,
   Bar,
@@ -33,10 +34,11 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
   data,
   isLoading = false,
 }) => {
+  const { t } = useTranslation('admin');
   const [viewMode, setViewMode] = useState<'overview' | 'detailed'>('overview');
 
   if (isLoading) {
-    return <div className={styles.loadingState}>Loading traffic data...</div>;
+    return <div className={styles.loadingState}>{t('marketingPage.analytics.traffic.loading')}</div>;
   }
 
   const pieData = data.sources.map((source) => ({
@@ -50,19 +52,19 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h3>Traffic Source Analysis</h3>
+        <h3>{t('marketingPage.analytics.traffic.title')}</h3>
         <div className={styles.controls}>
           <button
             className={`${styles.viewToggle} ${viewMode === 'overview' ? styles.active : ''}`}
             onClick={() => setViewMode('overview')}
           >
-            Overview
+            {t('marketingPage.analytics.traffic.overview')}
           </button>
           <button
             className={`${styles.viewToggle} ${viewMode === 'detailed' ? styles.active : ''}`}
             onClick={() => setViewMode('detailed')}
           >
-            Detailed
+            {t('marketingPage.analytics.traffic.detailed')}
           </button>
         </div>
       </div>
@@ -73,7 +75,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
             <Eye size={24} color="#2563eb" />
           </div>
           <div className={styles.cardContent}>
-            <div className={styles.cardLabel}>Total Visits</div>
+            <div className={styles.cardLabel}>{t('marketingPage.analytics.traffic.totalVisits')}</div>
             <div className={styles.cardValue}>{data.totalVisits.toLocaleString()}</div>
           </div>
         </div>
@@ -83,7 +85,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
             <Users size={24} color="#10b981" />
           </div>
           <div className={styles.cardContent}>
-            <div className={styles.cardLabel}>Unique Visitors</div>
+            <div className={styles.cardLabel}>{t('marketingPage.analytics.traffic.uniqueVisitors')}</div>
             <div className={styles.cardValue}>{data.totalUniqueVisitors.toLocaleString()}</div>
           </div>
         </div>
@@ -93,7 +95,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
             <Zap size={24} color="#f59e0b" />
           </div>
           <div className={styles.cardContent}>
-            <div className={styles.cardLabel}>Avg Bounce Rate</div>
+            <div className={styles.cardLabel}>{t('marketingPage.analytics.traffic.avgBounceRate')}</div>
             <div className={styles.cardValue}>{data.averageBounceRate.toFixed(1)}%</div>
           </div>
         </div>
@@ -103,7 +105,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
         <>
           <div className={styles.chartsGrid}>
             <div className={styles.chartContainer}>
-              <h4>Traffic Distribution</h4>
+              <h4>{t('marketingPage.analytics.traffic.distribution')}</h4>
               <ResponsiveContainer width="100%" height={300}>
                 <PieChart>
                   <Pie
@@ -111,7 +113,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
                     cx="50%"
                     cy="50%"
                     labelLine={false}
-                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                    label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
                     outerRadius={100}
                     dataKey="value"
                   >
@@ -125,7 +127,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
             </div>
 
             <div className={styles.chartContainer}>
-              <h4>Top Sources by Conversions</h4>
+              <h4>{t('marketingPage.analytics.traffic.topByConversions')}</h4>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={sortedByConversions.slice(0, 6)}>
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
@@ -140,7 +142,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
                     }}
                     formatter={(value) => (value as number).toLocaleString()}
                   />
-                  <Bar dataKey="conversions" fill="#10b981" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="conversions" name={t('marketingPage.common.conversions')} fill="#10b981" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -157,19 +159,23 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
                 }}
               >
                 <div className={styles.sourceName}>{source.source}</div>
-                <div className={styles.sourceType}>{source.sourceType.toUpperCase()}</div>
+                <div className={styles.sourceType}>
+                  {t(`marketingPage.analytics.traffic.sourceTypes.${source.sourceType}`, {
+                    defaultValue: source.sourceType,
+                  })}
+                </div>
                 <div className={styles.sourceMetrics}>
                   <div className={styles.metric}>
                     <span className={styles.value}>{source.visits.toLocaleString()}</span>
-                    <span className={styles.label}>Visits</span>
+                    <span className={styles.label}>{t('marketingPage.analytics.traffic.visits')}</span>
                   </div>
                   <div className={styles.metric}>
                     <span className={styles.value}>{source.conversions.toLocaleString()}</span>
-                    <span className={styles.label}>Conversions</span>
+                    <span className={styles.label}>{t('marketingPage.common.conversions')}</span>
                   </div>
                   <div className={styles.metric}>
                     <span className={styles.value}>{source.bounceRate.toFixed(1)}%</span>
-                    <span className={styles.label}>Bounce Rate</span>
+                    <span className={styles.label}>{t('marketingPage.analytics.traffic.bounceRate')}</span>
                   </div>
                 </div>
               </div>
@@ -196,6 +202,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
               <Line
                 type="monotone"
                 dataKey="organic"
+                name={t('marketingPage.analytics.traffic.sourceTypes.organic')}
                 stroke={TRAFFIC_SOURCE_COLORS.organic}
                 strokeWidth={2}
                 dot={false}
@@ -203,6 +210,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
               <Line
                 type="monotone"
                 dataKey="paid"
+                name={t('marketingPage.analytics.traffic.sourceTypes.paid')}
                 stroke={TRAFFIC_SOURCE_COLORS.paid}
                 strokeWidth={2}
                 dot={false}
@@ -210,6 +218,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
               <Line
                 type="monotone"
                 dataKey="referral"
+                name={t('marketingPage.analytics.traffic.sourceTypes.referral')}
                 stroke={TRAFFIC_SOURCE_COLORS.referral}
                 strokeWidth={2}
                 dot={false}
@@ -217,6 +226,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
               <Line
                 type="monotone"
                 dataKey="direct"
+                name={t('marketingPage.analytics.traffic.sourceTypes.direct')}
                 stroke={TRAFFIC_SOURCE_COLORS.direct}
                 strokeWidth={2}
                 dot={false}
@@ -224,6 +234,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
               <Line
                 type="monotone"
                 dataKey="social"
+                name={t('marketingPage.analytics.traffic.sourceTypes.social')}
                 stroke={TRAFFIC_SOURCE_COLORS.social}
                 strokeWidth={2}
                 dot={false}
@@ -231,6 +242,7 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
               <Line
                 type="monotone"
                 dataKey="email"
+                name={t('marketingPage.analytics.traffic.sourceTypes.email')}
                 stroke={TRAFFIC_SOURCE_COLORS.email}
                 strokeWidth={2}
                 dot={false}
@@ -239,18 +251,18 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
           </ResponsiveContainer>
 
           <div className={styles.detailedTable}>
-            <h4>Detailed Traffic Source Metrics</h4>
+            <h4>{t('marketingPage.analytics.traffic.detailedMetrics')}</h4>
             <table className={styles.table}>
               <thead>
                 <tr>
-                  <th>Source</th>
-                  <th>Type</th>
-                  <th>Visits</th>
-                  <th>Unique Visitors</th>
-                  <th>Bounce Rate</th>
-                  <th>Avg Duration</th>
-                  <th>Conversions</th>
-                  <th>Revenue</th>
+                  <th>{t('marketingPage.analytics.traffic.source')}</th>
+                  <th>{t('type')}</th>
+                  <th>{t('marketingPage.analytics.traffic.visits')}</th>
+                  <th>{t('marketingPage.analytics.traffic.uniqueVisitors')}</th>
+                  <th>{t('marketingPage.analytics.traffic.bounceRate')}</th>
+                  <th>{t('marketingPage.analytics.traffic.avgDuration')}</th>
+                  <th>{t('marketingPage.common.conversions')}</th>
+                  <th>{t('marketingPage.common.revenue')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -266,7 +278,9 @@ export const TrafficSourceAnalysis: React.FC<TrafficAnalyticsProps> = ({
                             TRAFFIC_SOURCE_COLORS[source.sourceType as keyof typeof TRAFFIC_SOURCE_COLORS],
                         }}
                       >
-                        {source.sourceType}
+                        {t(`marketingPage.analytics.traffic.sourceTypes.${source.sourceType}`, {
+                          defaultValue: source.sourceType,
+                        })}
                       </span>
                     </td>
                     <td>{source.visits.toLocaleString()}</td>

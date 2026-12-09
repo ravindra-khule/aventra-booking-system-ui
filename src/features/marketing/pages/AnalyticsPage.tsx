@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Calendar, RefreshCw } from 'lucide-react';
 import { KeyMetricsDashboard } from '../components/KeyMetricsDashboard';
 import { ConversionFunnelAnalysis } from '../components/ConversionFunnel';
@@ -377,6 +378,7 @@ const generateMockTrafficData = (): TrafficAnalytics => ({
 });
 
 export const AnalyticsPage: React.FC = () => {
+  const { t } = useTranslation('admin');
   const [dateRange, setDateRange] = useState<'today' | '7d' | '30d' | '90d' | 'custom' | 'all'>(
     '30d'
   );
@@ -410,7 +412,7 @@ export const AnalyticsPage: React.FC = () => {
       setClv(generateMockCLVData());
       setTraffic(generateMockTrafficData());
     } catch (err) {
-      setError('Failed to refresh analytics data');
+      setError(t('marketingPage.analytics.refreshFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -431,7 +433,7 @@ export const AnalyticsPage: React.FC = () => {
       }`;
       console.log('Report exported as:', filename);
     } catch (err) {
-      setError('Failed to export report');
+      setError(t('marketingPage.analytics.exportFailed'));
     } finally {
       setIsExporting(false);
     }
@@ -442,8 +444,8 @@ export const AnalyticsPage: React.FC = () => {
       {/* Page Header */}
       <div className={styles.pageHeader}>
         <div className={styles.headerContent}>
-          <h1>Marketing Analytics</h1>
-          <p>Comprehensive insights into your marketing performance and customer behavior</p>
+          <h1>{t('marketingPage.analytics.title')}</h1>
+          <p>{t('marketingPage.analytics.subtitle')}</p>
         </div>
 
         <div className={styles.headerActions}>
@@ -456,7 +458,9 @@ export const AnalyticsPage: React.FC = () => {
             >
               {DATE_RANGE_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {option.label}
+                  {t(`marketingPage.analytics.dateRanges.${option.value}`, {
+                    defaultValue: option.label,
+                  })}
                 </option>
               ))}
             </select>
@@ -464,7 +468,7 @@ export const AnalyticsPage: React.FC = () => {
 
           <button className={styles.refreshBtn} onClick={handleRefresh} disabled={isLoading}>
             <RefreshCw size={18} className={isLoading ? styles.spinning : ''} />
-            {isLoading ? 'Refreshing...' : 'Refresh'}
+            {isLoading ? t('marketingPage.analytics.refreshing') : t('refresh')}
           </button>
         </div>
       </div>
@@ -472,13 +476,13 @@ export const AnalyticsPage: React.FC = () => {
       {error && (
         <div className={styles.errorBanner}>
           <p>{error}</p>
-          <button onClick={() => setError(null)}>Dismiss</button>
+          <button onClick={() => setError(null)}>{t('marketingPage.analytics.dismiss')}</button>
         </div>
       )}
 
       {/* Key Metrics Dashboard */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Key Performance Indicators</h2>
+        <h2 className={styles.sectionTitle}>{t('marketingPage.analytics.sections.kpi')}</h2>
         <KeyMetricsDashboard
           metrics={{
             impressions: metrics.totalImpressions,
@@ -495,37 +499,37 @@ export const AnalyticsPage: React.FC = () => {
 
       {/* Conversion Funnel */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Conversion Funnel Analysis</h2>
+        <h2 className={styles.sectionTitle}>{t('marketingPage.analytics.sections.funnel')}</h2>
         <ConversionFunnelAnalysis data={funnel} isLoading={isLoading} />
       </section>
 
       {/* CAC Tracking */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Customer Acquisition Cost (CAC)</h2>
+        <h2 className={styles.sectionTitle}>{t('marketingPage.analytics.sections.cac')}</h2>
         <CACTrackingAnalytics data={cac} isLoading={isLoading} />
       </section>
 
       {/* Email Engagement */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Email Engagement Metrics</h2>
+        <h2 className={styles.sectionTitle}>{t('marketingPage.analytics.sections.email')}</h2>
         <EmailEngagementMetrics data={email} isLoading={isLoading} />
       </section>
 
       {/* Promo Code Analytics */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Promo Code Analytics & ROI</h2>
+        <h2 className={styles.sectionTitle}>{t('marketingPage.analytics.sections.promo')}</h2>
         <PromoCodeAnalyticsComponent data={promo} isLoading={isLoading} />
       </section>
 
       {/* CLV Analysis */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Customer Lifetime Value (CLV)</h2>
+        <h2 className={styles.sectionTitle}>{t('marketingPage.analytics.sections.clv')}</h2>
         <CLVAnalyticsComponent data={clv} isLoading={isLoading} />
       </section>
 
       {/* Traffic Source Analysis */}
       <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Traffic Source Analysis</h2>
+        <h2 className={styles.sectionTitle}>{t('marketingPage.analytics.sections.traffic')}</h2>
         <TrafficSourceAnalysis data={traffic} isLoading={isLoading} />
       </section>
 

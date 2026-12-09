@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { TourStatus, TourDifficulty } from '../types/tour.types';
 import { Filter, X } from 'lucide-react';
 
@@ -23,13 +24,14 @@ export const TourFilters: React.FC<TourFiltersProps> = ({
   onClear,
   categories
 }) => {
+  const { t } = useTranslation('admin');
   const hasFilters = statusFilter !== 'ALL' || difficultyFilter !== 'ALL' || categoryFilter !== 'ALL';
 
   return (
     <div className="flex flex-wrap gap-3 items-center">
       <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
         <Filter className="h-4 w-4" />
-        <span>Filters:</span>
+        <span>{t('toursPage.filters.label')}</span>
       </div>
 
       <select 
@@ -37,9 +39,9 @@ export const TourFilters: React.FC<TourFiltersProps> = ({
         value={statusFilter}
         onChange={(e) => onStatusChange(e.target.value)}
       >
-        <option value="ALL">All Status</option>
+        <option value="ALL">{t('allStatus')}</option>
         {Object.values(TourStatus).map(status => (
-          <option key={status} value={status}>{status}</option>
+          <option key={status} value={status}>{t(`toursPage.status.${status}`, { defaultValue: status })}</option>
         ))}
       </select>
 
@@ -48,9 +50,9 @@ export const TourFilters: React.FC<TourFiltersProps> = ({
         value={difficultyFilter}
         onChange={(e) => onDifficultyChange(e.target.value)}
       >
-        <option value="ALL">All Difficulty</option>
+        <option value="ALL">{t('toursPage.filters.allDifficulty')}</option>
         {Object.values(TourDifficulty).map(difficulty => (
-          <option key={difficulty} value={difficulty}>{difficulty}</option>
+          <option key={difficulty} value={difficulty}>{t(`toursPage.difficulty.${difficulty}`, { defaultValue: difficulty })}</option>
         ))}
       </select>
 
@@ -59,7 +61,7 @@ export const TourFilters: React.FC<TourFiltersProps> = ({
         value={categoryFilter}
         onChange={(e) => onCategoryChange(e.target.value)}
       >
-        <option value="ALL">All Categories</option>
+        <option value="ALL">{t('allCategories')}</option>
         {categories.map(cat => (
           <option key={cat.id} value={cat.id}>{cat.name}</option>
         ))}
@@ -71,7 +73,7 @@ export const TourFilters: React.FC<TourFiltersProps> = ({
           className="flex items-center gap-1 px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
         >
           <X className="h-4 w-4" />
-          Clear Filters
+          {t('clearFilters')}
         </button>
       )}
     </div>

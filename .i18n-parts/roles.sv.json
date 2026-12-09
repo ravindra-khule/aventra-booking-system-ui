@@ -1,0 +1,245 @@
+{
+  "roles": {
+    "title": "Roller & Behörigheter",
+    "subtitle": "Definiera anpassade roller med detaljerade behörighetskontroller för teammedlemmar",
+    "newRole": "Ny roll",
+    "error": "Fel",
+    "loadError": "Det gick inte att ladda data för roller och behörigheter",
+    "searchPlaceholder": "Sök roller efter namn eller beskrivning...",
+    "stats": {
+      "builtInRoles": "Inbyggda roller"
+    },
+    "tabs": {
+      "roleManagement": "Rollhantering",
+      "permissions": "Behörigheter",
+      "roleTemplates": "Rollmallar",
+      "auditLogs": "Granskningsloggar"
+    },
+    "filters": {
+      "all": "Alla roller ({{count}})",
+      "builtIn": "Inbyggda ({{count}})",
+      "custom": "Anpassade ({{count}})"
+    },
+    "empty": {
+      "title": "Inga roller hittades",
+      "tryAdjust": "Prova att justera dina söktermer",
+      "createFirst": "Skapa din första anpassade roll för att komma igång"
+    },
+    "card": {
+      "builtIn": "Inbyggd",
+      "users_one": "{{count}} användare",
+      "users_other": "{{count}} användare",
+      "permissions_one": "{{count}} behörighet",
+      "permissions_other": "{{count}} behörigheter",
+      "edit": "Redigera",
+      "delete": "Ta bort",
+      "deleteTooltip": "Endast superadministratörer kan ta bort poster",
+      "duplicate": "Duplicera"
+    },
+    "aboutRoles": {
+      "title": "Om roller",
+      "groupPermissions": "Roller grupperar behörigheter för enklare hantering",
+      "multipleRoles": "Tilldela flera roller till en enskild användare",
+      "builtInOrCustom": "Använd inbyggda roller eller skapa anpassade",
+      "inheritance": "Arv mellan roller möjliggör behörighetshierarki"
+    },
+    "categoriesInfo": {
+      "title": "Behörighetskategorier",
+      "bookings": "Bokningar: Skapa, redigera, bekräfta och avboka bokningar",
+      "customers": "Kunder: Hantera kunddata och kommunikation",
+      "finance": "Ekonomi: Hantera betalningar, fakturor och rapporter",
+      "tours": "Turer: Hantera turutbud och prissättning"
+    },
+    "permissions": {
+      "viewForRole": "Visa behörigheter för roll",
+      "roleOption": "{{name}} ({{count}} behörigheter)",
+      "granted": "Beviljad",
+      "builtIn": "Inbyggd",
+      "custom": "Anpassad",
+      "stats": {
+        "permissions": "Behörigheter",
+        "users": "Användare",
+        "type": "Typ",
+        "lastUpdated": "Senast uppdaterad"
+      },
+      "aboutTitle": "Om behörigheter",
+      "aboutSet": "Varje roll har en specifik uppsättning behörigheter",
+      "aboutControl": "Behörigheter styr vilka åtgärder användare kan utföra",
+      "aboutInherit": "En användare kan tilldelas flera roller och ärva deras samlade behörigheter",
+      "aboutProtected": "Inbyggda roller har skyddade behörighetsstrukturer"
+    },
+    "templates": {
+      "loadError": "Det gick inte att ladda rollmallar",
+      "infoTitle": "Snabb konfiguration med mallar",
+      "infoDescription": "Börja med en förkonfigurerad rollmall och anpassa den efter dina behov. Mallarna levereras med rekommenderade behörighetsuppsättningar för vanliga roller i din organisation.",
+      "preset": "Förinställda mallar",
+      "custom": "Anpassade mallar",
+      "emptyTitle": "Inga mallar tillgängliga",
+      "emptyDescription": "Kom tillbaka snart för rollmallar",
+      "permissions_one": "{{count}} behörighet",
+      "permissions_other": "{{count}} behörigheter"
+    },
+    "audit": {
+      "searchPlaceholder": "Sök efter mål, användare eller detaljer...",
+      "refresh": "Uppdatera",
+      "refreshTooltip": "Uppdatera granskningsloggar",
+      "allActions": "Alla åtgärder",
+      "by": "av {{name}}",
+      "affectedUsers_one": "{{count}} användare påverkad",
+      "affectedUsers_other": "{{count}} användare påverkade",
+      "actions": {
+        "roleCreated": "Roll skapad",
+        "roleUpdated": "Roll uppdaterad",
+        "roleDeleted": "Roll borttagen",
+        "permissionGranted": "Behörighet beviljad",
+        "permissionRevoked": "Behörighet återkallad",
+        "roleAssigned": "Roll tilldelad",
+        "roleUnassigned": "Roll fråntagen"
+      },
+      "details": {
+        "timestamp": "Tidsstämpel",
+        "target": "Mål",
+        "changedBy": "Ändrad av",
+        "affectedUsers": "Berörda användare",
+        "fullDetails": "Fullständiga detaljer"
+      },
+      "emptyTitle": "Inga granskningsloggar hittades",
+      "emptyTryAdjust": "Prova att justera din sökning eller dina filter",
+      "emptyWillAppear": "Ändringar av roller och behörigheter visas här",
+      "aboutTitle": "Om granskningsloggar",
+      "aboutLogged": "Alla ändringar av roller och behörigheter loggas automatiskt",
+      "aboutTrack": "Granskningsloggar hjälper dig att spåra vem som gjorde vilka ändringar och när",
+      "aboutAffected": "Du kan se hur många användare som påverkades av varje ändring",
+      "aboutRetained": "Loggar sparas för efterlevnads- och säkerhetsändamål",
+      "time": {
+        "justNow": "Just nu",
+        "minutesAgo_one": "{{count}} minut sedan",
+        "minutesAgo_other": "{{count}} minuter sedan",
+        "hoursAgo_one": "{{count}} timme sedan",
+        "hoursAgo_other": "{{count}} timmar sedan",
+        "daysAgo_one": "{{count}} dag sedan",
+        "daysAgo_other": "{{count}} dagar sedan"
+      }
+    },
+    "modal": {
+      "cancel": "Avbryt",
+      "close": "Stäng",
+      "creating": "Skapar...",
+      "saving": "Sparar...",
+      "duplicating": "Duplicerar...",
+      "deleting": "Tar bort...",
+      "validation": {
+        "nameRequired": "Rollnamn krävs",
+        "nameMinLength": "Rollnamnet måste vara minst 2 tecken",
+        "descriptionRequired": "Beskrivning krävs",
+        "permissionsRequired": "Minst en behörighet måste väljas"
+      },
+      "create": {
+        "title": "Skapa ny roll",
+        "loadError": "Det gick inte att ladda behörigheter",
+        "createError": "Det gick inte att skapa rollen. Försök igen.",
+        "roleName": "Rollnamn *",
+        "roleNamePlaceholder": "t.ex. Turansvarig, Regionchef",
+        "description": "Beskrivning *",
+        "descriptionPlaceholder": "Beskriv syftet och ansvaret för denna roll...",
+        "parentRole": "Överordnad roll (valfritt - för arv)",
+        "parentRoleNone": "Ingen - Skapa fristående roll",
+        "parentRoleHint": "Ärva behörigheter från en överordnad roll som bas",
+        "permissionsLabel": "Behörigheter * ({{count}} valda)",
+        "toggleAll": "Växla alla",
+        "submit": "Skapa roll"
+      },
+      "edit": {
+        "title": "Redigera roll: {{name}}",
+        "loadError": "Det gick inte att ladda behörigheter",
+        "updateError": "Det gick inte att uppdatera rollen. Försök igen.",
+        "builtInWarning": "Detta är en inbyggd roll. Du kan redigera behörigheter men den grundläggande strukturen är skyddad.",
+        "roleName": "Rollnamn *",
+        "description": "Beskrivning *",
+        "permissionsLabel": "Behörigheter * ({{count}} valda)",
+        "toggleAll": "Växla alla",
+        "submit": "Spara ändringar"
+      },
+      "duplicate": {
+        "title": "Duplicera roll",
+        "copyOf": "Kopia av {{name}}",
+        "info": "Skapar en kopia av <strong>{{name}}</strong> med alla {{count}} behörigheter.",
+        "newRoleName": "Nytt rollnamn *",
+        "permissionsToCopy": "Behörigheter att kopiera:",
+        "sourceRole": "Källroll:",
+        "error": "Det gick inte att duplicera rollen. Försök igen.",
+        "submit": "Duplicera"
+      },
+      "delete": {
+        "title": "Ta bort roll",
+        "warningTitle": "Varning",
+        "warningMessage": "Du håller på att permanent ta bort rollen <strong>{{name}}</strong>.",
+        "usersAssigned_one": "<strong>{{count}}</strong> användare har denna roll tilldelad.",
+        "usersAssigned_other": "<strong>{{count}}</strong> användare har denna roll tilldelade.",
+        "cannotUndo": "Denna åtgärd kan inte ångras.",
+        "confirmLabel": "Skriv rollnamnet för att bekräfta",
+        "confirmPlaceholder": "Skriv \"{{name}}\" för att bekräfta",
+        "confirmHint": "Detta hjälper till att förhindra oavsiktlig borttagning",
+        "confirmError": "Skriv rollnamnet för att bekräfta borttagningen",
+        "deleteError": "Det gick inte att ta bort rollen. Försök igen.",
+        "submit": "Ta bort roll"
+      },
+      "template": {
+        "title": "Skapa roll från mall",
+        "defaultName": "{{name}} - Anpassad",
+        "permissionsIncluded_one": "{{count}} behörighet ingår",
+        "permissionsIncluded_other": "{{count}} behörigheter ingår",
+        "newRoleName": "Nytt rollnamn *",
+        "nameHint": "Du kan anpassa detta namn efter att rollen skapats",
+        "permissionsPreview": "Förhandsgranskning av behörigheter",
+        "noteLabel": "Obs:",
+        "note": "Denna roll skapas som en anpassad roll. Du kan redigera behörigheter och tilldela den till användare direkt efter att den skapats.",
+        "createdFrom": "Skapad från mallen {{name}}: {{description}}",
+        "error": "Det gick inte att skapa rollen från mallen. Försök igen.",
+        "submit": "Skapa roll"
+      },
+      "userPermissions": {
+        "title": "Roll & behörigheter",
+        "forUser": "Behörigheter för {{name}} - {{roles}}",
+        "noRoles": "Inga roller tilldelade till denna användare",
+        "assignedRoles": "Tilldelade roller ({{count}})",
+        "noteLabel": "Obs:",
+        "note": "Behörigheter hanteras genom rolltilldelningar. För att ändra behörigheter, redigera användarens tilldelade roller."
+      }
+    },
+    "passwordPolicy": {
+      "title": "Lösenordspolicy",
+      "overallStrength": "Övergripande policystyrka",
+      "strength": {
+        "weak": "Svag",
+        "moderate": "Måttlig",
+        "strong": "Stark",
+        "veryStrong": "Mycket stark"
+      },
+      "minLength": "Minsta längd",
+      "characters_one": "{{count}} tecken",
+      "characters_other": "{{count}} tecken",
+      "expiration": "Lösenordets giltighetstid",
+      "never": "Aldrig",
+      "noExpiration": "Ingen giltighetstid",
+      "days_one": "{{count}} dag",
+      "days_other": "{{count}} dagar",
+      "oneYear": "1 år",
+      "uppercaseLetters": "Versaler",
+      "requireUppercase": "Kräv minst en versal (A-Z)",
+      "lowercaseLetters": "Gemener",
+      "requireLowercase": "Kräv minst en gemen (a-z)",
+      "numbers": "Siffror",
+      "requireNumber": "Kräv minst en siffra (0-9)",
+      "specialChars": "Specialtecken",
+      "requireSpecialChars": "Kräv specialtecken (!@#$%^&*)",
+      "infoTitle": "Information om lösenordspolicy",
+      "infoApplies": "Dessa policyer gäller för alla nya och återställda lösenord",
+      "infoReset": "Befintliga lösenord kommer att kräva återställning vid nästa inloggning",
+      "infoTradeoffs": "Väg säkerhet mot användarvänlighet",
+      "infoNist": "Rekommenderade NIST-riktlinjer: 12+ tecken, inga komplexitetsregler",
+      "resetToDefault": "Återställ till standard",
+      "savePolicies": "Spara policyer"
+    }
+  }
+}

@@ -6,6 +6,7 @@
 import React from 'react';
 import { RemainingPaymentReminderData } from '../services/email.service';
 import { AlertCircle, Calendar, DollarSign, CheckCircle2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface EmailTemplateProps {
   data: RemainingPaymentReminderData;
@@ -16,19 +17,20 @@ interface EmailTemplateProps {
  * Sent 30 days before trip to remind guest to pay remaining balance
  */
 export const RemainingPaymentReminderEmailTemplate: React.FC<EmailTemplateProps> = ({ data }) => {
+  const { t } = useTranslation('admin');
   return (
     <div style={{ fontFamily: 'Segoe UI, Tahoma, Geneva, Verdana, sans-serif', maxWidth: '600px', margin: '0 auto' }}>
       {/* Header */}
       <div style={{ backgroundColor: '#1a202c', color: 'white', padding: '20px', textAlign: 'center' }}>
         <h1 style={{ margin: '0 0 10px 0', fontSize: '28px' }}>SWETT</h1>
-        <p style={{ margin: '0', fontSize: '14px', opacity: 0.9 }}>Premium Guided Tours in Scandinavia</p>
+        <p style={{ margin: '0', fontSize: '14px', opacity: 0.9 }}>{t('payForm.email.tagline')}</p>
       </div>
 
       {/* Main Content */}
       <div style={{ padding: '30px', backgroundColor: '#f8f9fa' }}>
         {/* Greeting */}
         <p style={{ fontSize: '16px', marginBottom: '20px', color: '#333' }}>
-          Hi {data.guestName},
+          {t('payForm.email.greeting', { name: data.guestName })}
         </p>
 
         {/* Alert Box */}
@@ -46,10 +48,10 @@ export const RemainingPaymentReminderEmailTemplate: React.FC<EmailTemplateProps>
             <AlertCircle style={{ color: '#ff9800', flexShrink: 0, marginTop: '2px' }} />
             <div>
               <h3 style={{ margin: '0 0 8px 0', color: '#856404', fontSize: '16px' }}>
-                Payment Reminder: Complete Your Booking
+                {t('payForm.email.reminderTitle')}
               </h3>
               <p style={{ margin: '0', color: '#856404', fontSize: '14px' }}>
-                Your trip is coming up soon! Please complete your remaining payment to secure your reservation.
+                {t('payForm.email.reminderBody')}
               </p>
             </div>
           </div>
@@ -57,13 +59,13 @@ export const RemainingPaymentReminderEmailTemplate: React.FC<EmailTemplateProps>
 
         {/* Trip Details */}
         <div style={{ backgroundColor: 'white', borderRadius: '8px', padding: '20px', marginBottom: '24px', border: '1px solid #ddd' }}>
-          <h3 style={{ margin: '0 0 16px 0', fontSize: '18px', color: '#1a202c' }}>Your Booking Details</h3>
+          <h3 style={{ margin: '0 0 16px 0', fontSize: '18px', color: '#1a202c' }}>{t('payForm.email.bookingDetails')}</h3>
 
           {/* Details Grid */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
             <div>
               <p style={{ margin: '0 0 4px 0', fontSize: '12px', color: '#666', textTransform: 'uppercase' }}>
-                Booking Reference
+                {t('payForm.bookingReference')}
               </p>
               <p style={{ margin: '0', fontSize: '16px', fontWeight: 'bold', color: '#1a202c' }}>
                 {data.bookingReference}
@@ -71,7 +73,7 @@ export const RemainingPaymentReminderEmailTemplate: React.FC<EmailTemplateProps>
             </div>
             <div>
               <p style={{ margin: '0 0 4px 0', fontSize: '12px', color: '#666', textTransform: 'uppercase' }}>
-                Trip Date
+                {t('tripDate')}
               </p>
               <p style={{ margin: '0', fontSize: '16px', fontWeight: 'bold', color: '#1a202c' }}>
                 {data.tripDate}
@@ -79,7 +81,7 @@ export const RemainingPaymentReminderEmailTemplate: React.FC<EmailTemplateProps>
             </div>
             <div>
               <p style={{ margin: '0 0 4px 0', fontSize: '12px', color: '#666', textTransform: 'uppercase' }}>
-                Tour
+                {t('tour')}
               </p>
               <p style={{ margin: '0', fontSize: '16px', fontWeight: 'bold', color: '#1a202c' }}>
                 {data.tourName}
@@ -87,7 +89,7 @@ export const RemainingPaymentReminderEmailTemplate: React.FC<EmailTemplateProps>
             </div>
             <div>
               <p style={{ margin: '0 0 4px 0', fontSize: '12px', color: '#666', textTransform: 'uppercase' }}>
-                Payment Due
+                {t('payForm.email.paymentDue')}
               </p>
               <p style={{ margin: '0', fontSize: '16px', fontWeight: 'bold', color: '#ff6b6b' }}>
                 {data.paymentDueDate}
@@ -98,9 +100,9 @@ export const RemainingPaymentReminderEmailTemplate: React.FC<EmailTemplateProps>
 
         {/* Payment Summary */}
         <div style={{ backgroundColor: '#e3f2fd', borderRadius: '8px', padding: '16px', marginBottom: '24px' }}>
-          <h3 style={{ margin: '0 0 12px 0', fontSize: '16px', color: '#1565c0' }}>Amount Due</h3>
+          <h3 style={{ margin: '0 0 12px 0', fontSize: '16px', color: '#1565c0' }}>{t('payForm.email.amountDue')}</h3>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <span style={{ color: '#555' }}>Total Amount:</span>
+            <span style={{ color: '#555' }}>{t('totalAmount')}:</span>
             <span style={{ fontWeight: 'bold', color: '#1a202c' }}>
               {data.remainingAmount + (data.remainingAmount * 0.1)?.toLocaleString()} {data.currency}
             </span>
@@ -113,7 +115,7 @@ export const RemainingPaymentReminderEmailTemplate: React.FC<EmailTemplateProps>
               borderTop: '1px solid rgba(0,0,0,0.1)',
             }}
           >
-            <span style={{ fontSize: '18px', fontWeight: 'bold', color: '#1a202c' }}>Pay Now:</span>
+            <span style={{ fontSize: '18px', fontWeight: 'bold', color: '#1a202c' }}>{t('payForm.payNow')}:</span>
             <span style={{ fontSize: '18px', fontWeight: 'bold', color: '#2196f3' }}>
               {data.remainingAmount.toLocaleString()} {data.currency}
             </span>
@@ -136,31 +138,31 @@ export const RemainingPaymentReminderEmailTemplate: React.FC<EmailTemplateProps>
               transition: 'background-color 0.3s',
             }}
           >
-            Complete Your Payment
+            {t('payForm.completeYourPayment')}
           </a>
         </div>
 
         {/* Important Info */}
         <div style={{ backgroundColor: '#f5f5f5', borderRadius: '8px', padding: '16px', marginBottom: '24px' }}>
-          <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', color: '#1a202c' }}>Important Information:</h4>
+          <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', color: '#1a202c' }}>{t('payForm.email.importantInfo')}</h4>
           <ul style={{ margin: '0', paddingLeft: '20px', fontSize: '14px', color: '#555' }}>
             <li style={{ marginBottom: '8px' }}>
-              Payment must be received by <strong>{data.paymentDueDate}</strong> to secure your booking
+              {t('payForm.email.deadlinePre')} <strong>{data.paymentDueDate}</strong> {t('payForm.email.deadlinePost')}
             </li>
             <li style={{ marginBottom: '8px' }}>
-              You can pay online through our secure payment portal
+              {t('payForm.email.payOnlineNote')}
             </li>
-            <li>All payments are processed securely by Stripe</li>
+            <li>{t('payForm.email.stripeNote')}</li>
           </ul>
         </div>
 
         {/* Footer Info */}
         <p style={{ fontSize: '14px', color: '#666', marginBottom: '12px' }}>
-          If you have any questions or need assistance, please contact our support team. We're here to help!
+          {t('payForm.email.questionsNote')}
         </p>
 
         <p style={{ fontSize: '12px', color: '#999', margin: '0' }}>
-          View your booking details:{' '}
+          {t('payForm.email.viewBooking')}{' '}
           <a href={data.bookingDetailsUrl} style={{ color: '#2196f3', textDecoration: 'none' }}>
             {data.bookingDetailsUrl}
           </a>
@@ -169,8 +171,8 @@ export const RemainingPaymentReminderEmailTemplate: React.FC<EmailTemplateProps>
 
       {/* Footer */}
       <div style={{ backgroundColor: '#1a202c', color: 'white', padding: '20px', textAlign: 'center', fontSize: '12px' }}>
-        <p style={{ margin: '0 0 8px 0' }}>© 2026 SWETT AB. All rights reserved.</p>
-        <p style={{ margin: '0', opacity: 0.7 }}>Premium Guided Tours and Expeditions in Scandinavia</p>
+        <p style={{ margin: '0 0 8px 0' }}>{t('payForm.email.copyright')}</p>
+        <p style={{ margin: '0', opacity: 0.7 }}>{t('payForm.email.footerTagline')}</p>
       </div>
     </div>
   );
@@ -191,37 +193,38 @@ export const PaymentConfirmationEmailTemplate: React.FC<{
     bookingReference: string;
   };
 }> = ({ data }) => {
+  const { t } = useTranslation('admin');
   return (
     <div style={{ fontFamily: 'Segoe UI, Tahoma, Geneva, Verdana, sans-serif', maxWidth: '600px', margin: '0 auto' }}>
       {/* Header */}
       <div style={{ backgroundColor: '#1a202c', color: 'white', padding: '20px', textAlign: 'center' }}>
         <h1 style={{ margin: '0 0 10px 0', fontSize: '28px' }}>SWETT</h1>
-        <p style={{ margin: '0', fontSize: '14px', opacity: 0.9 }}>Premium Guided Tours in Scandinavia</p>
+        <p style={{ margin: '0', fontSize: '14px', opacity: 0.9 }}>{t('payForm.email.tagline')}</p>
       </div>
 
       {/* Main Content */}
       <div style={{ padding: '30px', backgroundColor: '#f8f9fa' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
           <CheckCircle2 style={{ color: '#4caf50', width: '32px', height: '32px' }} />
-          <h2 style={{ margin: '0', fontSize: '24px', color: '#4caf50' }}>Payment Received!</h2>
+          <h2 style={{ margin: '0', fontSize: '24px', color: '#4caf50' }}>{t('payForm.email.received')}</h2>
         </div>
 
         <p style={{ fontSize: '16px', marginBottom: '20px', color: '#333' }}>
-          Hi {data.guestName},
+          {t('payForm.email.greeting', { name: data.guestName })}
         </p>
 
         <p style={{ fontSize: '14px', color: '#666', marginBottom: '24px' }}>
-          Thank you for your payment! We've successfully received your payment for <strong>{data.tourName}</strong>.
+          {t('payForm.email.thanksPre')} <strong>{data.tourName}</strong>.
         </p>
 
         {/* Confirmation Details */}
         <div style={{ backgroundColor: 'white', borderRadius: '8px', padding: '20px', marginBottom: '24px', border: '1px solid #ddd' }}>
-          <h3 style={{ margin: '0 0 16px 0', fontSize: '16px', color: '#1a202c' }}>Payment Confirmation Details</h3>
+          <h3 style={{ margin: '0 0 16px 0', fontSize: '16px', color: '#1a202c' }}>{t('payForm.email.confirmDetails')}</h3>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
             <div>
               <p style={{ margin: '0 0 4px 0', fontSize: '12px', color: '#666', textTransform: 'uppercase' }}>
-                Transaction ID
+                {t('payForm.email.transactionId')}
               </p>
               <p style={{ margin: '0', fontSize: '14px', fontFamily: 'monospace', color: '#1a202c' }}>
                 {data.transactionId}
@@ -229,13 +232,13 @@ export const PaymentConfirmationEmailTemplate: React.FC<{
             </div>
             <div>
               <p style={{ margin: '0 0 4px 0', fontSize: '12px', color: '#666', textTransform: 'uppercase' }}>
-                Payment Date
+                {t('payForm.email.paymentDate')}
               </p>
               <p style={{ margin: '0', fontSize: '14px', color: '#1a202c' }}>{data.paymentDate}</p>
             </div>
             <div>
               <p style={{ margin: '0 0 4px 0', fontSize: '12px', color: '#666', textTransform: 'uppercase' }}>
-                Booking Reference
+                {t('payForm.bookingReference')}
               </p>
               <p style={{ margin: '0', fontSize: '14px', fontWeight: 'bold', color: '#1a202c' }}>
                 {data.bookingReference}
@@ -243,7 +246,7 @@ export const PaymentConfirmationEmailTemplate: React.FC<{
             </div>
             <div>
               <p style={{ margin: '0 0 4px 0', fontSize: '12px', color: '#666', textTransform: 'uppercase' }}>
-                Amount Paid
+                {t('payForm.email.amountPaid')}
               </p>
               <p style={{ margin: '0', fontSize: '14px', fontWeight: 'bold', color: '#4caf50' }}>
                 {data.amount.toLocaleString()} {data.currency}
@@ -253,15 +256,14 @@ export const PaymentConfirmationEmailTemplate: React.FC<{
         </div>
 
         <p style={{ fontSize: '14px', color: '#666' }}>
-          Your booking is now confirmed. A detailed itinerary will be sent to you soon. If you have any questions, please
-          don't hesitate to contact us.
+          {t('payForm.email.confirmedNote')}
         </p>
       </div>
 
       {/* Footer */}
       <div style={{ backgroundColor: '#1a202c', color: 'white', padding: '20px', textAlign: 'center', fontSize: '12px' }}>
-        <p style={{ margin: '0 0 8px 0' }}>© 2026 SWETT AB. All rights reserved.</p>
-        <p style={{ margin: '0', opacity: 0.7 }}>Premium Guided Tours and Expeditions in Scandinavia</p>
+        <p style={{ margin: '0 0 8px 0' }}>{t('payForm.email.copyright')}</p>
+        <p style={{ margin: '0', opacity: 0.7 }}>{t('payForm.email.footerTagline')}</p>
       </div>
     </div>
   );

@@ -17,6 +17,7 @@ import {
 } from 'recharts';
 import { CustomerGroup, GroupAnalytics } from '../../types/group.types';
 import { CustomerGroupService } from '../../services/group.service';
+import { useTranslation } from 'react-i18next';
 import styles from '../styles/GroupAnalytics.module.css';
 
 interface GroupAnalyticsDialogProps {
@@ -28,6 +29,7 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
   group,
   onClose,
 }) => {
+  const { t } = useTranslation('admin');
   const [analytics, setAnalytics] = useState<GroupAnalytics | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<
@@ -55,13 +57,13 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
       <div className={styles['analytics-overlay']}>
         <div className={styles['analytics-dialog']}>
           <div className={styles['dialog-header']}>
-            <h2>Group Analytics - {group.name}</h2>
+            <h2>{t('groupsPage.groupAnalytics')} - {group.name}</h2>
             <button className={styles['close-btn']} onClick={onClose}>
               <X size={20} />
             </button>
           </div>
           <div className={styles['loading-state']}>
-            {loading ? 'Loading analytics...' : 'Failed to load analytics'}
+            {loading ? t('groupsPage.loadingAnalytics') : t('groupsPage.failedToLoadAnalytics')}
           </div>
         </div>
       </div>
@@ -98,7 +100,7 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
         {/* Header */}
         <div className={styles['dialog-header']}>
           <div>
-            <h2>Group Analytics</h2>
+            <h2>{t('groupsPage.groupAnalytics')}</h2>
             <p>{group.name}</p>
           </div>
           <button className={styles['close-btn']} onClick={onClose}>
@@ -112,25 +114,25 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
             className={`${styles.tab} ${activeTab === 'overview' ? styles.active : ''}`}
             onClick={() => setActiveTab('overview')}
           >
-            Overview
+            {t('groupsPage.overview')}
           </button>
           <button
             className={`${styles.tab} ${activeTab === 'revenue' ? styles.active : ''}`}
             onClick={() => setActiveTab('revenue')}
           >
-            Revenue
+            {t('groupsPage.revenue')}
           </button>
           <button
             className={`${styles.tab} ${activeTab === 'destinations' ? styles.active : ''}`}
             onClick={() => setActiveTab('destinations')}
           >
-            Destinations
+            {t('groupsPage.destinations')}
           </button>
           <button
             className={`${styles.tab} ${activeTab === 'growth' ? styles.active : ''}`}
             onClick={() => setActiveTab('growth')}
           >
-            Growth
+            {t('groupsPage.growth')}
           </button>
         </div>
 
@@ -141,25 +143,25 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
               <div className={styles['stats-grid']}>
                 <StatCard
                   icon={Users}
-                  title="Total Members"
+                  title={t('totalMembers')}
                   value={analytics.memberCount}
                   color="#3b82f6"
                 />
                 <StatCard
                   icon={DollarSign}
-                  title="Total Revenue"
+                  title={t('totalRevenue')}
                   value={`$${analytics.totalRevenue.toLocaleString()}`}
                   color="#10b981"
                 />
                 <StatCard
                   icon={BarChart3}
-                  title="Avg Booking Value"
+                  title={t('avgBookingValue')}
                   value={`$${Math.round(analytics.avgBookingValue)}`}
                   color="#f59e0b"
                 />
                 <StatCard
                   icon={TrendingUp}
-                  title="Conversion Rate"
+                  title={t('conversionRate')}
                   value={analytics.conversionRate.toFixed(1)}
                   unit="%"
                   color="#8b5cf6"
@@ -168,21 +170,21 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
 
               <div className={styles['metrics-grid']}>
                 <div className={styles['metric-item']}>
-                  <div className={styles['metric-label']}>Customer Lifetime Value</div>
+                  <div className={styles['metric-label']}>{t('groupsPage.customerLifetimeValue')}</div>
                   <div className={styles['metric-value']}>
                     ${analytics.customerLifetimeValue.toLocaleString()}
                   </div>
                 </div>
                 <div className={styles['metric-item']}>
-                  <div className={styles['metric-label']}>Churn Rate</div>
+                  <div className={styles['metric-label']}>{t('groupsPage.churnRate')}</div>
                   <div className={styles['metric-value']}>{analytics.churnRate}%</div>
                 </div>
                 <div className={styles['metric-item']}>
-                  <div className={styles['metric-label']}>Total Bookings</div>
+                  <div className={styles['metric-label']}>{t('totalBookings')}</div>
                   <div className={styles['metric-value']}>{analytics.bookingCount}</div>
                 </div>
                 <div className={styles['metric-item']}>
-                  <div className={styles['metric-label']}>Avg Revenue Per Member</div>
+                  <div className={styles['metric-label']}>{t('groupsPage.avgRevenuePerMember')}</div>
                   <div className={styles['metric-value']}>
                     ${Math.round(analytics.avgRevenuePerMember)}
                   </div>
@@ -193,7 +195,7 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
 
           {activeTab === 'revenue' && (
             <div className={styles['chart-section']}>
-              <h3>Revenue Overview</h3>
+              <h3>{t('groupsPage.revenueOverview')}</h3>
               <div className={styles['chart-container']}>
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={[analytics]}>
@@ -210,17 +212,17 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
 
               <div className={styles['revenue-details']}>
                 <div className={styles['detail-item']}>
-                  <span>Total Revenue</span>
+                  <span>{t('totalRevenue')}</span>
                   <strong>${analytics.totalRevenue.toLocaleString()}</strong>
                 </div>
                 <div className={styles['detail-item']}>
-                  <span>Avg Revenue Per Member</span>
+                  <span>{t('groupsPage.avgRevenuePerMember')}</span>
                   <strong>
                     ${Math.round(analytics.avgRevenuePerMember)}
                   </strong>
                 </div>
                 <div className={styles['detail-item']}>
-                  <span>Avg Booking Value</span>
+                  <span>{t('avgBookingValue')}</span>
                   <strong>${Math.round(analytics.avgBookingValue)}</strong>
                 </div>
               </div>
@@ -229,15 +231,15 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
 
           {activeTab === 'destinations' && (
             <div className={styles['chart-section']}>
-              <h3>Top Destinations</h3>
+              <h3>{t('groupsPage.topDestinations')}</h3>
               <div className={styles['destinations-list']}>
                 {analytics.topDestinations.map((dest, idx) => (
                   <div key={dest.tourId} className={styles['destination-item']}>
                     <div className={styles['dest-number']}>{idx + 1}</div>
                     <div className={styles['dest-info']}>
-                      <div className={styles['dest-name']}>Tour {dest.tourId}</div>
+                      <div className={styles['dest-name']}>{t('tour')} {dest.tourId}</div>
                       <div className={styles['dest-stats']}>
-                        {dest.bookingCount} bookings · $
+                        {dest.bookingCount} {t('groupsPage.bookingsLabel')} · $
                         {dest.revenue.toLocaleString()}
                       </div>
                     </div>
@@ -284,7 +286,7 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
 
           {activeTab === 'growth' && (
             <div className={styles['chart-section']}>
-              <h3>Growth Trend</h3>
+              <h3>{t('groupsPage.growthTrend')}</h3>
               <div className={styles['chart-container']}>
                 <ResponsiveContainer width="100%" height={300}>
                   <LineChart data={analytics.growthTrend}>
@@ -299,14 +301,14 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
                       type="monotone"
                       dataKey="memberCount"
                       stroke="#3b82f6"
-                      name="Members"
+                      name={t('groupMembersHeader')}
                     />
                     <Line
                       yAxisId="right"
                       type="monotone"
                       dataKey="revenue"
                       stroke="#10b981"
-                      name="Revenue"
+                      name={t('groupsPage.revenue')}
                     />
                   </LineChart>
                 </ResponsiveContainer>
@@ -314,20 +316,20 @@ export const GroupAnalyticsDialog: React.FC<GroupAnalyticsDialogProps> = ({
 
               <div className={styles['growth-summary']}>
                 <div className={styles['summary-item']}>
-                  <span>Starting Members</span>
+                  <span>{t('groupsPage.startingMembers')}</span>
                   <strong>
                     {analytics.growthTrend[0]?.memberCount || 0}
                   </strong>
                 </div>
                 <div className={styles['summary-item']}>
-                  <span>Current Members</span>
+                  <span>{t('groupsPage.currentMembers')}</span>
                   <strong>
                     {analytics.growthTrend[analytics.growthTrend.length - 1]
                       ?.memberCount || 0}
                   </strong>
                 </div>
                 <div className={styles['summary-item']}>
-                  <span>Growth</span>
+                  <span>{t('groupsPage.growth')}</span>
                   <strong>
                     {(
                       analytics.growthTrend[analytics.growthTrend.length - 1]

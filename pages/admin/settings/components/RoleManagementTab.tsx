@@ -7,6 +7,7 @@ import { EditRoleModal } from './modals/EditRoleModal';
 import { ConfirmDeleteModal } from './modals/ConfirmDeleteModal';
 import { DuplicateRoleModal } from './modals/DuplicateRoleModal';
 import { useAuth } from '../../../../context/AuthContext';
+import { useTranslation } from 'react-i18next';
 
 interface RoleManagementTabProps {
   roles: Role[];
@@ -23,6 +24,7 @@ export const RoleManagementTab: React.FC<RoleManagementTabProps> = ({
   onRoleUpdated,
   onRoleDeleted,
 }) => {
+  const { t } = useTranslation('settings');
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);
   const [activeModal, setActiveModal] = useState<ModalType>(null);
   const [searchTerm, setSearchTerm] = useState('');
@@ -85,7 +87,7 @@ export const RoleManagementTab: React.FC<RoleManagementTabProps> = ({
           <div className="flex-1">
             <input
               type="text"
-              placeholder="Search roles by name or description..."
+              placeholder={t('roles.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
@@ -97,7 +99,7 @@ export const RoleManagementTab: React.FC<RoleManagementTabProps> = ({
             className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors"
           >
             <Plus className="h-5 w-5" />
-            New Role
+            {t('roles.newRole')}
           </button>
         </div>
 
@@ -111,7 +113,7 @@ export const RoleManagementTab: React.FC<RoleManagementTabProps> = ({
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
-            All Roles ({roles.length})
+            {t('roles.filters.all', { count: roles.length })}
           </button>
           <button
             onClick={() => setFilterBuiltIn('builtin')}
@@ -121,7 +123,7 @@ export const RoleManagementTab: React.FC<RoleManagementTabProps> = ({
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
-            Built-in ({roles.filter((r) => r.isBuiltIn).length})
+            {t('roles.filters.builtIn', { count: roles.filter((r) => r.isBuiltIn).length })}
           </button>
           <button
             onClick={() => setFilterBuiltIn('custom')}
@@ -131,7 +133,7 @@ export const RoleManagementTab: React.FC<RoleManagementTabProps> = ({
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
-            Custom ({roles.filter((r) => !r.isBuiltIn).length})
+            {t('roles.filters.custom', { count: roles.filter((r) => !r.isBuiltIn).length })}
           </button>
         </div>
       </div>
@@ -154,11 +156,11 @@ export const RoleManagementTab: React.FC<RoleManagementTabProps> = ({
           <div className="text-gray-400 mb-4">
             <Users className="h-16 w-16 mx-auto" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">No roles found</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">{t('roles.empty.title')}</h3>
           <p className="text-gray-600 mb-4">
             {searchTerm
-              ? 'Try adjusting your search terms'
-              : 'Create your first custom role to get started'}
+              ? t('roles.empty.tryAdjust')
+              : t('roles.empty.createFirst')}
           </p>
         </div>
       )}
@@ -211,6 +213,7 @@ interface RoleCardProps {
 }
 
 const RoleCard: React.FC<RoleCardProps> = ({ role, onEdit, onDelete, onDuplicate }) => {
+  const { t } = useTranslation('settings');
   const { isSuperAdmin } = useAuth();
   return (
   <div className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
@@ -221,7 +224,7 @@ const RoleCard: React.FC<RoleCardProps> = ({ role, onEdit, onDelete, onDuplicate
           <h3 className="text-lg font-bold text-gray-900">{role.name}</h3>
           {role.isBuiltIn && (
             <span className="bg-blue-100 text-blue-800 text-xs px-2.5 py-0.5 rounded-full font-medium">
-              Built-in
+              {t('roles.card.builtIn')}
             </span>
           )}
         </div>
@@ -234,12 +237,12 @@ const RoleCard: React.FC<RoleCardProps> = ({ role, onEdit, onDelete, onDuplicate
       <div className="flex items-center gap-2 text-sm">
         <Users className="h-4 w-4 text-gray-400" />
         <span className="text-gray-600">
-          {role.userCount} {role.userCount === 1 ? 'user' : 'users'}
+          {t('roles.card.users', { count: role.userCount })}
         </span>
       </div>
       <div className="flex items-center gap-2 text-sm">
         <ChevronRight className="h-4 w-4 text-gray-400" />
-        <span className="text-gray-600">{role.permissions.length} permissions</span>
+        <span className="text-gray-600">{t('roles.card.permissions', { count: role.permissions.length })}</span>
       </div>
       <div className="flex items-center gap-2 text-sm">
         <Calendar className="h-4 w-4 text-gray-400" />
@@ -256,16 +259,16 @@ const RoleCard: React.FC<RoleCardProps> = ({ role, onEdit, onDelete, onDuplicate
             className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg font-medium transition-colors"
           >
             <Edit2 className="h-4 w-4" />
-            Edit
+            {t('roles.card.edit')}
           </button>
           <button
             onClick={() => onDelete(role)}
             disabled={!isSuperAdmin}
             className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-50"
-            title={isSuperAdmin ? undefined : "Only Super Admin can delete records"}
+            title={isSuperAdmin ? undefined : t('roles.card.deleteTooltip')}
           >
             <Trash2 className="h-4 w-4" />
-            Delete
+            {t('roles.card.delete')}
           </button>
         </>
       )}
@@ -274,7 +277,7 @@ const RoleCard: React.FC<RoleCardProps> = ({ role, onEdit, onDelete, onDuplicate
         className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-lg font-medium transition-colors"
       >
         <Copy className="h-4 w-4" />
-        Duplicate
+        {t('roles.card.duplicate')}
       </button>
     </div>
   </div>

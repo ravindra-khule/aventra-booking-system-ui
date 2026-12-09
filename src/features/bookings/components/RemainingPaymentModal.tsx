@@ -9,6 +9,7 @@ import { X, AlertCircle, CheckCircle2, Loader } from 'lucide-react';
 import { formatCurrency } from '../../../shared/utils';
 import { useCurrency } from '../../../shared/hooks';
 import { RemainingPaymentForm } from './RemainingPaymentForm';
+import { useTranslation } from 'react-i18next';
 
 interface RemainingPaymentModalProps {
   booking: Booking;
@@ -23,6 +24,7 @@ export const RemainingPaymentModal: React.FC<RemainingPaymentModalProps> = ({
   onClose,
   onSuccess,
 }) => {
+  const { t } = useTranslation('admin');
   useCurrency(); // re-render when the site currency changes
   const [paymentStatus, setPaymentStatus] = useState<'idle' | 'processing' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -45,7 +47,7 @@ export const RemainingPaymentModal: React.FC<RemainingPaymentModalProps> = ({
       <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between z-10">
-          <h2 className="text-2xl font-bold text-gray-900">Pay Remaining Balance</h2>
+          <h2 className="text-2xl font-bold text-gray-900">{t('payForm.payRemainingBalance')}</h2>
           <button
             onClick={onClose}
             className="p-2 hover:bg-gray-100 rounded-full transition"
@@ -60,19 +62,19 @@ export const RemainingPaymentModal: React.FC<RemainingPaymentModalProps> = ({
           <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-6 mb-6">
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <span className="text-gray-700">Booking Reference:</span>
+                <span className="text-gray-700">{t('payForm.bookingReference')}:</span>
                 <span className="font-mono font-bold text-gray-900 break-all">{booking.id}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-gray-700">Total Amount:</span>
+                <span className="text-gray-700">{t('totalAmount')}:</span>
                 <span className="font-bold text-lg text-gray-900">{formatCurrency(booking.totalAmount)}</span>
               </div>
               <div className="border-t border-blue-200 pt-3 flex justify-between items-center">
-                <span className="text-gray-700">Already Paid:</span>
+                <span className="text-gray-700">{t('payForm.alreadyPaid')}</span>
                 <span className="font-bold text-green-600">{formatCurrency(booking.paidAmount)}</span>
               </div>
               <div className="flex justify-between items-center text-xl">
-                <span className="text-gray-900 font-bold">Remaining Balance:</span>
+                <span className="text-gray-900 font-bold">{t('payForm.remainingBalance')}</span>
                 <span className="font-bold text-orange-600">{formatCurrency(remainingAmount)}</span>
               </div>
             </div>
@@ -83,7 +85,7 @@ export const RemainingPaymentModal: React.FC<RemainingPaymentModalProps> = ({
             <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6 flex items-start gap-3">
               <AlertCircle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-red-900 mb-1">Payment Failed</h3>
+                <h3 className="font-semibold text-red-900 mb-1">{t('payForm.failedTitle')}</h3>
                 <p className="text-sm text-red-700">{errorMessage}</p>
               </div>
             </div>
@@ -94,8 +96,8 @@ export const RemainingPaymentModal: React.FC<RemainingPaymentModalProps> = ({
             <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6 flex items-start gap-3">
               <CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-green-900 mb-1">Payment Successful!</h3>
-                <p className="text-sm text-green-700">Your remaining balance has been paid. Closing...</p>
+                <h3 className="font-semibold text-green-900 mb-1">{t('payForm.successTitle')}</h3>
+                <p className="text-sm text-green-700">{t('payForm.successClosing')}</p>
               </div>
             </div>
           )}
@@ -104,7 +106,7 @@ export const RemainingPaymentModal: React.FC<RemainingPaymentModalProps> = ({
           {paymentStatus !== 'success' && (
             <>
               <div className="mb-6">
-                <h3 className="font-semibold text-gray-900 mb-4">Payment Method</h3>
+                <h3 className="font-semibold text-gray-900 mb-4">{t('payForm.paymentMethod')}</h3>
                 <RemainingPaymentForm
                   booking={booking}
                   remainingAmount={remainingAmount}
@@ -116,7 +118,7 @@ export const RemainingPaymentModal: React.FC<RemainingPaymentModalProps> = ({
 
               {/* Terms */}
               <div className="text-xs text-gray-500 text-center border-t border-gray-100 pt-4">
-                <p>🔒 Your payment is processed securely by Stripe</p>
+                <p>🔒 {t('payForm.stripeSecure')}</p>
               </div>
             </>
           )}

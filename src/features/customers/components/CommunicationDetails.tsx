@@ -3,6 +3,7 @@ import { CommunicationLog } from '../types/communication.types';
 import { Mail, MessageSquare, Phone, FileText, Clock, CheckCircle, AlertCircle, User, Copy } from 'lucide-react';
 import { Button } from '../../../shared/components/ui';
 import { formatDate } from '../../../shared/utils';
+import { useTranslation } from 'react-i18next';
 
 interface CommunicationDetailsProps {
   communication: CommunicationLog;
@@ -39,6 +40,7 @@ const getStatusIcon = (status: string): React.ReactNode => {
  * Shows complete details of a communication entry
  */
 export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ communication, onClose, onReply }) => {
+  const { t } = useTranslation('admin');
   const [copiedContent, setCopiedContent] = React.useState(false);
 
   const handleCopyContent = () => {
@@ -57,10 +59,12 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
           </div>
           <div>
             <h2 className="text-lg font-bold text-gray-900">
-              {communication.subject || `${communication.type.charAt(0).toUpperCase() + communication.type.slice(1)} Conversation`}
+              {communication.subject || t('commsPage.typeConversation', {
+                type: t(`commsPage.types.${communication.type}`, { defaultValue: communication.type }),
+              })}
             </h2>
             <p className="text-sm text-gray-600 mt-1">
-              {communication.direction === 'inbound' ? 'From' : 'To'}: {communication.direction === 'inbound' ? communication.sender.name : communication.recipient.name}
+              {communication.direction === 'inbound' ? t('commsPage.from') : t('commsPage.to')}: {communication.direction === 'inbound' ? communication.sender.name : communication.recipient.name}
             </p>
           </div>
         </div>
@@ -74,35 +78,35 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
         {/* Status and Metadata */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Status</label>
+            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">{t('status')}</label>
             <div className="flex items-center gap-2 mt-1">
               {getStatusIcon(communication.status)}
-              <span className="text-sm font-medium text-gray-900 capitalize">{communication.status}</span>
+              <span className="text-sm font-medium text-gray-900 capitalize">{t(`commsPage.statuses.${communication.status}`, { defaultValue: communication.status })}</span>
             </div>
           </div>
           <div>
-            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Type</label>
-            <p className="text-sm font-medium text-gray-900 capitalize mt-1">{communication.type}</p>
+            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">{t('type')}</label>
+            <p className="text-sm font-medium text-gray-900 capitalize mt-1">{t(`commsPage.types.${communication.type}`, { defaultValue: communication.type })}</p>
           </div>
           <div>
-            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Sent At</label>
+            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">{t('commsPage.sentAt')}</label>
             <p className="text-sm text-gray-700 mt-1">{formatDate(communication.sentAt)}</p>
           </div>
           {communication.deliveredAt && (
             <div>
-              <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Delivered</label>
+              <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">{t('commsPage.statuses.delivered')}</label>
               <p className="text-sm text-gray-700 mt-1">{formatDate(communication.deliveredAt)}</p>
             </div>
           )}
           {communication.readAt && (
             <div>
-              <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Read At</label>
+              <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">{t('commsPage.readAt')}</label>
               <p className="text-sm text-gray-700 mt-1">{formatDate(communication.readAt)}</p>
             </div>
           )}
           {communication.responseTime && (
             <div>
-              <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Response Time</label>
+              <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">{t('commsPage.responseTime')}</label>
               <p className="text-sm text-gray-700 mt-1">{communication.responseTime} min</p>
             </div>
           )}
@@ -110,10 +114,10 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
 
         {/* Sender and Recipient */}
         <div className="border-t pt-4">
-          <h3 className="text-sm font-bold text-gray-900 mb-3">Participants</h3>
+          <h3 className="text-sm font-bold text-gray-900 mb-3">{t('participants')}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-gray-50 p-3 rounded-lg">
-              <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">From</p>
+              <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">{t('commsPage.from')}</p>
               <div className="flex items-center gap-2">
                 <User className="h-4 w-4 text-gray-400" />
                 <div>
@@ -124,7 +128,7 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
               </div>
             </div>
             <div className="bg-gray-50 p-3 rounded-lg">
-              <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">To</p>
+              <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">{t('commsPage.to')}</p>
               <div className="flex items-center gap-2">
                 <User className="h-4 w-4 text-gray-400" />
                 <div>
@@ -140,7 +144,7 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
         {/* Template Info */}
         {communication.templateName && (
           <div className="border-t pt-4">
-            <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Template Used</p>
+            <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">{t('commsPage.templateUsed')}</p>
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
               <p className="text-sm font-medium text-blue-900">{communication.templateName}</p>
             </div>
@@ -150,14 +154,14 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
         {/* Content */}
         <div className="border-t pt-4">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-bold text-gray-900">Message Content</h3>
+            <h3 className="text-sm font-bold text-gray-900">{t('commsPage.messageContent')}</h3>
             <button
               onClick={handleCopyContent}
               className="text-xs text-blue-600 hover:text-blue-700 flex items-center gap-1"
-              title="Copy content"
+              title={t('copyContent')}
             >
               <Copy className="h-3 w-3" />
-              {copiedContent ? 'Copied!' : 'Copy'}
+              {copiedContent ? t('commsPage.copied') : t('copy')}
             </button>
           </div>
           <div className="bg-gray-50 rounded-lg p-4 border">
@@ -168,7 +172,7 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
         {/* Attachments */}
         {communication.attachments.length > 0 && (
           <div className="border-t pt-4">
-            <h3 className="text-sm font-bold text-gray-900 mb-3">Attachments ({communication.attachments.length})</h3>
+            <h3 className="text-sm font-bold text-gray-900 mb-3">{t('commsPage.attachments')} ({communication.attachments.length})</h3>
             <div className="space-y-2">
               {communication.attachments.map(attachment => (
                 <div key={attachment.id} className="flex items-center justify-between bg-gray-50 p-3 rounded-lg border">
@@ -184,7 +188,7 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
                     className="text-blue-600 hover:text-blue-700 text-sm font-medium"
                     download={attachment.fileName}
                   >
-                    Download
+                    {t('commsPage.download')}
                   </a>
                 </div>
               ))}
@@ -195,7 +199,7 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
         {/* Internal Notes */}
         {communication.internalNotes && (
           <div className="border-t pt-4 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-            <h3 className="text-sm font-bold text-yellow-900 mb-2">Internal Notes</h3>
+            <h3 className="text-sm font-bold text-yellow-900 mb-2">{t('commsPage.internalNotes')}</h3>
             <p className="text-sm text-yellow-800">{communication.internalNotes}</p>
           </div>
         )}
@@ -203,7 +207,7 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
         {/* Tags */}
         {communication.tags.length > 0 && (
           <div className="border-t pt-4">
-            <h3 className="text-sm font-bold text-gray-900 mb-3">Tags</h3>
+            <h3 className="text-sm font-bold text-gray-900 mb-3">{t('groupTagsHeader')}</h3>
             <div className="flex gap-2 flex-wrap">
               {communication.tags.map(tag => (
                 <span key={tag} className="inline-flex items-center gap-1 bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full text-xs font-medium">
@@ -217,7 +221,7 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
         {/* Related Booking */}
         {communication.relatedBookingReference && (
           <div className="border-t pt-4">
-            <h3 className="text-sm font-bold text-gray-900 mb-2">Related Booking</h3>
+            <h3 className="text-sm font-bold text-gray-900 mb-2">{t('commsPage.relatedBooking')}</h3>
             <div className="bg-gray-50 p-3 rounded-lg border">
               <p className="text-sm font-medium text-gray-900">{communication.relatedBookingReference}</p>
               <p className="text-xs text-gray-600 mt-1">ID: {communication.relatedBookingId}</p>
@@ -230,16 +234,16 @@ export const CommunicationDetails: React.FC<CommunicationDetailsProps> = ({ comm
       <div className="border-t bg-gray-50 px-6 py-4 flex gap-2">
         {communication.status === 'delivered' && communication.direction === 'outbound' && (
           <Button variant="secondary-dark" size="sm">
-            Resend
+            {t('commsPage.resend')}
           </Button>
         )}
         {communication.direction === 'inbound' && onReply && (
           <Button variant="primary" size="sm" onClick={onReply}>
-            Reply
+            {t('commsPage.reply')}
           </Button>
         )}
         <Button variant="secondary-dark" size="sm" onClick={onClose}>
-          Close
+          {t('commsPage.close')}
         </Button>
       </div>
     </div>

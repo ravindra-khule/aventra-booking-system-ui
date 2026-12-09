@@ -3,6 +3,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, Clock, RotateCcw, User, CheckCircle } from 'lucide-react';
 import { EmailTemplateWithHistory, EmailTemplateVersion } from '../types/email.types';
 import { emailTemplateService } from '../services/email.service';
@@ -18,6 +19,7 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
   onClose,
   onRestore
 }) => {
+  const { t } = useTranslation('admin');
   const [template, setTemplate] = useState<EmailTemplateWithHistory | null>(null);
   const [loading, setLoading] = useState(true);
   const [restoring, setRestoring] = useState<number | null>(null);
@@ -42,7 +44,7 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
     if (!template) return;
 
     const confirmed = confirm(
-      `Are you sure you want to restore version ${versionNumber}? This will create a new version with the content from version ${versionNumber}.`
+      t('marketingPage.templates.history.confirmRestore', { version: versionNumber })
     );
 
     if (!confirmed) return;
@@ -50,12 +52,12 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
     setRestoring(versionNumber);
     try {
       await emailTemplateService.restoreVersion(templateId, versionNumber, 'admin');
-      alert(`Successfully restored to version ${versionNumber}`);
+      alert(t('marketingPage.templates.history.restoreSuccess', { version: versionNumber }));
       onRestore();
       onClose();
     } catch (error) {
       console.error('Error restoring version:', error);
-      alert('Failed to restore version');
+      alert(t('marketingPage.templates.history.restoreFailed'));
     } finally {
       setRestoring(null);
     }
@@ -82,9 +84,9 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
               <Clock className="w-6 h-6 text-purple-600" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-900">Version History</h2>
+              <h2 className="text-xl font-bold text-gray-900">{t('marketingPage.templates.history.title')}</h2>
               <p className="text-sm text-gray-600 mt-1">
-                {template?.name || 'Loading...'}
+                {template?.name || t('marketingPage.templates.history.loadingName')}
               </p>
             </div>
           </div>
@@ -102,12 +104,12 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
             <div className="flex items-center justify-center h-full">
               <div className="text-center">
                 <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
-                <p className="text-gray-600">Loading version history...</p>
+                <p className="text-gray-600">{t('marketingPage.templates.history.loading')}</p>
               </div>
             </div>
           ) : !template ? (
             <div className="flex items-center justify-center h-full">
-              <p className="text-gray-600">Template not found</p>
+              <p className="text-gray-600">{t('marketingPage.templates.history.notFound')}</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -115,11 +117,12 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                 <div className="flex items-center gap-2 text-blue-900 font-semibold mb-2">
                   <CheckCircle className="w-5 h-5" />
-                  Current Version: {template.version}
+                  {t('marketingPage.templates.history.currentVersion', {
+                    version: template.version,
+                  })}
                 </div>
                 <p className="text-sm text-blue-800">
-                  You are viewing the version history for this template. You can restore any
-                  previous version, which will create a new version with the old content.
+                  {t('marketingPage.templates.history.info')}
                 </p>
               </div>
 
@@ -146,15 +149,15 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
                                   : 'bg-gray-200 text-gray-700'
                               }`}
                             >
-                              Version {version.version}
-                              {version.version === template.version && ' (Current)'}
+                              {t('templateVersion')} {version.version}
+                              {version.version === template.version && ` ${t('marketingPage.templates.history.current')}`}
                             </span>
                           </div>
 
                           <div className="space-y-2 text-sm">
                             {version.changeDescription && (
                               <div className="text-gray-700">
-                                <span className="font-medium">Changes:</span>{' '}
+                                <span className="font-medium">{t('marketingPage.templates.history.changes')}</span>{' '}
                                 {version.changeDescription}
                               </div>
                             )}
@@ -171,7 +174,7 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
                             </div>
 
                             <div className="text-gray-600">
-                              <span className="font-medium">Languages:</span>{' '}
+                              <span className="font-medium">{t('languages')}:</span>{' '}
                               {version.content.map((c) => (
                                 <span key={c.language} className="ml-1">
                                   {c.language === 'en' ? '🇬🇧' : '🇸🇪'}
@@ -190,12 +193,12 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
                             {restoring === version.version ? (
                               <>
                                 <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600"></div>
-                                Restoring...
+                                {t('marketingPage.templates.history.restoring')}
                               </>
                             ) : (
                               <>
                                 <RotateCcw className="w-4 h-4" />
-                                Restore
+                                {t('marketingPage.templates.history.restore')}
                               </>
                             )}
                           </button>
@@ -205,7 +208,7 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
                       {/* Version Content Preview */}
                       <details className="mt-3">
                         <summary className="cursor-pointer text-sm font-medium text-gray-700 hover:text-gray-900">
-                          View content
+                          {t('marketingPage.templates.history.viewContent')}
                         </summary>
                         <div className="mt-2 space-y-2">
                           {version.content.map((content) => (
@@ -214,14 +217,16 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
                               className="p-3 bg-white border border-gray-200 rounded text-xs"
                             >
                               <div className="font-semibold text-gray-900 mb-1">
-                                {content.language === 'en' ? '🇬🇧 English' : '🇸🇪 Swedish'}
+                                {content.language === 'en'
+                                  ? `🇬🇧 ${t('marketingPage.templates.english')}`
+                                  : `🇸🇪 ${t('marketingPage.templates.swedish')}`}
                               </div>
                               <div className="mb-2">
-                                <span className="font-medium text-gray-700">Subject:</span>{' '}
+                                <span className="font-medium text-gray-700">{t('marketingPage.templates.history.subject')}</span>{' '}
                                 <span className="text-gray-600">{content.subject}</span>
                               </div>
                               <div className="max-h-32 overflow-y-auto">
-                                <span className="font-medium text-gray-700">Content:</span>
+                                <span className="font-medium text-gray-700">{t('marketingPage.templates.history.content')}</span>
                                 <div
                                   className="mt-1 text-gray-600 prose prose-sm max-w-none"
                                   dangerouslySetInnerHTML={{
@@ -240,7 +245,7 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
               {template.versions.length === 0 && (
                 <div className="text-center py-12">
                   <Clock className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-600">No version history available</p>
+                  <p className="text-gray-600">{t('marketingPage.templates.history.noHistory')}</p>
                 </div>
               )}
             </div>
@@ -250,8 +255,7 @@ export const EmailTemplateHistory: React.FC<EmailTemplateHistoryProps> = ({
         {/* Footer */}
         <div className="border-t border-gray-200 p-4 bg-gray-50">
           <p className="text-xs text-gray-600 text-center">
-            Restoring a version creates a new version with the old content. The current version is
-            preserved in history.
+            {t('marketingPage.templates.history.footerNote')}
           </p>
         </div>
       </div>

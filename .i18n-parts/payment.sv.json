@@ -1,0 +1,95 @@
+{
+  "payment": {
+    "tabs": {
+      "apiKeys": "API-nycklar",
+      "accountSetup": "Kontoinställningar",
+      "webhooks": "Webhooks",
+      "currencies": "Valutor",
+      "connectionStatus": "Anslutningsstatus"
+    },
+    "stripe": {
+      "title": "Betalningsuppgifter för Stripe",
+      "subtitle": "Konfigurera och hantera dina Stripe API-nycklar och betalningsinställningar",
+      "saving": "Sparar...",
+      "confirmDiscard": "Är du säker på att du vill kassera alla ändringar?",
+      "validation": {
+        "testPublishableKeyRequired": "Publicerbar testnyckel krävs",
+        "businessNameRequired": "Företagsnamn krävs",
+        "pleaseFix": "Åtgärda: {{errors}}"
+      },
+      "messages": {
+        "saveSuccess": "Stripe-inställningarna har sparats!",
+        "saveFailed": "Det gick inte att spara Stripe-inställningarna. Försök igen.",
+        "saveFailedGeneric": "Det gick inte att spara. Försök igen.",
+        "testSuccess": "✓ Anslutningstestet mot Stripe lyckades!",
+        "testInvalid": "✗ Ogiltiga Stripe-nycklar. Kontrollera din konfiguration.",
+        "testFailed": "Anslutningstestet misslyckades. Försök igen.",
+        "invalidKeyFormat": "Ogiltigt nyckelformat"
+      },
+      "mode": {
+        "test": "Testläge",
+        "live": "Liveläge",
+        "testUpper": "TESTLÄGE",
+        "liveUpper": "LIVELÄGE"
+      },
+      "keys": {
+        "noteTitle": "Obs:",
+        "noteText": "Håll dina hemliga nycklar säkra. Dela dem aldrig och checka aldrig in dem i versionshantering. Av säkerhetsskäl visas hemliga nycklar bara en gång när de skapas.",
+        "businessName": "Företagsnamn",
+        "businessNamePlaceholder": "Ditt företagsnamn",
+        "accountType": "Kontotyp",
+        "copyToClipboard": "Kopiera till urklipp",
+        "testModeKeys": "Nycklar för testläge",
+        "testPublishableKey": "Publicerbar testnyckel",
+        "testPublishablePlaceholder": "pk_test_...",
+        "testSecretKey": "Hemlig testnyckel",
+        "testSecretPlaceholder": "sk_test_... (lämna tom om den inte behövs)",
+        "liveModeKeys": "Nycklar för liveläge",
+        "liveKeysNote": "Aktivera livenycklar först när du är redo att ta emot riktiga betalningar.",
+        "livePublishableKey": "Publicerbar livenyckel",
+        "livePublishablePlaceholder": "pk_live_... (valfritt)",
+        "liveSecretKey": "Hemlig livenyckel",
+        "liveSecretPlaceholder": "sk_live_... (valfritt)"
+      },
+      "account": {
+        "readOnlyNote": "Detta är dina Stripe-kontouppgifter. De är skrivskyddade och hanteras via din Stripe-instrumentpanel.",
+        "accountId": "Konto-ID",
+        "currentMode": "Aktuellt läge",
+        "defaultCurrency": "Standardvaluta",
+        "status": "Status",
+        "enabled": "AKTIVERAD",
+        "disabled": "INAKTIVERAD",
+        "enablePayments": "Aktivera Stripe-betalningar"
+      },
+      "webhook": {
+        "description": "Webhooks låter Stripe skicka realtidsaviseringar till ditt system om betalningshändelser.",
+        "endpoint": "Webhook-slutpunkt",
+        "endpointUrl": "Slutpunkts-URL",
+        "eventsSubscribed": "Prenumererade händelser",
+        "status": "Status",
+        "active": "AKTIV",
+        "inactive": "INAKTIV",
+        "createdAt": "Skapad",
+        "noEndpoint": "Ingen webhook-slutpunkt har konfigurerats ännu.",
+        "createEndpoint": "Skapa webhook-slutpunkt"
+      },
+      "currency": {
+        "descriptionPart1": "Aktivera de valutor ditt företag accepterar. Valutan markerad som",
+        "default": "Standard",
+        "descriptionPart2": "är webbplatsens valuta – den används för alla priser och transaktioner på webbplatsen."
+      },
+      "status": {
+        "connected": "Ansluten till Stripe",
+        "notConnected": "Ej ansluten",
+        "connectionError": "Anslutningsfel",
+        "lastUpdated": "Senast uppdaterad",
+        "mode": "Läge",
+        "testConnection": "Testa anslutningen till Stripe"
+      },
+      "actions": {
+        "reset": "Återställ",
+        "saveChanges": "Spara ändringar"
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { SocialMediaLink } from '../types/companyInfo';
 import { X, Plus } from 'lucide-react';
 import {
@@ -26,6 +27,8 @@ export const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
   data,
   onChange,
 }) => {
+  const { t } = useTranslation('settings');
+
   const handleUrlChange = (platform: SocialMediaLink['platform'], url: string) => {
     const existing = data.find(link => link.platform === platform);
     if (existing) {
@@ -49,7 +52,7 @@ export const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
 
   return (
     <div className="bg-white rounded-lg shadow-sm p-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-6">Social Media Links</h3>
+      <h3 className="text-lg font-semibold text-gray-900 mb-6">{t('company.social.title')}</h3>
 
       <div className="space-y-4">
         {socialPlatforms.map(({ id, name, icon: Icon, color }) => {
@@ -67,7 +70,7 @@ export const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
                 <h4 className="text-sm font-medium text-gray-900">{name}</h4>
                 {link && link.url && (
                   <span className="ml-auto text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
-                    Connected
+                    {t('company.social.connected')}
                   </span>
                 )}
               </div>
@@ -80,7 +83,7 @@ export const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
                     onChange={(e) =>
                       handleUrlChange(id as SocialMediaLink['platform'], e.target.value)
                     }
-                    placeholder={`https://${id}.com/yourprofile`}
+                    placeholder={t('company.social.profilePlaceholder', { platform: id })}
                     className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
                   />
                   <button
@@ -100,7 +103,7 @@ export const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
                   className="w-full px-3 py-2 border border-gray-300 border-dashed rounded-lg text-sm text-gray-600 hover:bg-gray-50 transition flex items-center justify-center gap-2"
                 >
                   <Plus size={16} />
-                  Add {name}
+                  {t('company.social.addPlatform', { name })}
                 </button>
               )}
             </div>
@@ -109,7 +112,7 @@ export const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
       </div>
 
       <p className="text-xs text-gray-500 mt-6 p-3 bg-blue-50 rounded">
-        💡 Tip: Enter full URLs (e.g., https://facebook.com/yourpage) to make them clickable
+        {t('company.social.tip')}
       </p>
     </div>
   );

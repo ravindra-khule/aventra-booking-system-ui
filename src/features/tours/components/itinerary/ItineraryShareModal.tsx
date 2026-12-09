@@ -3,6 +3,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../../../../shared/components/ui';
 import { X, Plus, Copy, CheckCircle } from 'lucide-react';
 import styles from './ItineraryShareModal.module.css';
@@ -18,6 +19,7 @@ export const ItineraryShareModal: React.FC<ItineraryShareModalProps> = ({
   onShare,
   onClose
 }) => {
+  const { t } = useTranslation('admin');
   const [emails, setEmails] = useState<string[]>([]);
   const [emailInput, setEmailInput] = useState('');
   const [shareOptions, setShareOptions] = useState({
@@ -41,7 +43,7 @@ export const ItineraryShareModal: React.FC<ItineraryShareModalProps> = ({
 
   const handleShare = () => {
     if (emails.length === 0 && !shareOptions.publicShare) {
-      alert('Please add at least one email or enable public sharing');
+      alert(t('toursDetail.itinerary.shareModal.needEmailOrPublic'));
       return;
     }
     onShare(emails, shareOptions);
@@ -58,18 +60,18 @@ export const ItineraryShareModal: React.FC<ItineraryShareModalProps> = ({
     <div className={styles.overlay}>
       <div className={styles.modal}>
         <div className={styles.header}>
-          <h2>Share Itinerary</h2>
+          <h2>{t('toursDetail.itinerary.shareModal.title')}</h2>
           <button onClick={onClose} className={styles.closeBtn}>
             <X className="h-6 w-6" />
           </button>
         </div>
 
         <div className={styles.content}>
-          <p className={styles.subtitle}>Share "{itineraryTitle}" with customers</p>
+          <p className={styles.subtitle}>{t('toursDetail.itinerary.shareModal.subtitle', { title: itineraryTitle })}</p>
 
           {/* Share Options */}
           <div className={styles.section}>
-            <h3>Share Options</h3>
+            <h3>{t('toursDetail.itinerary.shareModal.options')}</h3>
             <div className={styles.checkboxes}>
               <label className={styles.checkbox}>
                 <input
@@ -77,7 +79,7 @@ export const ItineraryShareModal: React.FC<ItineraryShareModalProps> = ({
                   checked={shareOptions.publicShare}
                   onChange={(e) => setShareOptions(prev => ({ ...prev, publicShare: e.target.checked }))}
                 />
-                <span>Enable public sharing (generate link)</span>
+                <span>{t('toursDetail.itinerary.shareModal.publicShare')}</span>
               </label>
               <label className={styles.checkbox}>
                 <input
@@ -85,7 +87,7 @@ export const ItineraryShareModal: React.FC<ItineraryShareModalProps> = ({
                   checked={shareOptions.allowDownload}
                   onChange={(e) => setShareOptions(prev => ({ ...prev, allowDownload: e.target.checked }))}
                 />
-                <span>Allow customers to download PDF</span>
+                <span>{t('toursDetail.itinerary.shareModal.allowDownload')}</span>
               </label>
               <label className={styles.checkbox}>
                 <input
@@ -93,13 +95,13 @@ export const ItineraryShareModal: React.FC<ItineraryShareModalProps> = ({
                   checked={shareOptions.allowPrint}
                   onChange={(e) => setShareOptions(prev => ({ ...prev, allowPrint: e.target.checked }))}
                 />
-                <span>Allow customers to print</span>
+                <span>{t('toursDetail.itinerary.shareModal.allowPrint')}</span>
               </label>
             </div>
 
             {shareOptions.publicShare && (
               <div className={styles.formGroup}>
-                <label>Expires (optional)</label>
+                <label>{t('toursDetail.itinerary.shareModal.expires')}</label>
                 <input
                   type="date"
                   value={shareOptions.expiresAt}
@@ -113,7 +115,7 @@ export const ItineraryShareModal: React.FC<ItineraryShareModalProps> = ({
           {/* Share Link */}
           {shareOptions.publicShare && (
             <div className={styles.section}>
-              <h3>Shareable Link</h3>
+              <h3>{t('toursDetail.itinerary.shareModal.shareableLink')}</h3>
               <div className={styles.linkDisplay}>
                 <input
                   type="text"
@@ -128,25 +130,25 @@ export const ItineraryShareModal: React.FC<ItineraryShareModalProps> = ({
                   {copied ? (
                     <>
                       <CheckCircle className="h-4 w-4" />
-                      Copied
+                      {t('toursDetail.itinerary.shareModal.copied')}
                     </>
                   ) : (
                     <>
                       <Copy className="h-4 w-4" />
-                      Copy
+                      {t('copy')}
                     </>
                   )}
                 </button>
               </div>
               <p className={styles.hint}>
-                Share this link with customers via email or messaging
+                {t('toursDetail.itinerary.shareModal.linkHint')}
               </p>
             </div>
           )}
 
           {/* Email Sharing */}
           <div className={styles.section}>
-            <h3>Send to Customers</h3>
+            <h3>{t('toursDetail.itinerary.shareModal.sendTo')}</h3>
             <div className={styles.emailInput}>
               <input
                 type="email"
@@ -154,7 +156,7 @@ export const ItineraryShareModal: React.FC<ItineraryShareModalProps> = ({
                 onChange={(e) => setEmailInput(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && addEmail()}
                 className={styles.input}
-                placeholder="Enter customer email"
+                placeholder={t('toursDetail.itinerary.shareModal.emailPlaceholder')}
               />
               <button onClick={addEmail} className={styles.addBtn}>
                 <Plus className="h-4 w-4" />
@@ -162,7 +164,7 @@ export const ItineraryShareModal: React.FC<ItineraryShareModalProps> = ({
             </div>
 
             {emails.length === 0 ? (
-              <p className={styles.empty}>No emails added yet</p>
+              <p className={styles.empty}>{t('toursDetail.itinerary.shareModal.noEmails')}</p>
             ) : (
               <div className={styles.emailList}>
                 {emails.map((email, index) => (
@@ -175,17 +177,17 @@ export const ItineraryShareModal: React.FC<ItineraryShareModalProps> = ({
             )}
 
             <p className={styles.hint}>
-              Add emails to send itinerary directly to customers
+              {t('toursDetail.itinerary.shareModal.emailHint')}
             </p>
           </div>
         </div>
 
         <div className={styles.footer}>
           <Button onClick={onClose} variant="secondary-dark">
-            Cancel
+            {t('cancel')}
           </Button>
           <Button onClick={handleShare} variant="primary">
-            Share Itinerary
+            {t('toursDetail.itinerary.shareModal.shareButton')}
           </Button>
         </div>
       </div>

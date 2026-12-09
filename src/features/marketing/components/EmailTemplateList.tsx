@@ -78,7 +78,7 @@ export const EmailTemplateList: React.FC<EmailTemplateListProps> = ({
 
   const handleDuplicate = async (template: EmailTemplate) => {
     try {
-      const newName = `${template.name} (Copy)`;
+      const newName = `${template.name}${t('admin:marketingPage.templates.copySuffix')}`;
       await emailTemplateService.duplicateTemplate(template.id, newName, 'admin');
       await loadTemplates();
       setActiveDropdown(null);
@@ -201,7 +201,9 @@ export const EmailTemplateList: React.FC<EmailTemplateListProps> = ({
             <option value="">{t('admin:allCategories')}</option>
             {Object.values(EmailTemplateCategory).map((category) => (
               <option key={category} value={category}>
-                {category}
+                {t(`admin:marketingPage.templates.categoryLabels.${category}`, {
+                  defaultValue: category,
+                })}
               </option>
             ))}
           </select>
@@ -215,7 +217,9 @@ export const EmailTemplateList: React.FC<EmailTemplateListProps> = ({
             <option value="">{t('admin:allStatuses')}</option>
             {Object.values(EmailTemplateStatus).map((status) => (
               <option key={status} value={status}>
-                {status}
+                {t(`admin:marketingPage.templates.statusLabels.${status}`, {
+                  defaultValue: status,
+                })}
               </option>
             ))}
           </select>
@@ -238,8 +242,8 @@ export const EmailTemplateList: React.FC<EmailTemplateListProps> = ({
             <Filter className="w-4 h-4" />
             <span>{t('admin:filter')}:</span>
             {searchQuery && <span className="px-2 py-1 bg-gray-100 rounded">{t('admin:search')}: "{searchQuery}"</span>}
-            {selectedCategory && <span className="px-2 py-1 bg-gray-100 rounded">{t('admin:category')}: {selectedCategory}</span>}
-            {selectedStatus && <span className="px-2 py-1 bg-gray-100 rounded">{t('admin:status')}: {selectedStatus}</span>}
+            {selectedCategory && <span className="px-2 py-1 bg-gray-100 rounded">{t('admin:category')}: {t(`admin:marketingPage.templates.categoryLabels.${selectedCategory}`, { defaultValue: selectedCategory })}</span>}
+            {selectedStatus && <span className="px-2 py-1 bg-gray-100 rounded">{t('admin:status')}: {t(`admin:marketingPage.templates.statusLabels.${selectedStatus}`, { defaultValue: selectedStatus })}</span>}
             {selectedLanguage && <span className="px-2 py-1 bg-gray-100 rounded">{t('admin:languages')}: {selectedLanguage === 'en' ? 'EN' : 'SV'}</span>}
             <button
               onClick={() => {
@@ -328,7 +332,7 @@ export const EmailTemplateList: React.FC<EmailTemplateListProps> = ({
                           className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                         >
                           <Archive className="w-4 h-4" />
-                          {template.status === EmailTemplateStatus.ARCHIVED ? t('admin:active') : t('admin:archived')}
+                          {template.status === EmailTemplateStatus.ARCHIVED ? t('admin:marketingPage.templates.unarchive') : t('admin:marketingPage.templates.archive')}
                         </button>
                         <button
                           onClick={() => handleDelete(template)}
@@ -347,11 +351,15 @@ export const EmailTemplateList: React.FC<EmailTemplateListProps> = ({
                 {/* Tags */}
                 <div className="mt-3 flex flex-wrap gap-2">
                   <span className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full ${getCategoryColor(template.category)}`}>
-                    {template.category}
+                    {t(`admin:marketingPage.templates.categoryLabels.${template.category}`, {
+                      defaultValue: template.category,
+                    })}
                   </span>
                   <span className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(template.status)}`}>
                     {getStatusIcon(template.status)}
-                    {template.status}
+                    {t(`admin:marketingPage.templates.statusLabels.${template.status}`, {
+                      defaultValue: template.status,
+                    })}
                   </span>
                   {template.isDefault && (
                     <span className="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">

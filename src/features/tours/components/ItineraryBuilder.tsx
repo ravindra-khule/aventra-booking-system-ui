@@ -3,6 +3,7 @@
  */
 
 import React, { useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { CompleteItinerary, ItineraryDayDetails } from '../types/itinerary.types';
 import { ItineraryService } from '../services/itinerary.service';
 import { Button } from '../../../shared/components/ui';
@@ -34,15 +35,16 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
   onBack,
   onSave
 }) => {
+  const { t } = useTranslation('admin');
   const [itinerary, setItinerary] = useState<CompleteItinerary>({
     id: Math.random().toString(36).substr(2, 9),
     tourId,
-    title: `${tourTitle} Itinerary`,
+    title: t('toursDetail.itinerary.builder.itineraryTitle', { title: tourTitle }),
     description: '',
     days: Array.from({ length: durationDays }, (_, i) => ({
       id: Math.random().toString(36).substr(2, 9),
       day: i + 1,
-      title: `Day ${i + 1}`,
+      title: t('toursDetail.itinerary.day.dayN', { number: i + 1 }),
       description: '',
       activities: [],
       meals: [],
@@ -92,7 +94,7 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
     const newDay: ItineraryDayDetails = {
       id: Math.random().toString(36).substr(2, 9),
       day: itinerary.days.length + 1,
-      title: `Day ${itinerary.days.length + 1}`,
+      title: t('toursDetail.itinerary.day.dayN', { number: itinerary.days.length + 1 }),
       description: '',
       activities: [],
       meals: [],
@@ -113,7 +115,7 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
 
   const deleteDay = useCallback((dayId: string) => {
     if (itinerary.days.length <= 1) {
-      alert('You must have at least one day in the itinerary');
+      alert(t('toursDetail.itinerary.builder.minOneDay'));
       return;
     }
 
@@ -162,7 +164,7 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
       onSave(savedItinerary);
     } catch (error) {
       console.error('Failed to save itinerary:', error);
-      alert('Failed to save itinerary');
+      alert(t('toursDetail.itinerary.builder.saveFailed'));
     } finally {
       setIsSaving(false);
     }
@@ -174,7 +176,7 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
       window.open(pdfUrl, '_blank');
     } catch (error) {
       console.error('Failed to generate PDF:', error);
-      alert('Failed to generate PDF');
+      alert(t('toursDetail.itinerary.builder.pdfFailed'));
     }
   };
 
@@ -182,10 +184,10 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
     try {
       const shareUrl = await ItineraryService.share(itinerary.id, emails, options);
       setShowShareModal(false);
-      alert(`Itinerary shared successfully!\nShare URL: ${shareUrl}`);
+      alert(t('toursDetail.itinerary.builder.shareSuccess', { url: shareUrl }));
     } catch (error) {
       console.error('Failed to share itinerary:', error);
-      alert('Failed to share itinerary');
+      alert(t('toursDetail.itinerary.builder.shareFailed'));
     }
   };
 
@@ -196,7 +198,7 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
         <div className={styles.headerContent}>
           <div>
             <h1 className={styles.title}>{itinerary.title}</h1>
-            <p className={styles.subtitle}>{tourTitle} • {itinerary.days.length} days</p>
+            <p className={styles.subtitle}>{t('toursDetail.itinerary.builder.subtitle', { title: tourTitle, count: itinerary.days.length })}</p>
           </div>
           <div className={styles.viewToggle}>
             <button
@@ -204,14 +206,14 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
               className={`${styles.toggleButton} ${viewMode === 'builder' ? styles.active : ''}`}
             >
               <FileText className="h-4 w-4" />
-              Builder
+              {t('toursDetail.itinerary.builder.builderTab')}
             </button>
             <button
               onClick={() => setViewMode('preview')}
               className={`${styles.toggleButton} ${viewMode === 'preview' ? styles.active : ''}`}
             >
               <Eye className="h-4 w-4" />
-              Preview
+              {t('preview')}
             </button>
           </div>
         </div>
@@ -219,7 +221,7 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
         {/* Action Buttons */}
         <div className={styles.actionBar}>
           <Button onClick={onBack} variant="secondary-dark" size="sm">
-            Back
+            {t('toursDetail.itinerary.builder.back')}
           </Button>
           <div className={styles.actionButtons}>
             <Button
@@ -238,7 +240,7 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
               icon={<Share2 className="h-4 w-4" />}
               disabled={isSaving}
             >
-              Share
+              {t('toursDetail.itinerary.builder.share')}
             </Button>
             <Button
               onClick={handleSave}
@@ -247,7 +249,7 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
               icon={<Save className="h-4 w-4" />}
               disabled={isSaving}
             >
-              {isSaving ? 'Saving...' : 'Save'}
+              {isSaving ? t('toursDetail.itinerary.builder.saving') : t('save')}
             </Button>
           </div>
         </div>
@@ -258,7 +260,7 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
         <div className={styles.errorAlert}>
           <AlertCircle className="h-5 w-5" />
           <div>
-            <h3>Validation Errors</h3>
+            <h3>{t('toursDetail.itinerary.builder.validationErrors')}</h3>
             <ul>
               {validationErrors.map((error, i) => (
                 <li key={i}>{error}</li>
@@ -273,9 +275,9 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
         <div className={styles.builderContent}>
           {/* Itinerary Settings */}
           <div className={styles.settingsPanel}>
-            <h2>Itinerary Information</h2>
+            <h2>{t('toursDetail.itinerary.builder.itineraryInfo')}</h2>
             <div className={styles.formGroup}>
-              <label>Title</label>
+              <label>{t('toursDetail.itinerary.labels.title')}</label>
               <input
                 type="text"
                 value={itinerary.title}
@@ -284,7 +286,7 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
               />
             </div>
             <div className={styles.formGroup}>
-              <label>Description</label>
+              <label>{t('toursDetail.itinerary.labels.description')}</label>
               <textarea
                 value={itinerary.description || ''}
                 onChange={(e) => setItinerary(prev => ({ ...prev, description: e.target.value }))}
@@ -297,14 +299,14 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
           {/* Days */}
           <div className={styles.daysContainer}>
             <div className={styles.daysHeader}>
-              <h2>Days ({itinerary.days.length})</h2>
+              <h2>{t('toursDetail.itinerary.counts.daysHeader', { count: itinerary.days.length })}</h2>
               <Button
                 onClick={addDay}
                 variant="secondary-dark"
                 size="sm"
                 icon={<Plus className="h-4 w-4" />}
               >
-                Add Day
+                {t('toursDetail.itinerary.builder.addDay')}
               </Button>
             </div>
 
@@ -324,12 +326,12 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
                         onClick={() => toggleDayExpansion(day.day)}
                       >
                         <div className={styles.dayInfo}>
-                          <div className={styles.dayNumber}>Day {day.day}</div>
+                          <div className={styles.dayNumber}>{t('toursDetail.itinerary.day.dayN', { number: day.day })}</div>
                           <div className={styles.dayTitle}>{day.title}</div>
                           <div className={styles.dayMeta}>
-                            {day.activities.length} activities
-                            {day.accommodation && ' • Accommodation'}
-                            {day.meals.length > 0 && ` • ${day.meals.length} meals`}
+                            {t('toursDetail.itinerary.counts.activitiesInline', { count: day.activities.length })}
+                            {day.accommodation && ` • ${t('toursDetail.itinerary.sections.accommodation')}`}
+                            {day.meals.length > 0 && ` • ${t('toursDetail.itinerary.counts.mealsInline', { count: day.meals.length })}`}
                           </div>
                         </div>
                         <div className={styles.dayActions}>
@@ -339,7 +341,7 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
                               setEditingDayId(day.id);
                             }}
                             className={styles.actionBtn}
-                            title="Edit"
+                            title={t('edit')}
                           >
                             ✏️
                           </button>
@@ -349,19 +351,19 @@ export const ItineraryBuilder: React.FC<ItineraryBuilderProps> = ({
                               duplicateDay(day.id);
                             }}
                             className={styles.actionBtn}
-                            title="Duplicate"
+                            title={t('toursDetail.itinerary.builder.duplicate')}
                           >
                             <Copy className="h-4 w-4" />
                           </button>
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
-                              if (confirm(`Delete ${day.title}?`)) {
+                              if (confirm(t('toursDetail.itinerary.builder.confirmDeleteDay', { title: day.title }))) {
                                 deleteDay(day.id);
                               }
                             }}
                             className={`${styles.actionBtn} ${styles.deleteBtn}`}
-                            title="Delete"
+                            title={t('delete')}
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>

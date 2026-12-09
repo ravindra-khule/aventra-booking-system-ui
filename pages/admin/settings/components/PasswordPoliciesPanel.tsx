@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, AlertCircle, CheckCircle } from 'lucide-react';
 import { PasswordPolicy } from '../types/userManagementTypes';
+import { useTranslation } from 'react-i18next';
 
 const DEFAULT_POLICY: PasswordPolicy = {
   minLength: 12,
@@ -12,6 +13,7 @@ const DEFAULT_POLICY: PasswordPolicy = {
 };
 
 export const PasswordPoliciesPanel: React.FC = () => {
+  const { t } = useTranslation('settings');
   const [policy, setPolicy] = useState<PasswordPolicy>(DEFAULT_POLICY);
   const [isExpanded, setIsExpanded] = useState(true);
 
@@ -29,12 +31,12 @@ export const PasswordPoliciesPanel: React.FC = () => {
   const strengthScore = getPasswordStrength(policy);
   const strengthLabel =
     strengthScore < 40
-      ? 'Weak'
+      ? t('roles.passwordPolicy.strength.weak')
       : strengthScore < 70
-        ? 'Moderate'
+        ? t('roles.passwordPolicy.strength.moderate')
         : strengthScore < 90
-          ? 'Strong'
-          : 'Very Strong';
+          ? t('roles.passwordPolicy.strength.strong')
+          : t('roles.passwordPolicy.strength.veryStrong');
   const strengthColor =
     strengthScore < 40
       ? 'text-red-600 bg-red-50'
@@ -51,7 +53,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
         onClick={() => setIsExpanded(!isExpanded)}
         className="w-full flex items-center justify-between p-6 hover:bg-gray-50 transition"
       >
-        <h2 className="text-lg font-bold text-gray-900">Password Policies</h2>
+        <h2 className="text-lg font-bold text-gray-900">{t('roles.passwordPolicy.title')}</h2>
         {isExpanded ? (
           <ChevronUp className="h-5 w-5 text-gray-400" />
         ) : (
@@ -66,7 +68,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
             <div className="mb-6">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-sm font-semibold text-gray-900">
-                  Overall Policy Strength
+                  {t('roles.passwordPolicy.overallStrength')}
                 </span>
                 <span className={`px-3 py-1 rounded-full text-sm font-medium ${strengthColor}`}>
                   {strengthLabel}
@@ -92,7 +94,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
               <div className="border border-gray-200 rounded-lg p-4">
                 <label className="flex items-center justify-between mb-3">
                   <span className="text-sm font-medium text-gray-700">
-                    Minimum Length
+                    {t('roles.passwordPolicy.minLength')}
                   </span>
                   <CheckCircle className="h-5 w-5 text-green-600" />
                 </label>
@@ -111,11 +113,11 @@ export const PasswordPoliciesPanel: React.FC = () => {
                     className="w-full"
                   />
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-gray-600">8 characters</span>
+                    <span className="text-xs text-gray-600">{t('roles.passwordPolicy.characters', { count: 8 })}</span>
                     <span className="text-sm font-semibold text-gray-900">
-                      {policy.minLength} characters
+                      {t('roles.passwordPolicy.characters', { count: policy.minLength })}
                     </span>
-                    <span className="text-xs text-gray-600">20 characters</span>
+                    <span className="text-xs text-gray-600">{t('roles.passwordPolicy.characters', { count: 20 })}</span>
                   </div>
                 </div>
               </div>
@@ -124,7 +126,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
               <div className="border border-gray-200 rounded-lg p-4">
                 <label className="flex items-center justify-between mb-3">
                   <span className="text-sm font-medium text-gray-700">
-                    Password Expiration
+                    {t('roles.passwordPolicy.expiration')}
                   </span>
                   <CheckCircle className="h-5 w-5 text-green-600" />
                 </label>
@@ -144,13 +146,13 @@ export const PasswordPoliciesPanel: React.FC = () => {
                     className="w-full"
                   />
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-gray-600">Never</span>
+                    <span className="text-xs text-gray-600">{t('roles.passwordPolicy.never')}</span>
                     <span className="text-sm font-semibold text-gray-900">
                       {policy.expirationDays === 0
-                        ? 'No expiration'
-                        : `${policy.expirationDays} days`}
+                        ? t('roles.passwordPolicy.noExpiration')
+                        : t('roles.passwordPolicy.days', { count: policy.expirationDays })}
                     </span>
-                    <span className="text-xs text-gray-600">1 year</span>
+                    <span className="text-xs text-gray-600">{t('roles.passwordPolicy.oneYear')}</span>
                   </div>
                 </div>
               </div>
@@ -159,7 +161,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
               <div className="border border-gray-200 rounded-lg p-4">
                 <label className="flex items-center justify-between mb-3">
                   <span className="text-sm font-medium text-gray-700">
-                    Uppercase Letters
+                    {t('roles.passwordPolicy.uppercaseLetters')}
                   </span>
                   {policy.requireUppercase && (
                     <CheckCircle className="h-5 w-5 text-green-600" />
@@ -178,7 +180,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
                     className="w-4 h-4 rounded border-gray-300 text-green-600"
                   />
                   <span className="text-sm text-gray-600">
-                    Require at least one uppercase letter (A-Z)
+                    {t('roles.passwordPolicy.requireUppercase')}
                   </span>
                 </label>
               </div>
@@ -186,7 +188,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
               <div className="border border-gray-200 rounded-lg p-4">
                 <label className="flex items-center justify-between mb-3">
                   <span className="text-sm font-medium text-gray-700">
-                    Lowercase Letters
+                    {t('roles.passwordPolicy.lowercaseLetters')}
                   </span>
                   {policy.requireLowercase && (
                     <CheckCircle className="h-5 w-5 text-green-600" />
@@ -205,7 +207,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
                     className="w-4 h-4 rounded border-gray-300 text-green-600"
                   />
                   <span className="text-sm text-gray-600">
-                    Require at least one lowercase letter (a-z)
+                    {t('roles.passwordPolicy.requireLowercase')}
                   </span>
                 </label>
               </div>
@@ -213,7 +215,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
               <div className="border border-gray-200 rounded-lg p-4">
                 <label className="flex items-center justify-between mb-3">
                   <span className="text-sm font-medium text-gray-700">
-                    Numbers
+                    {t('roles.passwordPolicy.numbers')}
                   </span>
                   {policy.requireNumbers && (
                     <CheckCircle className="h-5 w-5 text-green-600" />
@@ -232,7 +234,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
                     className="w-4 h-4 rounded border-gray-300 text-green-600"
                   />
                   <span className="text-sm text-gray-600">
-                    Require at least one number (0-9)
+                    {t('roles.passwordPolicy.requireNumber')}
                   </span>
                 </label>
               </div>
@@ -240,7 +242,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
               <div className="border border-gray-200 rounded-lg p-4">
                 <label className="flex items-center justify-between mb-3">
                   <span className="text-sm font-medium text-gray-700">
-                    Special Characters
+                    {t('roles.passwordPolicy.specialChars')}
                   </span>
                   {policy.requireSpecialChars && (
                     <CheckCircle className="h-5 w-5 text-green-600" />
@@ -259,7 +261,7 @@ export const PasswordPoliciesPanel: React.FC = () => {
                     className="w-4 h-4 rounded border-gray-300 text-green-600"
                   />
                   <span className="text-sm text-gray-600">
-                    Require special characters (!@#$%^&*)
+                    {t('roles.passwordPolicy.requireSpecialChars')}
                   </span>
                 </label>
               </div>
@@ -270,13 +272,13 @@ export const PasswordPoliciesPanel: React.FC = () => {
               <AlertCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm font-medium text-blue-900">
-                  Password Policy Information
+                  {t('roles.passwordPolicy.infoTitle')}
                 </p>
                 <ul className="text-sm text-blue-800 mt-2 space-y-1 list-disc list-inside">
-                  <li>These policies apply to all new and reset passwords</li>
-                  <li>Existing passwords will prompt reset on next login</li>
-                  <li>Consider security vs. usability trade-offs</li>
-                  <li>Recommend NIST guidelines: 12+ characters, no complexity rules</li>
+                  <li>{t('roles.passwordPolicy.infoApplies')}</li>
+                  <li>{t('roles.passwordPolicy.infoReset')}</li>
+                  <li>{t('roles.passwordPolicy.infoTradeoffs')}</li>
+                  <li>{t('roles.passwordPolicy.infoNist')}</li>
                 </ul>
               </div>
             </div>
@@ -284,10 +286,10 @@ export const PasswordPoliciesPanel: React.FC = () => {
             {/* Action Buttons */}
             <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
               <button className="px-6 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium">
-                Reset to Default
+                {t('roles.passwordPolicy.resetToDefault')}
               </button>
               <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
-                Save Policies
+                {t('roles.passwordPolicy.savePolicies')}
               </button>
             </div>
           </div>

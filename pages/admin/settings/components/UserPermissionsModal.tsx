@@ -22,6 +22,7 @@ import {
   Save,
 } from 'lucide-react';
 import { AdminUser } from '../types/userManagementTypes';
+import { useTranslation } from 'react-i18next';
 
 // Permission modules
 export enum PermissionModule {
@@ -54,6 +55,7 @@ export const UserPermissionsModal: React.FC<UserPermissionsModalProps> = ({
   onClose,
   onSave,
 }) => {
+  const { t } = useTranslation('settings');
   // Initialize with all modules for demo - in production, load from backend
   const [selectedModules, setSelectedModules] = useState<Set<PermissionModule>>(
     new Set(Object.values(PermissionModule))
@@ -62,59 +64,59 @@ export const UserPermissionsModal: React.FC<UserPermissionsModalProps> = ({
   const modules: ModuleInfo[] = [
     {
       id: PermissionModule.BOOKING,
-      name: 'Booking Management',
+      name: t('users.permissions.modules.booking.name'),
       icon: Calendar,
       color: 'blue',
-      description: 'Manage bookings, reservations, and availability',
+      description: t('users.permissions.modules.booking.description'),
     },
     {
       id: PermissionModule.CUSTOMER,
-      name: 'Customer Management',
+      name: t('users.permissions.modules.customer.name'),
       icon: Users,
       color: 'green',
-      description: 'Manage customers, groups, and contacts',
+      description: t('users.permissions.modules.customer.description'),
     },
     {
       id: PermissionModule.MARKETING,
-      name: 'Marketing & Campaigns',
+      name: t('users.permissions.modules.marketing.name'),
       icon: Megaphone,
       color: 'purple',
-      description: 'Manage marketing campaigns and analytics',
+      description: t('users.permissions.modules.marketing.description'),
     },
     {
       id: PermissionModule.FINANCE,
-      name: 'Financial Management',
+      name: t('users.permissions.modules.finance.name'),
       icon: DollarSign,
       color: 'amber',
-      description: 'Manage invoices, payments, and reports',
+      description: t('users.permissions.modules.finance.description'),
     },
     {
       id: PermissionModule.TOOLS,
-      name: 'Tools & Utilities',
+      name: t('users.permissions.modules.tools.name'),
       icon: Wrench,
       color: 'slate',
-      description: 'Access system tools and utilities',
+      description: t('users.permissions.modules.tools.description'),
     },
     {
       id: PermissionModule.SETTINGS,
-      name: 'System Settings',
+      name: t('users.permissions.modules.settings.name'),
       icon: SettingsIcon,
       color: 'gray',
-      description: 'Configure system settings and preferences',
+      description: t('users.permissions.modules.settings.description'),
     },
     {
       id: PermissionModule.USER_MANAGEMENT,
-      name: 'User Management',
+      name: t('users.permissions.modules.userManagement.name'),
       icon: UserCog,
       color: 'indigo',
-      description: 'Manage users and assign permissions',
+      description: t('users.permissions.modules.userManagement.description'),
     },
     {
       id: PermissionModule.REPORTS,
-      name: 'Reports & Analytics',
+      name: t('users.permissions.modules.reports.name'),
       icon: BarChart3,
       color: 'pink',
-      description: 'View and export reports and analytics',
+      description: t('users.permissions.modules.reports.description'),
     },
   ];
 
@@ -166,7 +168,7 @@ export const UserPermissionsModal: React.FC<UserPermissionsModalProps> = ({
           <div>
             <div className="flex items-center gap-3 mb-2">
               <Shield className="w-6 h-6 text-blue-600" />
-              <h2 className="text-2xl font-bold text-gray-900">Manage Permissions</h2>
+              <h2 className="text-2xl font-bold text-gray-900">{t('users.permissions.title')}</h2>
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-600">
               <img
@@ -193,11 +195,10 @@ export const UserPermissionsModal: React.FC<UserPermissionsModalProps> = ({
             <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
             <div className="flex-1">
               <p className="text-sm text-blue-900 font-medium">
-                Select which modules this user can access
+                {t('users.permissions.selectModules')}
               </p>
               <p className="text-xs text-blue-700 mt-1">
-                Example: For support@swett.com, select only "Booking Management" and "Customer
-                Management" to give support screen access only.
+                {t('users.permissions.example')}
               </p>
             </div>
           </div>
@@ -207,10 +208,10 @@ export const UserPermissionsModal: React.FC<UserPermissionsModalProps> = ({
         <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
           <div className="flex items-center justify-between">
             <div className="text-sm text-gray-600">
-              <span className="font-medium text-gray-900">
-                {selectedModules.size} of {modules.length}
-              </span>{' '}
-              modules selected
+              {t('users.permissions.modulesSelected', {
+                selected: selectedModules.size,
+                total: modules.length,
+              })}
             </div>
             <div className="flex gap-2">
               <button
@@ -218,14 +219,14 @@ export const UserPermissionsModal: React.FC<UserPermissionsModalProps> = ({
                 onClick={selectAll}
                 className="px-3 py-1.5 text-sm text-blue-600 hover:bg-blue-50 rounded-lg transition font-medium"
               >
-                Select All
+                {t('users.permissions.selectAll')}
               </button>
               <button
                 type="button"
                 onClick={clearAll}
                 className="px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg transition font-medium"
               >
-                Clear All
+                {t('users.permissions.clearAll')}
               </button>
             </div>
           </div>
@@ -277,7 +278,7 @@ export const UserPermissionsModal: React.FC<UserPermissionsModalProps> = ({
         <div className="border-t border-gray-200 px-6 py-4 bg-gray-50">
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-600">
-              Changes will take effect on next login
+              {t('users.permissions.effectNote')}
             </p>
             <div className="flex gap-3">
               <button
@@ -285,7 +286,7 @@ export const UserPermissionsModal: React.FC<UserPermissionsModalProps> = ({
                 onClick={onClose}
                 className="px-5 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition font-medium"
               >
-                Cancel
+                {t('users.actions.cancel')}
               </button>
               <button
                 type="button"
@@ -293,7 +294,7 @@ export const UserPermissionsModal: React.FC<UserPermissionsModalProps> = ({
                 className="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium flex items-center gap-2"
               >
                 <Save className="w-4 h-4" />
-                Save Permissions
+                {t('users.permissions.save')}
               </button>
             </div>
           </div>

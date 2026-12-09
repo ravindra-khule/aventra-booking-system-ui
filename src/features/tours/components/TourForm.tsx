@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Tour, TourStatus, TourDifficulty, TourCategory, TourTag } from '../types/tour.types';
+import { Guide } from '../../people/types/people.types';
+import { GuideService } from '../../people/services/guide.service';
 import { Button } from '../../../shared/components/ui';
 import { getActiveCurrency, SUPPORTED_CURRENCIES } from '../../../shared/utils';
 import { X, Plus, Trash2, Upload } from 'lucide-react';
@@ -62,12 +65,18 @@ export const TourForm: React.FC<TourFormProps> = ({
     }
   );
 
+  const { t } = useTranslation('admin');
   const [activeTab, setActiveTab] = useState<'basic' | 'pricing' | 'settings'>('basic');
   const [isLoading, setIsLoading] = useState(false);
+  const [guides, setGuides] = useState<Guide[]>([]);
   const [newHighlight, setNewHighlight] = useState('');
   const [newIncluded, setNewIncluded] = useState('');
   const [newExcluded, setNewExcluded] = useState('');
   const [newRequirement, setNewRequirement] = useState('');
+
+  useEffect(() => {
+    GuideService.getAll('active').then(setGuides).catch(() => setGuides([]));
+  }, []);
 
   useEffect(() => {
     // Auto-generate slug from title
@@ -192,7 +201,7 @@ export const TourForm: React.FC<TourFormProps> = ({
       <div className="tour-form-container">
         {/* Header */}
         <div className="tour-form-header">
-          <h2>{initialTour ? 'Edit Tour' : 'Create New Tour'}</h2>
+          <h2>{initialTour ? t('editTour') : t('toursPage.form.createNewTour')}</h2>
           <button onClick={onCancel} className="close-btn">
             <X className="h-6 w-6" />
           </button>
@@ -204,19 +213,19 @@ export const TourForm: React.FC<TourFormProps> = ({
             onClick={() => setActiveTab('basic')}
             className={`tab ${activeTab === 'basic' ? 'active' : ''}`}
           >
-            Basic Info
+            {t('toursPage.form.tabs.basic')}
           </button>
           <button
             onClick={() => setActiveTab('pricing')}
             className={`tab ${activeTab === 'pricing' ? 'active' : ''}`}
           >
-            Pricing & Capacity
+            {t('toursPage.form.tabs.pricing')}
           </button>
           <button
             onClick={() => setActiveTab('settings')}
             className={`tab ${activeTab === 'settings' ? 'active' : ''}`}
           >
-            Settings
+            {t('settings')}
           </button>
         </div>
 
@@ -225,47 +234,47 @@ export const TourForm: React.FC<TourFormProps> = ({
           {activeTab === 'basic' && (
             <div className="tab-content">
               <div className="form-section">
-                <h3>Basic Information</h3>
-                
+                <h3>{t('toursPage.form.basicInformation')}</h3>
+
                 <div className="form-group">
-                  <label>Tour Title *</label>
+                  <label>{t('toursPage.form.tourTitle')} *</label>
                   <input
                     type="text"
                     value={formData.title || ''}
                     onChange={(e) => handleInputChange('title', e.target.value)}
-                    placeholder="e.g., Bestig Kilimanjaro"
+                    placeholder={t('toursPage.form.tourTitlePlaceholder')}
                     required
                   />
                 </div>
 
                 <div className="form-group">
-                  <label>Slug *</label>
+                  <label>{t('toursPage.form.slug')} *</label>
                   <input
                     type="text"
                     value={formData.slug || ''}
                     onChange={(e) => handleInputChange('slug', e.target.value)}
-                    placeholder="Auto-generated from title"
+                    placeholder={t('toursPage.form.slugPlaceholder')}
                     disabled
                   />
                 </div>
 
                 <div className="form-group">
-                  <label>Short Description *</label>
+                  <label>{t('toursPage.form.shortDescription')} *</label>
                   <textarea
                     value={formData.shortDescription || ''}
                     onChange={(e) => handleInputChange('shortDescription', e.target.value)}
-                    placeholder="Brief summary (1-2 sentences)"
+                    placeholder={t('toursPage.form.shortDescriptionPlaceholder')}
                     rows={2}
                     required
                   />
                 </div>
 
                 <div className="form-group">
-                  <label>Full Description *</label>
+                  <label>{t('toursPage.form.fullDescription')} *</label>
                   <textarea
                     value={formData.description || ''}
                     onChange={(e) => handleInputChange('description', e.target.value)}
-                    placeholder="Detailed tour description"
+                    placeholder={t('toursPage.form.fullDescriptionPlaceholder')}
                     rows={4}
                     required
                   />
@@ -273,7 +282,7 @@ export const TourForm: React.FC<TourFormProps> = ({
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Primary Image URL</label>
+                    <label>{t('toursPage.form.primaryImageUrl')}</label>
                     <input
                       type="url"
                       value={formData.imageUrl || ''}
@@ -285,7 +294,7 @@ export const TourForm: React.FC<TourFormProps> = ({
                     <div className="image-preview">
                       <img 
                         src={formData.imageUrl} 
-                        alt="Preview"
+                        alt={t('toursPage.form.imagePreviewAlt')}
                         onError={(e) => {
                           const img = e.currentTarget;
                           img.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="600"%3E%3Crect fill="%23ddd" width="800" height="600"/%3E%3Ctext x="50%" y="50%" text-anchor="middle" dy=".3em" font-size="24" font-family="sans-serif" fill="%23666"%3ETour Image%3C/text%3E%3C/svg%3E';
@@ -297,39 +306,39 @@ export const TourForm: React.FC<TourFormProps> = ({
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Location *</label>
+                    <label>{t('locationHeader')} *</label>
                     <input
                       type="text"
                       value={formData.location || ''}
                       onChange={(e) => handleInputChange('location', e.target.value)}
-                      placeholder="e.g., Kilimanjaro"
+                      placeholder={t('toursPage.form.locationPlaceholder')}
                       required
                     />
                   </div>
                   <div className="form-group">
-                    <label>Country *</label>
+                    <label>{t('country')} *</label>
                     <input
                       type="text"
                       value={formData.country || ''}
                       onChange={(e) => handleInputChange('country', e.target.value)}
-                      placeholder="e.g., Tanzania"
+                      placeholder={t('toursPage.form.countryPlaceholder')}
                       required
                     />
                   </div>
                   <div className="form-group">
-                    <label>Region</label>
+                    <label>{t('toursPage.form.region')}</label>
                     <input
                       type="text"
                       value={formData.region || ''}
                       onChange={(e) => handleInputChange('region', e.target.value)}
-                      placeholder="e.g., East Africa"
+                      placeholder={t('toursPage.form.regionPlaceholder')}
                     />
                   </div>
                 </div>
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Duration (Days) *</label>
+                    <label>{t('toursPage.form.durationDays')} *</label>
                     <input
                       type="number"
                       value={formData.durationDays || 0}
@@ -339,29 +348,43 @@ export const TourForm: React.FC<TourFormProps> = ({
                     />
                   </div>
                   <div className="form-group">
-                    <label>Difficulty *</label>
+                    <label>{t('difficultyHeader')} *</label>
                     <select
                       value={formData.difficulty || TourDifficulty.MODERATE}
                       onChange={(e) => handleInputChange('difficulty', e.target.value)}
                     >
-                      <option value={TourDifficulty.EASY}>Easy</option>
-                      <option value={TourDifficulty.MODERATE}>Moderate</option>
-                      <option value={TourDifficulty.HARD}>Hard</option>
+                      <option value={TourDifficulty.EASY}>{t('toursPage.difficulty.easy')}</option>
+                      <option value={TourDifficulty.MODERATE}>{t('toursPage.difficulty.moderate')}</option>
+                      <option value={TourDifficulty.HARD}>{t('toursPage.difficulty.hard')}</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Status</label>
+                    <label>{t('status')}</label>
                     <select
                         value={formData.status || TourStatus.ACTIVE}
                       onChange={(e) => handleInputChange('status', e.target.value)}
                     >
-                      <option value={TourStatus.DRAFT}>Draft</option>
-                      <option value={TourStatus.ACTIVE}>Active</option>
-                      <option value={TourStatus.INACTIVE}>Inactive</option>
-                      <option value={TourStatus.ARCHIVED}>Archived</option>
+                      <option value={TourStatus.DRAFT}>{t('toursPage.status.DRAFT')}</option>
+                      <option value={TourStatus.ACTIVE}>{t('toursPage.status.ACTIVE')}</option>
+                      <option value={TourStatus.INACTIVE}>{t('toursPage.status.INACTIVE')}</option>
+                      <option value={TourStatus.ARCHIVED}>{t('toursPage.status.ARCHIVED')}</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label>{t('toursPage.form.assignedGuide')}</label>
+                    <select
+                      value={formData.guideId || ''}
+                      onChange={(e) => handleInputChange('guideId', e.target.value || null)}
+                    >
+                      <option value="">{t('toursPage.form.noGuideAssigned')}</option>
+                      {guides.map(g => (
+                        <option key={g.id} value={g.id}>
+                          {g.name}{g.title ? ` — ${g.title}` : ''}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -369,7 +392,7 @@ export const TourForm: React.FC<TourFormProps> = ({
 
               {/* Categories & Tags */}
               <div className="form-section">
-                <h3>Categories</h3>
+                <h3>{t('toursPage.form.categories')}</h3>
                 <div className="checkbox-group">
                   {categories.map(cat => (
                     <label key={cat.id} className="checkbox-item">
@@ -385,7 +408,7 @@ export const TourForm: React.FC<TourFormProps> = ({
               </div>
 
               <div className="form-section">
-                <h3>Tags</h3>
+                <h3>{t('toursPage.form.tags')}</h3>
                 <div className="checkbox-group">
                   {tags.map(tag => (
                     <label key={tag.id} className="checkbox-item">
@@ -408,11 +431,11 @@ export const TourForm: React.FC<TourFormProps> = ({
           {activeTab === 'pricing' && (
             <div className="tab-content">
               <div className="form-section">
-                <h3>Pricing</h3>
-                
+                <h3>{t('toursPage.form.pricing')}</h3>
+
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Price per Person ({formData.currency || getActiveCurrency()}) *</label>
+                    <label>{t('toursPage.form.pricePerPerson')} ({formData.currency || getActiveCurrency()}) *</label>
                     <input
                       type="number"
                       value={formData.price || 0}
@@ -423,7 +446,7 @@ export const TourForm: React.FC<TourFormProps> = ({
                     />
                   </div>
                   <div className="form-group">
-                    <label>Deposit Price ({formData.currency || getActiveCurrency()}) *</label>
+                    <label>{t('toursPage.form.depositPrice')} ({formData.currency || getActiveCurrency()}) *</label>
                     <input
                       type="number"
                       value={formData.depositPrice || 0}
@@ -434,7 +457,7 @@ export const TourForm: React.FC<TourFormProps> = ({
                     />
                   </div>
                   <div className="form-group">
-                    <label>Currency</label>
+                    <label>{t('toursPage.form.currency')}</label>
                     <select
                       value={formData.currency || getActiveCurrency()}
                       onChange={(e) => handleInputChange('currency', e.target.value)}
@@ -448,11 +471,11 @@ export const TourForm: React.FC<TourFormProps> = ({
               </div>
 
               <div className="form-section">
-                <h3>Capacity</h3>
-                
+                <h3>{t('capacityHeader')}</h3>
+
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Max Capacity *</label>
+                    <label>{t('toursPage.form.maxCapacity')} *</label>
                     <input
                       type="number"
                       value={formData.maxCapacity || 0}
@@ -462,7 +485,7 @@ export const TourForm: React.FC<TourFormProps> = ({
                     />
                   </div>
                   <div className="form-group">
-                    <label>Min Capacity *</label>
+                    <label>{t('toursPage.form.minCapacity')} *</label>
                     <input
                       type="number"
                       value={formData.minCapacity || 0}
@@ -472,7 +495,7 @@ export const TourForm: React.FC<TourFormProps> = ({
                     />
                   </div>
                   <div className="form-group">
-                    <label>Available Spots *</label>
+                    <label>{t('toursPage.form.availableSpots')} *</label>
                     <input
                       type="number"
                       value={formData.availableSpots || 0}
@@ -484,7 +507,7 @@ export const TourForm: React.FC<TourFormProps> = ({
                 </div>
 
                 <div className="form-group">
-                  <label>Next Departure Date *</label>
+                  <label>{t('toursPage.form.nextDepartureDate')} *</label>
                   <input
                     type="date"
                     value={formData.nextDate || ''}
@@ -500,7 +523,7 @@ export const TourForm: React.FC<TourFormProps> = ({
           {activeTab === 'settings' && (
             <div className="tab-content">
               <div className="form-section">
-                <h3>Tour Settings</h3>
+                <h3>{t('toursPage.form.tourSettings')}</h3>
 
                 <div className="checkbox-group">
                   <label className="checkbox-item">
@@ -509,7 +532,7 @@ export const TourForm: React.FC<TourFormProps> = ({
                       checked={formData.isFeatured || false}
                       onChange={(e) => handleInputChange('isFeatured', e.target.checked)}
                     />
-                    <span>Featured Tour</span>
+                    <span>{t('toursPage.form.featuredTour')}</span>
                   </label>
 
                   <label className="checkbox-item">
@@ -518,7 +541,7 @@ export const TourForm: React.FC<TourFormProps> = ({
                       checked={formData.allowWaitlist || false}
                       onChange={(e) => handleInputChange('allowWaitlist', e.target.checked)}
                     />
-                    <span>Allow Waitlist</span>
+                    <span>{t('toursPage.form.allowWaitlist')}</span>
                   </label>
 
                   <label className="checkbox-item">
@@ -527,7 +550,7 @@ export const TourForm: React.FC<TourFormProps> = ({
                       checked={formData.autoConfirm || false}
                       onChange={(e) => handleInputChange('autoConfirm', e.target.checked)}
                     />
-                    <span>Auto-Confirm Bookings</span>
+                    <span>{t('toursPage.form.autoConfirmBookings')}</span>
                   </label>
 
                   <label className="checkbox-item">
@@ -536,20 +559,66 @@ export const TourForm: React.FC<TourFormProps> = ({
                       checked={formData.requireApproval || false}
                       onChange={(e) => handleInputChange('requireApproval', e.target.checked)}
                     />
-                    <span>Require Approval</span>
+                    <span>{t('toursPage.form.requireApproval')}</span>
                   </label>
                 </div>
               </div>
 
               <div className="form-section">
-                <h3>Default Language</h3>
+                <h3>{t('toursPage.form.defaultLanguage')}</h3>
                 <select
                   value={formData.defaultLanguage || 'sv'}
                   onChange={(e) => handleInputChange('defaultLanguage', e.target.value)}
                 >
-                  <option value="sv">Swedish (Svenska)</option>
-                  <option value="en">English</option>
+                  <option value="sv">{t('toursPage.form.swedish')}</option>
+                  <option value="en">{t('toursPage.form.english')}</option>
                 </select>
+              </div>
+
+              <div className="form-section">
+                <h3>{t('toursPage.form.seo')}</h3>
+
+                <div className="form-group">
+                  <label>{t('toursPage.form.seoTitle')}</label>
+                  <input
+                    type="text"
+                    value={formData.seoTitle || ''}
+                    onChange={(e) => handleInputChange('seoTitle', e.target.value)}
+                    placeholder={t('toursPage.form.seoTitlePlaceholder')}
+                    maxLength={255}
+                  />
+                  <small className="text-gray-500">
+                    {t('toursPage.form.seoTitleHelp', { count: formData.seoTitle?.length || 0 })}
+                  </small>
+                </div>
+
+                <div className="form-group">
+                  <label>{t('toursPage.form.seoDescription')}</label>
+                  <textarea
+                    value={formData.seoDescription || ''}
+                    onChange={(e) => handleInputChange('seoDescription', e.target.value)}
+                    placeholder={t('toursPage.form.seoDescriptionPlaceholder')}
+                    rows={3}
+                  />
+                  <small className="text-gray-500">
+                    {t('toursPage.form.seoDescriptionHelp', { count: formData.seoDescription?.length || 0 })}
+                  </small>
+                </div>
+
+                <div className="form-group">
+                  <label>{t('toursPage.form.seoKeywords')}</label>
+                  <input
+                    type="text"
+                    value={(formData.seoKeywords || []).join(', ')}
+                    onChange={(e) =>
+                      handleInputChange(
+                        'seoKeywords',
+                        e.target.value.split(',').map((k) => k.trim()).filter(Boolean)
+                      )
+                    }
+                    placeholder={t('toursPage.form.seoKeywordsPlaceholder')}
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -557,10 +626,10 @@ export const TourForm: React.FC<TourFormProps> = ({
           {/* Footer */}
           <div className="tour-form-footer">
             <Button variant="secondary-dark" onClick={onCancel} disabled={isLoading}>
-              Cancel
+              {t('cancel')}
             </Button>
             <Button variant="primary" type="submit" disabled={isLoading}>
-              {isLoading ? 'Saving...' : (initialTour ? 'Update Tour' : 'Create Tour')}
+              {isLoading ? t('toursPage.form.saving') : (initialTour ? t('toursPage.form.updateTour') : t('createTour'))}
             </Button>
           </div>
         </form>

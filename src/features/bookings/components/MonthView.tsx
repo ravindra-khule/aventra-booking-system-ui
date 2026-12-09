@@ -5,8 +5,9 @@
 
 import React, { useMemo } from 'react';
 import { CalendarEvent, CalendarViewMode } from '../types/calendar.types';
-import { getDaysInMonth, getFirstDayOfMonth, getMonthName, getShortDayName, getEventsForDate } from '../services/calendar.utils';
+import { getDaysInMonth, getFirstDayOfMonth, getEventsForDate } from '../services/calendar.utils';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import styles from './CalendarViews.module.css';
 
 interface MonthViewProps {
@@ -28,6 +29,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
   onEventClick,
   selectedDate,
 }) => {
+  const { t } = useTranslation('admin');
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
   const daysInMonth = getDaysInMonth(year, month);
@@ -46,7 +48,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
     return result;
   }, [daysInMonth, firstDayOfMonth]);
 
-  const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const weekDays = [0, 1, 2, 3, 4, 5, 6].map(i => t(`bookingCal.weekdaysShort.${i}`));
 
   return (
     <div className={styles.monthView}>
@@ -56,7 +58,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
           <ChevronLeft size={20} />
         </button>
         <h2 className={styles.monthTitle}>
-          {getMonthName(month)} {year}
+          {t(`bookingCal.months.${month}`)} {year}
         </h2>
         <button onClick={onNextMonth} className={styles.navButton}>
           <ChevronRight size={20} />
@@ -110,7 +112,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                     ))}
                     {dayEvents.length > 3 && (
                       <div className={styles.moreEvents}>
-                        +{dayEvents.length - 3} more
+                        {t('bookingCal.moreEvents', { count: dayEvents.length - 3 })}
                       </div>
                     )}
                   </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { CommunicationType, CommunicationStatus, CommunicationDirection } from '../types/communication.types';
 import { Search, X, Filter, ChevronDown } from 'lucide-react';
 import { Input, Button } from '../../../shared/components/ui';
+import { useTranslation } from 'react-i18next';
 
 interface CommunicationFilterProps {
   onFilterChange: (filter: FilterState) => void;
@@ -27,6 +28,7 @@ const COMMUNICATION_DIRECTIONS: CommunicationDirection[] = ['inbound', 'outbound
  * Provides advanced filtering options for communication logs
  */
 export const CommunicationFilter: React.FC<CommunicationFilterProps> = ({ onFilterChange, isExpanded = false }) => {
+  const { t } = useTranslation('admin');
   const [filter, setFilter] = React.useState<FilterState>({
     searchText: '',
     types: [],
@@ -111,13 +113,13 @@ export const CommunicationFilter: React.FC<CommunicationFilterProps> = ({ onFilt
         <Search className="h-5 w-5 text-gray-400 flex-shrink-0" />
         <Input
           type="text"
-          placeholder="Search communications..."
+          placeholder={t('commsPage.searchCommunications')}
           value={filter.searchText}
           onChange={e => handleSearchChange(e.target.value)}
           className="border-0 p-0 text-sm"
         />
         {hasActiveFilters && (
-          <button onClick={handleClearFilters} className="text-gray-500 hover:text-gray-700" title="Clear filters">
+          <button onClick={handleClearFilters} className="text-gray-500 hover:text-gray-700" title={t('clearFilters')}>
             <X className="h-5 w-5" />
           </button>
         )}
@@ -134,7 +136,7 @@ export const CommunicationFilter: React.FC<CommunicationFilterProps> = ({ onFilt
         <div className="p-4 space-y-4 border-t">
           {/* Communication Types */}
           <div>
-            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">Type</label>
+            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">{t('type')}</label>
             <div className="flex flex-wrap gap-2">
               {COMMUNICATION_TYPES.map(type => (
                 <button
@@ -146,7 +148,7 @@ export const CommunicationFilter: React.FC<CommunicationFilterProps> = ({ onFilt
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
-                  {type}
+                  {t(`commsPage.types.${type}`, { defaultValue: type })}
                 </button>
               ))}
             </div>
@@ -154,7 +156,7 @@ export const CommunicationFilter: React.FC<CommunicationFilterProps> = ({ onFilt
 
           {/* Communication Status */}
           <div>
-            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">Status</label>
+            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">{t('status')}</label>
             <div className="flex flex-wrap gap-2">
               {COMMUNICATION_STATUSES.map(status => (
                 <button
@@ -166,7 +168,7 @@ export const CommunicationFilter: React.FC<CommunicationFilterProps> = ({ onFilt
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
-                  {status}
+                  {t(`commsPage.statuses.${status}`, { defaultValue: status })}
                 </button>
               ))}
             </div>
@@ -174,7 +176,7 @@ export const CommunicationFilter: React.FC<CommunicationFilterProps> = ({ onFilt
 
           {/* Direction */}
           <div>
-            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">Direction</label>
+            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">{t('commsPage.direction')}</label>
             <div className="flex gap-2">
               {COMMUNICATION_DIRECTIONS.map(direction => (
                 <button
@@ -186,7 +188,7 @@ export const CommunicationFilter: React.FC<CommunicationFilterProps> = ({ onFilt
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
-                  {direction}
+                  {t(`commsPage.directions.${direction}`, { defaultValue: direction })}
                 </button>
               ))}
             </div>
@@ -194,7 +196,7 @@ export const CommunicationFilter: React.FC<CommunicationFilterProps> = ({ onFilt
 
           {/* Attachments */}
           <div>
-            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">Other</label>
+            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">{t('commsPage.other')}</label>
             <button
               onClick={handleAttachmentsToggle}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
@@ -203,14 +205,14 @@ export const CommunicationFilter: React.FC<CommunicationFilterProps> = ({ onFilt
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
-              Has Attachments
+              {t('commsPage.hasAttachments')}
             </button>
           </div>
 
           {/* Date Range */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">From</label>
+              <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">{t('commsPage.from')}</label>
               <input
                 type="date"
                 value={filter.dateFrom}
@@ -219,7 +221,7 @@ export const CommunicationFilter: React.FC<CommunicationFilterProps> = ({ onFilt
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">To</label>
+              <label className="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-2">{t('commsPage.to')}</label>
               <input
                 type="date"
                 value={filter.dateTo}

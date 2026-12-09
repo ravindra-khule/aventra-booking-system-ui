@@ -22,5 +22,7 @@
   "searchNow": "Search Now",
   "clearFilters": "Clear filters",
   "toursFound": "{{count}} tours found",
-  "noToursFound": "No tours match your search. Try adjusting your filters."
+  "noToursFound": "No tours match your search. Try adjusting your filters.",
+  "meetTheTeam": "Meet the Team",
+  "meetTheTeamSubtitle": "The people behind your adventures"
 }

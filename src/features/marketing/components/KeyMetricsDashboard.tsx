@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   TrendingUp,
   TrendingDown,
@@ -31,6 +32,7 @@ const MetricCard: React.FC<MetricCardProps> = ({
   unit = '',
   color = '#2563eb',
 }) => {
+  const { t } = useTranslation('admin');
   const isTrendingUp = value.trend === 'up';
   const isTrendingDown = value.trend === 'down';
 
@@ -64,11 +66,16 @@ const MetricCard: React.FC<MetricCardProps> = ({
             {isTrendingDown && <TrendingDown size={16} />}
             {!isTrendingUp && !isTrendingDown && <span>→</span>}
             <span>
-              {Math.abs(value.changePercent)}% {value.changePercent > 0 ? 'increase' : 'decrease'}
+              {Math.abs(value.changePercent)}%{' '}
+              {value.changePercent > 0
+                ? t('marketingPage.analytics.metrics.increase')
+                : t('marketingPage.analytics.metrics.decrease')}
             </span>
           </div>
           {value.previous !== undefined && (
-            <div className={styles.previousLabel}>vs {value.previous} previously</div>
+            <div className={styles.previousLabel}>
+              {t('marketingPage.analytics.metrics.vsPreviously', { value: value.previous })}
+            </div>
           )}
         </div>
       )}
@@ -93,10 +100,11 @@ export const KeyMetricsDashboard: React.FC<KeyMetricsDashboardProps> = ({
   metrics,
   isLoading = false,
 }) => {
+  const { t } = useTranslation('admin');
   if (isLoading) {
     return (
       <div className={styles.container}>
-        <div className={styles.loadingPlaceholder}>Loading metrics...</div>
+        <div className={styles.loadingPlaceholder}>{t('marketingPage.analytics.metrics.loading')}</div>
       </div>
     );
   }
@@ -104,13 +112,13 @@ export const KeyMetricsDashboard: React.FC<KeyMetricsDashboardProps> = ({
   return (
     <div className={styles.container}>
       <MetricCard
-        label="Impressions"
+        label={t('marketingPage.analytics.metrics.impressions')}
         value={metrics.impressions}
         icon={<Eye size={20} color="#06b6d4" />}
         color="#06b6d4"
       />
       <MetricCard
-        label="Clicks"
+        label={t('marketingPage.common.clicks')}
         value={metrics.clicks}
         icon={<MousePointerClick size={20} color="#3b82f6" />}
         color="#3b82f6"
@@ -123,20 +131,20 @@ export const KeyMetricsDashboard: React.FC<KeyMetricsDashboardProps> = ({
         color="#f59e0b"
       />
       <MetricCard
-        label="Conversions"
+        label={t('marketingPage.common.conversions')}
         value={metrics.conversions}
         icon={<ShoppingCart size={20} color="#10b981" />}
         color="#10b981"
       />
       <MetricCard
-        label="Conversion Rate"
+        label={t('conversionRate')}
         value={metrics.conversionRate}
         icon={<TrendingUp size={20} color="#8b5cf6" />}
         unit="%"
         color="#8b5cf6"
       />
       <MetricCard
-        label="Revenue"
+        label={t('marketingPage.common.revenue')}
         value={metrics.revenue}
         icon={<DollarSign size={20} color="#ec4899" />}
         unit="€"

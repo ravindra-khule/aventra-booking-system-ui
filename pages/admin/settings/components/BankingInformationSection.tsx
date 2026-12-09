@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { BankingInformation } from '../types/companyInfo';
 import { DollarSign } from 'lucide-react';
 
@@ -11,6 +12,8 @@ export const BankingInformationSection: React.FC<BankingInformationProps> = ({
   data,
   onChange,
 }) => {
+  const { t } = useTranslation('settings');
+
   const handleBankNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange({
       ...data,
@@ -43,19 +46,19 @@ export const BankingInformationSection: React.FC<BankingInformationProps> = ({
     <div className="bg-white rounded-lg shadow-sm p-6">
       <h3 className="text-lg font-semibold text-gray-900 mb-6 flex items-center gap-2">
         <DollarSign size={20} className="text-green-500" />
-        Banking Information
+        {t('company.banking.title')}
       </h3>
 
       {/* Bank Name */}
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Bank Name *
+          {t('company.banking.bankName')}
         </label>
         <input
           type="text"
           value={data.bankName}
           onChange={handleBankNameChange}
-          placeholder="e.g., National Bank of XYZ"
+          placeholder={t('company.banking.bankNamePlaceholder')}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
         />
       </div>
@@ -63,47 +66,47 @@ export const BankingInformationSection: React.FC<BankingInformationProps> = ({
       {/* Account Number */}
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Account Number *
+          {t('company.banking.accountNumber')}
         </label>
         <input
           type="text"
           value={data.accountNumber}
           onChange={handleAccountNumberChange}
-          placeholder="e.g., 1234567890123456"
+          placeholder={t('company.banking.accountNumberPlaceholder')}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
         />
         <p className="text-xs text-gray-500 mt-1">
-          Keep this secure and only share with authorized personnel
+          {t('company.banking.accountNumberHelp')}
         </p>
       </div>
 
       {/* IFSC / SWIFT */}
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          IFSC / SWIFT Code *
+          {t('company.banking.ifscSwift')}
         </label>
         <input
           type="text"
           value={data.ifscSwift}
           onChange={handleIfscSwiftChange}
-          placeholder="e.g., IDFCINTERNA or SWIFT: DEUTDEFF"
+          placeholder={t('company.banking.ifscSwiftPlaceholder')}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
         />
         <p className="text-xs text-gray-500 mt-1">
-          IFSC for India, SWIFT for international transfers
+          {t('company.banking.ifscSwiftHelp')}
         </p>
       </div>
 
       {/* Branch Name */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Branch Name *
+          {t('company.banking.branchName')}
         </label>
         <input
           type="text"
           value={data.branchName}
           onChange={handleBranchNameChange}
-          placeholder="e.g., New York Main Branch"
+          placeholder={t('company.banking.branchNamePlaceholder')}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
         />
       </div>

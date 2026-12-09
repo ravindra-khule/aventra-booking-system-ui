@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, ChevronDown, ChevronUp } from 'lucide-react';
 import { PermissionCategoryGroup, Role } from '../../../../types';
+import { useTranslation } from 'react-i18next';
 
 interface PermissionManagerTabProps {
   permissionCategories: PermissionCategoryGroup[];
@@ -11,6 +12,7 @@ export const PermissionManagerTab: React.FC<PermissionManagerTabProps> = ({
   permissionCategories,
   roles,
 }) => {
+  const { t } = useTranslation('settings');
   const [expandedCategories, setExpandedCategories] = useState<string[]>(
     permissionCategories.map((c) => c.category)
   );
@@ -45,7 +47,7 @@ export const PermissionManagerTab: React.FC<PermissionManagerTabProps> = ({
       {/* Role Selector */}
       <div>
         <label className="block text-sm font-semibold text-gray-900 mb-3">
-          View Permissions for Role
+          {t('roles.permissions.viewForRole')}
         </label>
         <select
           value={selectedRole}
@@ -54,7 +56,7 @@ export const PermissionManagerTab: React.FC<PermissionManagerTabProps> = ({
         >
           {roles.map((role) => (
             <option key={role.id} value={role.id}>
-              {role.name} ({role.permissions.length} permissions)
+              {t('roles.permissions.roleOption', { name: role.name, count: role.permissions.length })}
             </option>
           ))}
         </select>
@@ -66,10 +68,10 @@ export const PermissionManagerTab: React.FC<PermissionManagerTabProps> = ({
           <h3 className="text-lg font-bold text-gray-900 mb-2">{currentRole.name}</h3>
           <p className="text-gray-600 mb-4">{currentRole.description}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            <StatItem label="Permissions" value={currentRole.permissions.length} />
-            <StatItem label="Users" value={currentRole.userCount} />
-            <StatItem label="Type" value={currentRole.isBuiltIn ? 'Built-in' : 'Custom'} />
-            <StatItem label="Last Updated" value={new Date(currentRole.updatedAt).toLocaleDateString()} />
+            <StatItem label={t('roles.permissions.stats.permissions')} value={currentRole.permissions.length} />
+            <StatItem label={t('roles.permissions.stats.users')} value={currentRole.userCount} />
+            <StatItem label={t('roles.permissions.stats.type')} value={currentRole.isBuiltIn ? t('roles.permissions.builtIn') : t('roles.permissions.custom')} />
+            <StatItem label={t('roles.permissions.stats.lastUpdated')} value={new Date(currentRole.updatedAt).toLocaleDateString()} />
           </div>
         </div>
       )}
@@ -127,7 +129,7 @@ export const PermissionManagerTab: React.FC<PermissionManagerTabProps> = ({
                               {isGranted && (
                                 <span className="inline-flex items-center gap-1 bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded-full">
                                   <div className="w-1.5 h-1.5 bg-green-600 rounded-full"></div>
-                                  Granted
+                                  {t('roles.permissions.granted')}
                                 </span>
                               )}
                             </div>
@@ -157,12 +159,12 @@ export const PermissionManagerTab: React.FC<PermissionManagerTabProps> = ({
 
       {/* Info Box */}
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-        <h4 className="font-semibold text-blue-900 mb-2">About Permissions</h4>
+        <h4 className="font-semibold text-blue-900 mb-2">{t('roles.permissions.aboutTitle')}</h4>
         <ul className="text-sm text-blue-800 space-y-1">
-          <li>• Each role has a specific set of permissions</li>
-          <li>• Permissions control what actions users can perform</li>
-          <li>• A user can be assigned multiple roles to inherit their combined permissions</li>
-          <li>• Built-in roles have protected permission structures</li>
+          <li>• {t('roles.permissions.aboutSet')}</li>
+          <li>• {t('roles.permissions.aboutControl')}</li>
+          <li>• {t('roles.permissions.aboutInherit')}</li>
+          <li>• {t('roles.permissions.aboutProtected')}</li>
         </ul>
       </div>
     </div>

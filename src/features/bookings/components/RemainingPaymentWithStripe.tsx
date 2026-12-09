@@ -8,6 +8,7 @@ import { loadStripe, Stripe } from '@stripe/stripe-js';
 import { RemainingPaymentModal } from './RemainingPaymentModal';
 import { Booking } from '../../../../types';
 import { useCurrency } from '../../../shared/hooks';
+import { useTranslation } from 'react-i18next';
 
 interface RemainingPaymentWithStripeProps {
   booking: Booking;
@@ -22,6 +23,7 @@ export const RemainingPaymentWithStripe: React.FC<RemainingPaymentWithStripeProp
   onClose,
   onSuccess,
 }) => {
+  const { t } = useTranslation('admin');
   const stripeKey = import.meta.env.VITE_REACT_APP_STRIPE_KEY;
   const currency = useCurrency();
   const [stripe, setStripe] = useState<Stripe | null>(null);
@@ -83,7 +85,7 @@ export const RemainingPaymentWithStripe: React.FC<RemainingPaymentWithStripeProp
       <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
         <div className="bg-white rounded-2xl p-8 text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading payment form...</p>
+          <p className="text-gray-600">{t('payForm.loadingForm')}</p>
         </div>
       </div>
     );

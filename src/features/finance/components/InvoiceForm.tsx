@@ -12,6 +12,7 @@ import {
 } from '../types/invoice.types';
 import { InvoiceService } from '../services/invoice.service';
 import { getActiveCurrency } from '../../../shared/utils';
+import { useTranslation } from 'react-i18next';
 
 interface InvoiceFormProps {
   invoice?: Invoice;
@@ -31,6 +32,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
   onSave,
   onCancel,
 }) => {
+  const { t } = useTranslation('admin');
   const [loading, setLoading] = useState(false);
   const [recipient, setRecipient] = useState<InvoiceRecipient>({
     name: '',
@@ -127,12 +129,12 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
 
     // Validation
     if (!recipient.name || !recipient.email) {
-      alert('Please fill in recipient name and email');
+      alert(t('financePage.invoices.form.fillRecipient'));
       return;
     }
 
     if (lineItems.some((item) => !item.description || item.quantity <= 0 || item.unitPrice < 0)) {
-      alert('Please fill in all line items with valid values');
+      alert(t('financePage.invoices.form.fillLineItems'));
       return;
     }
 
@@ -160,7 +162,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
       onSave?.(savedInvoice);
     } catch (error) {
       console.error('Failed to save invoice:', error);
-      alert('Failed to save invoice. Please try again.');
+      alert(error instanceof Error ? error.message : t('financePage.invoices.form.saveFailed'));
     } finally {
       setLoading(false);
     }
@@ -178,7 +180,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
       {/* Header */}
       <div className="flex flex-wrap gap-3 justify-between items-center">
         <h2 className="text-2xl font-bold text-gray-900">
-          {invoice ? 'Edit Invoice' : 'Create New Invoice'}
+          {invoice ? t('financePage.invoices.form.editTitle') : t('financePage.invoices.form.createTitle')}
         </h2>
         <div className="flex flex-wrap gap-2">
           {onCancel && (
@@ -188,7 +190,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
               className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
             >
               <X className="w-4 h-4" />
-              Cancel
+              {t('cancel')}
             </button>
           )}
           <button
@@ -197,18 +199,18 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2"
           >
             <Save className="w-4 h-4" />
-            {loading ? 'Saving...' : invoice ? 'Update' : 'Create'}
+            {loading ? t('financePage.invoices.form.saving') : invoice ? t('financePage.invoices.form.update') : t('create')}
           </button>
         </div>
       </div>
 
       {/* Recipient Details */}
       <div className="bg-white rounded-lg shadow p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Recipient Details</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('financePage.invoices.form.recipientDetails')}</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Name <span className="text-red-500">*</span>
+              {t('financePage.invoices.form.name')} <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
@@ -221,7 +223,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Email <span className="text-red-500">*</span>
+              {t('financePage.invoices.form.email')} <span className="text-red-500">*</span>
             </label>
             <input
               type="email"
@@ -233,7 +235,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t('financePage.invoices.form.phone')}</label>
             <input
               type="tel"
               value={recipient.phone || ''}
@@ -243,7 +245,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t('address')}</label>
             <input
               type="text"
               value={recipient.address}
@@ -253,7 +255,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Zip Code</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t('zipCode')}</label>
             <input
               type="text"
               value={recipient.zipCode}
@@ -263,7 +265,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t('city')}</label>
             <input
               type="text"
               value={recipient.city}
@@ -273,7 +275,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Country</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t('country')}</label>
             <input
               type="text"
               value={recipient.country}
@@ -283,13 +285,13 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">VAT Number</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t('financePage.invoices.form.vatNumber')}</label>
             <input
               type="text"
               value={recipient.vatNumber || ''}
               onChange={(e) => setRecipient({ ...recipient, vatNumber: e.target.value })}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="Optional"
+              placeholder={t('optional')}
             />
           </div>
         </div>
@@ -298,14 +300,14 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
       {/* Line Items */}
       <div className="bg-white rounded-lg shadow p-6">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-gray-900">Line Items</h3>
+          <h3 className="text-lg font-semibold text-gray-900">{t('financePage.invoices.form.lineItems')}</h3>
           <button
             type="button"
             onClick={addLineItem}
             className="px-3 py-1.5 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 flex items-center gap-1"
           >
             <Plus className="w-4 h-4" />
-            Add Item
+            {t('financePage.invoices.form.addItem')}
           </button>
         </div>
 
@@ -317,7 +319,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
                 <div className="grid grid-cols-12 gap-3">
                   <div className="col-span-12 md:col-span-4">
                     <label className="block text-xs font-medium text-gray-700 mb-1">
-                      Description
+                      {t('financePage.invoices.form.description')}
                     </label>
                     <input
                       type="text"
@@ -330,7 +332,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
 
                   <div className="col-span-4 md:col-span-2">
                     <label className="block text-xs font-medium text-gray-700 mb-1">
-                      Quantity
+                      {t('financePage.invoices.form.quantity')}
                     </label>
                     <input
                       type="number"
@@ -344,7 +346,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
 
                   <div className="col-span-4 md:col-span-2">
                     <label className="block text-xs font-medium text-gray-700 mb-1">
-                      Unit Price
+                      {t('financePage.invoices.form.unitPrice')}
                     </label>
                     <input
                       type="number"
@@ -359,7 +361,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
 
                   <div className="col-span-4 md:col-span-1">
                     <label className="block text-xs font-medium text-gray-700 mb-1">
-                      Tax %
+                      {t('financePage.invoices.form.taxPercent')}
                     </label>
                     <select
                       value={item.taxRate}
@@ -399,11 +401,11 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
       {/* Additional Details */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white rounded-lg shadow p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Invoice Details</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('financePage.invoices.form.invoiceDetails')}</h3>
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Due Date <span className="text-red-500">*</span>
+                {t('financePage.invoices.form.dueDate')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="date"
@@ -416,20 +418,20 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Customer Reference
+                {t('financePage.invoices.form.customerReference')}
               </label>
               <input
                 type="text"
                 value={reference}
                 onChange={(e) => setReference(e.target.value)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                placeholder="Optional"
+                placeholder={t('optional')}
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Discount Amount
+                {t('financePage.invoices.form.discountAmount')}
               </label>
               <input
                 type="number"
@@ -444,14 +446,14 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
             {discountAmount > 0 && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Discount Reason
+                  {t('financePage.invoices.form.discountReason')}
                 </label>
                 <input
                   type="text"
                   value={discountReason}
                   onChange={(e) => setDiscountReason(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                  placeholder="e.g., Early payment discount"
+                  placeholder={t('financePage.invoices.form.discountReasonPlaceholder')}
                 />
               </div>
             )}
@@ -459,31 +461,31 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
         </div>
 
         <div className="bg-white rounded-lg shadow p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Notes</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('notes')}</h3>
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Customer Notes
+                {t('financePage.invoices.form.customerNotes')}
               </label>
               <textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 rows={3}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                placeholder="Notes visible to customer"
+                placeholder={t('financePage.invoices.form.customerNotesPlaceholder')}
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Internal Notes
+                {t('financePage.invoices.form.internalNotes')}
               </label>
               <textarea
                 value={internalNotes}
                 onChange={(e) => setInternalNotes(e.target.value)}
                 rows={3}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                placeholder="Internal notes (not visible to customer)"
+                placeholder={t('financePage.invoices.form.internalNotesPlaceholder')}
               />
             </div>
           </div>
@@ -492,25 +494,25 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
 
       {/* Total Summary */}
       <div className="bg-white rounded-lg shadow p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Total</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('financePage.invoices.form.total')}</h3>
         <div className="space-y-2">
           <div className="flex justify-between text-gray-700">
-            <span>Subtotal:</span>
+            <span>{t('financePage.invoices.form.subtotal')}:</span>
             <span className="font-medium">{formatCurrency(subtotal)}</span>
           </div>
           <div className="flex justify-between text-gray-700">
-            <span>Tax:</span>
+            <span>{t('financePage.invoices.form.tax')}:</span>
             <span className="font-medium">{formatCurrency(totalTax)}</span>
           </div>
           {discountAmount > 0 && (
             <div className="flex justify-between text-green-600">
-              <span>Discount:</span>
+              <span>{t('financePage.invoices.form.discount')}:</span>
               <span className="font-medium">-{formatCurrency(discountAmount)}</span>
             </div>
           )}
           <div className="border-t border-gray-300 pt-2"></div>
           <div className="flex justify-between text-lg font-bold text-gray-900">
-            <span>Total:</span>
+            <span>{t('financePage.invoices.form.total')}:</span>
             <span>{formatCurrency(totalAmount)}</span>
           </div>
         </div>

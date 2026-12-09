@@ -2,6 +2,7 @@
  * Main Tours Pricing & Availability Page
  */
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   PricingConfiguration,
   SeasonalPeriod,
@@ -31,17 +32,18 @@ interface PricingPageProps {
 
 type TabType = 'seasonal' | 'group' | 'earlyBird' | 'blackout' | 'capacity' | 'calendar' | 'analytics';
 
-const TABS: { id: TabType; label: string; icon: React.ReactNode }[] = [
-  { id: 'seasonal', label: 'Seasonal Pricing', icon: <Calendar className="h-4 w-4" /> },
-  { id: 'group', label: 'Group Discounts', icon: <Users className="h-4 w-4" /> },
-  { id: 'earlyBird', label: 'Early Bird & Last Minute', icon: <Zap className="h-4 w-4" /> },
-  { id: 'blackout', label: 'Blackout Dates', icon: <AlertCircle className="h-4 w-4" /> },
-  { id: 'capacity', label: 'Capacity', icon: <Settings className="h-4 w-4" /> },
-  { id: 'calendar', label: 'Price Calendar', icon: <Calendar className="h-4 w-4" /> },
-  { id: 'analytics', label: 'Analytics', icon: <BarChart3 className="h-4 w-4" /> },
+const TABS: { id: TabType; icon: React.ReactNode }[] = [
+  { id: 'seasonal', icon: <Calendar className="h-4 w-4" /> },
+  { id: 'group', icon: <Users className="h-4 w-4" /> },
+  { id: 'earlyBird', icon: <Zap className="h-4 w-4" /> },
+  { id: 'blackout', icon: <AlertCircle className="h-4 w-4" /> },
+  { id: 'capacity', icon: <Settings className="h-4 w-4" /> },
+  { id: 'calendar', icon: <Calendar className="h-4 w-4" /> },
+  { id: 'analytics', icon: <BarChart3 className="h-4 w-4" /> },
 ];
 
 export const ToursPricingPage: React.FC<PricingPageProps> = ({ tourId }) => {
+  const { t } = useTranslation('admin');
   const toast = useToast();
   const [activeTab, setActiveTab] = useState<TabType>('seasonal');
   const [isLoading, setIsLoading] = useState(true);
@@ -70,7 +72,7 @@ export const ToursPricingPage: React.FC<PricingPageProps> = ({ tourId }) => {
       setHistory(historyData);
     } catch (error) {
       console.error('Failed to fetch pricing data:', error);
-      toast.error('Failed to load pricing configuration');
+      toast.error(t('toursDetail.pricing.loadFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -94,11 +96,11 @@ export const ToursPricingPage: React.FC<PricingPageProps> = ({ tourId }) => {
       }
 
       setHasChanges(false);
-      toast.success('Pricing configuration saved successfully!');
+      toast.success(t('toursDetail.pricing.saveSuccess'));
       await fetchData();
     } catch (error) {
       console.error('Failed to save pricing:', error);
-      toast.error('Failed to save pricing configuration');
+      toast.error(t('toursDetail.pricing.saveFailed'));
     } finally {
       setIsSaving(false);
     }
@@ -108,7 +110,7 @@ export const ToursPricingPage: React.FC<PricingPageProps> = ({ tourId }) => {
     return (
       <div className="p-8 max-w-7xl mx-auto">
         <div className="flex items-center justify-center h-64">
-          <div className="text-gray-500">Loading pricing configuration...</div>
+          <div className="text-gray-500">{t('toursDetail.pricing.loading')}</div>
         </div>
       </div>
     );
@@ -118,7 +120,7 @@ export const ToursPricingPage: React.FC<PricingPageProps> = ({ tourId }) => {
     return (
       <div className="p-8 max-w-7xl mx-auto">
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-800">
-          Failed to load pricing configuration
+          {t('toursDetail.pricing.loadFailed')}
         </div>
       </div>
     );
@@ -130,8 +132,8 @@ export const ToursPricingPage: React.FC<PricingPageProps> = ({ tourId }) => {
       <div className="mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-2">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Pricing & Availability</h1>
-            <p className="text-gray-600 mt-1">Manage dynamic pricing, discounts, and tour availability</p>
+            <h1 className="text-3xl font-bold text-gray-900">{t('pricingAvailability')}</h1>
+            <p className="text-gray-600 mt-1">{t('toursDetail.pricing.subtitle')}</p>
           </div>
           <button
             onClick={handleSaveAll}
@@ -139,29 +141,29 @@ export const ToursPricingPage: React.FC<PricingPageProps> = ({ tourId }) => {
             className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
           >
             <Save className="h-4 w-4 mr-2" />
-            {isSaving ? 'Saving...' : 'Save Changes'}
+            {isSaving ? t('toursDetail.pricing.saving') : t('saveChanges')}
           </button>
         </div>
 
         {/* Base Pricing Info */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
           <div className="bg-white rounded-lg border border-gray-200 p-4">
-            <p className="text-xs text-gray-600">Base Price</p>
+            <p className="text-xs text-gray-600">{t('toursDetail.pricing.basePrice')}</p>
             <p className="text-2xl font-bold text-gray-900 mt-1">
               {formatCurrency(pricing.basePricing.basePrice)}
             </p>
           </div>
           <div className="bg-white rounded-lg border border-gray-200 p-4">
-            <p className="text-xs text-gray-600">Deposit</p>
+            <p className="text-xs text-gray-600">{t('toursDetail.pricing.deposit')}</p>
             <p className="text-2xl font-bold text-gray-900 mt-1">
               {formatCurrency(pricing.basePricing.basePrice * (pricing.basePricing.depositPercentage / 100))}
             </p>
             <p className="text-xs text-gray-500 mt-1">
-              ({pricing.basePricing.depositPercentage}% of price)
+              {t('toursDetail.pricing.percentOfPrice', { percent: pricing.basePricing.depositPercentage })}
             </p>
           </div>
           <div className="bg-white rounded-lg border border-gray-200 p-4">
-            <p className="text-xs text-gray-600">Currency</p>
+            <p className="text-xs text-gray-600">{t('toursDetail.pricing.currency')}</p>
             <p className="text-2xl font-bold text-gray-900 mt-1">
               {pricing.basePricing.currency}
             </p>
@@ -183,7 +185,7 @@ export const ToursPricingPage: React.FC<PricingPageProps> = ({ tourId }) => {
               }`}
             >
               {tab.icon}
-              {tab.label}
+              {t(`toursDetail.pricing.tabs.${tab.id}`)}
             </button>
           ))}
         </div>
@@ -262,9 +264,9 @@ export const ToursPricingPage: React.FC<PricingPageProps> = ({ tourId }) => {
         <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg flex items-start gap-3">
           <AlertCircle className="h-5 w-5 text-yellow-600 flex-shrink-0 mt-0.5" />
           <div>
-            <h4 className="font-semibold text-yellow-900">Unsaved changes</h4>
+            <h4 className="font-semibold text-yellow-900">{t('toursDetail.pricing.unsavedTitle')}</h4>
             <p className="text-sm text-yellow-800 mt-1">
-              You have unsaved changes. Click the "Save Changes" button to apply them.
+              {t('toursDetail.pricing.unsavedMessage')}
             </p>
           </div>
         </div>

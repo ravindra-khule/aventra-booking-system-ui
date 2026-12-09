@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   MoreVertical,
   Edit2,
@@ -36,6 +37,7 @@ export const CampaignList: React.FC<CampaignListProps> = ({
   onSelect,
   isLoading = false,
 }) => {
+  const { t } = useTranslation('admin');
   const { updateCampaignStatus, sendCampaignNow, duplicateCampaign } = useCampaignContext();
   const { isSuperAdmin } = useAuth();
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -96,15 +98,15 @@ export const CampaignList: React.FC<CampaignListProps> = ({
   };
 
   if (isLoading) {
-    return <div className={styles.loading}>Loading campaigns...</div>;
+    return <div className={styles.loading}>{t('marketingPage.campaigns.loading')}</div>;
   }
 
   if (campaigns.length === 0) {
     return (
       <div className={styles.empty}>
         <TrendingUp className={styles.emptyIcon} />
-        <h3>No campaigns yet</h3>
-        <p>Create your first marketing campaign to get started</p>
+        <h3>{t('marketingPage.campaigns.emptyTitle')}</h3>
+        <p>{t('marketingPage.campaigns.emptyText')}</p>
       </div>
     );
   }
@@ -122,7 +124,9 @@ export const CampaignList: React.FC<CampaignListProps> = ({
             <div className={styles.cardTitle}>
               <h3>{campaign.name}</h3>
               <span className={`${styles.statusBadge} ${getStatusBadgeClass(campaign.status)}`}>
-                {campaign.status}
+                {t(`marketingPage.campaigns.statusLabels.${campaign.status}`, {
+                  defaultValue: campaign.status,
+                })}
               </span>
             </div>
             <p className={styles.description}>{campaign.description}</p>
@@ -130,15 +134,27 @@ export const CampaignList: React.FC<CampaignListProps> = ({
             <div className={styles.cardStats}>
               <div className={styles.stat}>
                 <Users className={styles.statIcon} />
-                <span>{campaign.audienceSize.toLocaleString()} recipients</span>
+                <span>
+                  {t('marketingPage.campaigns.recipients', {
+                    count: campaign.audienceSize,
+                  })}
+                </span>
               </div>
               <div className={styles.stat}>
                 <DollarSign className={styles.statIcon} />
-                <span>${campaign.metrics.revenue.toFixed(2)} revenue</span>
+                <span>
+                  {t('marketingPage.campaigns.revenueStat', {
+                    amount: campaign.metrics.revenue.toFixed(2),
+                  })}
+                </span>
               </div>
               <div className={styles.stat}>
                 <TrendingUp className={styles.statIcon} />
-                <span>{campaign.metrics.conversionRate.toFixed(1)}% conversion</span>
+                <span>
+                  {t('marketingPage.campaigns.conversionStat', {
+                    rate: campaign.metrics.conversionRate.toFixed(1),
+                  })}
+                </span>
               </div>
               <div className={styles.stat}>
                 <Clock className={styles.statIcon} />
@@ -149,7 +165,9 @@ export const CampaignList: React.FC<CampaignListProps> = ({
             <div className={styles.channelsContainer}>
               {campaign.channels.map(channel => (
                 <span key={channel} className={styles.channelBadge}>
-                  {channel}
+                  {t(`marketingPage.campaigns.channelLabels.${channel}`, {
+                    defaultValue: channel,
+                  })}
                 </span>
               ))}
             </div>
@@ -174,7 +192,9 @@ export const CampaignList: React.FC<CampaignListProps> = ({
                     disabled={actionLoading === campaign.id}
                   >
                     <Play className={styles.icon} />
-                    {actionLoading === campaign.id ? 'Sending...' : 'Send Now'}
+                    {actionLoading === campaign.id
+                      ? t('marketingPage.campaigns.sending')
+                      : t('marketingPage.campaigns.sendNow')}
                   </button>
                 )}
                 {(campaign.status === CampaignStatus.ACTIVE ||
@@ -186,10 +206,10 @@ export const CampaignList: React.FC<CampaignListProps> = ({
                   >
                     <Pause className={styles.icon} />
                     {actionLoading === campaign.id
-                      ? 'Updating...'
+                      ? t('marketingPage.campaigns.updating')
                       : campaign.status === CampaignStatus.ACTIVE
-                        ? 'Pause'
-                        : 'Resume'}
+                        ? t('marketingPage.campaigns.pause')
+                        : t('marketingPage.campaigns.resume')}
                   </button>
                 )}
                 <button
@@ -197,7 +217,7 @@ export const CampaignList: React.FC<CampaignListProps> = ({
                   onClick={() => onEdit(campaign)}
                 >
                   <Edit2 className={styles.icon} />
-                  Edit
+                  {t('edit')}
                 </button>
                 <button
                   className={`${styles.actionBtn} ${styles.secondaryBtn}`}
@@ -205,24 +225,22 @@ export const CampaignList: React.FC<CampaignListProps> = ({
                   disabled={actionLoading === campaign.id}
                 >
                   <Copy className={styles.icon} />
-                  {actionLoading === campaign.id ? 'Duplicating...' : 'Duplicate'}
+                  {actionLoading === campaign.id
+                    ? t('marketingPage.campaigns.duplicating')
+                    : t('marketingPage.campaigns.duplicate')}
                 </button>
                 <button
                   className={`${styles.actionBtn} ${styles.dangerBtn}`}
                   disabled={!isSuperAdmin}
-                  title={isSuperAdmin ? undefined : "Only Super Admin can delete records"}
+                  title={isSuperAdmin ? undefined : t('onlySuperAdminCanDelete')}
                   onClick={() => {
-                    if (
-                      window.confirm(
-                        'Are you sure you want to delete this campaign? This action cannot be undone.'
-                      )
-                    ) {
+                    if (window.confirm(t('marketingPage.campaigns.deleteConfirm'))) {
                       onDelete(campaign.id);
                     }
                   }}
                 >
                   <Trash2 className={styles.icon} />
-                  Delete
+                  {t('delete')}
                 </button>
               </div>
             </div>

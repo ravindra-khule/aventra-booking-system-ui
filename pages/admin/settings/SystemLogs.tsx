@@ -1,23 +1,26 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ComingSoon } from '../../../components/ComingSoon';
 
 export const SystemLogs: React.FC = () => {
+  const { t } = useTranslation('settings');
+
   return (
     <ComingSoon
-      title="System Logs"
-      description="Monitor system activity, errors, and security events with detailed logging."
+      title={t('logs.comingSoon.title')}
+      description={t('logs.comingSoon.description')}
       features={[
-        'Application error logs',
-        'User activity logs',
-        'API request logs',
-        'Authentication logs (login/logout)',
-        'Security event tracking',
-        'System performance metrics',
-        'Database query logs',
-        'Search and filter logs',
-        'Log retention policies',
-        'Export logs for analysis',
-        'Real-time log monitoring',
+        t('logs.comingSoon.features.applicationErrors'),
+        t('logs.comingSoon.features.userActivity'),
+        t('logs.comingSoon.features.apiRequests'),
+        t('logs.comingSoon.features.authentication'),
+        t('logs.comingSoon.features.securityEvents'),
+        t('logs.comingSoon.features.performanceMetrics'),
+        t('logs.comingSoon.features.databaseQueries'),
+        t('logs.comingSoon.features.searchAndFilter'),
+        t('logs.comingSoon.features.retentionPolicies'),
+        t('logs.comingSoon.features.exportLogs'),
+        t('logs.comingSoon.features.realTimeMonitoring'),
       ]}
     />
   );

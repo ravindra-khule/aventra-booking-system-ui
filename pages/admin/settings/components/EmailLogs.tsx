@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { EmailLog } from '../types/emailSettings';
 import { EmailLogModal } from './EmailLogModal';
 
@@ -7,6 +8,7 @@ interface EmailLogsComponentProps {
 }
 
 export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) => {
+  const { t } = useTranslation('settings');
   const [selectedLog, setSelectedLog] = useState<EmailLog | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [filterStatus, setFilterStatus] = useState<string>('all');
@@ -120,7 +122,7 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
   return (
     <>
       <div className="bg-white rounded-lg shadow p-6 mb-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Email Activity Logs</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('email.logs.title')}</h3>
 
         {/* Filters and Search */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
@@ -128,7 +130,7 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
           <div>
             <input
               type="text"
-              placeholder="Search by email or subject..."
+              placeholder={t('email.logs.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => {
                 setSearchTerm(e.target.value);
@@ -148,12 +150,12 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
               }}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
-              <option value="all">All Statuses</option>
-              <option value="sent">Sent</option>
-              <option value="pending">Pending</option>
-              <option value="failed">Failed</option>
-              <option value="bounced">Bounced</option>
-              <option value="unsubscribed">Unsubscribed</option>
+              <option value="all">{t('email.logs.allStatuses')}</option>
+              <option value="sent">{t('email.logs.statuses.sent')}</option>
+              <option value="pending">{t('email.logs.statuses.pending')}</option>
+              <option value="failed">{t('email.logs.statuses.failed')}</option>
+              <option value="bounced">{t('email.logs.statuses.bounced')}</option>
+              <option value="unsubscribed">{t('email.logs.statuses.unsubscribed')}</option>
             </select>
           </div>
         </div>
@@ -161,31 +163,31 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-6">
           <div className="bg-green-50 rounded-lg p-3">
-            <p className="text-xs text-gray-600">Sent</p>
+            <p className="text-xs text-gray-600">{t('email.logs.statuses.sent')}</p>
             <p className="text-lg font-bold text-green-700">
               {displayLogs.filter((l) => l.status === 'sent').length}
             </p>
           </div>
           <div className="bg-yellow-50 rounded-lg p-3">
-            <p className="text-xs text-gray-600">Pending</p>
+            <p className="text-xs text-gray-600">{t('email.logs.statuses.pending')}</p>
             <p className="text-lg font-bold text-yellow-700">
               {displayLogs.filter((l) => l.status === 'pending').length}
             </p>
           </div>
           <div className="bg-red-50 rounded-lg p-3">
-            <p className="text-xs text-gray-600">Failed</p>
+            <p className="text-xs text-gray-600">{t('email.logs.statuses.failed')}</p>
             <p className="text-lg font-bold text-red-700">
               {displayLogs.filter((l) => l.status === 'failed').length}
             </p>
           </div>
           <div className="bg-orange-50 rounded-lg p-3">
-            <p className="text-xs text-gray-600">Bounced</p>
+            <p className="text-xs text-gray-600">{t('email.logs.statuses.bounced')}</p>
             <p className="text-lg font-bold text-orange-700">
               {displayLogs.filter((l) => l.status === 'bounced').length}
             </p>
           </div>
           <div className="bg-gray-50 rounded-lg p-3">
-            <p className="text-xs text-gray-600">Unsubscribed</p>
+            <p className="text-xs text-gray-600">{t('email.logs.statuses.unsubscribed')}</p>
             <p className="text-lg font-bold text-gray-700">
               {displayLogs.filter((l) => l.status === 'unsubscribed').length}
             </p>
@@ -195,7 +197,7 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
         {/* Table */}
         {paginatedLogs.length === 0 ? (
           <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 text-center">
-            <p className="text-gray-600">No email logs found.</p>
+            <p className="text-gray-600">{t('email.logs.empty')}</p>
           </div>
         ) : (
           <>
@@ -203,12 +205,12 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
               <table className="w-full text-sm">
                 <thead className="bg-gray-50 border-b border-gray-200">
                   <tr>
-                    <th className="px-4 py-3 text-left font-semibold text-gray-900">Email</th>
-                    <th className="px-4 py-3 text-left font-semibold text-gray-900">Subject</th>
-                    <th className="px-4 py-3 text-left font-semibold text-gray-900">Status</th>
-                    <th className="px-4 py-3 text-left font-semibold text-gray-900">Provider</th>
-                    <th className="px-4 py-3 text-left font-semibold text-gray-900">Sent Time</th>
-                    <th className="px-4 py-3 text-left font-semibold text-gray-900">Action</th>
+                    <th className="px-4 py-3 text-left font-semibold text-gray-900">{t('email.logs.columns.email')}</th>
+                    <th className="px-4 py-3 text-left font-semibold text-gray-900">{t('email.logs.columns.subject')}</th>
+                    <th className="px-4 py-3 text-left font-semibold text-gray-900">{t('email.logs.columns.status')}</th>
+                    <th className="px-4 py-3 text-left font-semibold text-gray-900">{t('email.logs.columns.provider')}</th>
+                    <th className="px-4 py-3 text-left font-semibold text-gray-900">{t('email.logs.columns.sentTime')}</th>
+                    <th className="px-4 py-3 text-left font-semibold text-gray-900">{t('email.logs.columns.action')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -220,7 +222,7 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
                       </td>
                       <td className="px-4 py-3">
                         <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold ${getStatusColor(log.status)}`}>
-                          {getStatusIcon(log.status)} {log.status}
+                          {getStatusIcon(log.status)} {t(`email.logs.statuses.${log.status}`, { defaultValue: log.status })}
                         </span>
                       </td>
                       <td className="px-4 py-3 text-gray-600">{log.provider}</td>
@@ -232,7 +234,7 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
                           onClick={() => handleViewDetails(log)}
                           className="text-blue-600 hover:text-blue-800 font-medium text-sm"
                         >
-                          View
+                          {t('email.logs.view')}
                         </button>
                       </td>
                     </tr>
@@ -245,8 +247,11 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
             {totalPages > 1 && (
               <div className="mt-6 flex items-center justify-between">
                 <p className="text-sm text-gray-600">
-                  Showing {startIndex + 1} to {Math.min(startIndex + itemsPerPage, filteredLogs.length)} of{' '}
-                  {filteredLogs.length} results
+                  {t('email.logs.showing', {
+                    from: startIndex + 1,
+                    to: Math.min(startIndex + itemsPerPage, filteredLogs.length),
+                    total: filteredLogs.length,
+                  })}
                 </p>
                 <div className="flex gap-2">
                   <button
@@ -254,7 +259,7 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
                     disabled={currentPage === 1}
                     className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium"
                   >
-                    Previous
+                    {t('email.logs.previous')}
                   </button>
                   {Array.from({ length: totalPages }, (_, i) => (
                     <button
@@ -274,7 +279,7 @@ export const EmailLogsComponent: React.FC<EmailLogsComponentProps> = ({ logs }) 
                     disabled={currentPage === totalPages}
                     className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium"
                   >
-                    Next
+                    {t('email.logs.next')}
                   </button>
                 </div>
               </div>

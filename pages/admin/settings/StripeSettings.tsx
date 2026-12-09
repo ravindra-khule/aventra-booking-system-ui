@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Save, AlertCircle, CheckCircle, X, Eye, EyeOff, Copy, Check } from 'lucide-react';
 import { SettingsService, SETTINGS_CATEGORIES } from '../../../src/shared/services/settings.service';
 import { SUPPORTED_CURRENCIES, setActiveCurrency } from '../../../src/shared/utils';
@@ -10,12 +11,12 @@ import {
 
 type TabType = 'keys' | 'account' | 'webhook' | 'currency' | 'status';
 
-const tabs: { id: TabType; label: string; icon: string }[] = [
-  { id: 'keys', label: 'API Keys', icon: '🔑' },
-  { id: 'account', label: 'Account Setup', icon: '⚙️' },
-  { id: 'webhook', label: 'Webhooks', icon: '🔔' },
-  { id: 'currency', label: 'Currencies', icon: '💱' },
-  { id: 'status', label: 'Connection Status', icon: '✅' },
+const tabs: { id: TabType; labelKey: string; icon: string }[] = [
+  { id: 'keys', labelKey: 'payment.tabs.apiKeys', icon: '🔑' },
+  { id: 'account', labelKey: 'payment.tabs.accountSetup', icon: '⚙️' },
+  { id: 'webhook', labelKey: 'payment.tabs.webhooks', icon: '🔔' },
+  { id: 'currency', labelKey: 'payment.tabs.currencies', icon: '💱' },
+  { id: 'status', labelKey: 'payment.tabs.connectionStatus', icon: '✅' },
 ];
 
 const defaultCurrencies: StripeCurrency[] = SUPPORTED_CURRENCIES.map((currency) => ({
@@ -24,6 +25,7 @@ const defaultCurrencies: StripeCurrency[] = SUPPORTED_CURRENCIES.map((currency) 
 }));
 
 export const StripePaymentSettings: React.FC = () => {
+  const { t } = useTranslation('settings');
   const [activeTab, setActiveTab] = useState<TabType>('keys');
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'success' | 'error'>('idle');
   const [saveMessage, setSaveMessage] = useState('');
@@ -157,12 +159,12 @@ export const StripePaymentSettings: React.FC = () => {
     try {
       // Validate required fields
       const errors = [];
-      if (!settings.testPublishableKey.trim()) errors.push('Test Publishable Key is required');
-      if (!settings.businessName.trim()) errors.push('Business Name is required');
+      if (!settings.testPublishableKey.trim()) errors.push(t('payment.stripe.validation.testPublishableKeyRequired'));
+      if (!settings.businessName.trim()) errors.push(t('payment.stripe.validation.businessNameRequired'));
 
       if (errors.length > 0) {
         setSaveStatus('error');
-        setSaveMessage(`Please fix: ${errors.join(', ')}`);
+        setSaveMessage(t('payment.stripe.validation.pleaseFix', { errors: errors.join(', ') }));
         return;
       }
 
@@ -185,19 +187,19 @@ export const StripePaymentSettings: React.FC = () => {
       if (success) {
         setActiveCurrency(settings.defaultCurrency);
         setSaveStatus('success');
-        setSaveMessage('Stripe settings saved successfully!');
+        setSaveMessage(t('payment.stripe.messages.saveSuccess'));
         setTimeout(() => {
           setSaveStatus('idle');
           setSaveMessage('');
         }, 3000);
       } else {
         setSaveStatus('error');
-        setSaveMessage('Failed to save Stripe settings. Please try again.');
+        setSaveMessage(t('payment.stripe.messages.saveFailed'));
       }
     } catch (error) {
       console.error('Error saving Stripe settings:', error);
       setSaveStatus('error');
-      setSaveMessage('Failed to save. Please try again.');
+      setSaveMessage(t('payment.stripe.messages.saveFailedGeneric'));
     }
   };
 
@@ -213,7 +215,7 @@ export const StripePaymentSettings: React.FC = () => {
 
       if (isValid) {
         setSaveStatus('success');
-        setSaveMessage('✓ Stripe connection test successful!');
+        setSaveMessage(t('payment.stripe.messages.testSuccess'));
         setSettings({
           ...settings,
           connectionStatus: 'connected',
@@ -221,11 +223,11 @@ export const StripePaymentSettings: React.FC = () => {
         });
       } else {
         setSaveStatus('error');
-        setSaveMessage('✗ Invalid Stripe keys. Please check your configuration.');
+        setSaveMessage(t('payment.stripe.messages.testInvalid'));
         setSettings({
           ...settings,
           connectionStatus: 'error',
-          connectionError: 'Invalid key format',
+          connectionError: t('payment.stripe.messages.invalidKeyFormat'),
         });
       }
 
@@ -235,12 +237,12 @@ export const StripePaymentSettings: React.FC = () => {
       }, 3000);
     } catch (error) {
       setSaveStatus('error');
-      setSaveMessage('Connection test failed. Please try again.');
+      setSaveMessage(t('payment.stripe.messages.testFailed'));
     }
   };
 
   const handleReset = () => {
-    if (window.confirm('Are you sure you want to discard all changes?')) {
+    if (window.confirm(t('payment.stripe.confirmDiscard'))) {
       setSettings({
         accountId: 'acct_1T0dUqFX16jtkrR8',
         businessName: 'Swett Adventures',
@@ -268,9 +270,9 @@ export const StripePaymentSettings: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Stripe Payment Details</h1>
+              <h1 className="text-3xl font-bold text-gray-900">{t('payment.stripe.title')}</h1>
               <p className="text-gray-600 mt-1">
-                Configure and manage your Stripe API keys and payment settings
+                {t('payment.stripe.subtitle')}
               </p>
             </div>
           </div>
@@ -296,7 +298,7 @@ export const StripePaymentSettings: React.FC = () => {
                 saveStatus === 'error' ? 'text-red-900' : 
                 'text-blue-900'
               }`}>
-                {saveStatus === 'saving' ? 'Saving...' : saveMessage}
+                {saveStatus === 'saving' ? t('payment.stripe.saving') : saveMessage}
               </p>
             </div>
           </div>
@@ -316,7 +318,7 @@ export const StripePaymentSettings: React.FC = () => {
                 }`}
               >
                 <span className="mr-2">{tab.icon}</span>
-                {tab.label}
+                {t(tab.labelKey)}
               </button>
             ))}
           </div>
@@ -328,26 +330,25 @@ export const StripePaymentSettings: React.FC = () => {
               <div className="space-y-6">
                 <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                   <p className="text-sm text-blue-800">
-                    <strong>Note:</strong> Keep your Secret Keys secure. Never share them or commit them to version control. 
-                    For security, secret keys are only displayed once when created.
+                    <strong>{t('payment.stripe.keys.noteTitle')}</strong> {t('payment.stripe.keys.noteText')}
                   </p>
                 </div>
 
                 {/* Business Info */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Business Name</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.keys.businessName')}</label>
                   <input
                     type="text"
                     value={settings.businessName}
                     onChange={(e) => setSettings({ ...settings, businessName: e.target.value })}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="Your business name"
+                    placeholder={t('payment.stripe.keys.businessNamePlaceholder')}
                   />
                 </div>
 
                 {/* Account Type Selector */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Account Type</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.keys.accountType')}</label>
                   <div className="flex gap-4">
                     {(['test', 'live'] as const).map((type) => (
                       <label key={type} className="flex items-center gap-2 cursor-pointer">
@@ -359,7 +360,7 @@ export const StripePaymentSettings: React.FC = () => {
                           onChange={(e) => setSettings({ ...settings, accountType: e.target.value as StripeAccountType })}
                           className="w-4 h-4"
                         />
-                        <span className="text-sm font-medium text-gray-700 capitalize">{type} Mode</span>
+                        <span className="text-sm font-medium text-gray-700 capitalize">{t(`payment.stripe.mode.${type}`)}</span>
                       </label>
                     ))}
                   </div>
@@ -367,18 +368,18 @@ export const StripePaymentSettings: React.FC = () => {
 
                 {/* Test Keys Section */}
                 <div className="border-t pt-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Test Mode Keys</h3>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('payment.stripe.keys.testModeKeys')}</h3>
                   
                   {/* Test Publishable Key */}
                   <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Test Publishable Key</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.keys.testPublishableKey')}</label>
                     <div className="relative">
                       <input
                         type={showSecrets['testPublishable'] ? 'text' : 'password'}
                         value={settings.testPublishableKey}
                         onChange={(e) => handleKeyChange('testPublishableKey', e.target.value)}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent pr-24"
-                        placeholder="pk_test_..."
+                        placeholder={t('payment.stripe.keys.testPublishablePlaceholder')}
                       />
                       <button
                         onClick={() => handleToggleSecret('testPublishable')}
@@ -389,7 +390,7 @@ export const StripePaymentSettings: React.FC = () => {
                       <button
                         onClick={() => handleCopyToClipboard(settings.testPublishableKey, 'testPublishable')}
                         className="absolute right-2.5 top-2.5 p-1.5 text-gray-400 hover:text-gray-600"
-                        title="Copy to clipboard"
+                        title={t('payment.stripe.keys.copyToClipboard')}
                       >
                         {copyStatus['testPublishable'] ? <Check className="w-5 h-5 text-green-600" /> : <Copy className="w-5 h-5" />}
                       </button>
@@ -398,14 +399,14 @@ export const StripePaymentSettings: React.FC = () => {
 
                   {/* Test Secret Key */}
                   <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Test Secret Key</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.keys.testSecretKey')}</label>
                     <div className="relative">
                       <input
                         type={showSecrets['testSecret'] ? 'text' : 'password'}
                         value={settings.testSecretKey}
                         onChange={(e) => handleKeyChange('testSecretKey', e.target.value)}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent pr-24"
-                        placeholder="sk_test_... (keep empty if not needed)"
+                        placeholder={t('payment.stripe.keys.testSecretPlaceholder')}
                       />
                       <button
                         onClick={() => handleToggleSecret('testSecret')}
@@ -416,7 +417,7 @@ export const StripePaymentSettings: React.FC = () => {
                       <button
                         onClick={() => handleCopyToClipboard(settings.testSecretKey || '', 'testSecret')}
                         className="absolute right-2.5 top-2.5 p-1.5 text-gray-400 hover:text-gray-600"
-                        title="Copy to clipboard"
+                        title={t('payment.stripe.keys.copyToClipboard')}
                         disabled={!settings.testSecretKey}
                       >
                         {copyStatus['testSecret'] ? <Check className="w-5 h-5 text-green-600" /> : <Copy className="w-5 h-5" />}
@@ -427,19 +428,19 @@ export const StripePaymentSettings: React.FC = () => {
 
                 {/* Live Keys Section */}
                 <div className="border-t pt-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Live Mode Keys</h3>
-                  <p className="text-sm text-gray-600 mb-4">Only enable live keys when you're ready to process real payments.</p>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('payment.stripe.keys.liveModeKeys')}</h3>
+                  <p className="text-sm text-gray-600 mb-4">{t('payment.stripe.keys.liveKeysNote')}</p>
                   
                   {/* Live Publishable Key */}
                   <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Live Publishable Key</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.keys.livePublishableKey')}</label>
                     <div className="relative">
                       <input
                         type={showSecrets['livePublishable'] ? 'text' : 'password'}
                         value={settings.livePublishableKey}
                         onChange={(e) => handleKeyChange('livePublishableKey', e.target.value)}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent pr-24"
-                        placeholder="pk_live_... (optional)"
+                        placeholder={t('payment.stripe.keys.livePublishablePlaceholder')}
                       />
                       <button
                         onClick={() => handleToggleSecret('livePublishable')}
@@ -450,7 +451,7 @@ export const StripePaymentSettings: React.FC = () => {
                       <button
                         onClick={() => handleCopyToClipboard(settings.livePublishableKey, 'livePublishable')}
                         className="absolute right-2.5 top-2.5 p-1.5 text-gray-400 hover:text-gray-600"
-                        title="Copy to clipboard"
+                        title={t('payment.stripe.keys.copyToClipboard')}
                         disabled={!settings.livePublishableKey}
                       >
                         {copyStatus['livePublishable'] ? <Check className="w-5 h-5 text-green-600" /> : <Copy className="w-5 h-5" />}
@@ -460,14 +461,14 @@ export const StripePaymentSettings: React.FC = () => {
 
                   {/* Live Secret Key */}
                   <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Live Secret Key</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.keys.liveSecretKey')}</label>
                     <div className="relative">
                       <input
                         type={showSecrets['liveSecret'] ? 'text' : 'password'}
                         value={settings.liveSecretKey}
                         onChange={(e) => handleKeyChange('liveSecretKey', e.target.value)}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent pr-24"
-                        placeholder="sk_live_... (optional)"
+                        placeholder={t('payment.stripe.keys.liveSecretPlaceholder')}
                       />
                       <button
                         onClick={() => handleToggleSecret('liveSecret')}
@@ -478,7 +479,7 @@ export const StripePaymentSettings: React.FC = () => {
                       <button
                         onClick={() => handleCopyToClipboard(settings.liveSecretKey || '', 'liveSecret')}
                         className="absolute right-2.5 top-2.5 p-1.5 text-gray-400 hover:text-gray-600"
-                        title="Copy to clipboard"
+                        title={t('payment.stripe.keys.copyToClipboard')}
                         disabled={!settings.liveSecretKey}
                       >
                         {copyStatus['liveSecret'] ? <Check className="w-5 h-5 text-green-600" /> : <Copy className="w-5 h-5" />}
@@ -494,33 +495,33 @@ export const StripePaymentSettings: React.FC = () => {
               <div className="space-y-6">
                 <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
                   <p className="text-sm text-amber-800">
-                    These are your Stripe account details. They are read-only and controlled through your Stripe dashboard.
+                    {t('payment.stripe.account.readOnlyNote')}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Account ID</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.account.accountId')}</label>
                     <div className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-gray-700">
                       {settings.accountId}
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Current Mode</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.account.currentMode')}</label>
                     <div className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg">
                       <span className={`inline-block px-3 py-1 rounded-full font-medium text-sm ${
                         settings.accountType === 'test' 
                           ? 'bg-yellow-100 text-yellow-800' 
                           : 'bg-green-100 text-green-800'
                       }`}>
-                        {settings.accountType === 'test' ? 'TEST MODE' : 'LIVE MODE'}
+                        {settings.accountType === 'test' ? t('payment.stripe.mode.testUpper') : t('payment.stripe.mode.liveUpper')}
                       </span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Default Currency</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.account.defaultCurrency')}</label>
                     <select
                       value={settings.defaultCurrency}
                       onChange={(e) => setSettings({ ...settings, defaultCurrency: e.target.value })}
@@ -535,14 +536,14 @@ export const StripePaymentSettings: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.account.status')}</label>
                     <div className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg">
                       <span className={`inline-block px-3 py-1 rounded-full font-medium text-sm ${
                         settings.isEnabled 
                           ? 'bg-green-100 text-green-800' 
                           : 'bg-red-100 text-red-800'
                       }`}>
-                        {settings.isEnabled ? 'ENABLED' : 'DISABLED'}
+                        {settings.isEnabled ? t('payment.stripe.account.enabled') : t('payment.stripe.account.disabled')}
                       </span>
                     </div>
                   </div>
@@ -556,7 +557,7 @@ export const StripePaymentSettings: React.FC = () => {
                       onChange={(e) => setSettings({ ...settings, isEnabled: e.target.checked })}
                       className="w-4 h-4 rounded border-gray-300"
                     />
-                    <span className="text-sm font-medium text-gray-700">Enable Stripe Payments</span>
+                    <span className="text-sm font-medium text-gray-700">{t('payment.stripe.account.enablePayments')}</span>
                   </label>
                 </div>
               </div>
@@ -567,24 +568,24 @@ export const StripePaymentSettings: React.FC = () => {
               <div className="space-y-6">
                 <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                   <p className="text-sm text-blue-800">
-                    Webhooks allow Stripe to send real-time notifications to your system about payment events.
+                    {t('payment.stripe.webhook.description')}
                   </p>
                 </div>
 
                 {settings.webhookEndpoint ? (
                   <div className="border border-gray-200 rounded-lg p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Webhook Endpoint</h3>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('payment.stripe.webhook.endpoint')}</h3>
                     
                     <div className="space-y-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Endpoint URL</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.webhook.endpointUrl')}</label>
                         <div className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-gray-700 font-mono text-sm">
                           {settings.webhookEndpoint.url}
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Events Subscribed</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.webhook.eventsSubscribed')}</label>
                         <div className="flex flex-wrap gap-2">
                           {settings.webhookEndpoint.events.map((event) => (
                             <span key={event} className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">
@@ -596,20 +597,20 @@ export const StripePaymentSettings: React.FC = () => {
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.webhook.status')}</label>
                           <div className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg">
                             <span className={`inline-block px-3 py-1 rounded-full font-medium text-sm ${
                               settings.webhookEndpoint.isActive
                                 ? 'bg-green-100 text-green-800'
                                 : 'bg-red-100 text-red-800'
                             }`}>
-                              {settings.webhookEndpoint.isActive ? 'ACTIVE' : 'INACTIVE'}
+                              {settings.webhookEndpoint.isActive ? t('payment.stripe.webhook.active') : t('payment.stripe.webhook.inactive')}
                             </span>
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">Created At</label>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">{t('payment.stripe.webhook.createdAt')}</label>
                           <div className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-gray-700">
                             {new Date(settings.webhookEndpoint.createdAt).toLocaleDateString()}
                           </div>
@@ -619,9 +620,9 @@ export const StripePaymentSettings: React.FC = () => {
                   </div>
                 ) : (
                   <div className="border border-dashed border-gray-300 rounded-lg p-8 text-center">
-                    <p className="text-gray-600 mb-4">No webhook endpoint configured yet.</p>
+                    <p className="text-gray-600 mb-4">{t('payment.stripe.webhook.noEndpoint')}</p>
                     <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold">
-                      Create Webhook Endpoint
+                      {t('payment.stripe.webhook.createEndpoint')}
                     </button>
                   </div>
                 )}
@@ -633,7 +634,7 @@ export const StripePaymentSettings: React.FC = () => {
               <div className="space-y-6">
                 <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                   <p className="text-sm text-blue-800">
-                    Enable the currencies your business accepts. The currency marked as <strong>Default</strong> is the site currency - it is used for all prices and transactions across the website.
+                    {t('payment.stripe.currency.descriptionPart1')} <strong>{t('payment.stripe.currency.default')}</strong> {t('payment.stripe.currency.descriptionPart2')}
                   </p>
                 </div>
 
@@ -667,7 +668,7 @@ export const StripePaymentSettings: React.FC = () => {
                           onChange={() => handleDefaultCurrencyChange(currency.code)}
                           className="w-4 h-4"
                         />
-                        Default
+                        {t('payment.stripe.currency.default')}
                       </label>
                       <span className="text-lg w-8 text-center">{currency.symbol}</span>
                     </div>
@@ -690,19 +691,19 @@ export const StripePaymentSettings: React.FC = () => {
                     {settings.connectionStatus === 'connected' && (
                       <>
                         <div className="w-4 h-4 rounded-full bg-green-600"></div>
-                        <span className="text-lg font-semibold text-green-900">Connected to Stripe</span>
+                        <span className="text-lg font-semibold text-green-900">{t('payment.stripe.status.connected')}</span>
                       </>
                     )}
                     {settings.connectionStatus === 'disconnected' && (
                       <>
                         <div className="w-4 h-4 rounded-full bg-gray-600"></div>
-                        <span className="text-lg font-semibold text-gray-900">Not Connected</span>
+                        <span className="text-lg font-semibold text-gray-900">{t('payment.stripe.status.notConnected')}</span>
                       </>
                     )}
                     {settings.connectionStatus === 'error' && (
                       <>
                         <div className="w-4 h-4 rounded-full bg-red-600"></div>
-                        <span className="text-lg font-semibold text-red-900">Connection Error</span>
+                        <span className="text-lg font-semibold text-red-900">{t('payment.stripe.status.connectionError')}</span>
                       </>
                     )}
                   </div>
@@ -720,16 +721,16 @@ export const StripePaymentSettings: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="border border-gray-200 rounded-lg p-4">
-                    <p className="text-sm text-gray-600">Last Updated</p>
+                    <p className="text-sm text-gray-600">{t('payment.stripe.status.lastUpdated')}</p>
                     <p className="text-lg font-semibold text-gray-900 mt-1">
                       {new Date(settings.lastUpdated).toLocaleString()}
                     </p>
                   </div>
 
                   <div className="border border-gray-200 rounded-lg p-4">
-                    <p className="text-sm text-gray-600">Mode</p>
+                    <p className="text-sm text-gray-600">{t('payment.stripe.status.mode')}</p>
                     <p className="text-lg font-semibold text-gray-900 mt-1 capitalize">
-                      {settings.accountType} Mode
+                      {settings.accountType === 'test' ? t('payment.stripe.mode.test') : t('payment.stripe.mode.live')}
                     </p>
                   </div>
                 </div>
@@ -739,7 +740,7 @@ export const StripePaymentSettings: React.FC = () => {
                   disabled={saveStatus === 'saving'}
                   className="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold disabled:bg-gray-400"
                 >
-                  Test Stripe Connection
+                  {t('payment.stripe.status.testConnection')}
                 </button>
               </div>
             )}
@@ -752,7 +753,7 @@ export const StripePaymentSettings: React.FC = () => {
             onClick={handleReset}
             className="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-semibold"
           >
-            Reset
+            {t('payment.stripe.actions.reset')}
           </button>
           <button
             onClick={handleSave}
@@ -760,7 +761,7 @@ export const StripePaymentSettings: React.FC = () => {
             className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold flex items-center gap-2 disabled:bg-gray-400"
           >
             <Save className="w-5 h-5" />
-            Save Changes
+            {t('payment.stripe.actions.saveChanges')}
           </button>
         </div>
       </div>

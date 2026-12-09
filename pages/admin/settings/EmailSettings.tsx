@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SettingsService, SETTINGS_CATEGORIES } from '../../../src/shared/services/settings.service';
 import {
   EmailProvider,
@@ -21,10 +22,12 @@ import { SendingLimitsComponent } from './components/SendingLimits';
 import { BounceUnsubscribeComponent } from './components/BounceUnsubscribe';
 import { EmailLogsComponent } from './components/EmailLogs';
 import { TestEmail } from './components/TestEmail';
+import { InvoiceEmailSettings, InvoiceEmailSettingsValue } from './components/InvoiceEmailSettings';
 
 type TabType = 'configuration' | 'templates' | 'limits' | 'logs';
 
 export const EmailSettings: React.FC = () => {
+  const { t } = useTranslation('settings');
   const [activeTab, setActiveTab] = useState<TabType>('configuration');
   const [isSaved, setIsSaved] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -92,6 +95,12 @@ https://swettbooking.com`,
   // Email Logs
   const [logs, setLogs] = useState<EmailLog[]>([]);
 
+  // Invoice email notifications (Notification category)
+  const [invoiceSettings, setInvoiceSettings] = useState<InvoiceEmailSettingsValue>({
+    enabled: true,
+    partialEnabled: true,
+  });
+
   // Load email settings from backend on mount
   useEffect(() => {
     loadEmailSettings();
@@ -101,6 +110,19 @@ https://swettbooking.com`,
     try {
       setIsLoading(true);
       const settings = await SettingsService.getByCategory(SETTINGS_CATEGORIES.EMAIL);
+      const notificationSettings = await SettingsService.getByCategory(SETTINGS_CATEGORIES.NOTIFICATION);
+
+      if (notificationSettings && notificationSettings.length > 0) {
+        const nMap = notificationSettings.reduce((acc, s) => {
+          acc[s.key] = s.value;
+          return acc;
+        }, {} as Record<string, string>);
+        const isOn = (v: string | undefined) => v !== '0' && v !== 'false';
+        setInvoiceSettings({
+          enabled: isOn(nMap['invoice_email_enabled']),
+          partialEnabled: isOn(nMap['invoice_partial_enabled']),
+        });
+      }
       
       if (settings && settings.length > 0) {
         const settingsMap = settings.reduce((acc, setting) => {
@@ -134,7 +156,7 @@ https://swettbooking.com`,
       }
     } catch (error) {
       console.error('Failed to load email settings:', error);
-      setSaveError('Failed to load email settings');
+      setSaveError(t('email.errors.loadFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -150,6 +172,8 @@ https://swettbooking.com`,
         { category: SETTINGS_CATEGORIES.EMAIL, key: 'from_name', value: senderDetails.fromName },
         { category: SETTINGS_CATEGORIES.EMAIL, key: 'from_email', value: senderDetails.fromEmail },
         { category: SETTINGS_CATEGORIES.EMAIL, key: 'reply_to_email', value: senderDetails.replyToEmail },
+        { category: SETTINGS_CATEGORIES.NOTIFICATION, key: 'invoice_email_enabled', value: invoiceSettings.enabled ? '1' : '0' },
+        { category: SETTINGS_CATEGORIES.NOTIFICATION, key: 'invoice_partial_enabled', value: invoiceSettings.partialEnabled ? '1' : '0' },
       ];
 
       // Add SMTP settings if selected
@@ -170,22 +194,22 @@ https://swettbooking.com`,
         setIsSaved(true);
         setTimeout(() => setIsSaved(false), 3000);
       } else {
-        setSaveError('Failed to save email settings');
+        setSaveError(t('email.errors.saveFailed'));
       }
     } catch (error) {
       console.error('Error saving email settings:', error);
-      setSaveError('An error occurred while saving');
+      setSaveError(t('email.errors.saveError'));
     }
   };
 
   const handleEditTemplate = (template: EmailTemplate) => {
     setTemplates(
-      templates.map((t) => (t.id === template.id ? template : t))
+      templates.map((tpl) => (tpl.id === template.id ? template : tpl))
     );
   };
 
   const handleDeleteTemplate = (templateId: string) => {
-    setTemplates(templates.filter((t) => t.id !== templateId));
+    setTemplates(templates.filter((tpl) => tpl.id !== templateId));
   };
 
   return (
@@ -198,7 +222,7 @@ https://swettbooking.com`,
               <div className="animate-spin mx-auto mb-4">
                 <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full" />
               </div>
-              <p className="text-gray-600">Loading email settings...</p>
+              <p className="text-gray-600">{t('email.loading')}</p>
             </div>
           </div>
         )}
@@ -208,16 +232,16 @@ https://swettbooking.com`,
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-2">
-            <h1 className="text-3xl font-bold text-gray-900">Email Settings</h1>
+            <h1 className="text-3xl font-bold text-gray-900">{t('email.title')}</h1>
             <button
               onClick={handleSave}
               className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold"
             >
-              Save Changes
+              {t('email.saveChanges')}
             </button>
           </div>
           <p className="text-gray-600">
-            Configure email delivery, providers, templates, and notifications for your booking system.
+            {t('email.subtitle')}
           </p>
 
           {/* Error Message */}
@@ -227,7 +251,7 @@ https://swettbooking.com`,
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
               </svg>
               <div>
-                <h3 className="font-semibold text-red-900">Error</h3>
+                <h3 className="font-semibold text-red-900">{t('email.errors.title')}</h3>
                 <p className="text-sm text-red-700">{saveError}</p>
               </div>
             </div>
@@ -240,8 +264,8 @@ https://swettbooking.com`,
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
               <div>
-                <h3 className="font-semibold text-green-900">Changes Saved</h3>
-                <p className="text-sm text-green-700">Your email settings have been saved successfully.</p>
+                <h3 className="font-semibold text-green-900">{t('email.saved.title')}</h3>
+                <p className="text-sm text-green-700">{t('email.saved.message')}</p>
               </div>
             </div>
           )}
@@ -252,10 +276,10 @@ https://swettbooking.com`,
           <div className="flex flex-wrap">
             {(
               [
-                { id: 'configuration', label: 'Configuration', icon: '⚙️' },
-                { id: 'templates', label: 'Templates', icon: '📧' },
-                { id: 'limits', label: 'Limits & Rules', icon: '⏱️' },
-                { id: 'logs', label: 'Activity Logs', icon: '📋' },
+                { id: 'configuration', label: t('email.tabs.configuration'), icon: '⚙️' },
+                { id: 'templates', label: t('email.tabs.templates'), icon: '📧' },
+                { id: 'limits', label: t('email.tabs.limits'), icon: '⏱️' },
+                { id: 'logs', label: t('email.tabs.logs'), icon: '📋' },
               ] as const
             ).map((tab) => (
               <button
@@ -298,6 +322,9 @@ https://swettbooking.com`,
               {/* Email Signature */}
               <EmailSignatureComponent signature={emailSignature} onChange={setEmailSignature} />
 
+              {/* Invoice Emails */}
+              <InvoiceEmailSettings settings={invoiceSettings} onChange={setInvoiceSettings} />
+
               {/* Test Email */}
               <TestEmail />
             </div>
@@ -336,13 +363,16 @@ https://swettbooking.com`,
         {/* Footer */}
         <div className="mt-8 flex justify-between items-center">
           <p className="text-sm text-gray-500">
-            Last updated: {new Date().toLocaleDateString()} at {new Date().toLocaleTimeString()}
+            {t('email.lastUpdated', {
+              date: new Date().toLocaleDateString(),
+              time: new Date().toLocaleTimeString(),
+            })}
           </p>
           <button
             onClick={handleSave}
             className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold"
           >
-            Save Changes
+            {t('email.saveChanges')}
           </button>
         </div>
           </>

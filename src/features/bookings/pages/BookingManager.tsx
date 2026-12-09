@@ -3,8 +3,9 @@ import { createPortal } from 'react-dom';
 import { StripeWrapper } from '../components/StripeWrapper';
 import { Booking, BookingStatus, PaymentStatus, PayerDetails, Traveler } from '../types/booking.types';
 import { BookingService } from '../services/booking.service';
+import { BookingInvoiceService } from '../services/invoice.service';
 import { validateBookingEdit } from '../services/booking.validation';
-import { Search, Filter, MoreHorizontal, Download, Eye, X, CreditCard, User, Users, Calendar, Edit2, Save, Trash, Mail, CheckSquare, Square } from 'lucide-react';
+import { Search, Filter, MoreHorizontal, Download, Eye, X, CreditCard, User, Users, Calendar, Edit2, Save, Trash, Mail, CheckSquare, Square, FileText } from 'lucide-react';
 import { Button, Badge, Input, Select } from '../../../shared/components/ui';
 import { BulkActionsToolbar, BulkAction } from '../../../shared/components/BulkActionsToolbar';
 import { Pagination } from '../../../shared/components/Pagination';
@@ -14,28 +15,30 @@ import { usePagination } from '../../../shared/hooks/usePagination';
 import { formatCurrency, formatDate } from '../../../shared/utils';
 import { useToast } from '../../../shared/context/ToastContext';
 import { useAuth } from '../../../../context/AuthContext';
+import { useTranslation } from 'react-i18next';
 
 export const BookingManager = () => {
+    const { t } = useTranslation('admin');
     useCurrency(); // re-render when the site currency changes
     // CSV Export Handler
     const handleExportCSV = () => {
       if (!filteredBookings.length) {
-        toast.error('No bookings to export.');
+        toast.error(t('bookingsPage.noBookingsToExport'));
         return;
       }
       // Define CSV headers
       const headers = [
-        'Booking ID',
-        'Customer Name',
-        'Customer Email',
-        'Tour',
-        'Trip Date',
-        'Status',
-        'Payment Status',
-        'Paid Amount',
-        'Total Amount',
-        'Promo Code',
-        'Discount Amount'
+        t('bookingId'),
+        t('bookingsPage.csv.customerName'),
+        t('bookingsPage.csv.customerEmail'),
+        t('tour'),
+        t('tripDate'),
+        t('status'),
+        t('paymentStatus'),
+        t('paidAmount'),
+        t('totalAmount'),
+        t('bookingsPage.csv.promoCode'),
+        t('bookingsPage.csv.discountAmount')
       ];
       // Map bookings to CSV rows
       const rows = filteredBookings.map(b => [
@@ -65,7 +68,7 @@ export const BookingManager = () => {
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      toast.success('CSV exported!');
+      toast.success(t('bookingsPage.csvExported'));
     };
   const toast = useToast();
   const { isSuperAdmin } = useAuth();
@@ -73,6 +76,7 @@ export const BookingManager = () => {
   const [filteredBookings, setFilteredBookings] = useState<Booking[]>([]);
   const [search, setSearch] = useState('');
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
+  const [openActionMenu, setOpenActionMenu] = useState<string | null>(null);
   const [showEmailModal, setShowEmailModal] = useState(false);
   const [emailSubject, setEmailSubject] = useState('');
   const [emailMessage, setEmailMessage] = useState('');
@@ -94,7 +98,7 @@ export const BookingManager = () => {
       setBookings(data);
     }).catch((error) => {
       console.error('Failed to load bookings:', error);
-      toast.error('Failed to load bookings. Please refresh the page.');
+      toast.error(t('bookingsPage.loadError'));
     });
   };
 
@@ -104,7 +108,7 @@ export const BookingManager = () => {
 
   const handleDeleteBooking = async (booking: Booking) => {
     if (!isSuperAdmin) return;
-    if (!window.confirm(`Are you sure you want to delete booking ${booking.id}? This action cannot be undone.`)) {
+    if (!window.confirm(t('bookingsPage.confirmDelete', { id: booking.id }))) {
       return;
     }
     try {
@@ -113,10 +117,25 @@ export const BookingManager = () => {
         setSelectedBooking(null);
       }
       fetchBookings();
-      toast.success('Booking deleted successfully.');
+      toast.success(t('bookingsPage.deleteSuccess'));
     } catch (error) {
       console.error('Failed to delete booking:', error);
-      toast.error(error instanceof Error ? error.message : 'Failed to delete booking.');
+      toast.error(error instanceof Error ? error.message : t('bookingsPage.deleteFailed'));
+    }
+  };
+
+  const handleBulkDelete = async () => {
+    if (!isSuperAdmin) return;
+    const selected = bulkSelection.getSelectedItems();
+    try {
+      await Promise.all(selected.map((b) => BookingService.delete(b.id)));
+      bulkSelection.clearSelection();
+      fetchBookings();
+      toast.success(t('bookingsPage.bulkDeleteSuccess', { count: selected.length }));
+    } catch (error) {
+      console.error('Failed to delete bookings:', error);
+      toast.error(error instanceof Error ? error.message : t('bookingsPage.bulkDeleteFailed'));
+      fetchBookings();
     }
   };
 
@@ -181,11 +200,21 @@ export const BookingManager = () => {
      // Persist
      try {
        await BookingService.update(updatedBooking.id, updatedBooking);
-       toast.success('Booking updated successfully!');
+       toast.success(t('bookingsPage.updateSuccess'));
      } catch (e) {
        console.error("Failed to update booking", e);
-       toast.error('Failed to save changes. Please try again.');
+       toast.error(t('bookingsPage.updateFailed'));
      }
+  };
+
+  const handleRowInvoiceDownload = async (booking: Booking) => {
+    try {
+      await BookingInvoiceService.downloadInvoicePdf(booking.id);
+      toast.success(t('bookingsPage.invoiceDownloaded'));
+    } catch (e) {
+      console.error('Failed to download invoice', e);
+      toast.error(e instanceof Error ? e.message : t('bookingsPage.invoiceDownloadFailed'));
+    }
   };
 
   const handleToggleBookingSelection = (bookingId: string) => {
@@ -198,12 +227,12 @@ export const BookingManager = () => {
 
   const handleSendEmails = async () => {
     if (bulkSelection.selectedCount === 0) {
-      toast.error('Please select at least one booking');
+      toast.error(t('bookingsPage.selectAtLeastOne'));
       return;
     }
 
     if (!emailSubject.trim() || !emailMessage.trim()) {
-      toast.error('Please enter both subject and message');
+      toast.error(t('enterSubjectAndMessage'));
       return;
     }
 
@@ -228,14 +257,14 @@ export const BookingManager = () => {
         });
       }
 
-      toast.success(`Email sent to ${emailsSet.size} customer(s)`);
+      toast.success(t('bookingsPage.emailSent', { count: emailsSet.size }));
       setShowEmailModal(false);
       setEmailSubject('');
       setEmailMessage('');
       bulkSelection.clearSelection();
     } catch (e) {
       console.error("Failed to send emails", e);
-      toast.error('Failed to send emails. Please try again.');
+      toast.error(t('bulkEmailSendFailed'));
     } finally {
       setSendingEmail(false);
     }
@@ -260,6 +289,9 @@ export const BookingManager = () => {
         default: return 'default';
     }
   };
+
+  const statusLabel = (status: string) => t(status.toLowerCase(), { defaultValue: status });
+  const paymentStatusLabel = (status: string) => t(`bookingsPage.paymentStatuses.${status}`, { defaultValue: status });
 
   // Email Modal
   const EmailModal = () => {
@@ -302,10 +334,10 @@ export const BookingManager = () => {
             flexShrink: 0
           }}>
             <h2 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '8px' }}>
-              Send Email to {customerCount} Customer(s)
+              {t('bookingsPage.sendEmailToCustomers', { count: customerCount })}
             </h2>
             <p style={{ fontSize: '14px', color: 'var(--color-text-muted)' }}>
-              {selectedCount} booking(s) selected
+              {t('bookingsPage.bookingsSelected', { count: selectedCount })}
             </p>
           </div>
 
@@ -318,7 +350,7 @@ export const BookingManager = () => {
             {/* Email Subject */}
             <div style={{ marginBottom: '20px' }}>
               <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', marginBottom: '8px', color: 'var(--color-text-body)' }}>
-                Email Subject
+                {t('emailSubject')}
               </label>
               <input
                 type="text"
@@ -326,7 +358,7 @@ export const BookingManager = () => {
                 onChange={(e) => {
                   setEmailSubject(e.target.value);
                 }}
-                placeholder="e.g., Important Update About Your Tour"
+                placeholder={t('bookingsPage.emailSubjectPlaceholder')}
                 style={{
                   width: '100%',
                   padding: '10px',
@@ -342,14 +374,14 @@ export const BookingManager = () => {
             {/* Email Message */}
             <div style={{ marginBottom: '20px' }}>
               <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', marginBottom: '8px', color: 'var(--color-text-body)' }}>
-                Email Message
+                {t('emailMessage')}
               </label>
               <textarea
                 value={emailMessage}
                 onChange={(e) => {
                   setEmailMessage(e.target.value);
                 }}
-                placeholder="Enter your message here..."
+                placeholder={t('emailMessagePlaceholder')}
                 rows={6}
                 style={{
                   width: '100%',
@@ -373,7 +405,7 @@ export const BookingManager = () => {
               fontSize: '14px',
               color: 'var(--tint-blue-text-800)'
             }}>
-              <strong>Recipients:</strong> {customerCount} unique customer(s) will receive this email.
+              <strong>{t('bookingsPage.recipients')}</strong> {t('bookingsPage.recipientsInfo', { count: customerCount })}
             </div>
           </div>
 
@@ -402,7 +434,7 @@ export const BookingManager = () => {
                 opacity: sendingEmail ? 0.5 : 1
               }}
             >
-              Cancel
+              {t('cancel')}
             </button>
             <button
               type="button"
@@ -419,7 +451,7 @@ export const BookingManager = () => {
                 opacity: sendingEmail ? 0.5 : 1
               }}
             >
-              {sendingEmail ? 'Sending...' : 'Send Email'}
+              {sendingEmail ? t('sendingEmails') : t('sendEmail')}
             </button>
           </div>
         </div>
@@ -434,8 +466,35 @@ export const BookingManager = () => {
      
      const [isEditing, setIsEditing] = useState(false);
      const [formData, setFormData] = useState<Booking>(booking);
-     
+     const [invoiceBusy, setInvoiceBusy] = useState<'pdf' | 'email' | null>(null);
+
      const remainingAmount = formData.totalAmount - formData.paidAmount;
+
+     const handleDownloadInvoice = async () => {
+        setInvoiceBusy('pdf');
+        try {
+            await BookingInvoiceService.downloadInvoicePdf(formData.id);
+            toast.success(t('bookingsPage.invoiceDownloaded'));
+        } catch (e) {
+            console.error('Failed to download invoice', e);
+            toast.error(e instanceof Error ? e.message : t('bookingsPage.invoiceDownloadFailed'));
+        } finally {
+            setInvoiceBusy(null);
+        }
+     };
+
+     const handleEmailInvoice = async () => {
+        setInvoiceBusy('email');
+        try {
+            const result = await BookingInvoiceService.sendInvoiceEmail(formData.id);
+            toast.success(t('bookingsPage.invoiceEmailed', { invoiceNumber: result.invoiceNumber, to: result.to }));
+        } catch (e) {
+            console.error('Failed to email invoice', e);
+            toast.error(e instanceof Error ? e.message : t('bookingsPage.invoiceEmailFailed'));
+        } finally {
+            setInvoiceBusy(null);
+        }
+     };
 
      const handleSave = () => {
         const validationError = validateBookingEdit(formData);
@@ -475,20 +534,10 @@ export const BookingManager = () => {
         <div className="fixed inset-y-0 right-0 pl-10 max-w-full flex">
           <div className="w-screen max-w-md">
             <div className="h-full flex flex-col bg-white shadow-xl overflow-y-scroll">
-                                                {/* Payment UI Integration with Stripe */}
-                                                <div className="mt-6">
-                                                  <StripeWrapper
-                                                    booking={formData}
-                                                    onPaymentSuccess={(updatedBooking) => {
-                                                      setFormData(updatedBooking);
-                                                      onUpdate(updatedBooking);
-                                                    }}
-                                                  />
-                                                </div>
                         <div className="px-6 py-6 bg-gray-900 text-white flex justify-between items-start sticky top-0 z-10">
                            <div>
                                 <h2 className="text-xl font-bold">{formData.tourTitle}</h2>
-                                <p className="text-gray-400 text-sm mt-1">Ref: {formData.id}</p>
+                                <p className="text-gray-400 text-sm mt-1">{t('bookingsPage.ref')} {formData.id}</p>
                            </div>
                            <Button onClick={onClose} variant="secondary" className="text-gray-400 hover:text-white !p-2">
                                <X className="h-6 w-6" />
@@ -498,67 +547,81 @@ export const BookingManager = () => {
                         <div className="flex-1 px-6 py-6 space-y-8 pb-20">
                             
                             {/* Actions Toolbar */}
-                            <div className="flex justify-end space-x-2">
+                            <div className="flex flex-wrap justify-end gap-2">
                                 {isEditing ? (
                                     <>
-                                        <Button onClick={handleCancel} variant="secondary" size="sm">Cancel</Button>
+                                        <Button onClick={handleCancel} variant="secondary" size="sm">{t('cancel')}</Button>
                                         <Button onClick={handleSave} variant="primary" size="sm" icon={<Save className="h-4 w-4" />}>
-                                            Save Changes
+                                            {t('saveChanges')}
                                         </Button>
                                     </>
                                 ) : (
                                     <>
+                                        <Button
+                                            onClick={handleDownloadInvoice}
+                                            variant="secondary"
+                                            size="sm"
+                                            icon={<FileText className="h-4 w-4" />}
+                                            disabled={invoiceBusy !== null}
+                                        >
+                                            {invoiceBusy === 'pdf' ? t('bookingsPage.downloading') : t('bookingsPage.invoicePdf')}
+                                        </Button>
+                                        <Button
+                                            onClick={handleEmailInvoice}
+                                            variant="secondary"
+                                            size="sm"
+                                            icon={<Mail className="h-4 w-4" />}
+                                            disabled={invoiceBusy !== null}
+                                        >
+                                            {invoiceBusy === 'email' ? t('sendingEmails') : t('bookingsPage.emailInvoice')}
+                                        </Button>
                                         <button
                                             onClick={() => handleDeleteBooking(formData)}
                                             disabled={!isSuperAdmin}
                                             className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-50"
-                                            title={isSuperAdmin ? "Delete booking" : "Only Super Admin can delete records"}
+                                            title={isSuperAdmin ? t('bookingsPage.deleteBooking') : t('onlySuperAdminCanDelete')}
                                         >
                                             <Trash className="h-4 w-4" />
-                                            Delete
+                                            {t('delete')}
                                         </button>
                                         <Button onClick={() => setIsEditing(true)} variant="secondary" size="sm" icon={<Edit2 className="h-4 w-4" />}>
-                                            Edit Booking
+                                            {t('bookingsPage.editBooking')}
                                         </Button>
                                     </>
                                 )}
                             </div>
 
                             {/* Status Section */}
-                            <div className="space-y-4">
-                                <div>
-                                    <label className="text-xs uppercase text-gray-500 font-bold tracking-wide block mb-1">Booking Status</label>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="border rounded-xl p-4 bg-gray-50 text-center">
+                                    <label className="text-xs uppercase text-gray-500 font-bold tracking-wide block mb-2">{t('bookingsPage.bookingStatus')}</label>
                                     {isEditing ? (
                                         <Select
-                                            value={formData.status} 
+                                            value={formData.status}
                                             onChange={e => handleChange('status', e.target.value)}
-                                            options={Object.values(BookingStatus).map(s => ({ value: s, label: s }))}
+                                            options={Object.values(BookingStatus).map(s => ({ value: s, label: statusLabel(s) }))}
                                             fullWidth
                                         />
                                     ) : (
-                                        <div className="flex justify-center">
-                                            <Badge variant={getStatusVariant(formData.status)} size="lg">
-                                                {formData.status}
-                                            </Badge>
-                                        </div>
+                                        <Badge variant={getStatusVariant(formData.status)} size="lg">
+                                            {statusLabel(formData.status)}
+                                        </Badge>
                                     )}
                                 </div>
-                                
-                                <div>
-                                    <label className="text-xs uppercase text-gray-500 font-bold tracking-wide block mb-1">Payment Status</label>
+
+                                <div className="border rounded-xl p-4 bg-gray-50 text-center">
+                                    <label className="text-xs uppercase text-gray-500 font-bold tracking-wide block mb-2">{t('paymentStatus')}</label>
                                     {isEditing ? (
                                         <Select
-                                            value={formData.paymentStatus} 
+                                            value={formData.paymentStatus}
                                             onChange={e => handleChange('paymentStatus', e.target.value)}
-                                            options={Object.values(PaymentStatus).map(s => ({ value: s, label: s }))}
+                                            options={Object.values(PaymentStatus).map(s => ({ value: s, label: paymentStatusLabel(s) }))}
                                             fullWidth
                                         />
                                     ) : (
-                                        <div className="flex justify-center">
-                                            <Badge variant={getPaymentVariant(formData.paymentStatus)} size="lg">
-                                                {formData.paymentStatus}
-                                            </Badge>
-                                        </div>
+                                        <Badge variant={getPaymentVariant(formData.paymentStatus)} size="lg">
+                                            {paymentStatusLabel(formData.paymentStatus)}
+                                        </Badge>
                                     )}
                                 </div>
                             </div>
@@ -566,7 +629,7 @@ export const BookingManager = () => {
                             {/* Financials */}
                             <div className="border rounded-xl p-4 bg-gray-50">
                                 <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide mb-3 flex items-center">
-                                    <CreditCard className="h-4 w-4 mr-2" /> Financials
+                                    <CreditCard className="h-4 w-4 mr-2" /> {t('bookingsPage.financials')}
                                 </h3>
                                 <div className="space-y-2 text-sm">
                                     {/* Show promo code discount if applied */}
@@ -577,16 +640,16 @@ export const BookingManager = () => {
                                                     <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                                                     </svg>
-                                                    Promo Code Applied
+                                                    {t('bookingsPage.promoCodeApplied')}
                                                 </span>
                                             </div>
                                             <div className="bg-purple-50 -mx-4 px-4 pb-3 space-y-1">
                                                 <div className="flex justify-between items-center">
-                                                    <span className="text-gray-600 text-xs">Code:</span>
+                                                    <span className="text-gray-600 text-xs">{t('code')}:</span>
                                                     <span className="font-mono font-bold text-purple-700 text-sm">{formData.promoCode}</span>
                                                 </div>
                                                 <div className="flex justify-between items-center">
-                                                    <span className="text-gray-600 text-xs">Discount:</span>
+                                                    <span className="text-gray-600 text-xs">{t('bookingsPage.discount')}:</span>
                                                     <span className="font-bold text-purple-700">-{formatCurrency(formData.discountAmount)}</span>
                                                 </div>
                                             </div>
@@ -595,55 +658,71 @@ export const BookingManager = () => {
                                     )}
                                     
                                     <div className="flex justify-between">
-                                        <span className="text-gray-600">Total Amount</span>
+                                        <span className="text-gray-600">{t('totalAmount')}</span>
                                         <span className="font-medium">{formatCurrency(formData.totalAmount)}</span>
                                     </div>
                                     <div className="flex justify-between text-green-600">
-                                        <span>Paid Amount</span>
+                                        <span>{t('paidAmount')}</span>
                                         <span className="font-bold">-{formatCurrency(formData.paidAmount)}</span>
                                     </div>
                                     <div className="border-t border-gray-200 pt-2 flex justify-between font-bold text-gray-900">
-                                        <span>Remaining Due</span>
+                                        <span>{t('bookingsPage.remainingDue')}</span>
                                         <span>{formatCurrency(remainingAmount)}</span>
                                     </div>
                                     <div className="pt-2 mt-2 border-t border-gray-200">
-                                        <span className="text-xs text-gray-400">Stripe Transaction ID</span>
-                                        <p className="font-mono text-xs text-gray-600 truncate">{formData.transactionId || 'N/A'}</p>
+                                        <span className="text-xs text-gray-400">{t('bookingsPage.stripeTransactionId')}</span>
+                                        <p className="font-mono text-xs text-gray-600 truncate">{formData.transactionId || t('bookingsPage.notAvailable')}</p>
                                     </div>
                                 </div>
                             </div>
 
+                            {/* Payment collection - only when there is an outstanding amount */}
+                            {remainingAmount > 0 && !isEditing && (
+                                <div>
+                                    <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide mb-3 flex items-center">
+                                        <CreditCard className="h-4 w-4 mr-2" /> {t('bookingsPage.collectPayment')}
+                                    </h3>
+                                    <StripeWrapper
+                                        booking={formData}
+                                        onPaymentSuccess={(updatedBooking) => {
+                                            setFormData(updatedBooking);
+                                            onUpdate(updatedBooking);
+                                        }}
+                                    />
+                                </div>
+                            )}
+
                             {/* Payer Details */}
                             <div>
                                 <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide mb-3 flex items-center">
-                                    <User className="h-4 w-4 mr-2" /> Payer Details
+                                    <User className="h-4 w-4 mr-2" /> {t('bookingsPage.payerDetails')}
                                 </h3>
                                 <div className="bg-white border rounded-lg p-4 space-y-3 text-sm">
                                     {isEditing ? (
                                         <>
                                             <div>
-                                                <label className="block text-xs text-gray-500">First Name</label>
+                                                <label className="block text-xs text-gray-500">{t('firstName')}</label>
                                                 <input type="text" className="w-full border p-1 rounded" value={formData.payer.firstName} onChange={e => handlePayerChange('firstName', e.target.value)} />
                                             </div>
                                             <div>
-                                                <label className="block text-xs text-gray-500">Last Name</label>
+                                                <label className="block text-xs text-gray-500">{t('lastName')}</label>
                                                 <input type="text" className="w-full border p-1 rounded" value={formData.payer.lastName} onChange={e => handlePayerChange('lastName', e.target.value)} />
                                             </div>
                                             <div>
-                                                <label className="block text-xs text-gray-500">Email</label>
+                                                <label className="block text-xs text-gray-500">{t('bookingsPage.email')}</label>
                                                 <input type="text" className="w-full border p-1 rounded" value={formData.payer.email} onChange={e => handlePayerChange('email', e.target.value)} />
                                             </div>
                                             <div>
-                                                <label className="block text-xs text-gray-500">Phone</label>
+                                                <label className="block text-xs text-gray-500">{t('bookingsPage.phone')}</label>
                                                 <input type="text" className="w-full border p-1 rounded" value={formData.payer.phone} onChange={e => handlePayerChange('phone', e.target.value)} />
                                             </div>
                                         </>
                                     ) : (
                                         <>
-                                            <p><span className="text-gray-500 block text-xs">Name</span> {formData.payer.firstName} {formData.payer.lastName}</p>
-                                            <p><span className="text-gray-500 block text-xs">Email</span> {formData.payer.email}</p>
-                                            <p><span className="text-gray-500 block text-xs">Phone</span> {formData.payer.phone}</p>
-                                            <p><span className="text-gray-500 block text-xs">Address</span> {formData.payer.address}, {formData.payer.zipCode} {formData.payer.city}, {formData.payer.country}</p>
+                                            <p><span className="text-gray-500 block text-xs">{t('bookingsPage.name')}</span> {formData.payer.firstName} {formData.payer.lastName}</p>
+                                            <p><span className="text-gray-500 block text-xs">{t('bookingsPage.email')}</span> {formData.payer.email}</p>
+                                            <p><span className="text-gray-500 block text-xs">{t('bookingsPage.phone')}</span> {formData.payer.phone}</p>
+                                            <p><span className="text-gray-500 block text-xs">{t('address')}</span> {formData.payer.address}, {formData.payer.zipCode} {formData.payer.city}, {formData.payer.country}</p>
                                         </>
                                     )}
                                 </div>
@@ -652,39 +731,39 @@ export const BookingManager = () => {
                              {/* Travelers */}
                              <div>
                                 <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide mb-3 flex items-center">
-                                    <Users className="h-4 w-4 mr-2" /> Travelers ({formData.participants})
+                                    <Users className="h-4 w-4 mr-2" /> {t('bookingsPage.travelers')} ({formData.participants})
                                 </h3>
                                 <div className="space-y-3">
                                     {formData.travelers.map((traveler, idx) => (
                                         <div key={idx} className="bg-white border rounded-lg p-3 text-sm">
                                             {isEditing ? (
                                                 <div className="space-y-2">
-                                                    <div className="font-bold text-xs text-gray-400 uppercase">Traveler {idx + 1}</div>
+                                                    <div className="font-bold text-xs text-gray-400 uppercase">{t('bookingsPage.travelerN', { number: idx + 1 })}</div>
                                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                                        <input type="text" placeholder="First Name" className="border p-1 rounded text-xs" value={traveler.firstName} onChange={e => handleTravelerChange(idx, 'firstName', e.target.value)} />
-                                                        <input type="text" placeholder="Last Name" className="border p-1 rounded text-xs" value={traveler.lastName} onChange={e => handleTravelerChange(idx, 'lastName', e.target.value)} />
+                                                        <input type="text" placeholder={t('firstName')} className="border p-1 rounded text-xs" value={traveler.firstName} onChange={e => handleTravelerChange(idx, 'firstName', e.target.value)} />
+                                                        <input type="text" placeholder={t('lastName')} className="border p-1 rounded text-xs" value={traveler.lastName} onChange={e => handleTravelerChange(idx, 'lastName', e.target.value)} />
                                                     </div>
-                                                    <input type="text" placeholder="SSN" className="w-full border p-1 rounded text-xs" value={traveler.ssn} onChange={e => handleTravelerChange(idx, 'ssn', e.target.value)} />
-                                                    <input type="text" placeholder="Room Pref" className="w-full border p-1 rounded text-xs" value={traveler.roomPreference} onChange={e => handleTravelerChange(idx, 'roomPreference', e.target.value)} />
+                                                    <input type="text" placeholder={t('bookingsPage.ssn')} className="w-full border p-1 rounded text-xs" value={traveler.ssn} onChange={e => handleTravelerChange(idx, 'ssn', e.target.value)} />
+                                                    <input type="text" placeholder={t('roomPref')} className="w-full border p-1 rounded text-xs" value={traveler.roomPreference} onChange={e => handleTravelerChange(idx, 'roomPreference', e.target.value)} />
                                                 </div>
                                             ) : (
                                                 <>
                                                     <div className="flex justify-between items-start mb-2">
                                                         <span className="font-bold text-gray-900">{traveler.firstName} {traveler.lastName}</span>
-                                                        {traveler.isPayer && <span className="bg-gray-100 text-gray-600 text-xs px-2 py-0.5 rounded">Payer</span>}
+                                                        {traveler.isPayer && <span className="bg-gray-100 text-gray-600 text-xs px-2 py-0.5 rounded">{t('bookingsPage.payer')}</span>}
                                                     </div>
                                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-600">
                                                         <div>
-                                                            <span className="block text-gray-400">SSN/DOB</span>
+                                                            <span className="block text-gray-400">{t('bookingsPage.ssnDob')}</span>
                                                             {traveler.ssn}
                                                         </div>
                                                         <div>
-                                                            <span className="block text-gray-400">Phone</span>
+                                                            <span className="block text-gray-400">{t('bookingsPage.phone')}</span>
                                                             {traveler.phone}
                                                         </div>
                                                         <div className="col-span-2 mt-1">
-                                                            <span className="block text-gray-400">Room Preference</span>
-                                                            {traveler.roomPreference || 'None'}
+                                                            <span className="block text-gray-400">{t('bookingsPage.roomPreference')}</span>
+                                                            {traveler.roomPreference || t('bookingsPage.none')}
                                                         </div>
                                                     </div>
                                                 </>
@@ -697,11 +776,11 @@ export const BookingManager = () => {
                             {/* Trip Info */}
                             <div>
                                 <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wide mb-3 flex items-center">
-                                    <Calendar className="h-4 w-4 mr-2" /> Trip Details
+                                    <Calendar className="h-4 w-4 mr-2" /> {t('bookingsPage.tripDetails')}
                                 </h3>
                                 <div className="bg-white border rounded-lg p-4 text-sm space-y-2">
-                                     <p><span className="text-gray-500 block text-xs">Tour</span> {formData.tourTitle}</p>
-                                     <p><span className="text-gray-500 block text-xs">Start Date</span> {formData.tripDate}</p>
+                                     <p><span className="text-gray-500 block text-xs">{t('tour')}</span> {formData.tourTitle}</p>
+                                     <p><span className="text-gray-500 block text-xs">{t('bookingsPage.startDate')}</span> {formData.tripDate}</p>
                                 </div>
                             </div>
 
@@ -717,11 +796,11 @@ export const BookingManager = () => {
     <div className="p-4 sm:p-8 max-w-7xl mx-auto">
       <div className="flex flex-wrap gap-3 justify-between items-center mb-8">
         <div>
-            <h1 className="text-2xl font-bold text-gray-900">All Bookings</h1>
-            <p className="text-gray-500">Manage customers, payments, and trip rosters.</p>
+            <h1 className="text-2xl font-bold text-gray-900">{t('allBookings')}</h1>
+            <p className="text-gray-500">{t('bookingsPage.subtitle')}</p>
         </div>
         <Button variant="secondary-dark" icon={<Download className="h-4 w-4" />} onClick={handleExportCSV}>
-          Export CSV
+          {t('bookingsPage.exportCsv')}
         </Button>
       </div>
 
@@ -730,60 +809,60 @@ export const BookingManager = () => {
         {/* Toolbar */}
         <div className="p-4 border-b border-gray-200">
           {/* Search & Filters - Single Line */}
-          <div className="flex flex-wrap gap-2 items-center mb-4">
-            <div className="relative max-w-md flex-1 min-w-[200px]">
+          <div className="flex flex-wrap gap-3 items-center mb-4">
+            <div className="relative flex-1 min-w-[200px]">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <input 
+              <input
                 type="text"
-                placeholder="Search by name, ID, or tour..."
-                className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm"
+                placeholder={t('bookingsPage.searchPlaceholder')}
+                className="pl-10 pr-3 py-2 w-full border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
 
             {/* Filters */}
-            <select 
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white"
+            <select
+              className="border border-gray-300 rounded-lg pl-2.5 pr-8 py-2 text-sm bg-white"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
             >
-              <option value="ALL">All Status</option>
-              {Object.values(BookingStatus).map(s => <option key={s} value={s}>{s}</option>)}
+              <option value="ALL">{t('allStatus')}</option>
+              {Object.values(BookingStatus).map(s => <option key={s} value={s}>{statusLabel(s)}</option>)}
             </select>
-            <select 
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white"
+            <select
+              className="border border-gray-300 rounded-lg pl-2.5 pr-8 py-2 text-sm bg-white"
               value={paymentFilter}
               onChange={(e) => setPaymentFilter(e.target.value)}
             >
-              <option value="ALL">All Payments</option>
-              {Object.values(PaymentStatus).map(s => <option key={s} value={s}>{s}</option>)}
+              <option value="ALL">{t('bookingsPage.allPayments')}</option>
+              {Object.values(PaymentStatus).map(s => <option key={s} value={s}>{paymentStatusLabel(s)}</option>)}
             </select>
-            <select 
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white"
+            <select
+              className="border border-gray-300 rounded-lg pl-2.5 pr-8 py-2 text-sm bg-white"
               value={tourFilter}
               onChange={(e) => setTourFilter(e.target.value)}
             >
-              <option value="ALL">All Tours</option>
+              <option value="ALL">{t('allTours')}</option>
               {uniqueTours.map(tour => <option key={tour} value={tour}>{tour}</option>)}
             </select>
 
             {/* Date Range */}
-            <label className="text-sm text-gray-600 font-medium whitespace-nowrap">Trip Date Range:</label>
+            <label className="text-sm text-gray-600 font-medium whitespace-nowrap">{t('tripDate')}:</label>
             <input
               type="date"
               value={dateFromFilter}
               onChange={(e) => setDateFromFilter(e.target.value)}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm"
-              placeholder="From"
+              className="border border-gray-300 rounded-lg px-2 py-2 text-sm w-[130px]"
+              placeholder={t('bookingsPage.from')}
             />
-            <span className="text-gray-400">to</span>
+            <span className="text-gray-400">{t('to')}</span>
             <input
               type="date"
               value={dateToFilter}
               onChange={(e) => setDateToFilter(e.target.value)}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm"
-              placeholder="To"
+              className="border border-gray-300 rounded-lg px-2 py-2 text-sm w-[130px]"
+              placeholder={t('bookingsPage.to')}
             />
             {(dateFromFilter || dateToFilter) && (
               <Button
@@ -795,7 +874,7 @@ export const BookingManager = () => {
                 size="sm"
                 className="text-xs"
               >
-                Clear Dates
+                {t('bookingsPage.clearDates')}
               </Button>
             )}
           </div>
@@ -807,10 +886,20 @@ export const BookingManager = () => {
               actions={[
                 {
                   id: 'send-email',
-                  label: 'Send Email',
+                  label: t('sendEmail'),
                   icon: <Mail className="h-4 w-4" />,
                   variant: 'primary',
                   onClick: () => setShowEmailModal(true)
+                },
+                {
+                  id: 'delete',
+                  label: t('delete'),
+                  icon: <Trash className="h-4 w-4" />,
+                  variant: 'danger',
+                  confirm: true,
+                  confirmMessage: t('bookingsPage.confirmBulkDelete', { count: bulkSelection.selectedCount }),
+                  disabled: !isSuperAdmin,
+                  onClick: handleBulkDelete
                 }
               ]}
               onClearSelection={() => bulkSelection.clearSelection()}
@@ -827,7 +916,7 @@ export const BookingManager = () => {
                   <button
                     onClick={handleSelectAll}
                     className="inline-flex items-center justify-center h-5 w-5 hover:bg-gray-200 rounded"
-                    title={bulkSelection.isAllSelected ? 'Deselect all' : 'Select all'}
+                    title={bulkSelection.isAllSelected ? t('deselectAllWaitlist') : t('selectAllWaitlist')}
                   >
                     {bulkSelection.isAllSelected ? (
                       <CheckSquare className="h-5 w-5 text-blue-600" />
@@ -836,14 +925,14 @@ export const BookingManager = () => {
                     )}
                   </button>
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Booking ID</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tour</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Trip Date</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Payment</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Paid / Total</th>
-                <th className="relative px-6 py-3 sticky right-0 z-10 bg-gray-50"><span className="sr-only">Actions</span></th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{t('bookingId')}</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{t('customer')}</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{t('tour')}</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{t('tripDate')}</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{t('status')}</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{t('bookingsPage.payment')}</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{t('bookingsPage.paidTotal')}</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sticky right-0 z-10 bg-gray-50">{t('actions')}</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -883,7 +972,7 @@ export const BookingManager = () => {
                       </span>
                     )}
                     {booking.discountAmount && (
-                      <span className="text-xs text-purple-600 font-medium flex-shrink-0">Saved: {formatCurrency(booking.discountAmount)}</span>
+                      <span className="text-xs text-purple-600 font-medium flex-shrink-0">{t('bookingsPage.saved')}: {formatCurrency(booking.discountAmount)}</span>
                     )}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm cursor-pointer" onClick={() => setSelectedBooking(booking)}>
@@ -891,46 +980,77 @@ export const BookingManager = () => {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <Badge variant={getStatusVariant(booking.status)} size="sm">
-                      {booking.status}
+                      {statusLabel(booking.status)}
                     </Badge>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <Badge variant={getPaymentVariant(booking.paymentStatus)} size="sm">
-                      {booking.paymentStatus}
+                      {paymentStatusLabel(booking.paymentStatus)}
                     </Badge>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm">
                     <div className="text-gray-900 font-medium inline">{formatCurrency(booking.paidAmount)} <span className="text-gray-400 font-normal">/ {formatCurrency(booking.totalAmount)}</span>
                       {booking.totalAmount - booking.paidAmount > 0 && (
-                          <span className="text-xs text-red-500 ml-2">Due: {formatCurrency(booking.totalAmount - booking.paidAmount)}</span>
+                          <span className="text-xs text-red-500 ml-2">{t('bookingsPage.due')}: {formatCurrency(booking.totalAmount - booking.paidAmount)}</span>
                       )}
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium sticky right-0 bg-white border-l border-gray-200">
-                    <div className="flex items-center justify-end gap-2">
-                    <button
-                      className="p-1.5 text-blue-500 hover:bg-blue-50 rounded-lg transition-colors"
-                      title="View booking"
-                      onClick={(e) => { e.stopPropagation(); setSelectedBooking(booking); }}
-                    >
-                      <Eye className="h-4 w-4" />
-                    </button>
-                    <button
-                      onClick={(e) => { e.stopPropagation(); handleDeleteBooking(booking); }}
-                      disabled={!isSuperAdmin}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-600"
-                      title={isSuperAdmin ? "Delete booking" : "Only Super Admin can delete records"}
-                    >
-                      <Trash className="h-3.5 w-3.5" />
-                      Delete
-                    </button>
+                    <div className="relative inline-block text-left">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setOpenActionMenu(openActionMenu === booking.id ? null : booking.id);
+                        }}
+                        className="p-1.5 text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+                        title={t('actions')}
+                      >
+                        <MoreHorizontal className="h-5 w-5" />
+                      </button>
+                      {openActionMenu === booking.id && (
+                        <>
+                          <div
+                            className="fixed inset-0 z-10"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setOpenActionMenu(null);
+                            }}
+                          />
+                          <div className="absolute right-0 z-20 mt-1 w-44 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                            <button
+                              className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setOpenActionMenu(null);
+                                setSelectedBooking(booking);
+                              }}
+                            >
+                              <Eye className="h-4 w-4 text-blue-500" />
+                              {t('view')}
+                            </button>
+                            <button
+                              disabled={!isSuperAdmin}
+                              className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                              title={isSuperAdmin ? undefined : t('onlySuperAdminCanDelete')}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setOpenActionMenu(null);
+                                handleDeleteBooking(booking);
+                              }}
+                            >
+                              <Trash className="h-4 w-4" />
+                              {t('delete')}
+                            </button>
+                          </div>
+                        </>
+                      )}
                     </div>
                   </td>
                 </tr>
               )) : (
                 <tr>
                     <td colSpan={9} className="px-6 py-12 text-center text-gray-500">
-                        No bookings found matching your filters.
+                        {t('bookingsPage.noBookingsFound')}
                     </td>
                 </tr>
               )}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Plus,
   Edit2,
@@ -52,6 +53,7 @@ const EMPTY_ADDON: Omit<TourAddOn, 'id' | 'createdAt' | 'updatedAt'> = {
 };
 
 export const TourAddons: React.FC = () => {
+  const { t } = useTranslation('admin');
   useCurrency(); // re-render when the site currency changes
   const { isSuperAdmin } = useAuth();
   const [addOns, setAddOns] = useState<TourAddOn[]>([]);
@@ -102,7 +104,7 @@ export const TourAddons: React.FC = () => {
       const data = await AddOnService.getAll();
       setAddOns(data);
     } catch (error) {
-      showNotification('error', 'Failed to load add-ons');
+      showNotification('error', t('toursDetail.addons.loadFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -132,7 +134,7 @@ export const TourAddons: React.FC = () => {
 
   const handleSave = async () => {
     if (!formData.name || !formData.description || formData.price <= 0) {
-      showNotification('error', 'Please fill all required fields');
+      showNotification('error', t('toursDetail.addons.fillRequired'));
       return;
     }
 
@@ -140,39 +142,42 @@ export const TourAddons: React.FC = () => {
     try {
       if (editingAddOn) {
         await AddOnService.update(editingAddOn.id, formData);
-        showNotification('success', 'Add-on updated successfully');
+        showNotification('success', t('toursDetail.addons.updated'));
       } else {
         await AddOnService.create(formData);
-        showNotification('success', 'Add-on created successfully');
+        showNotification('success', t('toursDetail.addons.created'));
       }
       await loadAddOns();
       handleCloseModal();
     } catch (error) {
-      showNotification('error', 'Failed to save add-on');
+      showNotification('error', t('toursDetail.addons.saveFailed'));
     } finally {
       setIsSaving(false);
     }
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (!confirm(`Are you sure you want to delete "${name}"?`)) return;
+    if (!confirm(t('toursDetail.addons.confirmDelete', { name }))) return;
 
     try {
       await AddOnService.delete(id);
-      showNotification('success', 'Add-on deleted successfully');
+      showNotification('success', t('toursDetail.addons.deleted'));
       await loadAddOns();
     } catch (error) {
-      showNotification('error', 'Failed to delete add-on');
+      showNotification('error', t('toursDetail.addons.deleteFailed'));
     }
   };
 
   const handleToggleAvailability = async (addOn: TourAddOn) => {
     try {
       await AddOnService.update(addOn.id, { isAvailable: !addOn.isAvailable });
-      showNotification('success', `Add-on ${addOn.isAvailable ? 'disabled' : 'enabled'}`);
+      showNotification(
+        'success',
+        addOn.isAvailable ? t('toursDetail.addons.disabledSuccess') : t('toursDetail.addons.enabledSuccess')
+      );
       await loadAddOns();
     } catch (error) {
-      showNotification('error', 'Failed to update availability');
+      showNotification('error', t('toursDetail.addons.toggleFailed'));
     }
   };
 
@@ -180,7 +185,7 @@ export const TourAddons: React.FC = () => {
     return (
       <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
         <div className="flex justify-center items-center h-64">
-          <div className="text-gray-500">Loading add-ons...</div>
+          <div className="text-gray-500">{t('toursDetail.addons.loading')}</div>
         </div>
       </div>
     );
@@ -192,12 +197,12 @@ export const TourAddons: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Tour Add-ons</h1>
-          <p className="text-gray-600 mt-1">Manage optional extras and upgrades for tour bookings</p>
+          <h1 className="text-2xl font-bold text-gray-900">{t('toursDetail.addons.title')}</h1>
+          <p className="text-gray-600 mt-1">{t('toursDetail.addons.subtitle')}</p>
         </div>
         <Button onClick={() => handleOpenModal()}>
           <Plus className="h-4 w-4 mr-2" />
-          Create Add-on
+          {t('toursDetail.addons.create')}
         </Button>
       </div>
 
@@ -223,7 +228,7 @@ export const TourAddons: React.FC = () => {
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
             <Input
-              placeholder="Search add-ons..."
+              placeholder={t('toursDetail.addons.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10"
@@ -233,10 +238,10 @@ export const TourAddons: React.FC = () => {
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value as AddOnCategory | 'ALL')}
             options={[
-              { value: 'ALL', label: 'All Categories' },
+              { value: 'ALL', label: t('allCategories') },
               ...Object.values(AddOnCategory).map((cat) => ({
                 value: cat,
-                label: cat.replace('_', ' ')
+                label: t(`toursDetail.addons.categories.${cat}`, { defaultValue: cat.replace('_', ' ') })
               }))
             ]}
           />
@@ -244,10 +249,10 @@ export const TourAddons: React.FC = () => {
             value={filterType} 
             onChange={(e) => setFilterType(e.target.value as AddOnType | 'ALL')}
             options={[
-              { value: 'ALL', label: 'All Types' },
+              { value: 'ALL', label: t('toursDetail.addons.allTypes') },
               ...Object.values(AddOnType).map((type) => ({
                 value: type,
-                label: type.replace('_', ' ')
+                label: t(`toursDetail.addons.types.${type}`, { defaultValue: type.replace('_', ' ') })
               }))
             ]}
           />
@@ -271,14 +276,14 @@ export const TourAddons: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900">{addOn.name}</h3>
-                  <p className="text-xs text-gray-500">{addOn.category.replace('_', ' ')}</p>
+                  <p className="text-xs text-gray-500">{t(`toursDetail.addons.categories.${addOn.category}`, { defaultValue: addOn.category.replace('_', ' ') })}</p>
                 </div>
               </div>
               <div className="flex gap-1">
                 <button
                   onClick={() => handleOpenModal(addOn)}
                   className="p-1 hover:bg-gray-100 rounded"
-                  title="Edit"
+                  title={t('edit')}
                 >
                   <Edit2 className="h-4 w-4 text-gray-600" />
                 </button>
@@ -286,7 +291,7 @@ export const TourAddons: React.FC = () => {
                   onClick={() => handleDelete(addOn.id, addOn.name)}
                   disabled={!isSuperAdmin}
                   className="p-1 hover:bg-red-50 rounded disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
-                  title={isSuperAdmin ? "Delete" : "Only Super Admin can delete records"}
+                  title={isSuperAdmin ? t('delete') : t('onlySuperAdminCanDelete')}
                 >
                   <Trash2 className="h-4 w-4 text-red-600" />
                 </button>
@@ -299,14 +304,14 @@ export const TourAddons: React.FC = () => {
             {/* Details */}
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-gray-600">Price:</span>
+                <span className="text-gray-600">{t('toursDetail.addons.price')}</span>
                 <span className="font-semibold text-gray-900">
                   {formatCurrency(addOn.price, addOn.currency)}
-                  {addOn.pricePerPerson ? ' /person' : ' /booking'}
+                  {addOn.pricePerPerson ? ` ${t('toursDetail.addons.perPerson')}` : ` ${t('toursDetail.addons.perBooking')}`}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Quantity:</span>
+                <span className="text-gray-600">{t('toursDetail.addons.quantity')}</span>
                 <span className="text-gray-900">
                   {addOn.minQuantity} - {addOn.maxQuantity > 0 ? addOn.maxQuantity : '∞'}
                 </span>
@@ -314,7 +319,7 @@ export const TourAddons: React.FC = () => {
               {addOn.isMandatory && (
                 <div className="flex items-center gap-1 text-orange-600">
                   <AlertCircle className="h-3 w-3" />
-                  <span className="text-xs font-medium">Mandatory</span>
+                  <span className="text-xs font-medium">{t('toursDetail.addons.mandatory')}</span>
                 </div>
               )}
             </div>
@@ -329,7 +334,7 @@ export const TourAddons: React.FC = () => {
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
-                {addOn.isAvailable ? 'Available' : 'Unavailable'}
+                {addOn.isAvailable ? t('toursDetail.addons.available') : t('toursDetail.addons.unavailable')}
               </button>
             </div>
           </div>
@@ -339,10 +344,10 @@ export const TourAddons: React.FC = () => {
       {filteredAddOns.length === 0 && (
         <div className="text-center py-12">
           <Package className="h-12 w-12 text-gray-400 mx-auto mb-3" />
-          <p className="text-gray-600">No add-ons found</p>
+          <p className="text-gray-600">{t('toursDetail.addons.notFound')}</p>
           <Button onClick={() => handleOpenModal()} className="mt-4">
             <Plus className="h-4 w-4 mr-2" />
-            Create First Add-on
+            {t('toursDetail.addons.createFirst')}
           </Button>
         </div>
       )}
@@ -354,7 +359,7 @@ export const TourAddons: React.FC = () => {
             {/* Modal Header */}
             <div className="flex justify-between items-center p-6 border-b border-gray-200">
               <h2 className="text-xl font-bold text-gray-900">
-                {editingAddOn ? 'Edit Add-on' : 'Create Add-on'}
+                {editingAddOn ? t('toursDetail.addons.edit') : t('toursDetail.addons.create')}
               </h2>
               <button onClick={handleCloseModal} className="p-1 hover:bg-gray-100 rounded">
                 <X className="h-5 w-5 text-gray-500" />
@@ -366,24 +371,24 @@ export const TourAddons: React.FC = () => {
               {/* Name */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Name <span className="text-red-500">*</span>
+                  {t('toursDetail.addons.name')} <span className="text-red-500">*</span>
                 </label>
                 <Input
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="e.g., Extra Night in Stockholm"
+                  placeholder={t('toursDetail.addons.namePlaceholder')}
                 />
               </div>
 
               {/* Description */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Description <span className="text-red-500">*</span>
+                  {t('toursDetail.addons.description')} <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Detailed description of the add-on"
+                  placeholder={t('toursDetail.addons.descriptionPlaceholder')}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
                   rows={3}
                 />
@@ -392,18 +397,18 @@ export const TourAddons: React.FC = () => {
               {/* Type and Category */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{t('type')}</label>
                   <Select
                     value={formData.type}
                     onChange={(e) => setFormData({ ...formData, type: e.target.value as AddOnType })}
                     options={Object.values(AddOnType).map((type) => ({
                       value: type,
-                      label: type.replace('_', ' ')
+                      label: t(`toursDetail.addons.types.${type}`, { defaultValue: type.replace('_', ' ') })
                     }))}
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{t('category')}</label>
                   <Select
                     value={formData.category}
                     onChange={(e) =>
@@ -411,7 +416,7 @@ export const TourAddons: React.FC = () => {
                     }
                     options={Object.values(AddOnCategory).map((cat) => ({
                       value: cat,
-                      label: cat.replace('_', ' ')
+                      label: t(`toursDetail.addons.categories.${cat}`, { defaultValue: cat.replace('_', ' ') })
                     }))}
                   />
                 </div>
@@ -421,7 +426,7 @@ export const TourAddons: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Price <span className="text-red-500">*</span>
+                    {t('toursDetail.addons.priceLabel')} <span className="text-red-500">*</span>
                   </label>
                   <Input
                     type="number"
@@ -432,7 +437,7 @@ export const TourAddons: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Currency</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{t('toursDetail.addons.currency')}</label>
                   <Select
                     value={formData.currency}
                     onChange={(e) => setFormData({ ...formData, currency: e.target.value })}
@@ -444,7 +449,7 @@ export const TourAddons: React.FC = () => {
               {/* Quantity Limits */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Min Quantity</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{t('toursDetail.addons.minQuantity')}</label>
                   <Input
                     type="number"
                     value={formData.minQuantity}
@@ -456,7 +461,7 @@ export const TourAddons: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Max Quantity (0 = unlimited)
+                    {t('toursDetail.addons.maxQuantity')}
                   </label>
                   <Input
                     type="number"
@@ -478,7 +483,7 @@ export const TourAddons: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, pricePerPerson: e.target.checked })}
                     className="rounded border-gray-300"
                   />
-                  <span className="text-sm text-gray-700">Price is per person</span>
+                  <span className="text-sm text-gray-700">{t('toursDetail.addons.pricePerPerson')}</span>
                 </label>
                 <label className="flex items-center gap-2">
                   <input
@@ -487,7 +492,7 @@ export const TourAddons: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, isMandatory: e.target.checked })}
                     className="rounded border-gray-300"
                   />
-                  <span className="text-sm text-gray-700">Mandatory add-on</span>
+                  <span className="text-sm text-gray-700">{t('toursDetail.addons.mandatoryAddon')}</span>
                 </label>
                 <label className="flex items-center gap-2">
                   <input
@@ -496,25 +501,25 @@ export const TourAddons: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, isAvailable: e.target.checked })}
                     className="rounded border-gray-300"
                   />
-                  <span className="text-sm text-gray-700">Available for booking</span>
+                  <span className="text-sm text-gray-700">{t('toursDetail.addons.availableForBooking')}</span>
                 </label>
               </div>
 
               {/* Display Order */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Display Order</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">{t('toursDetail.addons.displayOrder')}</label>
                 <Input
                   type="number"
                   value={formData.displayOrder}
                   onChange={(e) => setFormData({ ...formData, displayOrder: parseInt(e.target.value) })}
                   min="0"
                 />
-                <p className="text-xs text-gray-500 mt-1">Lower numbers appear first</p>
+                <p className="text-xs text-gray-500 mt-1">{t('toursDetail.addons.displayOrderHint')}</p>
               </div>
 
               {/* Image URL */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Image URL</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">{t('imageUrl')}</label>
                 <Input
                   value={formData.imageUrl || ''}
                   onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
@@ -526,15 +531,15 @@ export const TourAddons: React.FC = () => {
             {/* Modal Footer */}
             <div className="flex justify-end gap-3 p-6 border-t border-gray-200">
               <Button variant="secondary-dark" onClick={handleCloseModal} disabled={isSaving}>
-                Cancel
+                {t('cancel')}
               </Button>
               <Button onClick={handleSave} disabled={isSaving}>
                 {isSaving ? (
-                  <>Saving...</>
+                  <>{t('toursDetail.addons.saving')}</>
                 ) : (
                   <>
                     <Save className="h-4 w-4 mr-2" />
-                    {editingAddOn ? 'Update' : 'Create'}
+                    {editingAddOn ? t('toursDetail.addons.update') : t('create')}
                   </>
                 )}
               </Button>

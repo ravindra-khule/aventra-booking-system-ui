@@ -24,8 +24,7 @@ interface GroupListProps {
 }
 
 // Helper function to generate CSV
-const generateCSV = (exportData: any): string => {
-  const headers = ['Name', 'Email', 'Total Spent', 'Booking Count'];
+const generateCSV = (exportData: any, headers: string[]): string => {
   const rows = exportData.members.map((m: any) => [
     m.name,
     m.email,
@@ -121,7 +120,13 @@ export const GroupList: React.FC<GroupListProps> = ({ onRefresh }) => {
   const handleExportGroup = async (groupId: string) => {
     try {
       const exportData = await CustomerGroupService.exportGroup(groupId);
-      const csv = generateCSV(exportData);
+      const headers = [
+        t('admin:groupNameHeader'),
+        t('admin:email'),
+        t('admin:totalSpent'),
+        t('admin:groupsPage.bookingCount'),
+      ];
+      const csv = generateCSV(exportData, headers);
       downloadCSV(csv, `${exportData.groupName}_members.csv`);
     } catch (error) {
       console.error('Failed to export group:', error);

@@ -869,6 +869,7 @@ export const TourService = {
         location: apiTour.location,
         country: apiTour.country,
         region: apiTour.region || apiTour.location,
+        guideId: apiTour.guideId ?? null,
         maxCapacity: apiTour.maxCapacity,
         minCapacity: 1,
         availableSpots: apiTour.availableSpots,
@@ -877,6 +878,9 @@ export const TourService = {
         tags: [],
         totalBookings: apiTour.totalBookings || 0,
         revenue: apiTour.revenue || 0,
+        seoTitle: apiTour.seoTitle,
+        seoDescription: apiTour.seoDescription,
+        seoKeywords: apiTour.seoKeywords || [],
         highlights: [
           `${apiTour.durationDays} days in ${apiTour.location}`,
           `Located in ${apiTour.country}`,
@@ -960,6 +964,8 @@ export const TourService = {
         location: apiTour.location,
         country: apiTour.country,
         region: apiTour.region || apiTour.location,
+        guideId: apiTour.guideId ?? null,
+        guide: apiTour.guide ?? null,
         maxCapacity: apiTour.maxCapacity,
         minCapacity: 1,
         availableSpots: apiTour.availableSpots,
@@ -978,6 +984,9 @@ export const TourService = {
         requirements: [],
         translations: [],
         defaultLanguage: 'en',
+        seoTitle: apiTour.seoTitle,
+        seoDescription: apiTour.seoDescription,
+        seoKeywords: apiTour.seoKeywords || [],
         isFeatured: apiTour.isFeatured ?? false,
         allowWaitlist: apiTour.allowWaitlist ?? false,
         autoConfirm: apiTour.autoConfirm ?? false,
@@ -1017,7 +1026,11 @@ export const TourService = {
         country: tourData.country,
         region: tourData.region,
         maxCapacity: tourData.maxCapacity || 10,
-        nextDate: tourData.nextDate || new Date().toISOString().split('T')[0]
+        nextDate: tourData.nextDate || new Date().toISOString().split('T')[0],
+        guideId: tourData.guideId ?? null,
+        seoTitle: tourData.seoTitle,
+        seoDescription: tourData.seoDescription,
+        seoKeywords: tourData.seoKeywords
       };
 
       const response = await fetch(`${API_URL}/api/tours-create.php`, {
@@ -1077,6 +1090,9 @@ export const TourService = {
         requirements: [],
         translations: [],
         defaultLanguage: 'sv',
+        seoTitle: apiTour.seoTitle,
+        seoDescription: apiTour.seoDescription,
+        seoKeywords: apiTour.seoKeywords || [],
         isFeatured: false,
         allowWaitlist: true,
         autoConfirm: false,
@@ -1116,9 +1132,13 @@ export const TourService = {
       if (tourData.location !== undefined) payload.location = tourData.location;
       if (tourData.country !== undefined) payload.country = tourData.country;
       if (tourData.region !== undefined) payload.region = tourData.region;
+      if (tourData.guideId !== undefined) payload.guideId = tourData.guideId || null;
       if (tourData.currency !== undefined) payload.currency = tourData.currency;
       if (tourData.maxCapacity !== undefined) payload.maxCapacity = tourData.maxCapacity;
       if (tourData.nextDate !== undefined) payload.nextDate = tourData.nextDate;
+      if (tourData.seoTitle !== undefined) payload.seoTitle = tourData.seoTitle;
+      if (tourData.seoDescription !== undefined) payload.seoDescription = tourData.seoDescription;
+      if (tourData.seoKeywords !== undefined) payload.seoKeywords = tourData.seoKeywords;
 
       const response = await fetch(`${API_URL}/api/tours-update.php`, {
         method: 'PUT',
@@ -1176,6 +1196,9 @@ export const TourService = {
         requirements: [],
         translations: [],
         defaultLanguage: 'sv',
+        seoTitle: apiTour.seoTitle,
+        seoDescription: apiTour.seoDescription,
+        seoKeywords: apiTour.seoKeywords || [],
         isFeatured: false,
         allowWaitlist: true,
         autoConfirm: false,

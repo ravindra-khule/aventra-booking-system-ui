@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ToursPricingPage } from '../../../src/features/tours/components/pricing';
 import { Tour } from '../../../src/features/tours/types/tour.types';
 import { TourService } from '../../../src/features/tours/services/tour.service';
 
 export const PricingAvailability: React.FC = () => {
+  const { t } = useTranslation('admin');
   const [selectedTourId, setSelectedTourId] = useState<string | null>(null);
   const [tours, setTours] = useState<Tour[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -30,7 +32,7 @@ export const PricingAvailability: React.FC = () => {
     return (
       <div className="p-4 sm:p-8 max-w-7xl mx-auto">
         <div className="flex items-center justify-center h-64">
-          <div className="text-gray-500">Loading tours...</div>
+          <div className="text-gray-500">{t('loadingTours')}</div>
         </div>
       </div>
     );
@@ -40,8 +42,8 @@ export const PricingAvailability: React.FC = () => {
     return (
       <div className="p-4 sm:p-8 max-w-7xl mx-auto">
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
-          <h3 className="font-semibold text-yellow-900">No tours available</h3>
-          <p className="text-yellow-800 mt-1">Please create a tour first before configuring pricing.</p>
+          <h3 className="font-semibold text-yellow-900">{t('toursDetail.pricing.noTours')}</h3>
+          <p className="text-yellow-800 mt-1">{t('toursDetail.pricing.createTourFirst')}</p>
         </div>
       </div>
     );
@@ -52,7 +54,7 @@ export const PricingAvailability: React.FC = () => {
       {/* Tour Selector */}
       {tours.length > 1 && (
         <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto border-b border-gray-200">
-          <label className="block text-sm font-medium text-gray-700 mb-2">Select Tour</label>
+          <label className="block text-sm font-medium text-gray-700 mb-2">{t('toursDetail.pricing.selectTour')}</label>
           <select
             value={selectedTourId || ''}
             onChange={(e) => setSelectedTourId(e.target.value)}

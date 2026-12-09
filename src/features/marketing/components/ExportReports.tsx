@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Download, FileText, Loader } from 'lucide-react';
 import { AnalyticsReport, ExportFormat } from '../types/analytics.types';
 import styles from './ExportReports.module.css';
@@ -14,6 +15,7 @@ interface ExportReportsProps {
 }
 
 export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExporting = false }) => {
+  const { t } = useTranslation('admin');
   const [selectedFormat, setSelectedFormat] = useState<'excel' | 'pdf'>('excel');
   const [includeCharts, setIncludeCharts] = useState(true);
   const [includeMetrics, setIncludeMetrics] = useState(true);
@@ -54,7 +56,7 @@ export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExport
 
       await onExport(selectedFormat, exportOptions);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to export report');
+      setError(err instanceof Error ? err.message : t('marketingPage.analytics.exportFailed'));
     }
   };
 
@@ -66,15 +68,15 @@ export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExport
             <Download size={24} />
           </div>
           <div>
-            <h3>Export Analytics Report</h3>
-            <p>Download your marketing analytics data in your preferred format</p>
+            <h3>{t('marketingPage.analytics.export.title')}</h3>
+            <p>{t('marketingPage.analytics.export.subtitle')}</p>
           </div>
         </div>
       </div>
 
       <div className={styles.content}>
         <div className={styles.section}>
-          <label className={styles.sectionLabel}>Report Format</label>
+          <label className={styles.sectionLabel}>{t('marketingPage.analytics.export.reportFormat')}</label>
           <div className={styles.formatGrid}>
             <div
               className={`${styles.formatCard} ${selectedFormat === 'excel' ? styles.selected : ''}`}
@@ -84,7 +86,7 @@ export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExport
                 <FileText size={32} />
               </div>
               <div className={styles.formatName}>Excel (.xlsx)</div>
-              <div className={styles.formatDesc}>Tables and basic charts</div>
+              <div className={styles.formatDesc}>{t('marketingPage.analytics.export.excelDesc')}</div>
             </div>
             <div
               className={`${styles.formatCard} ${selectedFormat === 'pdf' ? styles.selected : ''}`}
@@ -93,14 +95,14 @@ export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExport
               <div className={styles.formatIcon}>
                 <FileText size={32} />
               </div>
-              <div className={styles.formatName}>PDF Document</div>
-              <div className={styles.formatDesc}>Professional formatted report</div>
+              <div className={styles.formatName}>{t('marketingPage.analytics.export.pdfName')}</div>
+              <div className={styles.formatDesc}>{t('marketingPage.analytics.export.pdfDesc')}</div>
             </div>
           </div>
         </div>
 
         <div className={styles.section}>
-          <label className={styles.sectionLabel}>Date Range</label>
+          <label className={styles.sectionLabel}>{t('marketingPage.analytics.export.dateRange')}</label>
           <div className={styles.dateRangeButtons}>
             {(['7d', '30d', '90d', 'custom'] as const).map((range) => (
               <button
@@ -108,7 +110,7 @@ export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExport
                 className={`${styles.rangeBtn} ${dateRange === range ? styles.active : ''}`}
                 onClick={() => setDateRange(range)}
               >
-                {range === '7d' ? 'Last 7 Days' : range === '30d' ? 'Last 30 Days' : range === '90d' ? 'Last 90 Days' : 'Custom'}
+                {t(`marketingPage.analytics.dateRanges.${range}`)}
               </button>
             ))}
           </div>
@@ -116,7 +118,7 @@ export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExport
           {dateRange === 'custom' && (
             <div className={styles.customDateRange}>
               <div className={styles.dateInput}>
-                <label>Start Date</label>
+                <label>{t('marketingPage.common.startDate')}</label>
                 <input
                   type="date"
                   value={startDate}
@@ -124,7 +126,7 @@ export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExport
                 />
               </div>
               <div className={styles.dateInput}>
-                <label>End Date</label>
+                <label>{t('marketingPage.common.endDate')}</label>
                 <input
                   type="date"
                   value={endDate}
@@ -136,7 +138,7 @@ export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExport
         </div>
 
         <div className={styles.section}>
-          <label className={styles.sectionLabel}>Report Contents</label>
+          <label className={styles.sectionLabel}>{t('marketingPage.analytics.export.contents')}</label>
           <div className={styles.checkboxGroup}>
             <label className={styles.checkbox}>
               <input
@@ -144,7 +146,7 @@ export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExport
                 checked={includeMetrics}
                 onChange={(e) => setIncludeMetrics(e.target.checked)}
               />
-              <span>Include Key Metrics</span>
+              <span>{t('marketingPage.analytics.export.includeMetrics')}</span>
             </label>
             <label className={styles.checkbox}>
               <input
@@ -152,7 +154,7 @@ export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExport
                 checked={includeCharts}
                 onChange={(e) => setIncludeCharts(e.target.checked)}
               />
-              <span>Include Charts & Visualizations</span>
+              <span>{t('marketingPage.analytics.export.includeCharts')}</span>
             </label>
           </div>
         </div>
@@ -167,20 +169,20 @@ export const ExportReports: React.FC<ExportReportsProps> = ({ onExport, isExport
           {isExporting ? (
             <>
               <Loader size={18} className={styles.spinner} />
-              Generating Report...
+              {t('marketingPage.analytics.export.generating')}
             </>
           ) : (
             <>
               <Download size={18} />
-              Export Report
+              {t('marketingPage.analytics.export.exportReport')}
             </>
           )}
         </button>
       </div>
 
       <div className={styles.footer}>
-        <p>Reports are generated in real-time based on your selected parameters.</p>
-        <p>Large reports may take a moment to generate.</p>
+        <p>{t('marketingPage.analytics.export.footerLine1')}</p>
+        <p>{t('marketingPage.analytics.export.footerLine2')}</p>
       </div>
     </div>
   );

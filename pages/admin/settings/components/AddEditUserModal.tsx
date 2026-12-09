@@ -1,6 +1,18 @@
 import React, { useState } from 'react';
 import { X, Eye, EyeOff, Mail, Phone, Lock, Shield, Key } from 'lucide-react';
 import { AdminUser, UserStatus, UserRole, CreateUserFormData } from '../types/userManagementTypes';
+import { useTranslation } from 'react-i18next';
+
+// Map UI role labels to translation keys under users.roles.*
+const ROLE_LABEL_KEY: Record<UserRole, string> = {
+  'Super Admin': 'superAdmin',
+  'Admin': 'admin',
+  'Manager': 'manager',
+  'Support': 'support',
+  'Accountant': 'accountant',
+  'Developer': 'developer',
+  'Customer': 'customer',
+};
 
 
 interface AddEditUserModalProps {
@@ -14,6 +26,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
   onSave,
   onClose,
 }) => {
+  const { t } = useTranslation('settings');
   const [formData, setFormData] = useState<CreateUserFormData>({
     name: user?.name || '',
     email: user?.email || '',
@@ -62,7 +75,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || formData.roles.length === 0) {
-      alert('Please fill in all required fields');
+      alert(t('users.errors.requiredFields'));
       return;
     }
     onSave(formData);
@@ -76,7 +89,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200 sticky top-0 bg-white">
           <h2 className="text-2xl font-bold text-gray-900">
-            {isEditMode ? 'Edit Admin User' : 'Add New Admin User'}
+            {isEditMode ? t('users.modal.editAdminTitle') : t('users.modal.addAdminTitle')}
           </h2>
           <button
             onClick={onClose}
@@ -94,7 +107,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
                 {previewImage ? (
                   <img
                     src={previewImage}
-                    alt="Profile"
+                    alt={t('users.modal.profileAlt')}
                     className="w-full h-full object-cover"
                   />
                 ) : (
@@ -106,7 +119,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Profile Photo
+                {t('users.modal.profilePhoto')}
               </label>
               <input
                 type="file"
@@ -119,30 +132,30 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
                   file:bg-blue-50 file:text-blue-700
                   hover:file:bg-blue-100"
               />
-              <p className="text-xs text-gray-500 mt-1">JPG, PNG or GIF (Max. 5MB)</p>
+              <p className="text-xs text-gray-500 mt-1">{t('users.modal.imageHint')}</p>
             </div>
           </div>
 
           {/* Basic Information */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-900 mb-4">Basic Information</h3>
+            <h3 className="text-sm font-semibold text-gray-900 mb-4">{t('users.modal.basicInfo')}</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Full Name <span className="text-red-500">*</span>
+                  {t('users.modal.fullName')} <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="John Doe"
+                  placeholder={t('users.modal.fullNamePlaceholder')}
                   required
                 />
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Email <span className="text-red-500">*</span>
+                  {t('users.modal.email')} <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-3 text-gray-400 h-5 w-5" />
@@ -151,7 +164,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="john@swett.com"
+                    placeholder={t('users.modal.emailPlaceholder')}
                     required
                     disabled={isEditMode}
                   />
@@ -159,7 +172,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Phone (Optional)
+                  {t('users.modal.phoneOptional')}
                 </label>
                 <div className="relative">
                   <Phone className="absolute left-3 top-3 text-gray-400 h-5 w-5" />
@@ -168,13 +181,13 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="+46 70 123 4567"
+                    placeholder={t('users.modal.phonePlaceholder')}
                   />
                 </div>
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Status
+                  {t('users.modal.status')}
                 </label>
                 <select
                   value={formData.status}
@@ -186,9 +199,9 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
                   }
                   className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="active">Active</option>
-                  <option value="inactive">Inactive</option>
-                  <option value="pending">Pending</option>
+                  <option value="active">{t('users.status.active')}</option>
+                  <option value="inactive">{t('users.status.inactive')}</option>
+                  <option value="pending">{t('users.status.pending')}</option>
                 </select>
               </div>
             </div>
@@ -196,7 +209,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
 
           {/* Roles Assignment */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-900 mb-4">Assign Roles</h3>
+            <h3 className="text-sm font-semibold text-gray-900 mb-4">{t('users.modal.assignRoles')}</h3>
             <div className="relative">
               <button
                 type="button"
@@ -205,8 +218,8 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
               >
                 <span className="text-gray-700">
                   {selectedRoles.size === 0
-                    ? 'Select roles...'
-                    : `${selectedRoles.size} role(s) selected`}
+                    ? t('users.modal.selectRoles')
+                    : t('users.modal.rolesSelected', { count: selectedRoles.size })}
                 </span>
                 <Shield className="h-5 w-5 text-gray-400" />
               </button>
@@ -224,7 +237,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
                         onChange={() => handleRoleToggle(role)}
                         className="w-4 h-4 rounded border-gray-300 text-blue-600 cursor-pointer"
                       />
-                      <span className="text-sm text-gray-700">{role}</span>
+                      <span className="text-sm text-gray-700">{t(`users.roles.${ROLE_LABEL_KEY[role] || 'customer'}`)}</span>
                     </label>
                   ))}
                 </div>
@@ -239,7 +252,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
                     key={role}
                     className="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full flex items-center gap-2"
                   >
-                    {role}
+                    {t(`users.roles.${ROLE_LABEL_KEY[role] || 'customer'}`)}
                     <button
                       type="button"
                       onClick={() => handleRoleToggle(role)}
@@ -256,10 +269,10 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
           {/* Password Section */}
           {!isEditMode && (
             <div>
-              <h3 className="text-sm font-semibold text-gray-900 mb-4">Password Setup</h3>
+              <h3 className="text-sm font-semibold text-gray-900 mb-4">{t('users.modal.passwordSetup')}</h3>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Temporary Password <span className="text-red-500">*</span>
+                  {t('users.modal.temporaryPassword')} <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-3 text-gray-400 h-5 w-5" />
@@ -273,7 +286,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
                       })
                     }
                     className="w-full pl-10 pr-12 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="Enter temporary password"
+                    placeholder={t('users.modal.temporaryPasswordPlaceholder')}
                     required={!isEditMode}
                   />
                   <button
@@ -289,7 +302,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
                   </button>
                 </div>
                 <p className="text-xs text-gray-500 mt-1">
-                  Password will be sent to user via email
+                  {t('users.modal.passwordHint')}
                 </p>
               </div>
 
@@ -307,7 +320,7 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
                     className="w-4 h-4 rounded border-gray-300 text-blue-600 cursor-pointer"
                   />
                   <span className="text-sm text-gray-700">
-                    Force password reset on first login
+                    {t('users.modal.forcePasswordReset')}
                   </span>
                 </label>
               </div>
@@ -321,13 +334,13 @@ export const AddEditUserModal: React.FC<AddEditUserModalProps> = ({
               onClick={onClose}
               className="px-6 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium"
             >
-              Cancel
+              {t('users.actions.cancel')}
             </button>
             <button
               type="submit"
               className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium"
             >
-              {isEditMode ? 'Save Changes' : 'Create User'}
+              {isEditMode ? t('users.actions.saveChanges') : t('users.actions.createUser')}
             </button>
           </div>
         </form>

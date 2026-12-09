@@ -15,6 +15,19 @@ import {
 } from 'lucide-react';
 import { User, UserActivity, UserStatus } from '../../../src/shared/types/common.types';
 import { UserService } from '../../../src/shared/services';
+import { useTranslation } from 'react-i18next';
+
+// Map DB role codes to translation keys under users.roles.*
+const ROLE_KEY: Record<string, string> = {
+  SUPER_ADMIN: 'superAdmin',
+  ADMIN: 'admin',
+  MANAGER: 'manager',
+  SUPPORT: 'support',
+  ACCOUNTANT: 'accountant',
+  DEVELOPER: 'developer',
+  CUSTOMER: 'customer',
+  GUEST: 'guest',
+};
 
 interface UserDetailsModalProps {
   isOpen: boolean;
@@ -23,6 +36,7 @@ interface UserDetailsModalProps {
 }
 
 export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user, onClose }) => {
+  const { t } = useTranslation('settings');
   const [activities, setActivities] = useState<UserActivity[]>([]);
   const [loadingActivities, setLoadingActivities] = useState(false);
   const [activeTab, setActiveTab] = useState<'details' | 'activity'>('details');
@@ -88,10 +102,10 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user
     const diffHours = Math.floor(diffMs / 3600000);
     const diffDays = Math.floor(diffMs / 86400000);
 
-    if (diffMins < 1) return 'Just now';
-    if (diffMins < 60) return `${diffMins} minute${diffMins > 1 ? 's' : ''} ago`;
-    if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
-    if (diffDays < 7) return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+    if (diffMins < 1) return t('users.time.justNow');
+    if (diffMins < 60) return t('users.time.minutesAgo', { count: diffMins });
+    if (diffHours < 24) return t('users.time.hoursAgo', { count: diffHours });
+    if (diffDays < 7) return t('users.time.daysAgo', { count: diffDays });
     return formatDate(date);
   };
 
@@ -102,7 +116,7 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <h3 className="text-xl font-semibold text-gray-900 flex items-center gap-2">
             <UserIcon className="w-6 h-6" />
-            User Details
+            {t('users.details.title')}
           </h3>
           <button
             onClick={onClose}
@@ -123,7 +137,7 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
-              Profile Details
+              {t('users.details.profileTab')}
             </button>
             <button
               onClick={() => setActiveTab('activity')}
@@ -133,7 +147,7 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
-              Activity Log
+              {t('users.details.activityTab')}
             </button>
           </div>
         </div>
@@ -154,7 +168,7 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user
                   <p className="text-gray-600">{user.email}</p>
                   <div className="flex items-center gap-2 mt-2">
                     {getStatusIcon(user.status)}
-                    <span className="text-sm font-medium">{user.status}</span>
+                    <span className="text-sm font-medium">{t(`users.status.${user.status.toLowerCase()}`)}</span>
                   </div>
                 </div>
               </div>
@@ -163,18 +177,18 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user
               <div>
                 <h3 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
                   <Mail className="w-4 h-4" />
-                  Contact Information
+                  {t('users.details.contactInfo')}
                 </h3>
                 <div className="bg-gray-50 rounded-lg p-4 space-y-2">
                   <div className="flex items-center gap-2">
                     <Mail className="w-4 h-4 text-gray-400" />
-                    <span className="text-sm text-gray-600">Email:</span>
+                    <span className="text-sm text-gray-600">{t('users.details.email')}</span>
                     <span className="text-sm font-medium text-gray-900">{user.email}</span>
                   </div>
                   {user.phone && (
                     <div className="flex items-center gap-2">
                       <Phone className="w-4 h-4 text-gray-400" />
-                      <span className="text-sm text-gray-600">Phone:</span>
+                      <span className="text-sm text-gray-600">{t('users.details.phone')}</span>
                       <span className="text-sm font-medium text-gray-900">{user.phone}</span>
                     </div>
                   )}
@@ -185,17 +199,17 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user
               <div>
                 <h3 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
                   <Shield className="w-4 h-4" />
-                  Role & Permissions
+                  {t('users.details.rolePermissions')}
                 </h3>
                 <div className="bg-gray-50 rounded-lg p-4">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-gray-600">Role:</span>
-                    <span className="text-sm font-medium text-gray-900">{user.role}</span>
+                    <span className="text-sm text-gray-600">{t('users.details.role')}</span>
+                    <span className="text-sm font-medium text-gray-900">{t(`users.roles.${ROLE_KEY[user.role] || 'customer'}`)}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">Two-Factor Auth:</span>
+                    <span className="text-sm text-gray-600">{t('users.details.twoFactorAuth')}</span>
                     <span className={`text-sm font-medium ${user.twoFactorEnabled ? 'text-green-600' : 'text-gray-500'}`}>
-                      {user.twoFactorEnabled ? 'Enabled' : 'Disabled'}
+                      {user.twoFactorEnabled ? t('users.twoFactor.enabled') : t('users.twoFactor.disabled')}
                     </span>
                   </div>
                 </div>
@@ -205,26 +219,26 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user
               <div>
                 <h3 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
-                  Account Information
+                  {t('users.details.accountInfo')}
                 </h3>
                 <div className="bg-gray-50 rounded-lg p-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">User ID:</span>
+                    <span className="text-sm text-gray-600">{t('users.details.userId')}</span>
                     <span className="text-sm font-mono text-gray-900">{user.id}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">Created:</span>
+                    <span className="text-sm text-gray-600">{t('users.details.created')}</span>
                     <span className="text-sm text-gray-900">{formatDate(user.createdAt)}</span>
                   </div>
                   {user.lastLogin && (
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Last Login:</span>
+                      <span className="text-sm text-gray-600">{t('users.details.lastLogin')}</span>
                       <span className="text-sm text-gray-900">{formatDate(user.lastLogin)}</span>
                     </div>
                   )}
                   {user.createdBy && (
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Created By:</span>
+                      <span className="text-sm text-gray-600">{t('users.details.createdBy')}</span>
                       <span className="text-sm text-gray-900">{user.createdBy}</span>
                     </div>
                   )}
@@ -234,7 +248,7 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user
               {/* Notes */}
               {user.notes && (
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-700 mb-3">Notes</h3>
+                  <h3 className="text-sm font-semibold text-gray-700 mb-3">{t('users.details.notes')}</h3>
                   <div className="bg-gray-50 rounded-lg p-4">
                     <p className="text-sm text-gray-600">{user.notes}</p>
                   </div>
@@ -246,25 +260,25 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                   <Activity className="w-4 h-4" />
-                  Recent Activity
+                  {t('users.details.recentActivity')}
                 </h3>
                 <button
                   onClick={loadActivities}
                   className="text-sm text-blue-600 hover:text-blue-700"
                 >
-                  Refresh
+                  {t('users.actions.refresh')}
                 </button>
               </div>
 
               {loadingActivities ? (
                 <div className="text-center py-8">
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
-                  <p className="text-gray-600 text-sm mt-2">Loading activities...</p>
+                  <p className="text-gray-600 text-sm mt-2">{t('users.details.loadingActivities')}</p>
                 </div>
               ) : activities.length === 0 ? (
                 <div className="text-center py-8">
                   <Activity className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                  <p className="text-gray-600 text-sm">No activity recorded yet</p>
+                  <p className="text-gray-600 text-sm">{t('users.details.noActivity')}</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -309,7 +323,7 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({ isOpen, user
             onClick={onClose}
             className="w-full px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
           >
-            Close
+            {t('users.actions.close')}
           </button>
         </div>
       </div>

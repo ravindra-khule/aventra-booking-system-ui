@@ -3,6 +3,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Accommodation } from '../../types/itinerary.types';
 import { Button } from '../../../../shared/components/ui';
 import { Save, X } from 'lucide-react';
@@ -19,6 +20,7 @@ export const AccommodationForm: React.FC<AccommodationFormProps> = ({
   onSave,
   onCancel
 }) => {
+  const { t } = useTranslation('admin');
   const [formData, setFormData] = useState<Accommodation>(
     accommodation || {
       id: Math.random().toString(36).substr(2, 9),
@@ -38,7 +40,7 @@ export const AccommodationForm: React.FC<AccommodationFormProps> = ({
 
   const handleSave = () => {
     if (!formData.name.trim()) {
-      alert('Please enter accommodation name');
+      alert(t('toursDetail.itinerary.accommodationForm.enterName'));
       return;
     }
     onSave(formData);
@@ -64,77 +66,77 @@ export const AccommodationForm: React.FC<AccommodationFormProps> = ({
   return (
     <div className={styles.form}>
       <div className={styles.formHeader}>
-        <h4>{accommodation ? 'Edit Accommodation' : 'Add Accommodation'}</h4>
+        <h4>{accommodation ? t('toursDetail.itinerary.accommodationForm.edit') : t('toursDetail.itinerary.accommodationForm.add')}</h4>
       </div>
 
       <div className={styles.formContent}>
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
-            <label>Name *</label>
+            <label>{t('toursDetail.itinerary.accommodationForm.name')}</label>
             <input
               type="text"
               value={formData.name}
               onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
               className={styles.input}
-              placeholder="Hotel/Resort/Lodge name"
+              placeholder={t('toursDetail.itinerary.accommodationForm.namePlaceholder')}
             />
           </div>
 
           <div className={styles.formGroup}>
-            <label>Type</label>
+            <label>{t('toursDetail.itinerary.labels.type')}</label>
             <select
               value={formData.type}
               onChange={(e) => setFormData(prev => ({ ...prev, type: e.target.value as any }))}
               className={styles.select}
             >
-              <option value="hotel">Hotel</option>
-              <option value="hostel">Hostel</option>
-              <option value="lodge">Lodge</option>
-              <option value="resort">Resort</option>
-              <option value="camp">Camp</option>
-              <option value="guesthouse">Guesthouse</option>
-              <option value="apartment">Apartment</option>
-              <option value="other">Other</option>
+              <option value="hotel">{t('toursDetail.itinerary.accommodationTypes.hotel')}</option>
+              <option value="hostel">{t('toursDetail.itinerary.accommodationTypes.hostel')}</option>
+              <option value="lodge">{t('toursDetail.itinerary.accommodationTypes.lodge')}</option>
+              <option value="resort">{t('toursDetail.itinerary.accommodationTypes.resort')}</option>
+              <option value="camp">{t('toursDetail.itinerary.accommodationTypes.camp')}</option>
+              <option value="guesthouse">{t('toursDetail.itinerary.accommodationTypes.guesthouse')}</option>
+              <option value="apartment">{t('toursDetail.itinerary.accommodationTypes.apartment')}</option>
+              <option value="other">{t('toursDetail.itinerary.accommodationTypes.other')}</option>
             </select>
           </div>
         </div>
 
         <div className={styles.formGroup}>
-          <label>Description</label>
+          <label>{t('toursDetail.itinerary.labels.description')}</label>
           <textarea
             value={formData.description || ''}
             onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
             className={styles.textarea}
             rows={2}
-            placeholder="Describe the accommodation"
+            placeholder={t('toursDetail.itinerary.accommodationForm.descriptionPlaceholder')}
           />
         </div>
 
         <div className={styles.formGroup}>
-          <label>Location</label>
+          <label>{t('toursDetail.itinerary.labels.location')}</label>
           <input
             type="text"
             value={formData.location}
             onChange={(e) => setFormData(prev => ({ ...prev, location: e.target.value }))}
             className={styles.input}
-            placeholder="City or region"
+            placeholder={t('toursDetail.itinerary.accommodationForm.locationPlaceholder')}
           />
         </div>
 
         <div className={styles.formGroup}>
-          <label>Address</label>
+          <label>{t('toursDetail.itinerary.labels.address')}</label>
           <input
             type="text"
             value={formData.address || ''}
             onChange={(e) => setFormData(prev => ({ ...prev, address: e.target.value }))}
             className={styles.input}
-            placeholder="Full address"
+            placeholder={t('fullAddress')}
           />
         </div>
 
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
-            <label>Check-in Time</label>
+            <label>{t('toursDetail.itinerary.accommodationForm.checkIn')}</label>
             <input
               type="time"
               value={formData.checkInTime || '14:00'}
@@ -144,7 +146,7 @@ export const AccommodationForm: React.FC<AccommodationFormProps> = ({
           </div>
 
           <div className={styles.formGroup}>
-            <label>Check-out Time</label>
+            <label>{t('toursDetail.itinerary.accommodationForm.checkOut')}</label>
             <input
               type="time"
               value={formData.checkOutTime || '11:00'}
@@ -155,18 +157,18 @@ export const AccommodationForm: React.FC<AccommodationFormProps> = ({
         </div>
 
         <div className={styles.formGroup}>
-          <label>Room Type (optional)</label>
+          <label>{t('toursDetail.itinerary.accommodationForm.roomType')}</label>
           <input
             type="text"
             value={formData.roomType || ''}
             onChange={(e) => setFormData(prev => ({ ...prev, roomType: e.target.value }))}
             className={styles.input}
-            placeholder="e.g., Double Room, Twin Beds"
+            placeholder={t('toursDetail.itinerary.accommodationForm.roomTypePlaceholder')}
           />
         </div>
 
         <div className={styles.formGroup}>
-          <label>Amenities</label>
+          <label>{t('toursDetail.itinerary.accommodationForm.amenities')}</label>
           <div className={styles.amenityInput}>
             <input
               type="text"
@@ -174,7 +176,7 @@ export const AccommodationForm: React.FC<AccommodationFormProps> = ({
               onChange={(e) => setAmenityInput(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && addAmenity()}
               className={styles.input}
-              placeholder="Add amenity (e.g., WiFi, Pool)"
+              placeholder={t('toursDetail.itinerary.accommodationForm.amenitiesPlaceholder')}
             />
             <button onClick={addAmenity} className={styles.addBtn}>+</button>
           </div>
@@ -192,7 +194,7 @@ export const AccommodationForm: React.FC<AccommodationFormProps> = ({
 
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
-            <label>Website (optional)</label>
+            <label>{t('toursDetail.itinerary.accommodationForm.website')}</label>
             <input
               type="url"
               value={formData.website || ''}
@@ -203,13 +205,13 @@ export const AccommodationForm: React.FC<AccommodationFormProps> = ({
           </div>
 
           <div className={styles.formGroup}>
-            <label>Contact Info (optional)</label>
+            <label>{t('toursDetail.itinerary.accommodationForm.contactInfo')}</label>
             <input
               type="text"
               value={formData.contactInfo || ''}
               onChange={(e) => setFormData(prev => ({ ...prev, contactInfo: e.target.value }))}
               className={styles.input}
-              placeholder="Phone or email"
+              placeholder={t('toursDetail.itinerary.accommodationForm.contactInfoPlaceholder')}
             />
           </div>
         </div>
@@ -217,10 +219,10 @@ export const AccommodationForm: React.FC<AccommodationFormProps> = ({
 
       <div className={styles.formActions}>
         <Button onClick={onCancel} variant="secondary-dark" icon={<X className="h-4 w-4" />}>
-          Cancel
+          {t('cancel')}
         </Button>
         <Button onClick={handleSave} variant="primary" icon={<Save className="h-4 w-4" />}>
-          Save Accommodation
+          {t('toursDetail.itinerary.accommodationForm.save')}
         </Button>
       </div>
     </div>

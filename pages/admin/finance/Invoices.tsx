@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, DollarSign, AlertCircle, Download, RefreshCw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { InvoiceList, InvoiceForm, InvoicePreview, InvoiceStats } from '../../../src/features/finance/components';
 import { Invoice, InvoiceStatus, RecordPaymentInput, PaymentMethod } from '../../../src/features/finance/types/invoice.types';
 import { InvoiceService } from '../../../src/features/finance/services/invoice.service';
@@ -9,6 +10,7 @@ import { useCurrency } from '../../../src/shared/hooks';
 type ViewMode = 'list' | 'create' | 'edit' | 'preview' | 'record-payment';
 
 export const Invoices: React.FC = () => {
+  const { t } = useTranslation('admin');
   useCurrency(); // re-render when the site currency changes
   const [viewMode, setViewMode] = useState<ViewMode>('list');
   const [selectedInvoice, setSelectedInvoice] = useState<Invoice | null>(null);
@@ -57,25 +59,24 @@ export const Invoices: React.FC = () => {
     try {
       await InvoiceService.sendInvoice(invoice.id, {
         to: invoice.recipient.email,
-        subject: `Invoice ${invoice.invoiceNumber} from Swett Tours`,
-        message: 'Please find your invoice attached. Payment is due by ' + invoice.dueDate,
+        subject: t('financePage.invoices.emailSubject', { number: invoice.invoiceNumber }),
+        message: t('financePage.invoices.emailMessage', { date: invoice.dueDate }),
         attachPdf: true,
       });
-      alert('Invoice sent successfully!');
+      alert(t('financePage.invoices.invoiceSentSuccess'));
       handleBackToList();
     } catch (error) {
       console.error('Failed to send invoice:', error);
-      alert('Failed to send invoice. Please try again.');
+      alert(t('financePage.invoices.sendInvoiceFailed'));
     }
   };
 
   const handleDownloadInvoice = async (invoice: Invoice) => {
     try {
-      // TODO: Implement actual PDF download
-      console.log('Downloading invoice:', invoice.id);
-      alert('PDF download will be available soon!');
+      await InvoiceService.downloadInvoicePdf(invoice);
     } catch (error) {
       console.error('Failed to download invoice:', error);
+      alert(t('financePage.invoices.downloadInvoiceFailed'));
     }
   };
 
@@ -98,12 +99,12 @@ export const Invoices: React.FC = () => {
 
     try {
       await InvoiceService.recordPayment(selectedInvoice.id, paymentData);
-      alert('Payment recorded successfully!');
+      alert(t('financePage.invoices.paymentRecordedSuccess'));
       setShowPaymentModal(false);
       handleBackToList();
     } catch (error) {
       console.error('Failed to record payment:', error);
-      alert('Failed to record payment. Please try again.');
+      alert(t('financePage.invoices.recordPaymentFailed'));
     }
   };
 
@@ -113,11 +114,11 @@ export const Invoices: React.FC = () => {
         invoiceId: invoice.id,
         reminderLevel: (invoice.remindersSent || 0) + 1,
       });
-      alert('Payment reminder sent successfully!');
+      alert(t('financePage.invoices.reminderSentSuccess'));
       handleBackToList();
     } catch (error) {
       console.error('Failed to send reminder:', error);
-      alert('Failed to send payment reminder. Please try again.');
+      alert(t('financePage.invoices.sendReminderFailed'));
     }
   };
 
@@ -133,9 +134,9 @@ export const Invoices: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Invoice Management</h1>
+          <h1 className="text-3xl font-bold text-gray-900">{t('financePage.invoices.title')}</h1>
           <p className="text-gray-600 mt-1">
-            Create, manage, and track invoices for your tours
+            {t('financePage.invoices.subtitle')}
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -146,14 +147,14 @@ export const Invoices: React.FC = () => {
                 className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
               >
                 <RefreshCw className="w-4 h-4" />
-                Refresh
+                {t('refresh')}
               </button>
               <button
                 onClick={handleCreateNew}
                 className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2"
               >
                 <Plus className="w-5 h-5" />
-                Create Invoice
+                {t('financePage.invoices.createInvoice')}
               </button>
             </>
           )}
@@ -169,7 +170,7 @@ export const Invoices: React.FC = () => {
           {/* Invoice List */}
           <div className="bg-white rounded-lg shadow">
             <div className="p-6">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">All Invoices</h2>
+              <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('financePage.invoices.allInvoices')}</h2>
               <InvoiceList
                 key={refreshKey}
                 onSelectInvoice={handleSelectInvoice}
@@ -203,14 +204,14 @@ export const Invoices: React.FC = () => {
           
           {/* Additional Actions Below Preview */}
           <div className="bg-white rounded-lg shadow p-6 mt-4">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Invoice Actions</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('financePage.invoices.invoiceActions')}</h3>
             <div className="flex flex-wrap gap-3">
               {selectedInvoice.status === InvoiceStatus.DRAFT && (
                 <button
                   onClick={() => handleEditInvoice(selectedInvoice)}
                   className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
                 >
-                  Edit Invoice
+                  {t('financePage.invoices.editInvoice')}
                 </button>
               )}
               
@@ -222,7 +223,7 @@ export const Invoices: React.FC = () => {
                     className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2"
                   >
                     <DollarSign className="w-4 h-4" />
-                    Record Payment
+                    {t('financePage.invoices.recordPayment')}
                   </button>
                   
                   {selectedInvoice.status === InvoiceStatus.OVERDUE && (
@@ -231,7 +232,7 @@ export const Invoices: React.FC = () => {
                       className="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 flex items-center gap-2"
                     >
                       <AlertCircle className="w-4 h-4" />
-                      Send Reminder ({selectedInvoice.remindersSent || 0} sent)
+                      {t('financePage.invoices.sendReminder', { count: selectedInvoice.remindersSent || 0 })}
                     </button>
                   )}
                 </>
@@ -241,7 +242,7 @@ export const Invoices: React.FC = () => {
                 onClick={handleBackToList}
                 className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
               >
-                Back to List
+                {t('financePage.invoices.backToList')}
               </button>
             </div>
           </div>
@@ -252,44 +253,44 @@ export const Invoices: React.FC = () => {
       {showPaymentModal && selectedInvoice && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto p-6">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">Record Payment</h3>
-            
+            <h3 className="text-xl font-bold text-gray-900 mb-4">{t('financePage.invoices.recordPayment')}</h3>
+
             <div className="space-y-4">
               <div>
                 <p className="text-sm text-gray-600 mb-2">
-                  Invoice: <span className="font-medium">{selectedInvoice.invoiceNumber}</span>
+                  {t('financePage.invoices.payment.invoiceLabel')}: <span className="font-medium">{selectedInvoice.invoiceNumber}</span>
                 </p>
                 <p className="text-sm text-gray-600">
-                  Total: <span className="font-medium">{formatCurrency(selectedInvoice.totalAmount)}</span>
+                  {t('financePage.invoices.payment.totalLabel')}: <span className="font-medium">{formatCurrency(selectedInvoice.totalAmount)}</span>
                 </p>
                 <p className="text-sm text-gray-600">
-                  Already Paid: <span className="font-medium">{formatCurrency(selectedInvoice.paidAmount)}</span>
+                  {t('financePage.invoices.payment.alreadyPaid')}: <span className="font-medium">{formatCurrency(selectedInvoice.paidAmount)}</span>
                 </p>
                 <p className="text-sm font-semibold text-gray-900 mt-2">
-                  Outstanding: {formatCurrency(selectedInvoice.totalAmount - selectedInvoice.paidAmount)}
+                  {t('financePage.invoices.payment.outstanding')}: {formatCurrency(selectedInvoice.totalAmount - selectedInvoice.paidAmount)}
                 </p>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Payment Method
+                  {t('financePage.invoices.payment.paymentMethod')}
                 </label>
                 <select
                   value={paymentData.method}
                   onChange={(e) => setPaymentData({ ...paymentData, method: e.target.value as PaymentMethod })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value={PaymentMethod.STRIPE}>Stripe</option>
-                  <option value={PaymentMethod.BANK_TRANSFER}>Bank Transfer</option>
-                  <option value={PaymentMethod.SWISH}>Swish</option>
-                  <option value={PaymentMethod.CASH}>Cash</option>
-                  <option value={PaymentMethod.OTHER}>Other</option>
+                  {Object.values(PaymentMethod).map((method) => (
+                    <option key={method} value={method}>
+                      {t(`financePage.invoices.paymentMethods.${method}`, { defaultValue: method })}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Amount
+                  {t('financePage.invoices.payment.amount')}
                 </label>
                 <input
                   type="number"
@@ -303,7 +304,7 @@ export const Invoices: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Payment Date
+                  {t('financePage.invoices.payment.paymentDate')}
                 </label>
                 <input
                   type="date"
@@ -315,27 +316,27 @@ export const Invoices: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Transaction ID (Optional)
+                  {t('financePage.invoices.payment.transactionIdOptional')}
                 </label>
                 <input
                   type="text"
                   value={paymentData.transactionId || ''}
                   onChange={(e) => setPaymentData({ ...paymentData, transactionId: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                  placeholder="e.g., pi_3abc123"
+                  placeholder={t('financePage.invoices.payment.transactionIdPlaceholder')}
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Reference (Optional)
+                  {t('financePage.invoices.payment.referenceOptional')}
                 </label>
                 <input
                   type="text"
                   value={paymentData.reference || ''}
                   onChange={(e) => setPaymentData({ ...paymentData, reference: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                  placeholder="Payment reference or OCR number"
+                  placeholder={t('financePage.invoices.payment.referencePlaceholder')}
                 />
               </div>
             </div>
@@ -345,13 +346,13 @@ export const Invoices: React.FC = () => {
                 onClick={submitPayment}
                 className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
               >
-                Record Payment
+                {t('financePage.invoices.recordPayment')}
               </button>
               <button
                 onClick={() => setShowPaymentModal(false)}
                 className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
               >
-                Cancel
+                {t('cancel')}
               </button>
             </div>
           </div>

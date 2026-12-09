@@ -3,6 +3,7 @@ import { CommunicationLog } from '../types/communication.types';
 import { Mail, MessageSquare, Phone, Paperclip, Clock, Check, AlertCircle, Eye } from 'lucide-react';
 import { Badge } from '../../../shared/components/ui';
 import { formatDate } from '../../../shared/utils';
+import { useTranslation } from 'react-i18next';
 
 interface CommunicationCardProps {
   communication: CommunicationLog;
@@ -47,9 +48,13 @@ const getTypeColor = (type: string): string => {
  * Displays a single communication entry with key information
  */
 export const CommunicationCard: React.FC<CommunicationCardProps> = ({ communication, onClick, isSelected = false }) => {
-  const title = communication.subject || `${communication.type.charAt(0).toUpperCase() + communication.type.slice(1)} with ${communication.recipient.name}`;
+  const { t } = useTranslation('admin');
+  const title = communication.subject || t('commsPage.typeWithName', {
+    type: t(`commsPage.types.${communication.type}`, { defaultValue: communication.type }),
+    name: communication.recipient.name,
+  });
   const isInbound = communication.direction === 'inbound';
-  const senderName = isInbound ? communication.sender.name : 'You';
+  const senderName = isInbound ? communication.sender.name : t('commsPage.you');
 
   return (
     <div
@@ -87,7 +92,7 @@ export const CommunicationCard: React.FC<CommunicationCardProps> = ({ communicat
           {communication.status === 'read' && <Eye className="h-4 w-4 text-green-600" />}
           {communication.status === 'failed' && <AlertCircle className="h-4 w-4 text-red-600" />}
           <Badge variant="default" className={`whitespace-nowrap text-xs ${getStatusColor(communication.status)}`}>
-            {communication.status}
+            {t(`commsPage.statuses.${communication.status}`, { defaultValue: communication.status })}
           </Badge>
         </div>
       </div>

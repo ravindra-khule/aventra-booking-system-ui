@@ -6,6 +6,7 @@ import { Booking, BookingStatus, PaymentStatus } from '../types/booking.types';
 import { formatCurrency, getActiveCurrency } from '../../../shared/utils';
 import { useTheme } from '../../../shared/hooks';
 import { Button } from '../../../shared/components/ui/Button';
+import { useTranslation } from 'react-i18next';
 
 interface PaymentUIProps {
   booking: Booking;
@@ -15,6 +16,7 @@ interface PaymentUIProps {
 const ADVANCE_PERCENTAGE = 0.2; // 20% advance
 
 export const PaymentUI: React.FC<PaymentUIProps> = ({ booking, onPaymentSuccess }) => {
+  const { t } = useTranslation('admin');
   const { theme } = useTheme();
   const [paymentType, setPaymentType] = useState<'FULL' | 'ADVANCE'>('FULL');
   // Only Card is supported with Stripe Elements
@@ -39,13 +41,13 @@ export const PaymentUI: React.FC<PaymentUIProps> = ({ booking, onPaymentSuccess 
         { bookingId: booking.id, paymentType }
       );
       if (!stripe || !elements) {
-        setError('Stripe not loaded');
+        setError(t('payForm.stripeNotLoaded'));
         setIsPaying(false);
         return;
       }
       const cardElement = elements.getElement(CardElement) as unknown as StripeCardElement | null;
       if (!cardElement) {
-        setError('Card input not found');
+        setError(t('payForm.cardNotFound'));
         setIsPaying(false);
         return;
       }
@@ -59,7 +61,7 @@ export const PaymentUI: React.FC<PaymentUIProps> = ({ booking, onPaymentSuccess 
         },
       });
       if (stripeError) {
-        setError(stripeError.message || 'Payment failed');
+        setError(stripeError.message || t('payForm.paymentFailed'));
         setIsPaying(false);
         return;
       }
@@ -73,68 +75,68 @@ export const PaymentUI: React.FC<PaymentUIProps> = ({ booking, onPaymentSuccess 
       };
       onPaymentSuccess(updatedBooking);
     } catch (err: any) {
-      setError(err.message || 'Payment error');
+      setError(err.message || t('payForm.paymentError'));
     }
     setIsPaying(false);
   };
 
   return (
     <div className="max-w-lg mx-auto bg-white rounded-xl shadow-lg p-6 mt-8">
-      <h2 className="text-xl font-bold mb-4 text-gray-900">Complete Your Payment</h2>
+      <h2 className="text-xl font-bold mb-4 text-gray-900">{t('payForm.completeYourPayment')}</h2>
       {/* Booking Summary */}
       <div className="mb-6 border rounded-lg p-4 bg-gray-50">
         <div className="flex justify-between mb-2">
-          <span className="text-gray-600">Booking ID:</span>
+          <span className="text-gray-600">{t('bookingId')}:</span>
           <span className="font-mono">{booking.id}</span>
         </div>
         <div className="flex justify-between mb-2">
-          <span className="text-gray-600">Tour:</span>
+          <span className="text-gray-600">{t('tour')}:</span>
           <span>{booking.tourTitle}</span>
         </div>
         <div className="flex justify-between mb-2">
-          <span className="text-gray-600">Customer:</span>
+          <span className="text-gray-600">{t('customer')}:</span>
           <span>{booking.customerName}</span>
         </div>
         <div className="flex justify-between mb-2">
-          <span className="text-gray-600">Trip Date:</span>
+          <span className="text-gray-600">{t('tripDate')}:</span>
           <span>{booking.tripDate}</span>
         </div>
         <div className="flex justify-between mb-2">
-          <span className="text-gray-600">Total Amount:</span>
+          <span className="text-gray-600">{t('totalAmount')}:</span>
           <span className="font-bold">{formatCurrency(booking.totalAmount)}</span>
         </div>
         <div className="flex justify-between mb-2">
-          <span className="text-gray-600">Already Paid:</span>
+          <span className="text-gray-600">{t('payForm.alreadyPaid')}</span>
           <span className="font-bold text-green-700">{formatCurrency(booking.paidAmount)}</span>
         </div>
         <div className="flex justify-between mb-2">
-          <span className="text-gray-600">Remaining:</span>
+          <span className="text-gray-600">{t('payForm.remaining')}</span>
           <span className="font-bold text-red-600">{formatCurrency(booking.totalAmount - booking.paidAmount)}</span>
         </div>
       </div>
       {/* Payment Options */}
       <div className="mb-6">
-        <label className="block font-semibold mb-2 text-gray-700">Choose Payment Type:</label>
+        <label className="block font-semibold mb-2 text-gray-700">{t('payForm.chooseType')}</label>
         <div className="flex flex-wrap gap-4">
           <button
             className={`px-4 py-2 rounded border ${paymentType === 'FULL' ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 border-gray-300'}`}
             onClick={() => setPaymentType('FULL')}
             disabled={isPaying}
           >
-            Pay Full Amount
+            {t('payForm.payFullAmount')}
           </button>
           <button
             className={`px-4 py-2 rounded border ${paymentType === 'ADVANCE' ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 border-gray-300'}`}
             onClick={() => setPaymentType('ADVANCE')}
             disabled={isPaying}
           >
-            Pay Advance ({formatCurrency(advanceAmount)})
+            {t('payForm.payAdvance', { amount: formatCurrency(advanceAmount) })}
           </button>
         </div>
       </div>
       {/* Card Payment (Stripe Elements) */}
       <div className="mb-6">
-        <label className="block font-semibold mb-2 text-gray-700">Card Details:</label>
+        <label className="block font-semibold mb-2 text-gray-700">{t('payForm.cardDetails')}</label>
         <div className="border rounded p-3 bg-white">
           <CardElement
             options={{
@@ -153,7 +155,7 @@ export const PaymentUI: React.FC<PaymentUIProps> = ({ booking, onPaymentSuccess 
       {/* Payable Amount */}
       <div className="mb-6">
         <div className="flex justify-between items-center">
-          <span className="text-lg font-semibold text-gray-800">Payable Now:</span>
+          <span className="text-lg font-semibold text-gray-800">{t('payForm.payableNow')}</span>
           <span className="text-2xl font-bold text-blue-700">{formatCurrency(payableAmount)}</span>
         </div>
       </div>
@@ -164,18 +166,18 @@ export const PaymentUI: React.FC<PaymentUIProps> = ({ booking, onPaymentSuccess 
         onClick={handlePayment}
         disabled={isPaying || paymentSuccess}
       >
-        {isPaying ? 'Processing...' : 'Pay Now'}
+        {isPaying ? t('payForm.processing') : t('payForm.payNow')}
       </Button>
       {error && <div className="text-red-600 mt-3 text-center">{error}</div>}
       {/* Success Message */}
       {paymentSuccess && (
         <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg text-center">
-          <div className="text-green-700 font-bold text-lg mb-2">Payment Successful!</div>
+          <div className="text-green-700 font-bold text-lg mb-2">{t('payForm.successTitle')}</div>
           <div className="mb-2">
-            Status: <span className="font-semibold">{paymentType === 'FULL' ? 'Confirmed' : 'Partially Paid'}</span>
+            {t('status')}: <span className="font-semibold">{paymentType === 'FULL' ? t('confirmed') : t('payForm.partiallyPaid')}</span>
           </div>
           {paymentType === 'ADVANCE' && (
-            <div className="text-gray-700">Remaining Balance: <span className="font-bold">{formatCurrency(remaining)}</span></div>
+            <div className="text-gray-700">{t('payForm.remainingBalance')} <span className="font-bold">{formatCurrency(remaining)}</span></div>
           )}
         </div>
       )}

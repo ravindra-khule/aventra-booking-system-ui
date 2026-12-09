@@ -3,6 +3,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, Save, AlertCircle, Globe } from 'lucide-react';
 import {
   EmailTemplate,
@@ -25,6 +26,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
   onClose,
   onSave
 }) => {
+  const { t } = useTranslation('admin');
   const isEditMode = !!template;
   
   // Form state
@@ -76,15 +78,15 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
     const newErrors: string[] = [];
 
     if (!name.trim()) {
-      newErrors.push('Template name is required');
+      newErrors.push(t('marketingPage.templates.form.errors.nameRequired'));
     }
 
     if (!contentEN.subject.trim() && !contentSV.subject.trim()) {
-      newErrors.push('At least one language must have a subject');
+      newErrors.push(t('marketingPage.templates.form.errors.subjectRequired'));
     }
 
     if (!contentEN.htmlContent.trim() && !contentSV.htmlContent.trim()) {
-      newErrors.push('At least one language must have content');
+      newErrors.push(t('marketingPage.templates.form.errors.contentRequired'));
     }
 
     setErrors(newErrors);
@@ -142,7 +144,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
       onClose();
     } catch (error) {
       console.error('Error saving template:', error);
-      setErrors([error instanceof Error ? error.message : 'Failed to save template']);
+      setErrors([error instanceof Error ? error.message : t('marketingPage.templates.form.errors.saveFailed')]);
     } finally {
       setSaving(false);
     }
@@ -155,12 +157,14 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <div>
             <h2 className="text-2xl font-bold text-gray-900">
-              {isEditMode ? 'Edit Template' : 'Create New Template'}
+              {isEditMode
+                ? t('marketingPage.templates.form.editTitle')
+                : t('marketingPage.templates.form.createTitle')}
             </h2>
             <p className="mt-1 text-sm text-gray-600">
               {isEditMode
-                ? 'Update your email template settings and content'
-                : 'Create a new email template for automated communications'}
+                ? t('marketingPage.templates.form.editSubtitle')
+                : t('marketingPage.templates.form.createSubtitle')}
             </p>
           </div>
           <button
@@ -181,7 +185,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
                   <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
                   <div className="flex-1">
                     <h4 className="text-sm font-semibold text-red-900 mb-1">
-                      Please fix the following errors:
+                      {t('marketingPage.templates.form.errorsTitle')}
                     </h4>
                     <ul className="list-disc list-inside text-sm text-red-700 space-y-1">
                       {errors.map((error, index) => (
@@ -197,21 +201,21 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Template Name *
+                  {t('templateName')} *
                 </label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="e.g., Booking Confirmation"
+                  placeholder={t('marketingPage.templates.form.namePlaceholder')}
                   required
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Category *
+                  {t('category')} *
                 </label>
                 <select
                   value={category}
@@ -221,7 +225,9 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
                 >
                   {Object.values(EmailTemplateCategory).map((cat) => (
                     <option key={cat} value={cat}>
-                      {cat}
+                      {t(`marketingPage.templates.categoryLabels.${cat}`, {
+                        defaultValue: cat,
+                      })}
                     </option>
                   ))}
                 </select>
@@ -229,7 +235,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Status
+                  {t('status')}
                 </label>
                 <select
                   value={status}
@@ -238,7 +244,9 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
                 >
                   {Object.values(EmailTemplateStatus).map((stat) => (
                     <option key={stat} value={stat}>
-                      {stat}
+                      {t(`marketingPage.templates.statusLabels.${stat}`, {
+                        defaultValue: stat,
+                      })}
                     </option>
                   ))}
                 </select>
@@ -246,7 +254,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Tags
+                  {t('marketingPage.templates.form.tags')}
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -255,14 +263,14 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
                     onChange={(e) => setTagInput(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTag())}
                     className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="Add tag and press Enter"
+                    placeholder={t('marketingPage.templates.form.tagPlaceholder')}
                   />
                   <button
                     type="button"
                     onClick={handleAddTag}
                     className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
                   >
-                    Add
+                    {t('marketingPage.templates.form.addTag')}
                   </button>
                 </div>
                 {tags.length > 0 && (
@@ -289,14 +297,14 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Description
+                {t('marketingPage.common.description')}
               </label>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={3}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Brief description of this email template"
+                placeholder={t('marketingPage.templates.form.descriptionPlaceholder')}
               />
             </div>
 
@@ -305,7 +313,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
               <div className="flex items-center gap-2 mb-4">
                 <Globe className="w-5 h-5 text-gray-600" />
                 <label className="text-sm font-medium text-gray-700">
-                  Email Content (Multi-language)
+                  {t('marketingPage.templates.form.contentLabel')}
                 </label>
               </div>
 
@@ -319,7 +327,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
-                  🇬🇧 English
+                  🇬🇧 {t('marketingPage.templates.english')}
                 </button>
                 <button
                   type="button"
@@ -330,7 +338,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
-                  🇸🇪 Swedish
+                  🇸🇪 {t('marketingPage.templates.swedish')}
                 </button>
               </div>
 
@@ -338,7 +346,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Email Subject *
+                    {t('emailSubject')} *
                   </label>
                   <input
                     type="text"
@@ -347,13 +355,13 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
                       setActiveContent({ ...activeContent, subject: e.target.value })
                     }
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="Subject line for the email"
+                    placeholder={t('marketingPage.templates.form.subjectPlaceholder')}
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Preheader (Optional)
+                    {t('marketingPage.templates.form.preheader')} ({t('optional')})
                   </label>
                   <input
                     type="text"
@@ -362,7 +370,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
                       setActiveContent({ ...activeContent, preheader: e.target.value })
                     }
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="Preview text that appears after subject in inbox"
+                    placeholder={t('marketingPage.templates.form.preheaderPlaceholder')}
                   />
                 </div>
 
@@ -371,8 +379,13 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
                   onChange={(value) =>
                     setActiveContent({ ...activeContent, htmlContent: value })
                   }
-                  label="Email Content *"
-                  placeholder={`Start typing your ${activeLanguage === 'en' ? 'English' : 'Swedish'} email content...`}
+                  label={`${t('marketingPage.templates.editor.label')} *`}
+                  placeholder={t('marketingPage.templates.editor.placeholderLang', {
+                    language:
+                      activeLanguage === 'en'
+                        ? t('marketingPage.templates.english')
+                        : t('marketingPage.templates.swedish'),
+                  })}
                   height="500px"
                 />
               </div>
@@ -383,7 +396,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
         {/* Footer */}
         <div className="flex items-center justify-between p-6 border-t border-gray-200 bg-gray-50">
           <p className="text-sm text-gray-600">
-            * Required fields. At least one language must have subject and content.
+            {t('marketingPage.templates.form.requiredNote')}
           </p>
           <div className="flex items-center gap-3">
             <button
@@ -392,7 +405,7 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
               className="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
               disabled={saving}
             >
-              Cancel
+              {t('cancel')}
             </button>
             <button
               onClick={handleSubmit}
@@ -402,12 +415,14 @@ export const EmailTemplateForm: React.FC<EmailTemplateFormProps> = ({
               {saving ? (
                 <>
                   <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                  Saving...
+                  {t('marketingPage.common.saving')}
                 </>
               ) : (
                 <>
                   <Save className="w-4 h-4" />
-                  {isEditMode ? 'Update Template' : 'Create Template'}
+                  {isEditMode
+                    ? t('marketingPage.templates.form.updateTemplate')
+                    : t('createTemplate')}
                 </>
               )}
             </button>

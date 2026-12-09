@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, User as UserIcon, Shield } from 'lucide-react';
 import { User, UserRole, UserStatus } from '../../../src/shared/types/common.types';
+import { useTranslation } from 'react-i18next';
 
 interface EditUserModalProps {
   isOpen: boolean;
@@ -10,6 +11,7 @@ interface EditUserModalProps {
 }
 
 export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onClose, onSave }) => {
+  const { t } = useTranslation('settings');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -42,13 +44,13 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onCl
     const newErrors: Record<string, string> = {};
     
     if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
+      newErrors.name = t('users.errors.nameRequired');
     }
     
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = t('users.errors.emailRequired');
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Invalid email format';
+      newErrors.email = t('users.errors.emailInvalid');
     }
     
     setErrors(newErrors);
@@ -72,7 +74,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onCl
       onClose();
     } catch (error) {
       console.error('Failed to update user:', error);
-      alert('Failed to update user. Please try again.');
+      alert(t('users.errors.updateRetry'));
     } finally {
       setLoading(false);
     }
@@ -85,7 +87,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onCl
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <h3 className="text-xl font-semibold text-gray-900 flex items-center gap-2">
             <UserIcon className="w-6 h-6" />
-            Edit User
+            {t('users.modal.editUserTitle')}
           </h3>
           <button
             onClick={onClose}
@@ -99,12 +101,12 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onCl
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
           {/* Basic Information */}
           <div>
-            <h4 className="text-sm font-semibold text-gray-700 mb-4">Basic Information</h4>
+            <h4 className="text-sm font-semibold text-gray-700 mb-4">{t('users.modal.basicInfo')}</h4>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Full Name *
+                  {t('users.modal.fullName')} *
                 </label>
                 <input
                   type="text"
@@ -121,7 +123,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onCl
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Email Address *
+                  {t('users.modal.emailAddress')} *
                 </label>
                 <input
                   type="email"
@@ -138,7 +140,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onCl
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Phone Number
+                  {t('users.modal.phoneNumber')}
                 </label>
                 <input
                   type="tel"
@@ -152,39 +154,39 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onCl
 
           {/* Role & Status */}
           <div>
-            <h4 className="text-sm font-semibold text-gray-700 mb-4">Access & Status</h4>
+            <h4 className="text-sm font-semibold text-gray-700 mb-4">{t('users.modal.accessStatus')}</h4>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Role *
+                  {t('users.modal.role')} *
                 </label>
                 <select
                   value={formData.role}
                   onChange={(e) => setFormData({ ...formData, role: e.target.value as UserRole })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value={UserRole.SUPER_ADMIN}>Super Admin</option>
-                  <option value={UserRole.ADMIN}>Admin</option>
-                  <option value={UserRole.SUPPORT}>Support</option>
-                  <option value={UserRole.ACCOUNTANT}>Accountant</option>
-                  <option value={UserRole.DEVELOPER}>Developer</option>
+                  <option value={UserRole.SUPER_ADMIN}>{t('users.roles.superAdmin')}</option>
+                  <option value={UserRole.ADMIN}>{t('users.roles.admin')}</option>
+                  <option value={UserRole.SUPPORT}>{t('users.roles.support')}</option>
+                  <option value={UserRole.ACCOUNTANT}>{t('users.roles.accountant')}</option>
+                  <option value={UserRole.DEVELOPER}>{t('users.roles.developer')}</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Status *
+                  {t('users.modal.status')} *
                 </label>
                 <select
                   value={formData.status}
                   onChange={(e) => setFormData({ ...formData, status: e.target.value as UserStatus })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value={UserStatus.ACTIVE}>Active</option>
-                  <option value={UserStatus.INACTIVE}>Inactive</option>
-                  <option value={UserStatus.SUSPENDED}>Suspended</option>
-                  <option value={UserStatus.PENDING}>Pending</option>
+                  <option value={UserStatus.ACTIVE}>{t('users.status.active')}</option>
+                  <option value={UserStatus.INACTIVE}>{t('users.status.inactive')}</option>
+                  <option value={UserStatus.SUSPENDED}>{t('users.status.suspended')}</option>
+                  <option value={UserStatus.PENDING}>{t('users.status.pending')}</option>
                 </select>
               </div>
             </div>
@@ -192,7 +194,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onCl
 
           {/* Security */}
           <div>
-            <h4 className="text-sm font-semibold text-gray-700 mb-4">Security Settings</h4>
+            <h4 className="text-sm font-semibold text-gray-700 mb-4">{t('users.modal.securitySettings')}</h4>
             
             <div className="flex items-center">
               <input
@@ -205,7 +207,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onCl
               <label htmlFor="twoFactor" className="ml-2 block text-sm text-gray-700">
                 <div className="flex items-center gap-2">
                   <Shield className="w-4 h-4" />
-                  Two-Factor Authentication (2FA)
+                  {t('users.modal.twoFactorAuth')}
                 </div>
               </label>
             </div>
@@ -214,25 +216,25 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onCl
           {/* Notes */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Notes
+              {t('users.modal.notes')}
             </label>
             <textarea
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
               rows={3}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-              placeholder="Additional notes..."
+              placeholder={t('users.modal.notesShortPlaceholder')}
             />
           </div>
 
           {/* User Info */}
           <div className="bg-gray-50 p-4 rounded-lg">
-            <h4 className="text-sm font-semibold text-gray-700 mb-2">Account Information</h4>
+            <h4 className="text-sm font-semibold text-gray-700 mb-2">{t('users.modal.accountInfo')}</h4>
             <div className="text-xs text-gray-600 space-y-1">
-              <p><span className="font-medium">User ID:</span> {user.id}</p>
-              <p><span className="font-medium">Created:</span> {new Date(user.createdAt).toLocaleDateString()}</p>
+              <p><span className="font-medium">{t('users.modal.userId')}</span> {user.id}</p>
+              <p><span className="font-medium">{t('users.modal.created')}</span> {new Date(user.createdAt).toLocaleDateString()}</p>
               {user.lastLogin && (
-                <p><span className="font-medium">Last Login:</span> {new Date(user.lastLogin).toLocaleString()}</p>
+                <p><span className="font-medium">{t('users.modal.lastLoginLabel')}</span> {new Date(user.lastLogin).toLocaleString()}</p>
               )}
             </div>
           </div>
@@ -244,14 +246,14 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ isOpen, user, onCl
               onClick={onClose}
               className="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
             >
-              Cancel
+              {t('users.actions.cancel')}
             </button>
             <button
               type="submit"
               disabled={loading}
               className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? 'Saving...' : 'Save Changes'}
+              {loading ? t('users.actions.saving') : t('users.actions.saveChanges')}
             </button>
           </div>
         </form>

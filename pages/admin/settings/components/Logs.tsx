@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { LogsFilter } from './LogsFilter';
 import { LogsTable } from './LogsTable';
 import { LogsExport } from './LogsExport';
@@ -6,6 +7,7 @@ import { LogsStats } from './LogsStats';
 import { Settings } from 'lucide-react';
 
 export const Logs: React.FC = () => {
+  const { t } = useTranslation('settings');
   const [activeTab, setActiveTab] = useState('all');
   const [filters, setFilters] = useState({
     logType: 'all',
@@ -15,14 +17,14 @@ export const Logs: React.FC = () => {
   });
 
   const logTabs = [
-    { id: 'all', label: 'All Logs', icon: '📋' },
-    { id: 'errors', label: 'Application Errors', icon: '❌' },
-    { id: 'activity', label: 'User Activity', icon: '👥' },
-    { id: 'api', label: 'API Requests', icon: '🔌' },
-    { id: 'auth', label: 'Authentication', icon: '🔐' },
-    { id: 'security', label: 'Security Events', icon: '🛡️' },
-    { id: 'performance', label: 'Performance', icon: '⚡' },
-    { id: 'database', label: 'Database Queries', icon: '💾' },
+    { id: 'all', label: t('logs.tabs.all'), icon: '📋' },
+    { id: 'errors', label: t('logs.tabs.errors'), icon: '❌' },
+    { id: 'activity', label: t('logs.tabs.activity'), icon: '👥' },
+    { id: 'api', label: t('logs.tabs.api'), icon: '🔌' },
+    { id: 'auth', label: t('logs.tabs.auth'), icon: '🔐' },
+    { id: 'security', label: t('logs.tabs.security'), icon: '🛡️' },
+    { id: 'performance', label: t('logs.tabs.performance'), icon: '⚡' },
+    { id: 'database', label: t('logs.tabs.database'), icon: '💾' },
   ];
 
   return (
@@ -31,8 +33,8 @@ export const Logs: React.FC = () => {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">System Logs</h1>
-          <p className="text-gray-600 mt-1">Monitor and analyze system activities, errors, and events</p>
+          <h1 className="text-3xl font-bold text-gray-900">{t('logs.title')}</h1>
+          <p className="text-gray-600 mt-1">{t('logs.subtitle')}</p>
         </div>
         <div className="flex gap-3">
           <LogsExport />

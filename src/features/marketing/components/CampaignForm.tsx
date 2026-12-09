@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Mail, MessageSquare, Share2, Clock, AlertCircle, CheckCircle, Plus, X } from 'lucide-react';
 import {
   Campaign,
@@ -31,6 +32,7 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
   onCancel,
   isLoading = false,
 }) => {
+  const { t } = useTranslation('admin');
   const { segments, templates, loadSegments, loadTemplates } = useCampaignContext();
 
   const [formData, setFormData] = useState<Partial<CampaignRequest>>({
@@ -108,22 +110,22 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
     const newErrors: Record<string, string> = {};
 
     if (!formData.name?.trim()) {
-      newErrors.name = 'Campaign name is required';
+      newErrors.name = t('marketingPage.campaigns.form.errors.nameRequired');
     }
     if (!formData.channels || formData.channels.length === 0) {
-      newErrors.channels = 'At least one channel must be selected';
+      newErrors.channels = t('marketingPage.campaigns.form.errors.channelRequired');
     }
     if (!formData.audienceSegments || formData.audienceSegments.length === 0) {
-      newErrors.segments = 'At least one audience segment must be selected';
+      newErrors.segments = t('marketingPage.campaigns.form.errors.segmentRequired');
     }
     if (!formData.startDate) {
-      newErrors.startDate = 'Start date is required';
+      newErrors.startDate = t('marketingPage.campaigns.form.errors.startRequired');
     }
     if (!formData.endDate) {
-      newErrors.endDate = 'End date is required';
+      newErrors.endDate = t('marketingPage.campaigns.form.errors.endRequired');
     }
     if (formData.startDate && formData.endDate && formData.startDate > formData.endDate) {
-      newErrors.dates = 'Start date must be before end date';
+      newErrors.dates = t('marketingPage.campaigns.form.errors.dateOrder');
     }
 
     setErrors(newErrors);
@@ -141,7 +143,7 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
       await onSubmit(formData as CampaignRequest);
     } catch (error) {
       setErrors({
-        submit: error instanceof Error ? error.message : 'Failed to save campaign',
+        submit: error instanceof Error ? error.message : t('marketingPage.campaigns.form.errors.submitFailed'),
       });
     }
   };
@@ -163,28 +165,28 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
             className={`${styles.tab} ${activeTab === 'basic' ? styles.active : ''}`}
             onClick={() => setActiveTab('basic')}
           >
-            Basic Info
+            {t('marketingPage.campaigns.form.tabs.basic')}
           </button>
           <button
             type="button"
             className={`${styles.tab} ${activeTab === 'channels' ? styles.active : ''}`}
             onClick={() => setActiveTab('channels')}
           >
-            Channels
+            {t('marketingPage.campaigns.form.tabs.channels')}
           </button>
           <button
             type="button"
             className={`${styles.tab} ${activeTab === 'segments' ? styles.active : ''}`}
             onClick={() => setActiveTab('segments')}
           >
-            Audience
+            {t('marketingPage.campaigns.form.tabs.audience')}
           </button>
           <button
             type="button"
             className={`${styles.tab} ${activeTab === 'scheduling' ? styles.active : ''}`}
             onClick={() => setActiveTab('scheduling')}
           >
-            Schedule
+            {t('marketingPage.campaigns.form.tabs.schedule')}
           </button>
         </div>
 
@@ -192,32 +194,32 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
         {activeTab === 'basic' && (
           <div className={styles.tabContent}>
             <div className={styles.formGroup}>
-              <label htmlFor="name">Campaign Name *</label>
+              <label htmlFor="name">{t('marketingPage.campaigns.form.campaignName')} *</label>
               <input
                 id="name"
                 type="text"
                 value={formData.name || ''}
                 onChange={e => handleChange('name', e.target.value)}
-                placeholder="e.g., Summer Promotion 2024"
+                placeholder={t('marketingPage.campaigns.form.namePlaceholder')}
                 className={`${styles.input} ${errors.name ? styles.error : ''}`}
               />
               {errors.name && <span className={styles.errorText}>{errors.name}</span>}
             </div>
 
             <div className={styles.formGroup}>
-              <label htmlFor="description">Description</label>
+              <label htmlFor="description">{t('marketingPage.common.description')}</label>
               <textarea
                 id="description"
                 value={formData.description || ''}
                 onChange={e => handleChange('description', e.target.value)}
-                placeholder="Describe your campaign objectives and strategy"
+                placeholder={t('marketingPage.campaigns.form.descriptionPlaceholder')}
                 rows={4}
                 className={styles.textarea}
               />
             </div>
 
             <div className={styles.formGroup}>
-              <label>Campaign Template</label>
+              <label>{t('marketingPage.campaigns.form.campaignTemplate')}</label>
               <div className={styles.templateGrid}>
                 {templates.map(template => (
                   <button
@@ -241,12 +243,12 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
             </div>
 
             <div className={styles.formGroup}>
-              <label htmlFor="notes">Notes</label>
+              <label htmlFor="notes">{t('notes')}</label>
               <textarea
                 id="notes"
                 value={formData.notes || ''}
                 onChange={e => handleChange('notes', e.target.value)}
-                placeholder="Internal notes about this campaign"
+                placeholder={t('marketingPage.campaigns.form.notesPlaceholder')}
                 rows={3}
                 className={styles.textarea}
               />
@@ -257,7 +259,7 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
         {/* Channels Tab */}
         {activeTab === 'channels' && (
           <div className={styles.tabContent}>
-            <h3 className={styles.sectionTitle}>Select Communication Channels</h3>
+            <h3 className={styles.sectionTitle}>{t('marketingPage.campaigns.form.selectChannels')}</h3>
             <div className={styles.channelsGrid}>
               {Object.values(CampaignChannel).map(channel => (
                 <label key={channel} className={styles.channelOption}>
@@ -268,7 +270,9 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                   />
                   <span className={styles.channelLabel}>
                     {channelIcons[channel]}
-                    {channel}
+                    {t(`marketingPage.campaigns.channelLabels.${channel}`, {
+                      defaultValue: channel,
+                    })}
                   </span>
                 </label>
               ))}
@@ -278,9 +282,9 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
             {/* Channel-specific content */}
             {formData.channels?.includes(CampaignChannel.EMAIL) && (
               <div className={styles.channelContent}>
-                <h4>Email Content</h4>
+                <h4>{t('marketingPage.campaigns.form.emailContent')}</h4>
                 <div className={styles.formGroup}>
-                  <label htmlFor="emailSubject">Subject Line</label>
+                  <label htmlFor="emailSubject">{t('marketingPage.campaigns.form.subjectLine')}</label>
                   <input
                     id="emailSubject"
                     type="text"
@@ -289,12 +293,12 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                       ...formData.emailContent,
                       subject: e.target.value,
                     })}
-                    placeholder="Email subject"
+                    placeholder={t('emailSubject')}
                     className={styles.input}
                   />
                 </div>
                 <div className={styles.formGroup}>
-                  <label htmlFor="emailHtml">HTML Content</label>
+                  <label htmlFor="emailHtml">{t('marketingPage.campaigns.form.htmlContent')}</label>
                   <textarea
                     id="emailHtml"
                     value={formData.emailContent?.htmlContent || ''}
@@ -302,13 +306,13 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                       ...formData.emailContent,
                       htmlContent: e.target.value,
                     })}
-                    placeholder="HTML email content"
+                    placeholder={t('marketingPage.campaigns.form.htmlPlaceholder')}
                     rows={6}
                     className={styles.textarea}
                   />
                 </div>
                 <div className={styles.formGroup}>
-                  <label htmlFor="emailCta">CTA Button Text</label>
+                  <label htmlFor="emailCta">{t('marketingPage.campaigns.form.ctaText')}</label>
                   <input
                     id="emailCta"
                     type="text"
@@ -317,12 +321,12 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                       ...formData.emailContent,
                       ctaButtonText: e.target.value,
                     })}
-                    placeholder="e.g., Book Now"
+                    placeholder={t('marketingPage.campaigns.form.ctaTextPlaceholder')}
                     className={styles.input}
                   />
                 </div>
                 <div className={styles.formGroup}>
-                  <label htmlFor="emailCtaUrl">CTA Button URL</label>
+                  <label htmlFor="emailCtaUrl">{t('marketingPage.campaigns.form.ctaUrl')}</label>
                   <input
                     id="emailCtaUrl"
                     type="url"
@@ -340,9 +344,9 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
 
             {formData.channels?.includes(CampaignChannel.SMS) && (
               <div className={styles.channelContent}>
-                <h4>SMS Content</h4>
+                <h4>{t('marketingPage.campaigns.form.smsContent')}</h4>
                 <div className={styles.formGroup}>
-                  <label htmlFor="smsMessage">Message</label>
+                  <label htmlFor="smsMessage">{t('message')}</label>
                   <textarea
                     id="smsMessage"
                     value={formData.smsContent?.message || ''}
@@ -354,12 +358,16 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                         characterCount: message.length,
                       });
                     }}
-                    placeholder="SMS message (max 160 characters)"
+                    placeholder={t('marketingPage.campaigns.form.smsPlaceholder')}
                     rows={3}
                     maxLength={160}
                     className={styles.textarea}
                   />
-                  <small>{formData.smsContent?.characterCount || 0}/160 characters</small>
+                  <small>
+                    {t('marketingPage.campaigns.form.charCount', {
+                      count: formData.smsContent?.characterCount || 0,
+                    })}
+                  </small>
                 </div>
               </div>
             )}
@@ -369,7 +377,7 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
         {/* Segments Tab */}
         {activeTab === 'segments' && (
           <div className={styles.tabContent}>
-            <h3 className={styles.sectionTitle}>Select Target Audience Segments</h3>
+            <h3 className={styles.sectionTitle}>{t('marketingPage.campaigns.form.selectSegments')}</h3>
             <div className={styles.segmentsList}>
               {segments.map(segment => (
                 <label key={segment.id} className={styles.segmentOption}>
@@ -380,7 +388,11 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                   />
                   <div className={styles.segmentInfo}>
                     <span className={styles.segmentName}>{segment.name}</span>
-                    <span className={styles.segmentCount}>{segment.customerCount} customers</span>
+                    <span className={styles.segmentCount}>
+                      {t('marketingPage.campaigns.form.customersCount', {
+                        count: segment.customerCount,
+                      })}
+                    </span>
                     <p>{segment.description}</p>
                   </div>
                 </label>
@@ -394,7 +406,7 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
         {activeTab === 'scheduling' && (
           <div className={styles.tabContent}>
             <div className={styles.formGroup}>
-              <label htmlFor="startDate">Campaign Start Date *</label>
+              <label htmlFor="startDate">{t('marketingPage.campaigns.form.startDateLabel')} *</label>
               <input
                 id="startDate"
                 type="datetime-local"
@@ -406,7 +418,7 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
             </div>
 
             <div className={styles.formGroup}>
-              <label htmlFor="endDate">Campaign End Date *</label>
+              <label htmlFor="endDate">{t('marketingPage.campaigns.form.endDateLabel')} *</label>
               <input
                 id="endDate"
                 type="datetime-local"
@@ -426,7 +438,7 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                   checked={formData.hasABTest || false}
                   onChange={e => handleChange('hasABTest', e.target.checked)}
                 />
-                <span>Enable A/B Testing</span>
+                <span>{t('marketingPage.campaigns.form.enableAB')}</span>
               </label>
             </div>
           </div>
@@ -436,10 +448,14 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
         <div className={styles.formActions}>
           {errors.submit && <span className={styles.errorText}>{errors.submit}</span>}
           <button type="button" onClick={onCancel} className={styles.cancelButton}>
-            Cancel
+            {t('cancel')}
           </button>
           <button type="submit" disabled={isLoading} className={styles.submitButton}>
-            {isLoading ? 'Saving...' : campaign ? 'Update Campaign' : 'Create Campaign'}
+            {isLoading
+              ? t('marketingPage.common.saving')
+              : campaign
+                ? t('marketingPage.campaigns.form.updateCampaign')
+                : t('marketingPage.campaigns.form.createCampaign')}
           </button>
         </div>
       </form>

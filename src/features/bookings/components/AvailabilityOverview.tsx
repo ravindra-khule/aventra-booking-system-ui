@@ -9,6 +9,7 @@ import { Tour } from '../../tours/types/tour.types';
 import { Booking } from '../types/booking.types';
 import { calculateTourAvailability, formatDateToString } from '../services/calendar.utils';
 import { TrendingDown, TrendingUp } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import styles from './AvailabilityOverview.module.css';
 
 interface AvailabilityOverviewProps {
@@ -22,6 +23,7 @@ export const AvailabilityOverview: React.FC<AvailabilityOverviewProps> = ({
   bookings,
   selectedDate = new Date(),
 }) => {
+  const { t } = useTranslation('admin');
   const dateString = formatDateToString(selectedDate);
 
   const tourAvailabilities = useMemo(() => {
@@ -45,28 +47,28 @@ export const AvailabilityOverview: React.FC<AvailabilityOverviewProps> = ({
   return (
     <div className={styles.availabilityContainer}>
       <div className={styles.header}>
-        <h3 className={styles.title}>Tour Availability</h3>
-        <p className={styles.subtitle}>for {selectedDate.toLocaleDateString()}</p>
+        <h3 className={styles.title}>{t('bookingCal.tourAvailability')}</h3>
+        <p className={styles.subtitle}>{t('bookingCal.forDate', { date: selectedDate.toLocaleDateString() })}</p>
       </div>
 
       {/* Summary Cards */}
       <div className={styles.summaryCards}>
         <div className={styles.card}>
-          <div className={styles.cardLabel}>High Availability</div>
+          <div className={styles.cardLabel}>{t('bookingCal.highAvailability')}</div>
           <div className={styles.cardValue}>{lowOccupancy.length}</div>
           <div className={styles.cardIcon} style={{ color: '#10b981' }}>
             <TrendingUp size={20} />
           </div>
         </div>
         <div className={styles.card}>
-          <div className={styles.cardLabel}>Medium Availability</div>
+          <div className={styles.cardLabel}>{t('bookingCal.mediumAvailability')}</div>
           <div className={styles.cardValue}>{mediumOccupancy.length}</div>
           <div className={styles.cardIcon} style={{ color: '#f59e0b' }}>
             <TrendingDown size={20} />
           </div>
         </div>
         <div className={styles.card}>
-          <div className={styles.cardLabel}>Low Availability</div>
+          <div className={styles.cardLabel}>{t('bookingCal.lowAvailability')}</div>
           <div className={styles.cardValue}>{highOccupancy.length}</div>
           <div className={styles.cardIcon} style={{ color: '#ef4444' }}>
             <TrendingDown size={20} />
@@ -76,9 +78,9 @@ export const AvailabilityOverview: React.FC<AvailabilityOverviewProps> = ({
 
       {/* Detailed List */}
       <div className={styles.detailedList}>
-        <h4 className={styles.listTitle}>Capacity Details</h4>
+        <h4 className={styles.listTitle}>{t('bookingCal.capacityDetails')}</h4>
         {tourAvailabilities.length === 0 ? (
-          <p className={styles.noData}>No tours available</p>
+          <p className={styles.noData}>{t('bookingCal.noToursAvailable')}</p>
         ) : (
           tourAvailabilities.map(availability => (
             <div key={availability.tourId} className={styles.availabilityItem}>
@@ -100,10 +102,10 @@ export const AvailabilityOverview: React.FC<AvailabilityOverviewProps> = ({
               </div>
               <div className={styles.itemDetails}>
                 <span>
-                  {availability.bookedSlots} / {availability.maxCapacity} booked
+                  {t('bookingCal.slotsBooked', { booked: availability.bookedSlots, max: availability.maxCapacity })}
                 </span>
                 <span>
-                  {availability.availableSlots} available
+                  {t('bookingCal.slotsAvailable', { count: availability.availableSlots })}
                 </span>
               </div>
             </div>

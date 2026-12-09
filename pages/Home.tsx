@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Tour } from '../types';
 import { TourService } from '../services/api';
+import { TeamMember } from '../src/features/people/types/people.types';
+import { TeamService } from '../src/features/people/services/team.service';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MapPin, Calendar, Clock, ArrowRight, Loader2, Search, X } from 'lucide-react';
+import { MapPin, Calendar, Clock, ArrowRight, Loader2, Search, X, UserRound } from 'lucide-react';
 import { Button, Badge, Card } from '../src/shared/components/ui';
 import { Pagination } from '../src/shared/components/Pagination';
 import { formatCurrency, formatDate } from '../src/shared/utils';
@@ -13,6 +15,7 @@ export const Home = () => {
   const { t, i18n } = useTranslation();
   const currency = useCurrency();
   const [tours, setTours] = useState<Tour[]>([]);
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [destination, setDestination] = useState('');
@@ -32,6 +35,7 @@ export const Home = () => {
       }
     };
     fetchTours();
+    TeamService.getAll('active').then(setTeamMembers).catch(() => setTeamMembers([]));
   }, []);
 
   const scrollToTours = () => {
@@ -340,6 +344,36 @@ export const Home = () => {
           </div>
         </div>
       </div>
+
+      {/* Meet the Team */}
+      {teamMembers.length > 0 && (
+        <div className="py-16 border-t" style={{ borderColor: 'var(--color-border)' }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-bold text-center" style={{ color: 'var(--color-text-primary)' }}>{t('home:meetTheTeam')}</h2>
+            <p className="text-center mt-2 mb-12" style={{ color: 'var(--color-text-muted)' }}>{t('home:meetTheTeamSubtitle')}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {teamMembers.map((member) => (
+                <div key={member.id} className="rounded-xl border p-6 text-center" style={{ borderColor: 'var(--color-border)', backgroundColor: 'var(--color-surface)' }}>
+                  {member.photoUrl ? (
+                    <img src={member.photoUrl} alt={member.name} className="w-24 h-24 rounded-full object-cover mx-auto mb-4" />
+                  ) : (
+                    <div className="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ backgroundColor: 'rgba(255,27,0,0.12)' }}>
+                      <UserRound className="w-10 h-10" style={{ color: '#ff1b00' }} />
+                    </div>
+                  )}
+                  <h3 className="font-bold" style={{ color: 'var(--color-text-primary)' }}>{member.name}</h3>
+                  {member.role && (
+                    <p className="text-sm font-medium" style={{ color: '#ff1b00' }}>{member.role}</p>
+                  )}
+                  {member.bio && (
+                    <p className="text-sm mt-2 line-clamp-3" style={{ color: 'var(--color-text-muted)' }}>{member.bio}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Trust Section */}
       <div className="py-16 border-t" style={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-border)' }}>

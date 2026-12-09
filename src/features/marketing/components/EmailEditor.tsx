@@ -3,6 +3,7 @@
  */
 
 import React, { useState, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Bold,
   Italic,
@@ -36,10 +37,13 @@ interface EmailEditorProps {
 export const EmailEditor: React.FC<EmailEditorProps> = ({
   value,
   onChange,
-  label = 'Email Content',
-  placeholder = 'Start typing your email content...',
+  label,
+  placeholder,
   height = '400px'
 }) => {
+  const { t } = useTranslation('admin');
+  const resolvedLabel = label ?? t('marketingPage.templates.editor.label');
+  const resolvedPlaceholder = placeholder ?? t('marketingPage.templates.editor.placeholder');
   const editorRef = useRef<HTMLDivElement>(null);
   const [showPlaceholders, setShowPlaceholders] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -69,7 +73,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
 
   // Insert link
   const insertLink = () => {
-    const url = prompt('Enter URL:');
+    const url = prompt(t('marketingPage.templates.editor.urlPrompt'));
     if (url) {
       executeCommand('createLink', url);
     }
@@ -77,7 +81,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
 
   // Insert image
   const insertImage = () => {
-    const url = prompt('Enter image URL:');
+    const url = prompt(t('marketingPage.templates.editor.imageUrlPrompt'));
     if (url) {
       executeCommand('insertImage', url);
     }
@@ -90,9 +94,9 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
 
   return (
     <div className="space-y-2">
-      {label && (
+      {resolvedLabel && (
         <label className="block text-sm font-medium text-gray-700">
-          {label}
+          {resolvedLabel}
         </label>
       )}
 
@@ -105,7 +109,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
               type="button"
               onClick={() => executeCommand('bold')}
               className="p-2 hover:bg-gray-200 rounded transition-colors"
-              title="Bold"
+              title={t('marketingPage.templates.editor.bold')}
             >
               <Bold className="w-4 h-4" />
             </button>
@@ -113,7 +117,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
               type="button"
               onClick={() => executeCommand('italic')}
               className="p-2 hover:bg-gray-200 rounded transition-colors"
-              title="Italic"
+              title={t('marketingPage.templates.editor.italic')}
             >
               <Italic className="w-4 h-4" />
             </button>
@@ -121,7 +125,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
               type="button"
               onClick={() => executeCommand('underline')}
               className="p-2 hover:bg-gray-200 rounded transition-colors"
-              title="Underline"
+              title={t('marketingPage.templates.editor.underline')}
             >
               <Underline className="w-4 h-4" />
             </button>
@@ -132,12 +136,12 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
             <select
               onChange={(e) => executeCommand('fontSize', e.target.value)}
               className="text-sm border-0 bg-transparent focus:ring-0"
-              title="Font Size"
+              title={t('fontSize')}
             >
-              <option value="1">Small</option>
-              <option value="3" selected>Normal</option>
-              <option value="5">Large</option>
-              <option value="7">Huge</option>
+              <option value="1">{t('marketingPage.templates.editor.sizeSmall')}</option>
+              <option value="3" selected>{t('marketingPage.templates.editor.sizeNormal')}</option>
+              <option value="5">{t('marketingPage.templates.editor.sizeLarge')}</option>
+              <option value="7">{t('marketingPage.templates.editor.sizeHuge')}</option>
             </select>
           </div>
 
@@ -147,7 +151,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
               type="button"
               onClick={() => executeCommand('justifyLeft')}
               className="p-2 hover:bg-gray-200 rounded transition-colors"
-              title="Align Left"
+              title={t('alignLeft')}
             >
               <AlignLeft className="w-4 h-4" />
             </button>
@@ -155,7 +159,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
               type="button"
               onClick={() => executeCommand('justifyCenter')}
               className="p-2 hover:bg-gray-200 rounded transition-colors"
-              title="Align Center"
+              title={t('alignCenter')}
             >
               <AlignCenter className="w-4 h-4" />
             </button>
@@ -163,7 +167,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
               type="button"
               onClick={() => executeCommand('justifyRight')}
               className="p-2 hover:bg-gray-200 rounded transition-colors"
-              title="Align Right"
+              title={t('alignRight')}
             >
               <AlignRight className="w-4 h-4" />
             </button>
@@ -175,7 +179,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
               type="button"
               onClick={() => executeCommand('insertUnorderedList')}
               className="p-2 hover:bg-gray-200 rounded transition-colors"
-              title="Bullet List"
+              title={t('bulletList')}
             >
               <List className="w-4 h-4" />
             </button>
@@ -183,7 +187,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
               type="button"
               onClick={() => executeCommand('insertOrderedList')}
               className="p-2 hover:bg-gray-200 rounded transition-colors"
-              title="Numbered List"
+              title={t('numberedList')}
             >
               <ListOrdered className="w-4 h-4" />
             </button>
@@ -195,7 +199,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
               type="button"
               onClick={insertLink}
               className="p-2 hover:bg-gray-200 rounded transition-colors"
-              title="Insert Link"
+              title={t('insertLink')}
             >
               <Link className="w-4 h-4" />
             </button>
@@ -203,7 +207,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
               type="button"
               onClick={insertImage}
               className="p-2 hover:bg-gray-200 rounded transition-colors"
-              title="Insert Image"
+              title={t('insertImage')}
             >
               <Image className="w-4 h-4" />
             </button>
@@ -215,10 +219,10 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
               type="button"
               onClick={() => setShowPlaceholders(!showPlaceholders)}
               className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 rounded transition-colors"
-              title="Insert Placeholder"
+              title={t('insertPlaceholder')}
             >
               <AtSign className="w-4 h-4" />
-              Insert Variable
+              {t('insertVariable')}
             </button>
 
             {/* Placeholders Dropdown */}
@@ -235,7 +239,7 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
                           : 'text-gray-600 hover:bg-gray-100'
                       }`}
                     >
-                      All
+                      {t('marketingPage.templates.editor.all')}
                     </button>
                     {['customer', 'booking', 'tour', 'payment', 'company', 'system'].map((cat) => (
                       <button
@@ -247,7 +251,9 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
                             : 'text-gray-600 hover:bg-gray-100'
                         }`}
                       >
-                        {cat}
+                        {t(`marketingPage.templates.editor.categories.${cat}`, {
+                          defaultValue: cat,
+                        })}
                       </button>
                     ))}
                   </div>
@@ -291,13 +297,13 @@ export const EmailEditor: React.FC<EmailEditorProps> = ({
           dangerouslySetInnerHTML={{ __html: value }}
           className="p-4 focus:outline-none prose max-w-none"
           style={{ minHeight: height }}
-          data-placeholder={placeholder}
+          data-placeholder={resolvedPlaceholder}
         />
       </div>
 
       {/* Helper Text */}
       <p className="text-xs text-gray-500">
-        Use the toolbar to format your email. Click "Insert Variable" to add dynamic content placeholders.
+        {t('marketingPage.templates.editor.helperText')}
       </p>
 
       {/* Click outside to close placeholders */}

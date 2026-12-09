@@ -3,6 +3,18 @@ import { X, Square, CheckSquare, Edit2, Trash2, Eye, Lock, Unlock, Clock, Shield
 import { AdminUser, UserRole, UserStatus } from '../types/userManagementTypes';
 import { UserStatusIndicator } from './UserStatusIndicator';
 import { useAuth } from '../../../../context/AuthContext';
+import { useTranslation } from 'react-i18next';
+
+// Map UI role labels to translation keys under users.roles.*
+const ROLE_LABEL_KEY: Record<UserRole, string> = {
+  'Super Admin': 'superAdmin',
+  'Admin': 'admin',
+  'Manager': 'manager',
+  'Support': 'support',
+  'Accountant': 'accountant',
+  'Developer': 'developer',
+  'Customer': 'customer',
+};
 
 interface UserTableProps {
   users: AdminUser[];
@@ -33,6 +45,7 @@ export const UserTable: React.FC<UserTableProps> = ({
   onToggle2FA,
   onManageModulePermissions,
 }) => {
+  const { t } = useTranslation('settings');
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
   const [actionMenuOpen, setActionMenuOpen] = useState<string | null>(null);
   const { isSuperAdmin } = useAuth();
@@ -48,16 +61,16 @@ export const UserTable: React.FC<UserTableProps> = ({
   };
 
   const formatLastLogin = (date: Date | null) => {
-    if (!date) return 'Never';
+    if (!date) return t('users.never');
     const now = new Date();
     const diff = now.getTime() - date.getTime();
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
     const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
 
-    if (days === 0 && hours === 0) return 'Just now';
-    if (days === 0) return `${hours}h ago`;
-    if (days === 1) return 'Yesterday';
-    return `${days}d ago`;
+    if (days === 0 && hours === 0) return t('users.time.justNow');
+    if (days === 0) return t('users.time.hoursAgoShort', { count: hours });
+    if (days === 1) return t('users.time.yesterday');
+    return t('users.time.daysAgoShort', { count: days });
   };
 
   return (
@@ -80,22 +93,22 @@ export const UserTable: React.FC<UserTableProps> = ({
                 </button>
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                User
+                {t('users.table.user')}
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                Roles
+                {t('users.table.roles')}
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                Status
+                {t('users.table.status')}
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                Last Login
+                {t('users.table.lastLogin')}
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                2FA
+                {t('users.table.twoFactor')}
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                Actions
+                {t('users.table.actions')}
               </th>
             </tr>
           </thead>
@@ -135,7 +148,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                           key={role}
                           className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-medium"
                         >
-                          {role}
+                          {t(`users.roles.${ROLE_LABEL_KEY[role] || 'customer'}`)}
                         </span>
                       ))}
                     </div>
@@ -157,7 +170,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                           ? 'bg-green-100 text-green-700 hover:bg-green-200'
                           : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
                       }`}
-                      title={user.twoFactorEnabled ? 'Disable 2FA' : 'Enable 2FA'}
+                      title={user.twoFactorEnabled ? t('users.twoFactor.disable') : t('users.twoFactor.enable')}
                     >
                       {user.twoFactorEnabled ? (
                         <Lock className="h-4 w-4" />
@@ -171,7 +184,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                       <button
                         onClick={() => onEditUser(user)}
                         className="p-2 hover:bg-blue-100 text-blue-600 rounded-lg transition"
-                        title="Edit user"
+                        title={t('users.actions.editUser')}
                       >
                         <Edit2 className="h-4 w-4" />
                       </button>
@@ -181,7 +194,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                           setActionMenuOpen(null);
                         }}
                         className="p-2 hover:bg-purple-100 text-purple-600 rounded-lg transition"
-                        title="View role permissions"
+                        title={t('users.actions.viewRolePermissions')}
                       >
                         <Eye className="h-4 w-4" />
                       </button>
@@ -192,7 +205,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                             setActionMenuOpen(null);
                           }}
                           className="p-2 hover:bg-green-100 text-green-600 rounded-lg transition"
-                          title="Manage module permissions"
+                          title={t('users.actions.manageModulePermissions')}
                         >
                           <Shield className="h-4 w-4" />
                         </button>
@@ -201,7 +214,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                         onClick={() => onDeleteUser(user.id)}
                         disabled={!isSuperAdmin}
                         className="p-2 hover:bg-red-100 text-red-600 rounded-lg transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
-                        title={isSuperAdmin ? "Delete user" : "Only Super Admin can delete records"}
+                        title={isSuperAdmin ? t('users.actions.deleteUser') : t('users.onlySuperAdmin')}
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -216,35 +229,35 @@ export const UserTable: React.FC<UserTableProps> = ({
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                         <div>
                           <p className="text-xs font-semibold text-gray-600 uppercase mb-1">
-                            Last Login Info
+                            {t('users.expanded.lastLoginInfo')}
                           </p>
                           <p className="text-sm text-gray-900">{user.lastLoginBrowser}</p>
                           <p className="text-xs text-gray-500">{user.lastLoginIP}</p>
                         </div>
                         <div>
                           <p className="text-xs font-semibold text-gray-600 uppercase mb-1">
-                            Device
+                            {t('users.expanded.device')}
                           </p>
-                          <p className="text-sm text-gray-900">{user.lastLoginDevice || 'N/A'}</p>
+                          <p className="text-sm text-gray-900">{user.lastLoginDevice || t('users.notAvailable')}</p>
                         </div>
                         <div>
                           <p className="text-xs font-semibold text-gray-600 uppercase mb-1">
-                            Phone
+                            {t('users.expanded.phone')}
                           </p>
-                          <p className="text-sm text-gray-900">{user.phone || 'Not provided'}</p>
+                          <p className="text-sm text-gray-900">{user.phone || t('users.notProvided')}</p>
                         </div>
                         <div className="flex gap-2">
                           <button
                             onClick={() => onViewActivityLogs(user)}
                             className="text-xs px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
                           >
-                            Activity Logs
+                            {t('users.actions.activityLogs')}
                           </button>
                           <button
                             onClick={() => onViewSessions(user)}
                             className="text-xs px-3 py-1 bg-purple-600 text-white rounded hover:bg-purple-700 transition"
                           >
-                            Sessions
+                            {t('users.actions.sessions')}
                           </button>
                         </div>
                       </div>
@@ -281,26 +294,26 @@ export const UserTable: React.FC<UserTableProps> = ({
 
             <div className="space-y-3 mb-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Status:</span>
+                <span className="text-sm text-gray-600">{t('users.table.status')}:</span>
                 <UserStatusIndicator status={user.status} />
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Roles:</span>
+                <span className="text-sm text-gray-600">{t('users.table.roles')}:</span>
                 <div className="flex flex-wrap gap-1 justify-end">
                   {user.roles.map((role) => (
                     <span
                       key={role}
                       className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full"
                     >
-                      {role}
+                      {t(`users.roles.${ROLE_LABEL_KEY[role] || 'customer'}`)}
                     </span>
                   ))}
                 </div>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">2FA:</span>
+                <span className="text-sm text-gray-600">{t('users.table.twoFactor')}:</span>
                 <span className={user.twoFactorEnabled ? 'text-green-600 font-medium' : 'text-gray-500'}>
-                  {user.twoFactorEnabled ? 'Enabled' : 'Disabled'}
+                  {user.twoFactorEnabled ? t('users.twoFactor.enabled') : t('users.twoFactor.disabled')}
                 </span>
               </div>
             </div>
@@ -310,7 +323,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                 onClick={() => onEditUser(user)}
                 className="flex-1 px-3 py-2 bg-blue-100 text-blue-600 text-sm rounded hover:bg-blue-200 transition font-medium"
               >
-                Edit
+                {t('users.actions.edit')}
               </button>
               {onManageModulePermissions && (
                 <button
@@ -318,28 +331,28 @@ export const UserTable: React.FC<UserTableProps> = ({
                   className="flex-1 px-3 py-2 bg-green-100 text-green-600 text-sm rounded hover:bg-green-200 transition font-medium flex items-center justify-center gap-1"
                 >
                   <Shield className="w-3 h-3" />
-                  Modules
+                  {t('users.actions.modules')}
                 </button>
               )}
               <button
                 onClick={() => onViewPermissions(user)}
                 className="flex-1 px-3 py-2 bg-purple-100 text-purple-600 text-sm rounded hover:bg-purple-200 transition font-medium"
               >
-                Permissions
+                {t('users.actions.permissions')}
               </button>
               <button
                 onClick={() => onViewActivityLogs(user)}
                 className="flex-1 px-3 py-2 bg-yellow-100 text-yellow-600 text-sm rounded hover:bg-yellow-200 transition font-medium"
               >
-                Logs
+                {t('users.actions.logs')}
               </button>
               <button
                 onClick={() => onDeleteUser(user.id)}
                 disabled={!isSuperAdmin}
                 className="flex-1 px-3 py-2 bg-red-100 text-red-600 text-sm rounded hover:bg-red-200 transition font-medium disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-100"
-                title={isSuperAdmin ? undefined : "Only Super Admin can delete records"}
+                title={isSuperAdmin ? undefined : t('users.onlySuperAdmin')}
               >
-                Delete
+                {t('users.actions.delete')}
               </button>
             </div>
           </div>
@@ -348,7 +361,7 @@ export const UserTable: React.FC<UserTableProps> = ({
 
       {users.length === 0 && (
         <div className="px-6 py-12 text-center">
-          <p className="text-gray-500">No users found</p>
+          <p className="text-gray-500">{t('users.noUsersFound')}</p>
         </div>
       )}
     </div>

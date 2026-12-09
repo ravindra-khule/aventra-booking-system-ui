@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Smartphone, MapPin, Clock, LogOut, AlertCircle } from 'lucide-react';
 import { AdminUser, SessionInfo } from '../types/userManagementTypes';
+import { useTranslation } from 'react-i18next';
 
 interface SessionManagementModalProps {
   user: AdminUser;
@@ -42,6 +43,7 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
   user,
   onClose,
 }) => {
+  const { t } = useTranslation('settings');
   const [sessions, setSessions] = useState<SessionInfo[]>(MOCK_SESSIONS);
   const [terminatingSession, setTerminatingSession] = useState<string | null>(
     null
@@ -49,9 +51,7 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
 
   const handleTerminateSession = (sessionId: string) => {
     if (
-      window.confirm(
-        'Are you sure you want to terminate this session? The user will be logged out.'
-      )
+      window.confirm(t('users.sessions.confirmTerminate'))
     ) {
       setTerminatingSession(sessionId);
       setTimeout(() => {
@@ -63,9 +63,7 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
 
   const handleTerminateAllSessions = () => {
     if (
-      window.confirm(
-        'Are you sure you want to terminate all sessions? All devices will be logged out.'
-      )
+      window.confirm(t('users.sessions.confirmTerminateAll'))
     ) {
       setSessions([]);
     }
@@ -78,10 +76,10 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
     const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
 
-    if (days > 0) return `${days}d ago`;
-    if (hours > 0) return `${hours}h ago`;
-    if (minutes > 0) return `${minutes}m ago`;
-    return 'Just now';
+    if (days > 0) return t('users.time.daysAgoShort', { count: days });
+    if (hours > 0) return t('users.time.hoursAgoShort', { count: hours });
+    if (minutes > 0) return t('users.time.minutesAgoShort', { count: minutes });
+    return t('users.time.justNow');
   };
 
   const formatDateTime = (date: Date) => {
@@ -101,10 +99,10 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
         <div className="flex items-center justify-between p-6 border-b border-gray-200 flex-shrink-0">
           <div>
             <h2 className="text-2xl font-bold text-gray-900">
-              Active Sessions
+              {t('users.sessions.title')}
             </h2>
             <p className="text-sm text-gray-600 mt-1">
-              Manage active sessions for {user.name}
+              {t('users.sessions.subtitle', { name: user.name })}
             </p>
           </div>
           <button
@@ -120,16 +118,15 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
           {sessions.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-48">
               <AlertCircle className="h-12 w-12 text-gray-300 mb-3" />
-              <p className="text-gray-500">No active sessions</p>
+              <p className="text-gray-500">{t('users.sessions.empty')}</p>
             </div>
           ) : (
             <div className="p-6 space-y-4">
               {/* Security Info */}
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
                 <p className="text-sm text-blue-900">
-                  <span className="font-semibold">Tip:</span> You can terminate
-                  sessions to log out users from specific devices. This is useful for
-                  security purposes.
+                  <span className="font-semibold">{t('users.sessions.tipLabel')}</span>{' '}
+                  {t('users.sessions.tip')}
                 </p>
               </div>
 
@@ -157,7 +154,7 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
                     </div>
                     {index === 0 && (
                       <span className="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">
-                        Current
+                        {t('users.sessions.current')}
                       </span>
                     )}
                   </div>
@@ -166,7 +163,7 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
                     <div className="flex items-center gap-2 text-sm">
                       <Clock className="h-4 w-4 text-gray-400" />
                       <div>
-                        <p className="text-gray-500">Logged in</p>
+                        <p className="text-gray-500">{t('users.sessions.loggedIn')}</p>
                         <p className="text-gray-900 font-medium">
                           {formatDateTime(session.loginTime)}
                         </p>
@@ -176,7 +173,7 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
                     <div className="flex items-center gap-2 text-sm">
                       <Clock className="h-4 w-4 text-gray-400" />
                       <div>
-                        <p className="text-gray-500">Last activity</p>
+                        <p className="text-gray-500">{t('users.sessions.lastActivity')}</p>
                         <p className="text-gray-900 font-medium">
                           {formatTime(session.lastActivity)}
                         </p>
@@ -186,7 +183,7 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
                     <div className="flex items-center gap-2 text-sm">
                       <MapPin className="h-4 w-4 text-gray-400" />
                       <div>
-                        <p className="text-gray-500">IP Address</p>
+                        <p className="text-gray-500">{t('users.sessions.ipAddress')}</p>
                         <p className="text-gray-900 font-medium">
                           {session.ipAddress}
                         </p>
@@ -199,7 +196,7 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
                     className="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg transition font-medium text-sm"
                   >
                     <LogOut className="h-4 w-4" />
-                    Terminate Session
+                    {t('users.sessions.terminate')}
                   </button>
                 </div>
               ))}
@@ -214,14 +211,14 @@ export const SessionManagementModal: React.FC<SessionManagementModalProps> = ({
               onClick={handleTerminateAllSessions}
               className="px-4 py-2 bg-red-100 text-red-600 hover:bg-red-200 rounded-lg transition font-medium text-sm"
             >
-              Terminate All Sessions
+              {t('users.sessions.terminateAll')}
             </button>
           )}
           <button
             onClick={onClose}
             className="px-6 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium"
           >
-            Close
+            {t('users.actions.close')}
           </button>
         </div>
       </div>

@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   BarChart,
   Bar,
@@ -29,10 +30,11 @@ export const ConversionFunnelAnalysis: React.FC<ConversionFunnelProps> = ({
   data,
   isLoading = false,
 }) => {
+  const { t } = useTranslation('admin');
   const [chartType, setChartType] = useState<'funnel' | 'trend'>('funnel');
 
   if (isLoading) {
-    return <div className={styles.loadingState}>Loading funnel data...</div>;
+    return <div className={styles.loadingState}>{t('marketingPage.analytics.funnel.loading')}</div>;
   }
 
   const funnelPercentages = data.stages.map((stage, index) => ({
@@ -45,19 +47,19 @@ export const ConversionFunnelAnalysis: React.FC<ConversionFunnelProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h3>Conversion Funnel</h3>
+        <h3>{t('marketingPage.analytics.funnel.title')}</h3>
         <div className={styles.controls}>
           <button
             className={`${styles.chartToggle} ${chartType === 'funnel' ? styles.active : ''}`}
             onClick={() => setChartType('funnel')}
           >
-            Funnel
+            {t('marketingPage.analytics.funnel.funnelView')}
           </button>
           <button
             className={`${styles.chartToggle} ${chartType === 'trend' ? styles.active : ''}`}
             onClick={() => setChartType('trend')}
           >
-            Trend
+            {t('marketingPage.common.trend')}
           </button>
         </div>
       </div>
@@ -79,7 +81,11 @@ export const ConversionFunnelAnalysis: React.FC<ConversionFunnelProps> = ({
                   </div>
                 </div>
                 <div className={styles.stageInfo}>
-                  <div className={styles.stageName}>{stage.name}</div>
+                  <div className={styles.stageName}>
+                    {t(`marketingPage.analytics.funnel.stages.${stage.id}`, {
+                      defaultValue: stage.name,
+                    })}
+                  </div>
                   <div className={styles.stageMetrics}>
                     <span className={styles.percentage}>{stage.percentage.toFixed(1)}%</span>
                     {index > 0 && (
@@ -95,11 +101,11 @@ export const ConversionFunnelAnalysis: React.FC<ConversionFunnelProps> = ({
 
           <div className={styles.summary}>
             <div className={styles.summaryItem}>
-              <span className={styles.summaryLabel}>Total Users:</span>
+              <span className={styles.summaryLabel}>{t('marketingPage.analytics.funnel.totalUsers')}</span>
               <span className={styles.summaryValue}>{data.totalUsers.toLocaleString()}</span>
             </div>
             <div className={styles.summaryItem}>
-              <span className={styles.summaryLabel}>Overall Conversion:</span>
+              <span className={styles.summaryLabel}>{t('marketingPage.analytics.funnel.overallConversion')}</span>
               <span className={styles.summaryValue}>{data.overallConversionRate.toFixed(2)}%</span>
             </div>
           </div>
@@ -123,6 +129,7 @@ export const ConversionFunnelAnalysis: React.FC<ConversionFunnelProps> = ({
             <Line
               type="monotone"
               dataKey="views"
+              name={t('marketingPage.analytics.funnel.series.views')}
               stroke="#06b6d4"
               strokeWidth={2}
               dot={false}
@@ -130,6 +137,7 @@ export const ConversionFunnelAnalysis: React.FC<ConversionFunnelProps> = ({
             <Line
               type="monotone"
               dataKey="clicks"
+              name={t('marketingPage.analytics.funnel.series.clicks')}
               stroke="#3b82f6"
               strokeWidth={2}
               dot={false}
@@ -137,6 +145,7 @@ export const ConversionFunnelAnalysis: React.FC<ConversionFunnelProps> = ({
             <Line
               type="monotone"
               dataKey="addToCart"
+              name={t('marketingPage.analytics.funnel.series.addToCart')}
               stroke="#f59e0b"
               strokeWidth={2}
               dot={false}
@@ -144,6 +153,7 @@ export const ConversionFunnelAnalysis: React.FC<ConversionFunnelProps> = ({
             <Line
               type="monotone"
               dataKey="bookings"
+              name={t('marketingPage.analytics.funnel.series.bookings')}
               stroke="#10b981"
               strokeWidth={2}
               dot={false}

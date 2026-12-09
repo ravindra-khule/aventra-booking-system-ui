@@ -14,8 +14,8 @@ import { EmailService } from '../services/email.service';
 import {
   PaymentType,
   calculatePaymentAmounts,
-  formatPaymentType,
 } from '../services/payment.service';
+import { useTranslation } from 'react-i18next';
 
 interface StripePaymentFormProps {
   booking: Booking;
@@ -33,6 +33,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
   onSuccess,
   isDevelopmentMode,
 }) => {
+  const { t } = useTranslation('admin');
   const stripe = useStripe();
   const elements = useElements();
   const currency = useCurrency();
@@ -66,20 +67,20 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
       >
         <div className="bg-yellow-50 border-2 border-yellow-300 rounded-lg p-4">
           <p className="text-sm text-yellow-800 font-semibold mb-2">
-            🧪 Development Mode: Mock Payment
+            🧪 {t('payForm.devMockTitle')}
           </p>
           <p className="text-xs text-yellow-700">
-            Stripe is not configured. Click "Complete Payment" to simulate a successful payment.
+            {t('payForm.devMockStripe')}
           </p>
         </div>
 
         <div className="bg-gray-50 rounded-lg p-4 space-y-2 border border-gray-200">
           <div className="flex justify-between text-sm">
-            <span className="text-gray-600">Payment Type:</span>
-            <span className="font-semibold">{formatPaymentType(paymentType)}</span>
+            <span className="text-gray-600">{t('payForm.paymentTypeLabel')}</span>
+            <span className="font-semibold">{paymentType === 'FULL' ? t('payForm.fullPayment') : t('payForm.depositPayment')}</span>
           </div>
           <div className="flex justify-between text-sm font-semibold pt-2 border-t border-gray-200">
-            <span className="text-gray-900">Amount:</span>
+            <span className="text-gray-900">{t('payForm.amount')}</span>
             <span className="text-lg text-blue-600">{formatCurrency(booking.totalAmount)}</span>
           </div>
         </div>
@@ -88,7 +89,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
           type="submit"
           className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-4 rounded-lg transition"
         >
-          Complete Payment (Mock)
+          {t('payForm.completeMock')}
         </button>
       </form>
     );
@@ -121,7 +122,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
 
         setClientSecret(intentResponse.clientSecret);
       } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : 'Failed to initialize payment';
+        const errorMessage = err instanceof Error ? err.message : t('payForm.initFailed');
         setError(errorMessage);
       } finally {
         setIsLoading(false);
@@ -135,12 +136,12 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
     e.preventDefault();
 
     if (!stripe || !elements) {
-      setError('Stripe is not loaded. Please refresh the page.');
+      setError(t('payForm.stripeNotLoadedRefresh'));
       return;
     }
 
     if (!clientSecret) {
-      setError('Payment setup failed. Please refresh the page.');
+      setError(t('payForm.setupFailed'));
       return;
     }
 
@@ -158,7 +159,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
       });
 
       if (result.error) {
-        setError(result.error.message || 'Payment failed. Please try again.');
+        setError(result.error.message || t('payForm.failedRetry'));
       } else {
         // Payment succeeded
         const intentId = clientSecret.split('_secret_')[0];
@@ -184,7 +185,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
         onSuccess(intentId);
       }
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Payment processing failed';
+      const errorMessage = err instanceof Error ? err.message : t('payForm.processingFailed');
       setError(errorMessage);
       console.error('[StripePaymentForm] Payment error:', errorMessage);
     } finally {
@@ -196,7 +197,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
     return (
       <div className="flex flex-col items-center justify-center py-12 space-y-4">
         <Loader className="h-8 w-8 text-blue-600 animate-spin" />
-        <p className="text-gray-600">Loading payment options...</p>
+        <p className="text-gray-600">{t('payForm.loadingOptions')}</p>
       </div>
     );
   }
@@ -205,9 +206,9 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Payment Method Selection Header */}
       <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
-        <h3 className="font-semibold text-gray-900 mb-1">Choose Payment Method</h3>
+        <h3 className="font-semibold text-gray-900 mb-1">{t('payForm.chooseMethod')}</h3>
         <p className="text-sm text-gray-600">
-          Available methods: Google Pay, Apple Pay, Credit/Debit Card, and more
+          {t('payForm.methodsDesc')}
         </p>
       </div>
 
@@ -235,11 +236,11 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
       {/* Payment Summary */}
       <div className="bg-gray-50 rounded-lg p-4 space-y-2 border border-gray-200">
         <div className="flex justify-between text-sm">
-          <span className="text-gray-600">Payment Type:</span>
-          <span className="font-semibold">{formatPaymentType(paymentType)}</span>
+          <span className="text-gray-600">{t('payForm.paymentTypeLabel')}</span>
+          <span className="font-semibold">{paymentType === 'FULL' ? t('payForm.fullPayment') : t('payForm.depositPayment')}</span>
         </div>
         <div className="flex justify-between text-sm font-semibold pt-2 border-t border-gray-200">
-          <span className="text-gray-900">Amount to Pay:</span>
+          <span className="text-gray-900">{t('payForm.amountToPay')}</span>
           <span className="text-lg text-blue-600">{formatCurrency(payableAmount)}</span>
         </div>
       </div>
@@ -261,13 +262,13 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
           disabled={isLoading}
         />
         <span>
-          I agree to the{' '}
+          {t('payForm.termsAgree')}{' '}
           <a href="#" className="text-blue-600 hover:underline">
-            Terms and Conditions
+            {t('payForm.terms')}
           </a>{' '}
-          and{' '}
+          {t('payForm.and')}{' '}
           <a href="#" className="text-blue-600 hover:underline">
-            Privacy Policy
+            {t('payForm.privacy')}
           </a>
         </span>
       </label>
@@ -281,12 +282,12 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
         {isLoading ? (
           <>
             <Loader className="h-4 w-4 animate-spin" />
-            <span>Processing Payment...</span>
+            <span>{t('payForm.processingPayment')}</span>
           </>
         ) : (
           <>
             <CheckCircle2 className="h-4 w-4" />
-            <span>Pay {formatCurrency(payableAmount)}</span>
+            <span>{t('payForm.payAmount', { amount: formatCurrency(payableAmount) })}</span>
           </>
         )}
       </button>
@@ -295,7 +296,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
       {isDevelopmentMode && (
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
           <p className="text-xs text-yellow-700">
-            🧪 <strong>Development Mode:</strong> Using mock payment. In production, real payment processing will occur.
+            🧪 <strong>{t('payForm.devModeLabel')}</strong> {t('payForm.devModeNote')}
           </p>
         </div>
       )}
@@ -309,7 +310,7 @@ export const StripePaymentForm: React.FC<StripePaymentFormProps> = ({
             clipRule="evenodd"
           />
         </svg>
-        <span>Payments are secure and encrypted. We use the latest PCI compliance standards.</span>
+        <span>{t('payForm.securityNote')}</span>
       </div>
     </form>
   );

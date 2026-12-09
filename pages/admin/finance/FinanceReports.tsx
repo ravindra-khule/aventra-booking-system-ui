@@ -27,10 +27,12 @@ import {
 import { ReportService } from '../../../src/features/finance/services/report.service';
 import { getActiveCurrency } from '../../../src/shared/utils';
 import { useCurrency } from '../../../src/shared/hooks';
+import { useTranslation } from 'react-i18next';
 
 type ReportTab = 'revenue' | 'profit-loss' | 'cash-flow' | 'forecast' | 'tax' | 'commission' | 'payment-methods' | 'refunds';
 
 export const FinanceReports: React.FC = () => {
+  const { t } = useTranslation('admin');
   useCurrency(); // re-render when the site currency changes
   const [activeTab, setActiveTab] = useState<ReportTab>('revenue');
   const [filters, setFilters] = useState<ReportFilters>({
@@ -97,7 +99,7 @@ export const FinanceReports: React.FC = () => {
       }
 
       if (!reportData) {
-        alert('No report data to export');
+        alert(t('financePage.reports.noReportData'));
         return;
       }
 
@@ -130,26 +132,26 @@ export const FinanceReports: React.FC = () => {
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
 
-      alert(`Report exported successfully as ${format}!`);
+      alert(t('financePage.reports.exported', { format }));
     } catch (error) {
       console.error('Export failed:', error);
-      alert('Failed to export report. Please try again.');
+      alert(t('financePage.reports.exportFailed'));
     }
   };
 
   const handleScheduleReport = () => {
-    alert('Schedule Report feature coming soon!');
+    alert(t('financePage.reports.scheduleComingSoon'));
   };
 
   const tabs = [
-    { id: 'revenue' as ReportTab, label: 'Revenue', icon: DollarSign },
-    { id: 'profit-loss' as ReportTab, label: 'Profit & Loss', icon: TrendingUp },
-    { id: 'cash-flow' as ReportTab, label: 'Cash Flow', icon: PieChart },
-    { id: 'forecast' as ReportTab, label: 'Forecast', icon: Calendar },
-    { id: 'tax' as ReportTab, label: 'Tax', icon: FileText },
-    { id: 'commission' as ReportTab, label: 'Commission', icon: DollarSign },
-    { id: 'payment-methods' as ReportTab, label: 'Payments', icon: DollarSign },
-    { id: 'refunds' as ReportTab, label: 'Refunds', icon: RefreshCw }
+    { id: 'revenue' as ReportTab, label: t('financePage.reports.tabs.revenue'), icon: DollarSign },
+    { id: 'profit-loss' as ReportTab, label: t('financePage.reports.tabs.profitLoss'), icon: TrendingUp },
+    { id: 'cash-flow' as ReportTab, label: t('financePage.reports.tabs.cashFlow'), icon: PieChart },
+    { id: 'forecast' as ReportTab, label: t('financePage.reports.tabs.forecast'), icon: Calendar },
+    { id: 'tax' as ReportTab, label: t('financePage.reports.tabs.tax'), icon: FileText },
+    { id: 'commission' as ReportTab, label: t('financePage.reports.tabs.commission'), icon: DollarSign },
+    { id: 'payment-methods' as ReportTab, label: t('payments'), icon: DollarSign },
+    { id: 'refunds' as ReportTab, label: t('financePage.reports.tabs.refunds'), icon: RefreshCw }
   ];
 
   return (
@@ -157,9 +159,9 @@ export const FinanceReports: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Financial Reports</h1>
+          <h1 className="text-3xl font-bold text-gray-900">{t('financePage.reports.title')}</h1>
           <p className="text-gray-600 mt-1">
-            Comprehensive financial reporting and analytics for business insights
+            {t('financePage.reports.subtitle')}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -168,21 +170,21 @@ export const FinanceReports: React.FC = () => {
             className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2"
           >
             <Download className="h-4 w-4" />
-            Export Excel
+            {t('financePage.reports.exportExcel')}
           </button>
           <button
             onClick={() => handleExport(ExportFormat.CSV)}
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2"
           >
             <Download className="h-4 w-4" />
-            Export CSV
+            {t('financePage.reports.exportCsv')}
           </button>
           <button
             onClick={handleScheduleReport}
             className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 flex items-center gap-2"
           >
             <Mail className="h-4 w-4" />
-            Schedule
+            {t('financePage.reports.schedule')}
           </button>
         </div>
       </div>
@@ -229,7 +231,7 @@ export const FinanceReports: React.FC = () => {
           <div className="flex items-center justify-center h-64">
             <div className="text-center">
               <RefreshCw className="h-8 w-8 animate-spin text-blue-600 mx-auto mb-4" />
-              <p className="text-gray-600">Loading report data...</p>
+              <p className="text-gray-600">{t('financePage.reports.loadingReport')}</p>
             </div>
           </div>
         ) : (
@@ -244,8 +246,8 @@ export const FinanceReports: React.FC = () => {
             
             {activeTab === 'cash-flow' && cashFlowReport && (
               <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-                <h3 className="text-lg font-semibold mb-4">Cash Flow Analysis</h3>
-                <p className="text-gray-600">Cash flow report coming soon...</p>
+                <h3 className="text-lg font-semibold mb-4">{t('financePage.reports.cashFlowTitle')}</h3>
+                <p className="text-gray-600">{t('financePage.reports.cashFlowComingSoon')}</p>
               </div>
             )}
             
@@ -255,47 +257,47 @@ export const FinanceReports: React.FC = () => {
                 <div className="text-center py-12">
                   <Clock className="h-16 w-16 text-gray-400 mx-auto mb-4" />
                   <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    {tabs.find(t => t.id === activeTab)?.label} Report
+                    {t('financePage.reports.reportTitle', { label: tabs.find(tab => tab.id === activeTab)?.label })}
                   </h3>
                   <p className="text-gray-600 mb-4">
-                    This report type is currently under development
+                    {t('financePage.reports.underDevelopment')}
                   </p>
                   <div className="max-w-md mx-auto text-left">
-                    <h4 className="font-medium text-gray-900 mb-2">Planned Features:</h4>
+                    <h4 className="font-medium text-gray-900 mb-2">{t('financePage.reports.plannedFeatures')}</h4>
                     <ul className="space-y-1 text-sm text-gray-600">
                       {activeTab === 'forecast' && (
                         <>
-                          <li>• Expected bookings by month/quarter</li>
-                          <li>• Revenue forecasting based on historical data</li>
-                          <li>• Confidence intervals and trends</li>
+                          <li>• {t('financePage.reports.features.forecastBookings')}</li>
+                          <li>• {t('financePage.reports.features.forecastRevenue')}</li>
+                          <li>• {t('financePage.reports.features.forecastConfidence')}</li>
                         </>
                       )}
                       {activeTab === 'tax' && (
                         <>
-                          <li>• VAT summary and breakdown by rate</li>
-                          <li>• Monthly tax calculations</li>
-                          <li>• Tax reports ready for submission</li>
+                          <li>• {t('financePage.reports.features.taxVat')}</li>
+                          <li>• {t('financePage.reports.features.taxMonthly')}</li>
+                          <li>• {t('financePage.reports.features.taxReports')}</li>
                         </>
                       )}
                       {activeTab === 'commission' && (
                         <>
-                          <li>• Commission tracking by agent</li>
-                          <li>• Payment status and history</li>
-                          <li>• Commission rate analysis</li>
+                          <li>• {t('financePage.reports.features.commissionTracking')}</li>
+                          <li>• {t('financePage.reports.features.commissionStatus')}</li>
+                          <li>• {t('financePage.reports.features.commissionAnalysis')}</li>
                         </>
                       )}
                       {activeTab === 'payment-methods' && (
                         <>
-                          <li>• Payment method breakdown</li>
-                          <li>• Transaction volume by method</li>
-                          <li>• Average transaction values</li>
+                          <li>• {t('financePage.reports.features.paymentMethodsBreakdown')}</li>
+                          <li>• {t('financePage.reports.features.paymentMethodsVolume')}</li>
+                          <li>• {t('financePage.reports.features.paymentMethodsAverage')}</li>
                         </>
                       )}
                       {activeTab === 'refunds' && (
                         <>
-                          <li>• Refund and cancellation statistics</li>
-                          <li>• Analysis by reason and tour</li>
-                          <li>• Lost revenue calculations</li>
+                          <li>• {t('financePage.reports.features.refundsStats')}</li>
+                          <li>• {t('financePage.reports.features.refundsAnalysis')}</li>
+                          <li>• {t('financePage.reports.features.refundsLostRevenue')}</li>
                         </>
                       )}
                     </ul>

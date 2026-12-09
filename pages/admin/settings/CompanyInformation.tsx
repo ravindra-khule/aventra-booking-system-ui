@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Save, AlertCircle, CheckCircle, X } from 'lucide-react';
 import { SettingsService, SETTINGS_CATEGORIES } from '../../../src/shared/services/settings.service';
 import { CompanyInformationData } from './types/companyInfo';
@@ -22,15 +23,15 @@ type TabType =
   | 'description'
   | 'languages';
 
-const tabs: { id: TabType; label: string; icon: string }[] = [
-  { id: 'identity', label: 'Company Identity', icon: '🏢' },
-  { id: 'contact', label: 'Contact Info', icon: '📞' },
-  { id: 'registration', label: 'Registration', icon: '📋' },
-  { id: 'banking', label: 'Banking', icon: '🏦' },
-  { id: 'social', label: 'Social Media', icon: '🔗' },
-  { id: 'hours', label: 'Business Hours', icon: '⏰' },
-  { id: 'description', label: 'Description', icon: '📝' },
-  { id: 'languages', label: 'Languages', icon: '🌍' },
+const tabs: { id: TabType; icon: string }[] = [
+  { id: 'identity', icon: '🏢' },
+  { id: 'contact', icon: '📞' },
+  { id: 'registration', icon: '📋' },
+  { id: 'banking', icon: '🏦' },
+  { id: 'social', icon: '🔗' },
+  { id: 'hours', icon: '⏰' },
+  { id: 'description', icon: '📝' },
+  { id: 'languages', icon: '🌍' },
 ];
 
 const getDefaultData = (): CompanyInformationData => ({
@@ -88,6 +89,7 @@ const parseJsonSetting = <T,>(value: string | undefined, fallback: T): T => {
 };
 
 export const CompanyInformationSettings: React.FC = () => {
+  const { t } = useTranslation('settings');
   const [activeTab, setActiveTab] = useState<TabType>('identity');
   const [logoModalOpen, setLogoModalOpen] = useState(false);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'success' | 'error'>('idle');
@@ -154,7 +156,7 @@ export const CompanyInformationSettings: React.FC = () => {
     } catch (error) {
       console.error('Failed to load company settings:', error);
       setSaveStatus('error');
-      setSaveMessage('Failed to load company settings');
+      setSaveMessage(t('company.messages.loadFailed'));
       setTimeout(() => setSaveStatus('idle'), 3000);
     } finally {
       setIsLoading(false);
@@ -180,17 +182,17 @@ export const CompanyInformationSettings: React.FC = () => {
     try {
       // Validate required fields
       const errors = [];
-      if (!data.identity.companyName.trim()) errors.push('Company name is required');
+      if (!data.identity.companyName.trim()) errors.push(t('company.validation.companyNameRequired'));
       if (
         data.contact.emailAddress.trim() &&
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contact.emailAddress.trim())
       ) {
-        errors.push('Email address is invalid');
+        errors.push(t('company.validation.emailInvalid'));
       }
 
       if (errors.length > 0) {
         setSaveStatus('error');
-        setSaveMessage(`Please fix: ${errors.join(', ')}`);
+        setSaveMessage(t('company.messages.fixErrors', { errors: errors.join(', ') }));
         return;
       }
 
@@ -220,24 +222,24 @@ export const CompanyInformationSettings: React.FC = () => {
 
       if (success) {
         setSaveStatus('success');
-        setSaveMessage('Company information saved successfully!');
+        setSaveMessage(t('company.messages.saved'));
         setTimeout(() => {
           setSaveStatus('idle');
           setSaveMessage('');
         }, 3000);
       } else {
         setSaveStatus('error');
-        setSaveMessage('Failed to save company information. Please try again.');
+        setSaveMessage(t('company.messages.saveFailed'));
       }
     } catch (error) {
       console.error('Error saving company settings:', error);
       setSaveStatus('error');
-      setSaveMessage('Failed to save. Please try again.');
+      setSaveMessage(t('company.messages.saveFailedShort'));
     }
   };
 
   const handleReset = () => {
-    if (window.confirm('Are you sure you want to discard all changes?')) {
+    if (window.confirm(t('company.confirmDiscard'))) {
       // Restore defaults first so unsaved local edits are discarded,
       // then reload the last saved values from the backend
       setData(getDefaultData());
@@ -252,9 +254,9 @@ export const CompanyInformationSettings: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Company Information</h1>
+              <h1 className="text-3xl font-bold text-gray-900">{t('company.title')}</h1>
               <p className="text-gray-600 mt-1">
-                Manage your company profile, contact details, and business settings
+                {t('company.subtitle')}
               </p>
             </div>
           </div>
@@ -270,7 +272,7 @@ export const CompanyInformationSettings: React.FC = () => {
               <div className="animate-spin mx-auto mb-4">
                 <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full" />
               </div>
-              <p className="text-gray-600">Loading company settings...</p>
+              <p className="text-gray-600">{t('company.loading')}</p>
             </div>
           </div>
         )}
@@ -309,7 +311,7 @@ export const CompanyInformationSettings: React.FC = () => {
             <div className="animate-spin">
               <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full" />
             </div>
-            <p className="text-blue-800">Saving your changes...</p>
+            <p className="text-blue-800">{t('company.saving')}</p>
           </div>
         )}
 
@@ -327,7 +329,7 @@ export const CompanyInformationSettings: React.FC = () => {
                 }`}
               >
                 <span className="text-lg">{tab.icon}</span>
-                <span className="hidden sm:inline">{tab.label}</span>
+                <span className="hidden sm:inline">{t(`company.tabs.${tab.id}`)}</span>
               </button>
             ))}
           </div>
@@ -404,7 +406,7 @@ export const CompanyInformationSettings: React.FC = () => {
               className="flex-1 sm:flex-none px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:bg-blue-300 transition font-medium flex items-center justify-center gap-2"
             >
               <Save size={18} />
-              Save Changes
+              {t('company.saveChanges')}
             </button>
 
             <button
@@ -412,7 +414,7 @@ export const CompanyInformationSettings: React.FC = () => {
               disabled={saveStatus === 'saving'}
               className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 disabled:opacity-50 transition font-medium"
             >
-              Reset
+              {t('company.reset')}
             </button>
           </div>
         </div>

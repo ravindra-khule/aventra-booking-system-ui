@@ -26,6 +26,8 @@ import { PasswordPoliciesPanel } from './PasswordPoliciesPanel';
 import { UserStatusIndicator } from './UserStatusIndicator';
 import { UserPermissionsModal, PermissionModule } from './UserPermissionsModal';
 import { useAuth } from '../../../../context/AuthContext';
+import { useTranslation } from 'react-i18next';
+import i18n from 'i18next';
 
 
 const API_URL = (import.meta.env.VITE_REACT_APP_API_URL || 'http://127.0.0.1:5500') as string;
@@ -87,7 +89,7 @@ const apiPost = async (endpoint: string, body: unknown) => {
   });
   const data = await response.json();
   if (!response.ok || !data.success) {
-    throw new Error(data.error || `Request failed (${response.status})`);
+    throw new Error(data.error || i18n.t('settings:users.errors.requestFailed', { status: response.status }));
   }
   return data;
 };
@@ -95,6 +97,7 @@ const apiPost = async (endpoint: string, body: unknown) => {
 const ROWS_PER_PAGE = 10;
 
 export const AdminUsersManager: React.FC = () => {
+  const { t } = useTranslation('settings');
   const { isSuperAdmin } = useAuth();
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -142,16 +145,16 @@ export const AdminUsersManager: React.FC = () => {
       });
       const data = await response.json();
       if (!response.ok || !data.success) {
-        throw new Error(data.error || 'Failed to load users');
+        throw new Error(data.error || t('users.errors.load'));
       }
       setUsers((data.data || []).map(dbUserToAdminUser));
     } catch (err) {
       console.error('Error loading users:', err);
-      setError(err instanceof Error ? err.message : 'Failed to load users');
+      setError(err instanceof Error ? err.message : t('users.errors.load'));
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     loadUsers();
@@ -201,7 +204,7 @@ export const AdminUsersManager: React.FC = () => {
       setShowAddEditModal(false);
       await loadUsers();
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to create user');
+      alert(err instanceof Error ? err.message : t('users.errors.create'));
     }
   };
 
@@ -219,12 +222,12 @@ export const AdminUsersManager: React.FC = () => {
       setShowAddEditModal(false);
       await loadUsers();
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to update user');
+      alert(err instanceof Error ? err.message : t('users.errors.update'));
     }
   };
 
   const handleDeleteUser = async (userId: string) => {
-    if (!window.confirm('Are you sure you want to delete this user?')) return;
+    if (!window.confirm(t('users.confirmDeleteShort'))) return;
     try {
       await apiPost('users-delete.php', { id: userId });
       setUsers(users.filter((u) => u.id !== userId));
@@ -234,7 +237,7 @@ export const AdminUsersManager: React.FC = () => {
         return next;
       });
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to delete user');
+      alert(err instanceof Error ? err.message : t('users.errors.delete'));
     }
   };
 
@@ -265,7 +268,7 @@ export const AdminUsersManager: React.FC = () => {
           setShowBulkActionsModal(false);
           return;
         }
-        if (!window.confirm(`Are you sure you want to delete ${userIds.length} users?`)) {
+        if (!window.confirm(t('users.confirmBulkDelete', { count: userIds.length }))) {
           setShowBulkActionsModal(false);
           return;
         }
@@ -281,7 +284,7 @@ export const AdminUsersManager: React.FC = () => {
       setSelectedUsers(new Set());
       await loadUsers();
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Bulk action failed');
+      alert(err instanceof Error ? err.message : t('users.errors.bulkAction'));
     } finally {
       setShowBulkActionsModal(false);
     }
@@ -299,7 +302,7 @@ export const AdminUsersManager: React.FC = () => {
         )
       );
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to update status');
+      alert(err instanceof Error ? err.message : t('users.errors.updateStatus'));
     }
   };
 
@@ -315,7 +318,7 @@ export const AdminUsersManager: React.FC = () => {
         )
       );
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to toggle 2FA');
+      alert(err instanceof Error ? err.message : t('users.errors.toggle2fa'));
     }
   };
   
@@ -333,8 +336,8 @@ export const AdminUsersManager: React.FC = () => {
     <div className="p-4 sm:p-8 max-w-7xl mx-auto">
       {/* Header Section */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Admin User Management</h1>
-        <p className="text-gray-600">Manage admin users, roles, permissions, and security settings.</p>
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">{t('users.adminTitle')}</h1>
+        <p className="text-gray-600">{t('users.adminSubtitle')}</p>
       </div>
 
       {/* Top Action Bar */}
@@ -345,7 +348,7 @@ export const AdminUsersManager: React.FC = () => {
             <Search className="absolute left-3 top-3 text-gray-400 h-5 w-5" />
             <input
               type="text"
-              placeholder="Search by name or email..."
+              placeholder={t('users.searchByNameOrEmail')}
               value={filters.search}
               onChange={(e) =>
                 setFilters({ ...filters, search: e.target.value })
@@ -363,7 +366,7 @@ export const AdminUsersManager: React.FC = () => {
             className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
           >
             <Plus className="h-5 w-5" />
-            Add New User
+            {t('users.addNewUser')}
           </button>
 
           <button
@@ -371,7 +374,7 @@ export const AdminUsersManager: React.FC = () => {
             className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
           >
             <Plus className="h-5 w-5" />
-            Invite User
+            {t('users.inviteUser')}
           </button>
 
           <div className="relative">
@@ -380,7 +383,7 @@ export const AdminUsersManager: React.FC = () => {
               className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition"
             >
               <Filter className="h-5 w-5 text-gray-600" />
-              Filters
+              {t('users.filters.button')}
               <ChevronDown className="h-4 w-4 text-gray-400" />
             </button>
 
@@ -389,7 +392,7 @@ export const AdminUsersManager: React.FC = () => {
                 {/* Role Filter */}
                 <div className="mb-4">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Role
+                    {t('users.filters.role')}
                   </label>
                   <select
                     value={filters.role}
@@ -398,18 +401,18 @@ export const AdminUsersManager: React.FC = () => {
                     }
                     className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="all">All Roles</option>
-                    <option value="Super Admin">Super Admin</option>
-                    <option value="Admin">Admin</option>
-                    <option value="Manager">Manager</option>
-                    <option value="Support">Support</option>
+                    <option value="all">{t('users.filters.allRoles')}</option>
+                    <option value="Super Admin">{t('users.roles.superAdmin')}</option>
+                    <option value="Admin">{t('users.roles.admin')}</option>
+                    <option value="Manager">{t('users.roles.manager')}</option>
+                    <option value="Support">{t('users.roles.support')}</option>
                   </select>
                 </div>
 
                 {/* Status Filter */}
                 <div className="mb-4">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Status
+                    {t('users.filters.status')}
                   </label>
                   <select
                     value={filters.status}
@@ -418,10 +421,10 @@ export const AdminUsersManager: React.FC = () => {
                     }
                     className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="all">All Statuses</option>
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
-                    <option value="pending">Pending</option>
+                    <option value="all">{t('users.filters.allStatuses')}</option>
+                    <option value="active">{t('users.status.active')}</option>
+                    <option value="inactive">{t('users.status.inactive')}</option>
+                    <option value="pending">{t('users.status.pending')}</option>
                   </select>
                 </div>
 
@@ -437,7 +440,7 @@ export const AdminUsersManager: React.FC = () => {
                   }
                   className="w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition"
                 >
-                  Clear Filters
+                  {t('users.filters.clear')}
                 </button>
               </div>
             )}
@@ -448,7 +451,7 @@ export const AdminUsersManager: React.FC = () => {
             className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition"
           >
             <Lock className="h-5 w-5 text-gray-600" />
-            Password Policy
+            {t('users.passwordPolicy')}
           </button>
         </div>
 
@@ -456,13 +459,13 @@ export const AdminUsersManager: React.FC = () => {
         {selectedUsers.size > 0 && (
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-center justify-between">
             <span className="text-sm font-medium text-blue-900">
-              {selectedUsers.size} user{selectedUsers.size !== 1 ? 's' : ''} selected
+              {t('users.selectedCount', { count: selectedUsers.size })}
             </span>
             <button
               onClick={() => setShowBulkActionsModal(true)}
               className="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition"
             >
-              Bulk Actions
+              {t('users.bulkActions')}
             </button>
           </div>
         )}
@@ -476,7 +479,7 @@ export const AdminUsersManager: React.FC = () => {
         <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-800 flex items-center justify-between">
           <span>{error}</span>
           <button onClick={loadUsers} className="text-sm font-medium text-red-700 hover:underline">
-            Retry
+            {t('users.retry')}
           </button>
         </div>
       )}
@@ -525,9 +528,11 @@ export const AdminUsersManager: React.FC = () => {
       {totalPages > 1 && (
         <div className="mt-6 flex items-center justify-between">
           <span className="text-sm text-gray-600">
-            Showing {(pagination.page - 1) * pagination.pageSize + 1} to{' '}
-            {Math.min(pagination.page * pagination.pageSize, filteredUsers.length)} of{' '}
-            {filteredUsers.length} users
+            {t('users.pagination.showing', {
+              from: (pagination.page - 1) * pagination.pageSize + 1,
+              to: Math.min(pagination.page * pagination.pageSize, filteredUsers.length),
+              total: filteredUsers.length,
+            })}
           </span>
           <div className="flex gap-2">
             <button
@@ -540,7 +545,7 @@ export const AdminUsersManager: React.FC = () => {
               disabled={pagination.page === 1}
               className="px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
             >
-              Previous
+              {t('users.pagination.previous')}
             </button>
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
               <button
@@ -565,7 +570,7 @@ export const AdminUsersManager: React.FC = () => {
               disabled={pagination.page === totalPages}
               className="px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
             >
-              Next
+              {t('users.pagination.next')}
             </button>
           </div>
         </div>
@@ -614,7 +619,7 @@ export const AdminUsersManager: React.FC = () => {
               });
               await loadUsers();
             } catch (err) {
-              alert(err instanceof Error ? err.message : 'Failed to send invitation');
+              alert(err instanceof Error ? err.message : t('users.errors.sendInvitation'));
             }
           }}
           onClose={() => setShowInvitationModal(false)}

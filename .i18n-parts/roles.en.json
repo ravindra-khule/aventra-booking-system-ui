@@ -1,0 +1,245 @@
+{
+  "roles": {
+    "title": "Roles & Permissions",
+    "subtitle": "Define custom roles with granular permission controls for team members",
+    "newRole": "New Role",
+    "error": "Error",
+    "loadError": "Failed to load roles and permissions data",
+    "searchPlaceholder": "Search roles by name or description...",
+    "stats": {
+      "builtInRoles": "Built-in Roles"
+    },
+    "tabs": {
+      "roleManagement": "Role Management",
+      "permissions": "Permissions",
+      "roleTemplates": "Role Templates",
+      "auditLogs": "Audit Logs"
+    },
+    "filters": {
+      "all": "All Roles ({{count}})",
+      "builtIn": "Built-in ({{count}})",
+      "custom": "Custom ({{count}})"
+    },
+    "empty": {
+      "title": "No roles found",
+      "tryAdjust": "Try adjusting your search terms",
+      "createFirst": "Create your first custom role to get started"
+    },
+    "card": {
+      "builtIn": "Built-in",
+      "users_one": "{{count}} user",
+      "users_other": "{{count}} users",
+      "permissions_one": "{{count}} permission",
+      "permissions_other": "{{count}} permissions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteTooltip": "Only Super Admin can delete records",
+      "duplicate": "Duplicate"
+    },
+    "aboutRoles": {
+      "title": "About Roles",
+      "groupPermissions": "Roles group permissions together for easier management",
+      "multipleRoles": "Assign multiple roles to a single user",
+      "builtInOrCustom": "Use built-in roles or create custom ones",
+      "inheritance": "Role inheritance enables permission hierarchy"
+    },
+    "categoriesInfo": {
+      "title": "Permission Categories",
+      "bookings": "Bookings: Create, edit, confirm, cancel bookings",
+      "customers": "Customers: Manage customer data and communications",
+      "finance": "Finance: Handle payments, invoices, and reports",
+      "tours": "Tours: Manage tour inventory and pricing"
+    },
+    "permissions": {
+      "viewForRole": "View Permissions for Role",
+      "roleOption": "{{name}} ({{count}} permissions)",
+      "granted": "Granted",
+      "builtIn": "Built-in",
+      "custom": "Custom",
+      "stats": {
+        "permissions": "Permissions",
+        "users": "Users",
+        "type": "Type",
+        "lastUpdated": "Last Updated"
+      },
+      "aboutTitle": "About Permissions",
+      "aboutSet": "Each role has a specific set of permissions",
+      "aboutControl": "Permissions control what actions users can perform",
+      "aboutInherit": "A user can be assigned multiple roles to inherit their combined permissions",
+      "aboutProtected": "Built-in roles have protected permission structures"
+    },
+    "templates": {
+      "loadError": "Failed to load role templates",
+      "infoTitle": "Quick Setup with Templates",
+      "infoDescription": "Start with a pre-configured role template and customize it to your needs. Templates come with recommended permission sets for common roles in your organization.",
+      "preset": "Preset Templates",
+      "custom": "Custom Templates",
+      "emptyTitle": "No templates available",
+      "emptyDescription": "Check back soon for role templates",
+      "permissions_one": "{{count}} permission",
+      "permissions_other": "{{count}} permissions"
+    },
+    "audit": {
+      "searchPlaceholder": "Search by target, user, or details...",
+      "refresh": "Refresh",
+      "refreshTooltip": "Refresh audit logs",
+      "allActions": "All Actions",
+      "by": "by {{name}}",
+      "affectedUsers_one": "Affected {{count}} user",
+      "affectedUsers_other": "Affected {{count}} users",
+      "actions": {
+        "roleCreated": "Role Created",
+        "roleUpdated": "Role Updated",
+        "roleDeleted": "Role Deleted",
+        "permissionGranted": "Permission Granted",
+        "permissionRevoked": "Permission Revoked",
+        "roleAssigned": "Role Assigned",
+        "roleUnassigned": "Role Unassigned"
+      },
+      "details": {
+        "timestamp": "Timestamp",
+        "target": "Target",
+        "changedBy": "Changed By",
+        "affectedUsers": "Affected Users",
+        "fullDetails": "Full Details"
+      },
+      "emptyTitle": "No audit logs found",
+      "emptyTryAdjust": "Try adjusting your search or filters",
+      "emptyWillAppear": "Changes to roles and permissions will appear here",
+      "aboutTitle": "About Audit Logs",
+      "aboutLogged": "All role and permission changes are logged automatically",
+      "aboutTrack": "Audit logs help you track who made what changes and when",
+      "aboutAffected": "You can see how many users were affected by each change",
+      "aboutRetained": "Logs are retained for compliance and security purposes",
+      "time": {
+        "justNow": "Just now",
+        "minutesAgo_one": "{{count}}m ago",
+        "minutesAgo_other": "{{count}}m ago",
+        "hoursAgo_one": "{{count}}h ago",
+        "hoursAgo_other": "{{count}}h ago",
+        "daysAgo_one": "{{count}}d ago",
+        "daysAgo_other": "{{count}}d ago"
+      }
+    },
+    "modal": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "creating": "Creating...",
+      "saving": "Saving...",
+      "duplicating": "Duplicating...",
+      "deleting": "Deleting...",
+      "validation": {
+        "nameRequired": "Role name is required",
+        "nameMinLength": "Role name must be at least 2 characters",
+        "descriptionRequired": "Description is required",
+        "permissionsRequired": "At least one permission must be selected"
+      },
+      "create": {
+        "title": "Create New Role",
+        "loadError": "Failed to load permissions",
+        "createError": "Failed to create role. Please try again.",
+        "roleName": "Role Name *",
+        "roleNamePlaceholder": "e.g., Tour Operator, Regional Manager",
+        "description": "Description *",
+        "descriptionPlaceholder": "Describe the purpose and responsibilities of this role...",
+        "parentRole": "Parent Role (Optional - for inheritance)",
+        "parentRoleNone": "None - Create standalone role",
+        "parentRoleHint": "Inherit permissions from a parent role as a base",
+        "permissionsLabel": "Permissions * ({{count}} selected)",
+        "toggleAll": "Toggle All",
+        "submit": "Create Role"
+      },
+      "edit": {
+        "title": "Edit Role: {{name}}",
+        "loadError": "Failed to load permissions",
+        "updateError": "Failed to update role. Please try again.",
+        "builtInWarning": "This is a built-in role. You can edit permissions but the basic structure is protected.",
+        "roleName": "Role Name *",
+        "description": "Description *",
+        "permissionsLabel": "Permissions * ({{count}} selected)",
+        "toggleAll": "Toggle All",
+        "submit": "Save Changes"
+      },
+      "duplicate": {
+        "title": "Duplicate Role",
+        "copyOf": "Copy of {{name}}",
+        "info": "Creating a copy of <strong>{{name}}</strong> with all {{count}} permissions.",
+        "newRoleName": "New Role Name *",
+        "permissionsToCopy": "Permissions to copy:",
+        "sourceRole": "Source role:",
+        "error": "Failed to duplicate role. Please try again.",
+        "submit": "Duplicate"
+      },
+      "delete": {
+        "title": "Delete Role",
+        "warningTitle": "Warning",
+        "warningMessage": "You are about to permanently delete the <strong>{{name}}</strong> role.",
+        "usersAssigned_one": "<strong>{{count}}</strong> user has this role assigned.",
+        "usersAssigned_other": "<strong>{{count}}</strong> users have this role assigned.",
+        "cannotUndo": "This action cannot be undone.",
+        "confirmLabel": "Type the role name to confirm",
+        "confirmPlaceholder": "Type \"{{name}}\" to confirm",
+        "confirmHint": "This helps prevent accidental deletion",
+        "confirmError": "Please type the role name to confirm deletion",
+        "deleteError": "Failed to delete role. Please try again.",
+        "submit": "Delete Role"
+      },
+      "template": {
+        "title": "Create Role from Template",
+        "defaultName": "{{name}} - Custom",
+        "permissionsIncluded_one": "{{count}} permission included",
+        "permissionsIncluded_other": "{{count}} permissions included",
+        "newRoleName": "New Role Name *",
+        "nameHint": "You can customize this name after creation",
+        "permissionsPreview": "Permissions Preview",
+        "noteLabel": "Note:",
+        "note": "This role will be created as a custom role. You can edit permissions and assign it to users immediately after creation.",
+        "createdFrom": "Created from {{name}} template: {{description}}",
+        "error": "Failed to create role from template. Please try again.",
+        "submit": "Create Role"
+      },
+      "userPermissions": {
+        "title": "Role & Permissions",
+        "forUser": "Permissions for {{name}} - {{roles}}",
+        "noRoles": "No roles assigned to this user",
+        "assignedRoles": "Assigned Roles ({{count}})",
+        "noteLabel": "Note:",
+        "note": "Permissions are managed through role assignments. To modify permissions, edit the user's assigned roles."
+      }
+    },
+    "passwordPolicy": {
+      "title": "Password Policies",
+      "overallStrength": "Overall Policy Strength",
+      "strength": {
+        "weak": "Weak",
+        "moderate": "Moderate",
+        "strong": "Strong",
+        "veryStrong": "Very Strong"
+      },
+      "minLength": "Minimum Length",
+      "characters_one": "{{count}} character",
+      "characters_other": "{{count}} characters",
+      "expiration": "Password Expiration",
+      "never": "Never",
+      "noExpiration": "No expiration",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "oneYear": "1 year",
+      "uppercaseLetters": "Uppercase Letters",
+      "requireUppercase": "Require at least one uppercase letter (A-Z)",
+      "lowercaseLetters": "Lowercase Letters",
+      "requireLowercase": "Require at least one lowercase letter (a-z)",
+      "numbers": "Numbers",
+      "requireNumber": "Require at least one number (0-9)",
+      "specialChars": "Special Characters",
+      "requireSpecialChars": "Require special characters (!@#$%^&*)",
+      "infoTitle": "Password Policy Information",
+      "infoApplies": "These policies apply to all new and reset passwords",
+      "infoReset": "Existing passwords will prompt reset on next login",
+      "infoTradeoffs": "Consider security vs. usability trade-offs",
+      "infoNist": "Recommend NIST guidelines: 12+ characters, no complexity rules",
+      "resetToDefault": "Reset to Default",
+      "savePolicies": "Save Policies"
+    }
+  }
+}

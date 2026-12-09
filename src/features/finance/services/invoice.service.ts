@@ -1,5 +1,10 @@
 /**
- * Invoice Service - Invoice management and operations
+ * Invoice Service - Invoice management backed by the real PHP API.
+ *
+ * Invoices are generated from bookings on the backend
+ * (api/invoice-get.php, api/invoices-list.php, api/invoice-send.php);
+ * this service maps them onto the Invoice view-model used by the
+ * finance components.
  */
 
 import {
@@ -13,500 +18,259 @@ import {
   SendInvoiceOptions,
   PaymentReminderOptions,
   InvoiceExportOptions,
-  InvoiceLineItem,
   InvoiceTemplate,
-  CreditNote,
   PaymentMethod,
 } from '../types/invoice.types';
 import { getActiveCurrency } from '../../../shared/utils';
+import {
+  BookingInvoiceService,
+  BookingInvoice,
+} from '../../bookings/services/invoice.service';
 
-// Mock data storage
-let invoices: Invoice[] = [
-  {
-    id: '1',
-    invoiceNumber: 'INV-2025-001',
-    bookingId: 'book-1',
-    issueDate: '2025-11-15',
-    dueDate: '2025-12-15',
-    paidDate: '2025-11-20',
-    status: InvoiceStatus.PAID,
-    recipient: {
-      customerId: 'cust-1',
-      name: 'Erik Andersson',
-      email: 'erik.andersson@example.com',
-      phone: '+46701234567',
-      address: 'Storgatan 1',
-      zipCode: '111 22',
-      city: 'Stockholm',
-      country: 'Sweden',
-    },
-    lineItems: [
-      {
-        id: 'line-1',
-        description: 'Island Adventure Tour - 2 persons',
-        quantity: 2,
-        unitPrice: 12000,
-        taxRate: 12,
-        amount: 24000,
-        taxAmount: 2880,
-        total: 26880,
-      },
-    ],
-    subtotal: 24000,
-    totalTax: 2880,
-    totalAmount: 26880,
-    paidAmount: 26880,
-    paymentDetails: {
-      method: PaymentMethod.STRIPE,
-      paidAmount: 26880,
-      paidDate: '2025-11-20',
-      transactionId: 'pi_3abc123',
-    },
-    currency: getActiveCurrency(),
-    remindersSent: 0,
-    createdAt: '2025-11-15T10:00:00Z',
-    createdBy: 'admin',
-    updatedAt: '2025-11-20T14:30:00Z',
-    sentAt: '2025-11-15T10:05:00Z',
-  },
-  {
-    id: '2',
-    invoiceNumber: 'INV-2025-002',
-    bookingId: 'book-2',
-    issueDate: '2025-11-20',
-    dueDate: '2025-12-20',
-    status: InvoiceStatus.SENT,
-    recipient: {
-      customerId: 'cust-2',
-      name: 'Anna Svensson',
-      email: 'anna.svensson@example.com',
-      phone: '+46709876543',
-      address: 'Vasagatan 10',
-      zipCode: '222 33',
-      city: 'Gothenburg',
-      country: 'Sweden',
-    },
-    lineItems: [
-      {
-        id: 'line-2',
-        description: 'Mountain Hiking Tour - 1 person',
-        quantity: 1,
-        unitPrice: 8500,
-        taxRate: 12,
-        amount: 8500,
-        taxAmount: 1020,
-        total: 9520,
-      },
-      {
-        id: 'line-3',
-        description: 'Equipment Rental',
-        quantity: 1,
-        unitPrice: 500,
-        taxRate: 25,
-        amount: 500,
-        taxAmount: 125,
-        total: 625,
-      },
-    ],
-    subtotal: 9000,
-    totalTax: 1145,
-    totalAmount: 10145,
-    paidAmount: 0,
-    currency: getActiveCurrency(),
-    remindersSent: 0,
-    createdAt: '2025-11-20T14:00:00Z',
-    createdBy: 'admin',
-    updatedAt: '2025-11-20T14:05:00Z',
-    sentAt: '2025-11-20T14:05:00Z',
-  },
-  {
-    id: '3',
-    invoiceNumber: 'INV-2025-003',
-    issueDate: '2025-10-15',
-    dueDate: '2025-11-15',
-    status: InvoiceStatus.OVERDUE,
-    recipient: {
-      customerId: 'cust-3',
-      name: 'Lars Johansson',
-      email: 'lars.johansson@example.com',
-      phone: '+46703456789',
-      address: 'Kungsgatan 5',
-      zipCode: '333 44',
-      city: 'Malmö',
-      country: 'Sweden',
-    },
-    lineItems: [
-      {
-        id: 'line-4',
-        description: 'Coastal Experience - 3 persons',
-        quantity: 3,
-        unitPrice: 7500,
-        taxRate: 12,
-        amount: 22500,
-        taxAmount: 2700,
-        total: 25200,
-      },
-    ],
-    subtotal: 22500,
-    totalTax: 2700,
-    totalAmount: 25200,
-    paidAmount: 0,
-    currency: getActiveCurrency(),
-    remindersSent: 2,
-    lastReminderDate: '2025-11-25',
-    createdAt: '2025-10-15T09:00:00Z',
-    createdBy: 'admin',
-    updatedAt: '2025-11-25T10:00:00Z',
-    sentAt: '2025-10-15T09:05:00Z',
-  },
-  {
-    id: '4',
-    invoiceNumber: 'INV-2025-004',
-    issueDate: '2025-11-28',
-    dueDate: '2025-12-28',
-    status: InvoiceStatus.DRAFT,
-    recipient: {
-      name: 'Maria Karlsson',
-      email: 'maria.karlsson@example.com',
-      address: 'Drottninggatan 20',
-      zipCode: '444 55',
-      city: 'Uppsala',
-      country: 'Sweden',
-    },
-    lineItems: [
-      {
-        id: 'line-5',
-        description: 'Winter Wonderland Tour - 4 persons',
-        quantity: 4,
-        unitPrice: 15000,
-        taxRate: 12,
-        amount: 60000,
-        taxAmount: 7200,
-        total: 67200,
-      },
-    ],
-    subtotal: 60000,
-    totalTax: 7200,
-    totalAmount: 67200,
-    paidAmount: 0,
-    currency: getActiveCurrency(),
-    remindersSent: 0,
-    createdAt: '2025-11-28T11:00:00Z',
-    createdBy: 'admin',
-    updatedAt: '2025-11-28T11:00:00Z',
-  },
-];
+const getApiUrl = (): string =>
+  (import.meta.env.VITE_REACT_APP_API_URL || 'http://localhost:5500') as string;
 
-let templates: InvoiceTemplate[] = [
-  {
-    id: 'template-1',
-    name: 'Default Template',
-    isDefault: true,
-    primaryColor: '#2563eb',
-    headerText: 'Swett Tours',
-    footerText: 'Thank you for choosing Swett Tours!',
-    termsAndConditions: 'Payment due within 30 days. Late payments may incur additional fees.',
-    bankDetails: {
-      bankName: 'Swedbank',
-      accountNumber: '1234-567890',
-      swiftBic: 'SWEDSESS',
-      iban: 'SE45 5000 0000 0583 9825 7466',
+const getAuthHeaders = (): Record<string, string> => {
+  const token = localStorage.getItem('auth_token');
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
+const DUE_DAYS = 30;
+
+const addDays = (dateIso: string, days: number): string => {
+  const d = new Date(dateIso);
+  d.setDate(d.getDate() + days);
+  return d.toISOString().split('T')[0];
+};
+
+/** Map backend payment/booking status to the UI InvoiceStatus enum. */
+const mapInvoiceStatus = (b: BookingInvoice, dueDate: string): InvoiceStatus => {
+  const pay = (b.paymentStatus || '').toLowerCase();
+  const booking = (b.bookingStatus || '').toLowerCase();
+  const today = new Date().toISOString().split('T')[0];
+
+  if (pay === 'refunded') return InvoiceStatus.REFUNDED;
+  if (booking === 'cancelled' || booking === 'refunded') return InvoiceStatus.CANCELLED;
+  if (pay === 'paid') return InvoiceStatus.PAID;
+  if (b.balance > 0 && dueDate < today) return InvoiceStatus.OVERDUE;
+  return b.sentAt ? InvoiceStatus.SENT : InvoiceStatus.DRAFT;
+};
+
+/** Map a backend invoice payload onto the UI Invoice view-model. */
+const mapToInvoice = (b: BookingInvoice): Invoice => {
+  const dueDate = addDays(b.issueDate, DUE_DAYS);
+  return {
+    id: String(b.booking.id),
+    invoiceNumber: b.invoiceNumber,
+    bookingId: String(b.booking.id),
+    issueDate: b.issueDate,
+    dueDate,
+    paidDate: b.paymentStatus === 'paid' ? b.sentAt || b.issueDate : undefined,
+    status: mapInvoiceStatus(b, dueDate),
+    recipient: {
+      name: b.customer.name || '',
+      email: b.customer.email || '',
+      phone: b.customer.phone || undefined,
+      address: b.customer.address || '',
+      zipCode: '',
+      city: '',
+      country: '',
     },
-  },
-];
+    lineItems: b.items.map((it, i) => ({
+      id: `line-${i}`,
+      description: it.description,
+      quantity: it.quantity,
+      unitPrice: it.unitPrice,
+      taxRate: 0,
+      amount: it.amount,
+      taxAmount: 0,
+      total: it.amount,
+    })),
+    subtotal: b.subtotal,
+    totalTax: 0,
+    totalAmount: b.total,
+    paidAmount: b.paid,
+    paymentDetails:
+      b.paid > 0
+        ? {
+            method: PaymentMethod.STRIPE,
+            paidAmount: b.paid,
+            paidDate: b.paymentStatus === 'paid' ? b.sentAt || undefined : undefined,
+            transactionId: b.booking.reference,
+          }
+        : undefined,
+    discountAmount: b.discount > 0 ? b.discount : undefined,
+    discountReason: b.promoCode ? `Promo code ${b.promoCode}` : undefined,
+    currency: b.currency || getActiveCurrency(),
+    reference: b.booking.reference,
+    remindersSent: 0,
+    createdAt: b.issueDate,
+    createdBy: 'system',
+    updatedAt: b.issueDate,
+    sentAt: b.sentAt || undefined,
+  };
+};
+
+const defaultTemplate: InvoiceTemplate = {
+  id: 'template-1',
+  name: 'Default Template',
+  isDefault: true,
+  primaryColor: '#2563eb',
+  headerText: 'Swett Tours',
+  footerText: 'Thank you for choosing Swett Tours!',
+  termsAndConditions: 'Payment due within 30 days. Late payments may incur additional fees.',
+};
 
 class InvoiceServiceClass {
-  // Generate next invoice number
-  private generateInvoiceNumber(): string {
-    const year = new Date().getFullYear();
-    const count = invoices.length + 1;
-    return `INV-${year}-${String(count).padStart(3, '0')}`;
-  }
-
-  // Calculate line item totals
-  private calculateLineItem(
-    item: Omit<InvoiceLineItem, 'id' | 'amount' | 'taxAmount' | 'total'>
-  ): InvoiceLineItem {
-    const amount = item.quantity * item.unitPrice;
-    const taxAmount = amount * (item.taxRate / 100);
-    const total = amount + taxAmount;
-
-    return {
-      ...item,
-      id: `line-${Date.now()}-${Math.random()}`,
-      amount,
-      taxAmount,
-      total,
-    };
-  }
-
-  // Calculate invoice totals
-  private calculateTotals(lineItems: InvoiceLineItem[], discountAmount: number = 0) {
-    const subtotal = lineItems.reduce((sum, item) => sum + item.amount, 0);
-    const totalTax = lineItems.reduce((sum, item) => sum + item.taxAmount, 0);
-    const totalAmount = subtotal + totalTax - discountAmount;
-
-    return { subtotal, totalTax, totalAmount };
-  }
-
   // Get all invoices with optional filtering
   async getInvoices(filters?: InvoiceFilters): Promise<Invoice[]> {
-    await new Promise(resolve => setTimeout(resolve, 300));
+    const response = await fetch(`${getApiUrl()}/api/invoices-list.php`, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || `Failed to load invoices (HTTP ${response.status})`);
+    }
 
-    let filtered = [...invoices];
+    let filtered: Invoice[] = (data.data || []).map(mapToInvoice);
 
     if (filters) {
       if (filters.status && filters.status.length > 0) {
         filtered = filtered.filter(inv => filters.status!.includes(inv.status));
       }
-
       if (filters.dateFrom) {
         filtered = filtered.filter(inv => inv.issueDate >= filters.dateFrom!);
       }
-
       if (filters.dateTo) {
         filtered = filtered.filter(inv => inv.issueDate <= filters.dateTo!);
       }
-
-      if (filters.customerId) {
-        filtered = filtered.filter(inv => inv.recipient.customerId === filters.customerId);
-      }
-
       if (filters.bookingId) {
         filtered = filtered.filter(inv => inv.bookingId === filters.bookingId);
       }
-
       if (filters.minAmount !== undefined) {
         filtered = filtered.filter(inv => inv.totalAmount >= filters.minAmount!);
       }
-
       if (filters.maxAmount !== undefined) {
         filtered = filtered.filter(inv => inv.totalAmount <= filters.maxAmount!);
       }
-
       if (filters.currency) {
         filtered = filtered.filter(inv => inv.currency === filters.currency);
       }
-
       if (filters.search) {
         const search = filters.search.toLowerCase();
         filtered = filtered.filter(
           inv =>
             inv.invoiceNumber.toLowerCase().includes(search) ||
             inv.recipient.name.toLowerCase().includes(search) ||
-            inv.recipient.email.toLowerCase().includes(search)
+            inv.recipient.email.toLowerCase().includes(search) ||
+            (inv.reference || '').toLowerCase().includes(search)
         );
       }
     }
 
     // Sort by issue date (newest first)
-    return filtered.sort((a, b) => new Date(b.issueDate).getTime() - new Date(a.issueDate).getTime());
-  }
-
-  // Get single invoice by ID
-  async getInvoiceById(id: string): Promise<Invoice | null> {
-    await new Promise(resolve => setTimeout(resolve, 200));
-    return invoices.find(inv => inv.id === id) || null;
-  }
-
-  // Create new invoice
-  async createInvoice(input: CreateInvoiceInput): Promise<Invoice> {
-    await new Promise(resolve => setTimeout(resolve, 500));
-
-    const lineItems = input.lineItems.map(item => this.calculateLineItem(item));
-    const { subtotal, totalTax, totalAmount } = this.calculateTotals(
-      lineItems,
-      input.discountAmount || 0
+    return filtered.sort(
+      (a, b) => new Date(b.issueDate).getTime() - new Date(a.issueDate).getTime()
     );
+  }
 
-    const invoice: Invoice = {
-      id: `inv-${Date.now()}`,
-      invoiceNumber: this.generateInvoiceNumber(),
-      bookingId: input.bookingId,
-      issueDate: new Date().toISOString().split('T')[0],
-      dueDate: input.dueDate,
-      status: InvoiceStatus.DRAFT,
-      recipient: input.recipient,
-      lineItems,
-      subtotal,
-      totalTax,
-      totalAmount,
-      paidAmount: 0,
-      discountAmount: input.discountAmount,
-      discountReason: input.discountReason,
-      currency: input.currency || getActiveCurrency(),
-      reference: input.reference,
-      ourReference: input.ourReference,
-      notes: input.notes,
-      internalNotes: input.internalNotes,
-      templateId: input.templateId || templates.find(t => t.isDefault)?.id,
-      remindersSent: 0,
-      createdAt: new Date().toISOString(),
-      createdBy: 'admin', // TODO: Get from auth context
-      updatedAt: new Date().toISOString(),
-    };
+  // Get single invoice by booking id
+  async getInvoiceById(id: string): Promise<Invoice | null> {
+    const data = await BookingInvoiceService.getInvoice(id);
+    return mapToInvoice(data);
+  }
 
-    invoices.push(invoice);
+  // Generate the invoice for a booking (materializes it on the backend)
+  async generateFromBooking(bookingId: string): Promise<Invoice> {
+    return this.getInvoiceById(bookingId) as Promise<Invoice>;
+  }
+
+  // Create invoice — only booking-derived invoices are supported
+  async createInvoice(input: CreateInvoiceInput): Promise<Invoice> {
+    if (!input.bookingId) {
+      throw new Error(
+        'Manual invoices are not supported yet - create the invoice from a booking instead.'
+      );
+    }
+    const invoice = await this.getInvoiceById(input.bookingId);
+    if (!invoice) {
+      throw new Error('Booking not found');
+    }
     return invoice;
   }
 
-  // Update existing invoice
-  async updateInvoice(id: string, input: UpdateInvoiceInput): Promise<Invoice> {
-    await new Promise(resolve => setTimeout(resolve, 500));
+  // Update invoice - booking-derived invoices are read-only
+  async updateInvoice(_id: string, _input: UpdateInvoiceInput): Promise<Invoice> {
+    throw new Error('Invoices are generated from bookings and cannot be edited directly.');
+  }
 
-    const invoice = invoices.find(inv => inv.id === id);
+  // Delete invoice - booking-derived invoices are managed via the booking
+  async deleteInvoice(_id: string): Promise<void> {
+    throw new Error('Invoices are generated from bookings and cannot be deleted directly.');
+  }
+
+  // Download the invoice PDF generated by the backend
+  async downloadInvoicePdf(invoice: Invoice): Promise<void> {
+    await BookingInvoiceService.downloadInvoicePdf(invoice.bookingId || invoice.id);
+  }
+
+  // Send invoice via email (PDF attached)
+  async sendInvoice(id: string, _options: SendInvoiceOptions): Promise<Invoice> {
+    await BookingInvoiceService.sendInvoiceEmail(id);
+    const invoice = await this.getInvoiceById(id);
     if (!invoice) {
-      throw new Error('Invoice not found');
+      throw new Error('Invoice not found after sending');
     }
-
-    if (invoice.status === InvoiceStatus.PAID || invoice.status === InvoiceStatus.CANCELLED) {
-      throw new Error('Cannot update paid or cancelled invoice');
-    }
-
-    if (input.recipient) {
-      invoice.recipient = { ...invoice.recipient, ...input.recipient };
-    }
-
-    if (input.lineItems) {
-      invoice.lineItems = input.lineItems.map(item => this.calculateLineItem(item));
-      const totals = this.calculateTotals(invoice.lineItems, invoice.discountAmount || 0);
-      invoice.subtotal = totals.subtotal;
-      invoice.totalTax = totals.totalTax;
-      invoice.totalAmount = totals.totalAmount;
-    }
-
-    if (input.dueDate) invoice.dueDate = input.dueDate;
-    if (input.status) invoice.status = input.status;
-    if (input.discountAmount !== undefined) {
-      invoice.discountAmount = input.discountAmount;
-      const totals = this.calculateTotals(invoice.lineItems, input.discountAmount);
-      invoice.totalAmount = totals.totalAmount;
-    }
-    if (input.discountReason !== undefined) invoice.discountReason = input.discountReason;
-    if (input.reference !== undefined) invoice.reference = input.reference;
-    if (input.ourReference !== undefined) invoice.ourReference = input.ourReference;
-    if (input.notes !== undefined) invoice.notes = input.notes;
-    if (input.internalNotes !== undefined) invoice.internalNotes = input.internalNotes;
-
-    invoice.updatedAt = new Date().toISOString();
-
     return invoice;
   }
 
-  // Delete invoice (only drafts)
-  async deleteInvoice(id: string): Promise<void> {
-    await new Promise(resolve => setTimeout(resolve, 300));
-
-    const invoice = invoices.find(inv => inv.id === id);
+  // Record payment -> marks the booking payment as paid
+  async recordPayment(id: string, _payment: RecordPaymentInput): Promise<Invoice> {
+    const response = await fetch(`${getApiUrl()}/api/bookings-update.php`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+      body: JSON.stringify({ id, paymentStatus: 'paid' }),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || 'Failed to record payment');
+    }
+    const invoice = await this.getInvoiceById(id);
     if (!invoice) {
       throw new Error('Invoice not found');
     }
-
-    if (invoice.status !== InvoiceStatus.DRAFT) {
-      throw new Error('Can only delete draft invoices');
-    }
-
-    invoices = invoices.filter(inv => inv.id !== id);
-  }
-
-  // Send invoice via email
-  async sendInvoice(id: string, options: SendInvoiceOptions): Promise<Invoice> {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
-    const invoice = invoices.find(inv => inv.id === id);
-    if (!invoice) {
-      throw new Error('Invoice not found');
-    }
-
-    if (invoice.status === InvoiceStatus.DRAFT) {
-      invoice.status = InvoiceStatus.SENT;
-    }
-
-    invoice.sentAt = new Date().toISOString();
-    invoice.updatedAt = new Date().toISOString();
-
-    // TODO: Integrate with email service
-    console.log('Sending invoice via email:', options);
-
     return invoice;
   }
 
-  // Record payment
-  async recordPayment(id: string, payment: RecordPaymentInput): Promise<Invoice> {
-    await new Promise(resolve => setTimeout(resolve, 500));
-
-    const invoice = invoices.find(inv => inv.id === id);
-    if (!invoice) {
-      throw new Error('Invoice not found');
-    }
-
-    invoice.paidAmount += payment.amount;
-    invoice.paymentDetails = {
-      method: payment.method,
-      paidAmount: payment.amount,
-      paidDate: payment.paidDate,
-      transactionId: payment.transactionId,
-      reference: payment.reference,
-    };
-
-    if (invoice.paidAmount >= invoice.totalAmount) {
-      invoice.status = InvoiceStatus.PAID;
-      invoice.paidDate = payment.paidDate;
-    }
-
-    invoice.updatedAt = new Date().toISOString();
-
-    return invoice;
-  }
-
-  // Send payment reminder
+  // Send payment reminder via the booking notification system
   async sendPaymentReminder(options: PaymentReminderOptions): Promise<Invoice> {
-    await new Promise(resolve => setTimeout(resolve, 800));
-
-    const invoice = invoices.find(inv => inv.id === options.invoiceId);
+    const response = await fetch(`${getApiUrl()}/api/bookings-notify.php`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+      body: JSON.stringify({ bookingId: Number(options.invoiceId), event: 'payment_reminder' }),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || 'Failed to send payment reminder');
+    }
+    const invoice = await this.getInvoiceById(options.invoiceId);
     if (!invoice) {
       throw new Error('Invoice not found');
     }
-
-    if (invoice.status === InvoiceStatus.PAID || invoice.status === InvoiceStatus.CANCELLED) {
-      throw new Error('Cannot send reminder for paid or cancelled invoice');
-    }
-
     invoice.remindersSent += 1;
-    invoice.lastReminderDate = new Date().toISOString().split('T')[0];
-    invoice.updatedAt = new Date().toISOString();
-
-    // TODO: Integrate with email service
-    console.log('Sending payment reminder:', options);
-
     return invoice;
   }
 
-  // Mark invoice as overdue (automated check)
+  // Overdue invoices (derived from the live list)
   async checkOverdueInvoices(): Promise<Invoice[]> {
-    await new Promise(resolve => setTimeout(resolve, 300));
-
-    const today = new Date().toISOString().split('T')[0];
-    const overdueInvoices: Invoice[] = [];
-
-    for (const invoice of invoices) {
-      if (
-        invoice.status === InvoiceStatus.SENT &&
-        invoice.dueDate < today &&
-        invoice.paidAmount < invoice.totalAmount
-      ) {
-        invoice.status = InvoiceStatus.OVERDUE;
-        invoice.updatedAt = new Date().toISOString();
-        overdueInvoices.push(invoice);
-      }
-    }
-
-    return overdueInvoices;
+    const all = await this.getInvoices();
+    return all.filter(inv => inv.status === InvoiceStatus.OVERDUE);
   }
 
   // Get invoice statistics
   async getInvoiceStats(): Promise<InvoiceStats> {
-    await new Promise(resolve => setTimeout(resolve, 300));
+    const invoices = await this.getInvoices();
 
     const stats: InvoiceStats = {
       total: invoices.length,
@@ -527,27 +291,23 @@ class InvoiceServiceClass {
     let paidInvoicesCount = 0;
 
     for (const invoice of invoices) {
-      // Count by status
       if (invoice.status === InvoiceStatus.DRAFT) stats.draft++;
       else if (invoice.status === InvoiceStatus.SENT) stats.sent++;
       else if (invoice.status === InvoiceStatus.PAID) stats.paid++;
       else if (invoice.status === InvoiceStatus.OVERDUE) stats.overdue++;
       else if (invoice.status === InvoiceStatus.CANCELLED) stats.cancelled++;
 
-      // Revenue calculations
       stats.totalRevenue += invoice.totalAmount;
       stats.paidRevenue += invoice.paidAmount;
 
       if (invoice.status !== InvoiceStatus.PAID && invoice.status !== InvoiceStatus.CANCELLED) {
         const outstanding = invoice.totalAmount - invoice.paidAmount;
         stats.outstandingRevenue += outstanding;
-
         if (invoice.status === InvoiceStatus.OVERDUE) {
           stats.overdueRevenue += outstanding;
         }
       }
 
-      // Average payment time
       if (invoice.status === InvoiceStatus.PAID && invoice.paidDate) {
         const issueDate = new Date(invoice.issueDate);
         const paidDate = new Date(invoice.paidDate);
@@ -565,58 +325,57 @@ class InvoiceServiceClass {
     return stats;
   }
 
-  // Generate invoice from booking
-  async generateFromBooking(bookingId: string): Promise<Invoice> {
-    // TODO: Fetch booking data and create invoice
-    throw new Error('Not implemented - requires booking service integration');
-  }
-
-  // Export invoices
+  // Export invoices (CSV)
   async exportInvoices(options: InvoiceExportOptions): Promise<Blob> {
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    const invoices = await this.getInvoices(options.filters);
+    const selected = options.invoiceIds?.length
+      ? invoices.filter(inv => options.invoiceIds!.includes(inv.id))
+      : invoices;
 
-    // TODO: Implement actual export functionality
-    console.log('Exporting invoices:', options);
+    if (options.format === 'CSV') {
+      const headers = [
+        'Invoice Number',
+        'Booking',
+        'Customer',
+        'Email',
+        'Issue Date',
+        'Due Date',
+        'Status',
+        'Total',
+        'Paid',
+        'Balance',
+        'Currency',
+      ];
+      const rows = selected.map(inv => [
+        inv.invoiceNumber,
+        inv.reference || '',
+        inv.recipient.name,
+        inv.recipient.email,
+        inv.issueDate,
+        inv.dueDate,
+        inv.status,
+        String(inv.totalAmount),
+        String(inv.paidAmount),
+        String(inv.totalAmount - inv.paidAmount),
+        inv.currency,
+      ]);
+      const csv = [headers, ...rows]
+        .map(row => row.map(field => `"${String(field).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+      return new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    }
 
-    return new Blob(['Export data'], { type: 'application/pdf' });
+    throw new Error(`Export format ${options.format} is not supported - use CSV or Download PDF per invoice.`);
   }
 
-  // Get invoice templates
+  // Get invoice templates (static default)
   async getTemplates(): Promise<InvoiceTemplate[]> {
-    await new Promise(resolve => setTimeout(resolve, 200));
-    return [...templates];
+    return [{ ...defaultTemplate }];
   }
 
-  // Create or update template
+  // Create or update template (single default template)
   async saveTemplate(template: Partial<InvoiceTemplate>): Promise<InvoiceTemplate> {
-    await new Promise(resolve => setTimeout(resolve, 500));
-
-    if (template.id) {
-      const index = templates.findIndex(t => t.id === template.id);
-      if (index >= 0) {
-        templates[index] = { ...templates[index], ...template } as InvoiceTemplate;
-        return templates[index];
-      }
-    }
-
-    const newTemplate: InvoiceTemplate = {
-      id: `template-${Date.now()}`,
-      name: template.name || 'New Template',
-      isDefault: template.isDefault || false,
-      primaryColor: template.primaryColor || '#2563eb',
-      headerText: template.headerText,
-      footerText: template.footerText,
-      termsAndConditions: template.termsAndConditions,
-      bankDetails: template.bankDetails,
-    };
-
-    // If this is set as default, unset others
-    if (newTemplate.isDefault) {
-      templates.forEach(t => (t.isDefault = false));
-    }
-
-    templates.push(newTemplate);
-    return newTemplate;
+    return { ...defaultTemplate, ...template } as InvoiceTemplate;
   }
 }
 

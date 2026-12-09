@@ -112,6 +112,29 @@ const SettingsPage: React.FC = () => {
     const value = editingSettings[setting.key] || '';
     const isEncrypted = ['key', 'secret', 'password'].some(term => setting.key.toLowerCase().includes(term));
 
+    // Boolean settings render as an enable/disable toggle
+    if (setting.type === 'boolean') {
+      const checked = ['1', 'true', 'yes', 'on'].includes(value.toLowerCase());
+      return (
+        <div key={setting.key} className="setting-field">
+          <label htmlFor={setting.key}>
+            <div className="field-label">
+              <span>{setting.description}</span>
+            </div>
+          </label>
+          <label className="setting-toggle" style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+            <input
+              id={setting.key}
+              type="checkbox"
+              checked={checked}
+              onChange={(e) => handleInputChange(setting.key, e.target.checked ? '1' : '0')}
+            />
+            <span>{checked ? 'Enabled' : 'Disabled'}</span>
+          </label>
+        </div>
+      );
+    }
+
     return (
       <div key={setting.key} className="setting-field">
         <label htmlFor={setting.key}>

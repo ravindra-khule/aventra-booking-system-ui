@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, ChevronDown, ChevronUp, Lock, Eye } from 'lucide-react';
 import { AdminUser, RolePermission, Permission } from '../types/userManagementTypes';
+import { useTranslation } from 'react-i18next';
 
 interface RolePermissionsModalProps {
   user: AdminUser;
@@ -251,6 +252,7 @@ export const RolePermissionsModal: React.FC<RolePermissionsModalProps> = ({
   user,
   onClose,
 }) => {
+  const { t } = useTranslation('settings');
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
     new Set()
   );
@@ -303,10 +305,10 @@ export const RolePermissionsModal: React.FC<RolePermissionsModalProps> = ({
         <div className="flex items-center justify-between p-6 border-b border-gray-200 sticky top-0 bg-white">
           <div>
             <h2 className="text-2xl font-bold text-gray-900">
-              Role & Permissions
+              {t('roles.modal.userPermissions.title')}
             </h2>
             <p className="text-sm text-gray-600 mt-1">
-              Permissions for {user.name} - {user.roles.join(', ')}
+              {t('roles.modal.userPermissions.forUser', { name: user.name, roles: user.roles.join(', ') })}
             </p>
           </div>
           <button
@@ -322,14 +324,14 @@ export const RolePermissionsModal: React.FC<RolePermissionsModalProps> = ({
           {user.roles.length === 0 ? (
             <div className="text-center py-8">
               <Lock className="h-12 w-12 text-gray-300 mx-auto mb-3" />
-              <p className="text-gray-500">No roles assigned to this user</p>
+              <p className="text-gray-500">{t('roles.modal.userPermissions.noRoles')}</p>
             </div>
           ) : (
             <>
               {/* Assigned Roles Summary */}
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
                 <p className="text-sm font-semibold text-blue-900 mb-3">
-                  Assigned Roles ({user.roles.length})
+                  {t('roles.modal.userPermissions.assignedRoles', { count: user.roles.length })}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {user.roles.map((role) => (
@@ -385,9 +387,8 @@ export const RolePermissionsModal: React.FC<RolePermissionsModalProps> = ({
               {/* Note */}
               <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
                 <p className="text-sm text-amber-900">
-                  <span className="font-semibold">Note:</span> Permissions are
-                  managed through role assignments. To modify permissions, edit the
-                  user's assigned roles.
+                  <span className="font-semibold">{t('roles.modal.userPermissions.noteLabel')}</span>{' '}
+                  {t('roles.modal.userPermissions.note')}
                 </p>
               </div>
             </>
@@ -400,7 +401,7 @@ export const RolePermissionsModal: React.FC<RolePermissionsModalProps> = ({
             onClick={onClose}
             className="px-6 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium"
           >
-            Close
+            {t('roles.modal.close')}
           </button>
         </div>
       </div>
