@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   BarChart,
   Bar,
@@ -37,10 +38,11 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
   data,
   isLoading = false,
 }) => {
+  const { t } = useTranslation('admin');
   const [selectedSegment, setSelectedSegment] = useState<string | null>(null);
 
   if (isLoading) {
-    return <div className={styles.loadingState}>Loading CLV data...</div>;
+    return <div className={styles.loadingState}>{t('marketingPage.analytics.clv.loading')}</div>;
   }
 
   const segmentChartData = data.segments.map((segment) => ({
@@ -57,7 +59,7 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h3>Customer Lifetime Value (CLV) Analysis</h3>
+        <h3>{t('marketingPage.analytics.clv.title')}</h3>
       </div>
 
       <div className={styles.summaryCards}>
@@ -66,7 +68,7 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
             <DollarSign size={24} color="#2563eb" />
           </div>
           <div className={styles.cardContent}>
-            <div className={styles.cardLabel}>Average CLV</div>
+            <div className={styles.cardLabel}>{t('marketingPage.analytics.clv.averageClv')}</div>
             <div className={styles.cardValue}>€{data.overallAverageCLV.toFixed(2)}</div>
           </div>
         </div>
@@ -76,7 +78,7 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
             <Users size={24} color="#10b981" />
           </div>
           <div className={styles.cardContent}>
-            <div className={styles.cardLabel}>Total Customer Value</div>
+            <div className={styles.cardLabel}>{t('marketingPage.analytics.clv.totalCustomerValue')}</div>
             <div className={styles.cardValue}>€{data.totalCustomerValue.toLocaleString()}</div>
           </div>
         </div>
@@ -86,7 +88,7 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
             <TrendingUp size={24} color="#f59e0b" />
           </div>
           <div className={styles.cardContent}>
-            <div className={styles.cardLabel}>Total Customers</div>
+            <div className={styles.cardLabel}>{t('totalCustomers')}</div>
             <div className={styles.cardValue}>
               {data.segments.reduce((sum, s) => sum + s.customerCount, 0).toLocaleString()}
             </div>
@@ -96,7 +98,7 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
 
       <div className={styles.chartsGrid}>
         <div className={styles.chartContainer}>
-          <h4>CLV by Segment</h4>
+          <h4>{t('marketingPage.analytics.clv.clvBySegment')}</h4>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={segmentChartData}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
@@ -112,13 +114,13 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
                 formatter={(value) => `€${(value as number).toFixed(2)}`}
               />
               <Legend />
-              <Bar dataKey="average" fill="#2563eb" radius={[8, 8, 0, 0]} />
+              <Bar dataKey="average" name={t('marketingPage.analytics.clv.legendAverage')} fill="#2563eb" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className={styles.chartContainer}>
-          <h4>Acquisition Cost vs CLV</h4>
+          <h4>{t('marketingPage.analytics.clv.acqCostVsClv')}</h4>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={segmentChartData}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
@@ -134,8 +136,8 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
                 formatter={(value) => `€${(value as number).toFixed(2)}`}
               />
               <Legend />
-              <Bar dataKey="acquisitionCost" fill="#ef4444" radius={[8, 8, 0, 0]} />
-              <Bar dataKey="average" fill="#10b981" radius={[8, 8, 0, 0]} />
+              <Bar dataKey="acquisitionCost" name={t('marketingPage.analytics.clv.legendAcqCost')} fill="#ef4444" radius={[8, 8, 0, 0]} />
+              <Bar dataKey="average" name={t('marketingPage.analytics.clv.legendAverage')} fill="#10b981" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -156,23 +158,23 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
             <div className={styles.segmentName}>{segment.segment}</div>
             <div className={styles.segmentMetrics}>
               <div className={styles.metric}>
-                <span className={styles.label}>Customers</span>
+                <span className={styles.label}>{t('marketingPage.analytics.clv.customers')}</span>
                 <span className={styles.value}>{segment.customerCount}</span>
               </div>
               <div className={styles.metric}>
-                <span className={styles.label}>Avg CLV</span>
+                <span className={styles.label}>{t('marketingPage.analytics.clv.avgClv')}</span>
                 <span className={styles.value}>€{segment.averageCLV.toFixed(2)}</span>
               </div>
               <div className={styles.metric}>
-                <span className={styles.label}>Total CLV</span>
+                <span className={styles.label}>{t('marketingPage.analytics.clv.totalClv')}</span>
                 <span className={styles.value}>€{segment.totalCLV.toLocaleString()}</span>
               </div>
               <div className={styles.metric}>
-                <span className={styles.label}>Acq. Cost</span>
+                <span className={styles.label}>{t('marketingPage.analytics.clv.acqCost')}</span>
                 <span className={styles.value}>€{segment.acquisitionCost.toFixed(2)}</span>
               </div>
               <div className={styles.metric}>
-                <span className={styles.label}>Margin</span>
+                <span className={styles.label}>{t('marketingPage.analytics.clv.margin')}</span>
                 <span className={`${styles.value} ${styles.margin}`}>{segment.profitMargin.toFixed(1)}%</span>
               </div>
             </div>
@@ -182,14 +184,14 @@ export const CLVAnalyticsComponent: React.FC<CLVAnalyticsProps> = ({
 
       {selectedSegmentData && (
         <div className={styles.topCustomers}>
-          <h4>Top Customers - {selectedSegmentData.segment} Segment</h4>
+          <h4>{t('marketingPage.analytics.clv.topCustomers', { segment: selectedSegmentData.segment })}</h4>
           <table className={styles.table}>
             <thead>
               <tr>
-                <th>Customer Name</th>
+                <th>{t('marketingPage.analytics.clv.customerName')}</th>
                 <th>CLV</th>
-                <th>Purchase Count</th>
-                <th>Last Purchase</th>
+                <th>{t('marketingPage.analytics.clv.purchaseCount')}</th>
+                <th>{t('marketingPage.analytics.clv.lastPurchase')}</th>
               </tr>
             </thead>
             <tbody>

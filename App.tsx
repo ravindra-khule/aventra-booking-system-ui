@@ -18,6 +18,8 @@ import { TourManagement } from './pages/admin/tours/TourManagement';
 import { PricingAvailability } from './pages/admin/tours/PricingAvailability';
 import { Itineraries } from './pages/admin/tours/Itineraries';
 import { TourAddons } from './pages/admin/tours/TourAddons';
+import { GuidesManager } from './pages/admin/tours/GuidesManager';
+import { TeamMembersManager } from './pages/admin/content/TeamMembersManager';
 import { PaymentsRefunds } from './pages/admin/finance/PaymentsRefunds';
 import { Invoices } from './pages/admin/finance/Invoices';
 import { FinanceReports } from './pages/admin/finance/FinanceReports';
@@ -152,6 +154,18 @@ const AppRoutes = () => {
             <Route path="/admin/tours/addons" element={
                 <ProtectedRoute requiredRole={UserRole.ADMIN}>
                     <AdminLayout><TourAddons /></AdminLayout>
+                </ProtectedRoute>
+            } />
+            <Route path="/admin/tours/guides" element={
+                <ProtectedRoute requiredRole={UserRole.ADMIN}>
+                    <AdminLayout><GuidesManager /></AdminLayout>
+                </ProtectedRoute>
+            } />
+
+            {/* Content Routes */}
+            <Route path="/admin/content/team-members" element={
+                <ProtectedRoute requiredRole={UserRole.ADMIN}>
+                    <AdminLayout><TeamMembersManager /></AdminLayout>
                 </ProtectedRoute>
             } />
 

@@ -27,7 +27,9 @@ const formatSEK = (value: number): string => {
   return `${Math.round(value)} SEK`;
 };
 
-const StatCard = ({ title, value, change, icon: Icon, color, trend }: any) => (
+const StatCard = ({ title, value, change, icon: Icon, color, trend }: any) => {
+  const { t } = useTranslation();
+  return (
   <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
     <div className="flex items-center justify-between mb-4">
       <p className="text-sm font-medium text-gray-600">{title}</p>
@@ -40,12 +42,13 @@ const StatCard = ({ title, value, change, icon: Icon, color, trend }: any) => (
       {change !== undefined && (
         <div className={`flex items-center text-sm ${change >= 0 ? 'text-green-600' : 'text-red-600'}`}>
           {trend === 'up' ? <TrendingUp className="h-4 w-4 mr-1" /> : <TrendingDown className="h-4 w-4 mr-1" />}
-          <span>{Math.abs(change)}% {change >= 0 ? 'increase' : 'decrease'}</span>
+          <span>{Math.abs(change)}% {change >= 0 ? t('admin:dashboardPage.increase') : t('admin:dashboardPage.decrease')}</span>
         </div>
       )}
     </div>
   </div>
-);
+  );
+};
 
 const AlertWidget: React.FC<{ alert: Alert }> = ({ alert }) => {
   const bgColor = {

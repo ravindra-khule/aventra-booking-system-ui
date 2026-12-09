@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Calendar, MapPin, Zap, Filter, ChevronDown } from 'lucide-react';
 import { AdminUser, ActivityLog, ActionType } from '../types/userManagementTypes';
+import { useTranslation } from 'react-i18next';
 
 interface ActivityLogsModalProps {
   user: AdminUser;
@@ -107,10 +108,24 @@ const ACTION_COLORS: Record<ActionType, string> = {
   update_role: 'bg-orange-100 text-orange-700',
 };
 
+// Map action types to translation keys under users.actionTypes.*
+const ACTION_KEY: Record<ActionType, string> = {
+  login: 'login',
+  logout: 'logout',
+  create_user: 'createUser',
+  edit_user: 'editUser',
+  delete_user: 'deleteUser',
+  change_password: 'changePassword',
+  enable_2fa: 'enable2fa',
+  disable_2fa: 'disable2fa',
+  update_role: 'updateRole',
+};
+
 export const ActivityLogsModal: React.FC<ActivityLogsModalProps> = ({
   user,
   onClose,
 }) => {
+  const { t } = useTranslation('settings');
   const [filters, setFilters] = useState<{
     actionType: ActionType | 'all';
     dateRange: 'all' | '7days' | '30days' | '90days';
@@ -152,10 +167,10 @@ export const ActivityLogsModal: React.FC<ActivityLogsModalProps> = ({
     const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
 
-    if (days > 0) return `${days}d ago`;
-    if (hours > 0) return `${hours}h ago`;
-    if (minutes > 0) return `${minutes}m ago`;
-    return 'Just now';
+    if (days > 0) return t('users.time.daysAgoShort', { count: days });
+    if (hours > 0) return t('users.time.hoursAgoShort', { count: hours });
+    if (minutes > 0) return t('users.time.minutesAgoShort', { count: minutes });
+    return t('users.time.justNow');
   };
 
   return (
@@ -164,9 +179,9 @@ export const ActivityLogsModal: React.FC<ActivityLogsModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200 flex-shrink-0">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">Activity Logs</h2>
+            <h2 className="text-2xl font-bold text-gray-900">{t('users.activityLogs.title')}</h2>
             <p className="text-sm text-gray-600 mt-1">
-              Activity history for {user.name}
+              {t('users.activityLogs.subtitle', { name: user.name })}
             </p>
           </div>
           <button
@@ -185,7 +200,7 @@ export const ActivityLogsModal: React.FC<ActivityLogsModalProps> = ({
               className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg hover:bg-white transition"
             >
               <Filter className="h-4 w-4 text-gray-600" />
-              Filters
+              {t('users.filters.button')}
               <ChevronDown className="h-4 w-4 text-gray-400" />
             </button>
 
@@ -193,7 +208,7 @@ export const ActivityLogsModal: React.FC<ActivityLogsModalProps> = ({
               <div className="absolute top-12 left-0 bg-white border border-gray-200 rounded-lg shadow-lg p-4 z-10 w-72">
                 <div className="mb-4">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Action Type
+                    {t('users.filters.actionType')}
                   </label>
                   <select
                     value={filters.actionType}
@@ -205,22 +220,22 @@ export const ActivityLogsModal: React.FC<ActivityLogsModalProps> = ({
                     }
                     className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="all">All Actions</option>
-                    <option value="login">Login</option>
-                    <option value="logout">Logout</option>
-                    <option value="create_user">Create User</option>
-                    <option value="edit_user">Edit User</option>
-                    <option value="delete_user">Delete User</option>
-                    <option value="change_password">Change Password</option>
-                    <option value="enable_2fa">Enable 2FA</option>
-                    <option value="disable_2fa">Disable 2FA</option>
-                    <option value="update_role">Update Role</option>
+                    <option value="all">{t('users.filters.allActions')}</option>
+                    <option value="login">{t('users.actionTypes.login')}</option>
+                    <option value="logout">{t('users.actionTypes.logout')}</option>
+                    <option value="create_user">{t('users.actionTypes.createUser')}</option>
+                    <option value="edit_user">{t('users.actionTypes.editUser')}</option>
+                    <option value="delete_user">{t('users.actionTypes.deleteUser')}</option>
+                    <option value="change_password">{t('users.actionTypes.changePassword')}</option>
+                    <option value="enable_2fa">{t('users.actionTypes.enable2fa')}</option>
+                    <option value="disable_2fa">{t('users.actionTypes.disable2fa')}</option>
+                    <option value="update_role">{t('users.actionTypes.updateRole')}</option>
                   </select>
                 </div>
 
                 <div className="mb-4">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Date Range
+                    {t('users.filters.dateRange')}
                   </label>
                   <select
                     value={filters.dateRange}
@@ -232,10 +247,10 @@ export const ActivityLogsModal: React.FC<ActivityLogsModalProps> = ({
                     }
                     className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="7days">Last 7 days</option>
-                    <option value="30days">Last 30 days</option>
-                    <option value="90days">Last 90 days</option>
-                    <option value="all">All time</option>
+                    <option value="7days">{t('users.filters.last7days')}</option>
+                    <option value="30days">{t('users.filters.last30days')}</option>
+                    <option value="90days">{t('users.filters.last90days')}</option>
+                    <option value="all">{t('users.filters.allTime')}</option>
                   </select>
                 </div>
 
@@ -249,14 +264,14 @@ export const ActivityLogsModal: React.FC<ActivityLogsModalProps> = ({
                   }}
                   className="w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition"
                 >
-                  Reset Filters
+                  {t('users.filters.reset')}
                 </button>
               </div>
             )}
           </div>
 
           <span className="ml-4 text-sm text-gray-600">
-            {filteredLogs.length} log{filteredLogs.length !== 1 ? 's' : ''}
+            {t('users.activityLogs.count', { count: filteredLogs.length })}
           </span>
         </div>
 
@@ -264,7 +279,7 @@ export const ActivityLogsModal: React.FC<ActivityLogsModalProps> = ({
         <div className="flex-1 overflow-y-auto">
           {filteredLogs.length === 0 ? (
             <div className="flex items-center justify-center h-32">
-              <p className="text-gray-500">No activity logs found</p>
+              <p className="text-gray-500">{t('users.activityLogs.empty')}</p>
             </div>
           ) : (
             <div className="p-4 space-y-3">
@@ -309,13 +324,7 @@ export const ActivityLogsModal: React.FC<ActivityLogsModalProps> = ({
                             ACTION_COLORS[log.action]
                           }`}
                         >
-                          {log.action
-                            .split('_')
-                            .map(
-                              (word) =>
-                                word.charAt(0).toUpperCase() + word.slice(1)
-                            )
-                            .join(' ')}
+                          {t(`users.actionTypes.${ACTION_KEY[log.action]}`)}
                         </span>
                       </div>
                     </div>
@@ -332,7 +341,7 @@ export const ActivityLogsModal: React.FC<ActivityLogsModalProps> = ({
             onClick={onClose}
             className="px-6 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium"
           >
-            Close
+            {t('users.actions.close')}
           </button>
         </div>
       </div>

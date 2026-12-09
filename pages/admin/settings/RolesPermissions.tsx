@@ -17,7 +17,7 @@ interface Tab {
 }
 
 export const RolesPermissions: React.FC = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('settings');
   const [activeTab, setActiveTab] = useState<TabType>('roles');
   const [roles, setRoles] = useState<Role[]>([]);
   const [permissions, setPermissions] = useState<PermissionCategoryGroup[]>([]);
@@ -43,7 +43,7 @@ export const RolesPermissions: React.FC = () => {
       setAuditLogs(logsData);
       setError(null);
     } catch (err) {
-      setError('Failed to load roles and permissions data');
+      setError(t('roles.loadError'));
       console.error('Error loading data:', err);
     } finally {
       setLoading(false);
@@ -65,22 +65,22 @@ export const RolesPermissions: React.FC = () => {
   const tabs: Tab[] = [
     {
       id: 'roles',
-      label: 'Role Management',
+      label: t('roles.tabs.roleManagement'),
       icon: <Users className="h-5 w-5" />,
     },
     {
       id: 'permissions',
-      label: 'Permissions',
+      label: t('roles.tabs.permissions'),
       icon: <Lock className="h-5 w-5" />,
     },
     {
       id: 'templates',
-      label: 'Role Templates',
+      label: t('roles.tabs.roleTemplates'),
       icon: <Settings className="h-5 w-5" />,
     },
     {
       id: 'audit',
-      label: 'Audit Logs',
+      label: t('roles.tabs.auditLogs'),
       icon: <History className="h-5 w-5" />,
     },
   ];
@@ -105,9 +105,9 @@ export const RolesPermissions: React.FC = () => {
         <div className="mb-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Roles & Permissions</h1>
+              <h1 className="text-3xl font-bold text-gray-900">{t('roles.title')}</h1>
               <p className="text-gray-600 mt-2">
-                Define custom roles with granular permission controls for team members
+                {t('roles.subtitle')}
               </p>
             </div>
             {activeTab === 'roles' && (
@@ -119,7 +119,7 @@ export const RolesPermissions: React.FC = () => {
                 className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors"
               >
                 <Plus className="h-5 w-5" />
-                New Role
+                {t('roles.newRole')}
               </button>
             )}
           </div>
@@ -129,7 +129,7 @@ export const RolesPermissions: React.FC = () => {
             <div className="flex items-start gap-3 bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
               <AlertCircle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-red-900">Error</h3>
+                <h3 className="font-semibold text-red-900">{t('roles.error')}</h3>
                 <p className="text-red-700 text-sm">{error}</p>
               </div>
             </div>
@@ -143,7 +143,7 @@ export const RolesPermissions: React.FC = () => {
               icon={<Users className="h-6 w-6 text-purple-600" />}
             />
             <StatCard
-              label="Built-in Roles"
+              label={t('roles.stats.builtInRoles')}
               value={roles.filter((r) => r.isBuiltIn).length}
               icon={<Lock className="h-6 w-6 text-blue-600" />}
             />
@@ -215,22 +215,22 @@ export const RolesPermissions: React.FC = () => {
         {/* Information Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-            <h3 className="font-semibold text-blue-900 mb-3">About Roles</h3>
+            <h3 className="font-semibold text-blue-900 mb-3">{t('roles.aboutRoles.title')}</h3>
             <ul className="text-sm text-blue-800 space-y-2">
-              <li>• Roles group permissions together for easier management</li>
-              <li>• Assign multiple roles to a single user</li>
-              <li>• Use built-in roles or create custom ones</li>
-              <li>• Role inheritance enables permission hierarchy</li>
+              <li>• {t('roles.aboutRoles.groupPermissions')}</li>
+              <li>• {t('roles.aboutRoles.multipleRoles')}</li>
+              <li>• {t('roles.aboutRoles.builtInOrCustom')}</li>
+              <li>• {t('roles.aboutRoles.inheritance')}</li>
             </ul>
           </div>
 
           <div className="bg-green-50 border border-green-200 rounded-lg p-6">
-            <h3 className="font-semibold text-green-900 mb-3">Permission Categories</h3>
+            <h3 className="font-semibold text-green-900 mb-3">{t('roles.categoriesInfo.title')}</h3>
             <ul className="text-sm text-green-800 space-y-2">
-              <li>• Bookings: Create, edit, confirm, cancel bookings</li>
-              <li>• Customers: Manage customer data and communications</li>
-              <li>• Finance: Handle payments, invoices, and reports</li>
-              <li>• Tours: Manage tour inventory and pricing</li>
+              <li>• {t('roles.categoriesInfo.bookings')}</li>
+              <li>• {t('roles.categoriesInfo.customers')}</li>
+              <li>• {t('roles.categoriesInfo.finance')}</li>
+              <li>• {t('roles.categoriesInfo.tours')}</li>
             </ul>
           </div>
         </div>

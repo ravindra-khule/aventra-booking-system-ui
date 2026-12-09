@@ -1,0 +1,172 @@
+{
+  "company": {
+    "title": "Company Information",
+    "subtitle": "Manage your company profile, contact details, and business settings",
+    "loading": "Loading company settings...",
+    "saving": "Saving your changes...",
+    "saveChanges": "Save Changes",
+    "reset": "Reset",
+    "confirmDiscard": "Are you sure you want to discard all changes?",
+    "messages": {
+      "saved": "Company information saved successfully!",
+      "saveFailed": "Failed to save company information. Please try again.",
+      "saveFailedShort": "Failed to save. Please try again.",
+      "loadFailed": "Failed to load company settings",
+      "fixErrors": "Please fix: {{errors}}"
+    },
+    "validation": {
+      "companyNameRequired": "Company name is required",
+      "emailInvalid": "Email address is invalid"
+    },
+    "tabs": {
+      "identity": "Company Identity",
+      "contact": "Contact Info",
+      "registration": "Registration",
+      "banking": "Banking",
+      "social": "Social Media",
+      "hours": "Business Hours",
+      "description": "Description",
+      "languages": "Languages"
+    },
+    "identity": {
+      "title": "Company Identity",
+      "companyName": "Company Name *",
+      "companyNamePlaceholder": "Enter your company name",
+      "companyNameHelp": "This is the primary name displayed across the platform",
+      "companyLogo": "Company Logo",
+      "logoAlt": "Company Logo",
+      "currentLogo": "Current Logo:",
+      "defaultLogoFileName": "logo.png",
+      "recommendedSize": "Recommended size: 200x200px or larger (square format)",
+      "replaceLogo": "Replace Logo",
+      "remove": "Remove",
+      "uploadLogo": "Upload Company Logo",
+      "uploadHint": "PNG, JPG, or SVG up to 5MB",
+      "chooseFile": "Choose File"
+    },
+    "contact": {
+      "title": "Contact Information",
+      "address": "Address *",
+      "addressPlaceholder": "Enter your full address\nStreet, City, State, ZIP Code, Country",
+      "addressHelp": "Include street address, city, state, and country",
+      "phone": "Phone Number *",
+      "phonePlaceholder": "+1 (555) 123-4567",
+      "phoneHelp": "Format: +country code (area code) number",
+      "email": "Email Address *",
+      "emailPlaceholder": "contact@company.com",
+      "emailHelp": "Primary contact email address for inquiries"
+    },
+    "registration": {
+      "title": "Business Registration Details",
+      "registrationNumber": "Business Registration Number *",
+      "registrationNumberPlaceholder": "e.g., BR-123456789",
+      "registrationNumberHelp": "Official business registration or incorporation number",
+      "vatTaxId": "VAT / Tax ID *",
+      "vatTaxIdPlaceholder": "e.g., VAT-987654321",
+      "vatTaxIdHelp": "Value Added Tax or Tax Identification Number",
+      "additionalIds": "Additional Statutory IDs (Optional)",
+      "additionalIdsPlaceholder": "e.g., PAN: XXXX-XXXX-XXXX, GST: XXXXX\nOne per line",
+      "additionalIdsHelp": "Any additional legal or tax identification numbers (optional)"
+    },
+    "banking": {
+      "title": "Banking Information",
+      "bankName": "Bank Name *",
+      "bankNamePlaceholder": "e.g., National Bank of XYZ",
+      "accountNumber": "Account Number *",
+      "accountNumberPlaceholder": "e.g., 1234567890123456",
+      "accountNumberHelp": "Keep this secure and only share with authorized personnel",
+      "ifscSwift": "IFSC / SWIFT Code *",
+      "ifscSwiftPlaceholder": "e.g., IDFCINTERNA or SWIFT: DEUTDEFF",
+      "ifscSwiftHelp": "IFSC for India, SWIFT for international transfers",
+      "branchName": "Branch Name *",
+      "branchNamePlaceholder": "e.g., New York Main Branch"
+    },
+    "social": {
+      "title": "Social Media Links",
+      "connected": "Connected",
+      "addPlatform": "Add {{name}}",
+      "profilePlaceholder": "https://{{platform}}.com/yourprofile",
+      "tip": "💡 Tip: Enter full URLs (e.g., https://facebook.com/yourpage) to make them clickable"
+    },
+    "hours": {
+      "title": "Business Hours",
+      "closed": "Closed",
+      "closedDay": "This day the business is closed",
+      "openingTime": "Opening Time",
+      "closingTime": "Closing Time",
+      "tip": "💡 Tip: Set your regular business hours above. Mark days as \"Closed\" if you don't operate on those days.",
+      "days": {
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday",
+        "sunday": "Sunday"
+      }
+    },
+    "description": {
+      "title": "Company Description",
+      "subtitle": "Write a compelling description about your company. This text will be used across the platform.",
+      "aboutText": "About Text",
+      "aboutPlaceholder": "Tell us about your company, your mission, values, and what makes you unique...",
+      "guidelinesTitle": "📝 Content Guidelines:",
+      "guidelineConcise": "• Keep it concise and engaging",
+      "guidelineSelling": "• Highlight unique selling points",
+      "guidelineLanguage": "• Use clear, professional language",
+      "guidelineValues": "• Include company values or mission",
+      "guidelineLength": "• Optimal length: 200-500 words"
+    },
+    "languages": {
+      "title": "Multi-Language Support",
+      "addLanguage": "Add Language",
+      "copyTitle": "Copy content from another language:",
+      "copied": "Copied",
+      "copyFrom": "From {{language}}",
+      "companyName": "Company Name",
+      "companyNamePlaceholder": "Enter company name in this language",
+      "shortDescription": "Short Description",
+      "shortDescriptionPlaceholder": "Brief description of your company",
+      "aboutText": "About Text",
+      "aboutTextPlaceholder": "Detailed about text for your company",
+      "tipsTitle": "🌍 Localization Tips:",
+      "tipNatural": "• Translate content naturally, not just word-for-word",
+      "tipCulture": "• Adapt messaging for cultural relevance",
+      "tipCopy": "• Use the \"Copy\" feature to start with existing content",
+      "tipBrand": "• Keep translations consistent with your brand voice",
+      "names": {
+        "en": "English",
+        "es": "Spanish",
+        "fr": "French",
+        "de": "German",
+        "it": "Italian",
+        "pt": "Portuguese",
+        "nl": "Dutch",
+        "ja": "Japanese",
+        "zh": "Chinese",
+        "ko": "Korean",
+        "ru": "Russian",
+        "ar": "Arabic",
+        "sv": "Swedish"
+      }
+    },
+    "logoModal": {
+      "title": "Upload Company Logo",
+      "dragDrop": "Drag and drop your logo here",
+      "orClick": "or click the button below",
+      "chooseFile": "Choose File",
+      "supportedFormats": "Supported formats:",
+      "formatsValue": "PNG, JPG, SVG",
+      "maxSize": "Max size:",
+      "maxSizeValue": "5MB",
+      "recommended": "Recommended:",
+      "recommendedValue": "200x200px or larger (square)",
+      "fileLabel": "File:",
+      "change": "Change",
+      "upload": "Upload",
+      "invalidFileType": "Please upload an image file (PNG, JPG, SVG)",
+      "fileTooLarge": "File size must be less than 5MB",
+      "previewAlt": "Preview"
+    }
+  }
+}

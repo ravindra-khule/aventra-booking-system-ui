@@ -23,6 +23,8 @@ import footerEN from './locales/en/footer.json';
 import footerSV from './locales/sv/footer.json';
 import demoLoginEN from './locales/en/demoLogin.json';
 import demoLoginSV from './locales/sv/demoLogin.json';
+import settingsEN from './locales/en/settings.json';
+import settingsSV from './locales/sv/settings.json';
 
 // Initialize i18next
 i18n
@@ -41,6 +43,7 @@ i18n
         admin: adminEN,
         footer: footerEN,
         demoLogin: demoLoginEN,
+        settings: settingsEN,
       },
       sv: {
         common: commonSV,
@@ -53,6 +56,7 @@ i18n
         admin: adminSV,
         footer: footerSV,
         demoLogin: demoLoginSV,
+        settings: settingsSV,
       },
     },
     fallbackLng: 'en', // Fallback language

@@ -30,8 +30,20 @@ import { useTranslation } from 'react-i18next';
 
 interface UserManagementProps {}
 
+// Map DB role codes to translation keys under users.roles.*
+const ROLE_KEY: Record<string, string> = {
+  SUPER_ADMIN: 'superAdmin',
+  ADMIN: 'admin',
+  MANAGER: 'manager',
+  SUPPORT: 'support',
+  ACCOUNTANT: 'accountant',
+  DEVELOPER: 'developer',
+  CUSTOMER: 'customer',
+  GUEST: 'guest',
+};
+
 export const UserManagement: React.FC<UserManagementProps> = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('settings');
   const { isSuperAdmin } = useAuth();
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
@@ -88,12 +100,12 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
       await loadStats();
     } catch (error) {
       console.error('Failed to update status:', error);
-      alert('Failed to update user status');
+      alert(t('users.errors.updateStatus'));
     }
   };
 
   const handleDeleteUser = async (userId: string) => {
-    if (!confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+    if (!confirm(t('users.confirmDelete'))) {
       return;
     }
     
@@ -103,7 +115,7 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
       await loadStats();
     } catch (error) {
       console.error('Failed to delete user:', error);
-      alert('Failed to delete user');
+      alert(t('users.errors.delete'));
     }
   };
 
@@ -113,7 +125,7 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
       await loadUsers();
     } catch (error) {
       console.error('Failed to toggle 2FA:', error);
-      alert('Failed to toggle 2FA');
+      alert(t('users.errors.toggle2fa'));
     }
   };
 
@@ -174,10 +186,10 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
           <Users className="w-7 h-7" />
-          User Management
+          {t('users.title')}
         </h1>
         <p className="text-gray-600 mt-1">
-          Manage admin users, roles, and permissions
+          {t('users.subtitle')}
         </p>
       </div>
 
@@ -186,7 +198,7 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
         <div className="bg-white rounded-lg shadow p-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Total Users</p>
+              <p className="text-sm text-gray-600">{t('users.stats.total')}</p>
               <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
             </div>
             <Users className="w-8 h-8 text-blue-500" />
@@ -196,7 +208,7 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
         <div className="bg-white rounded-lg shadow p-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Active</p>
+              <p className="text-sm text-gray-600">{t('users.stats.active')}</p>
               <p className="text-2xl font-bold text-green-600">{stats.active}</p>
             </div>
             <CheckCircle className="w-8 h-8 text-green-500" />
@@ -206,7 +218,7 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
         <div className="bg-white rounded-lg shadow p-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Inactive</p>
+              <p className="text-sm text-gray-600">{t('users.stats.inactive')}</p>
               <p className="text-2xl font-bold text-gray-600">{stats.inactive}</p>
             </div>
             <XCircle className="w-8 h-8 text-gray-500" />
@@ -216,7 +228,7 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
         <div className="bg-white rounded-lg shadow p-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Suspended</p>
+              <p className="text-sm text-gray-600">{t('users.stats.suspended')}</p>
               <p className="text-2xl font-bold text-red-600">{stats.suspended}</p>
             </div>
             <AlertCircle className="w-8 h-8 text-red-500" />
@@ -232,7 +244,7 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
             <input
               type="text"
-              placeholder="Search users..."
+              placeholder={t('users.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -246,9 +258,9 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
               onChange={(e) => setRoleFilter(e.target.value as UserRole | 'ALL')}
               className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
             >
-              <option value="ALL">All Roles</option>
+              <option value="ALL">{t('users.filters.allRoles')}</option>
               {Object.values(UserRole).map(role => (
-                <option key={role} value={role}>{role}</option>
+                <option key={role} value={role}>{t(`users.roles.${ROLE_KEY[role] || 'customer'}`)}</option>
               ))}
             </select>
 
@@ -257,9 +269,9 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
               onChange={(e) => setStatusFilter(e.target.value as UserStatus | 'ALL')}
               className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
             >
-              <option value="ALL">All Status</option>
+              <option value="ALL">{t('users.filters.allStatus')}</option>
               {Object.values(UserStatus).map(status => (
-                <option key={status} value={status}>{status}</option>
+                <option key={status} value={status}>{t(`users.status.${status.toLowerCase()}`)}</option>
               ))}
             </select>
           </div>
@@ -271,14 +283,14 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
               className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
             >
               <UserPlus className="w-4 h-4" />
-              Invite User
+              {t('users.inviteUser')}
             </button>
             <button
               onClick={() => setShowAddModal(true)}
               className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
             >
               <Plus className="w-4 h-4" />
-              Add User
+              {t('users.addUser')}
             </button>
           </div>
         </div>
@@ -289,12 +301,12 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="text-gray-600 mt-4">Loading users...</p>
+            <p className="text-gray-600 mt-4">{t('users.loading')}</p>
           </div>
         ) : users.length === 0 ? (
           <div className="text-center py-12">
             <Users className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-            <p className="text-gray-600">No users found</p>
+            <p className="text-gray-600">{t('users.noUsersFound')}</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -302,22 +314,22 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    User
+                    {t('users.table.user')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Role
+                    {t('users.table.role')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Status
+                    {t('users.table.status')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Last Login
+                    {t('users.table.lastLogin')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    2FA
+                    {t('users.table.twoFactor')}
                   </th>
                   <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
+                    {t('users.table.actions')}
                   </th>
                 </tr>
               </thead>
@@ -341,28 +353,28 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${getRoleColor(user.role)}`}>
-                        {user.role}
+                        {t(`users.roles.${ROLE_KEY[user.role] || 'customer'}`)}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`px-2 py-1 inline-flex items-center gap-1 text-xs leading-5 font-semibold rounded-full ${getStatusColor(user.status)}`}>
                         {getStatusIcon(user.status)}
-                        {user.status}
+                        {t(`users.status.${user.status.toLowerCase()}`)}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {user.lastLogin ? formatDate(user.lastLogin) : 'Never'}
+                      {user.lastLogin ? formatDate(user.lastLogin) : t('users.never')}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       {user.twoFactorEnabled ? (
                         <span className="text-green-600 flex items-center gap-1">
                           <Shield className="w-4 h-4" />
-                          <span className="text-xs">Enabled</span>
+                          <span className="text-xs">{t('users.twoFactor.enabled')}</span>
                         </span>
                       ) : (
                         <span className="text-gray-400 flex items-center gap-1">
                           <Shield className="w-4 h-4" />
-                          <span className="text-xs">Disabled</span>
+                          <span className="text-xs">{t('users.twoFactor.disabled')}</span>
                         </span>
                       )}
                     </td>
@@ -439,7 +451,7 @@ export const UserManagement: React.FC<UserManagementProps> = () => {
         onClose={() => setShowInviteModal(false)}
         onSend={async (email, role) => {
           await UserService.inviteUser(email, role, 'current_user');
-          alert(`Invitation sent to ${email}`);
+          alert(t('users.invitationSent', { email }));
         }}
       />
 

@@ -1,0 +1,172 @@
+{
+  "company": {
+    "title": "Företagsinformation",
+    "subtitle": "Hantera företagsprofil, kontaktuppgifter och företagsinställningar",
+    "loading": "Laddar företagsinställningar...",
+    "saving": "Sparar dina ändringar...",
+    "saveChanges": "Spara ändringar",
+    "reset": "Återställ",
+    "confirmDiscard": "Är du säker på att du vill kassera alla ändringar?",
+    "messages": {
+      "saved": "Företagsinformationen har sparats!",
+      "saveFailed": "Det gick inte att spara företagsinformationen. Försök igen.",
+      "saveFailedShort": "Det gick inte att spara. Försök igen.",
+      "loadFailed": "Det gick inte att läsa in företagsinställningarna",
+      "fixErrors": "Åtgärda följande: {{errors}}"
+    },
+    "validation": {
+      "companyNameRequired": "Företagsnamn krävs",
+      "emailInvalid": "E-postadressen är ogiltig"
+    },
+    "tabs": {
+      "identity": "Företagsidentitet",
+      "contact": "Kontaktuppgifter",
+      "registration": "Registrering",
+      "banking": "Bankuppgifter",
+      "social": "Sociala medier",
+      "hours": "Öppettider",
+      "description": "Beskrivning",
+      "languages": "Språk"
+    },
+    "identity": {
+      "title": "Företagsidentitet",
+      "companyName": "Företagsnamn *",
+      "companyNamePlaceholder": "Ange företagets namn",
+      "companyNameHelp": "Detta är det primära namnet som visas på plattformen",
+      "companyLogo": "Företagslogotyp",
+      "logoAlt": "Företagslogotyp",
+      "currentLogo": "Nuvarande logotyp:",
+      "defaultLogoFileName": "logo.png",
+      "recommendedSize": "Rekommenderad storlek: 200x200 px eller större (kvadratiskt format)",
+      "replaceLogo": "Byt logotyp",
+      "remove": "Ta bort",
+      "uploadLogo": "Ladda upp företagslogotyp",
+      "uploadHint": "PNG, JPG eller SVG upp till 5 MB",
+      "chooseFile": "Välj fil"
+    },
+    "contact": {
+      "title": "Kontaktuppgifter",
+      "address": "Adress *",
+      "addressPlaceholder": "Ange din fullständiga adress\nGata, ort, region, postnummer, land",
+      "addressHelp": "Ange gatuadress, ort, region och land",
+      "phone": "Telefonnummer *",
+      "phonePlaceholder": "+46 70 123 45 67",
+      "phoneHelp": "Format: +landskod (riktnummer) nummer",
+      "email": "E-postadress *",
+      "emailPlaceholder": "kontakt@foretag.se",
+      "emailHelp": "Primär e-postadress för förfrågningar"
+    },
+    "registration": {
+      "title": "Företagsregistreringsuppgifter",
+      "registrationNumber": "Organisationsnummer *",
+      "registrationNumberPlaceholder": "t.ex. 556123-4567",
+      "registrationNumberHelp": "Officiellt registrerings- eller organisationsnummer",
+      "vatTaxId": "Momsregistreringsnummer / skatte-ID *",
+      "vatTaxIdPlaceholder": "t.ex. SE556123456701",
+      "vatTaxIdHelp": "Momsregistreringsnummer eller skatteidentifikationsnummer",
+      "additionalIds": "Ytterligare registreringsnummer (valfritt)",
+      "additionalIdsPlaceholder": "t.ex. F-skatt: XXXX-XXXX, FA-skatt: XXXXX\nEn per rad",
+      "additionalIdsHelp": "Eventuella ytterligare juridiska eller skatterelaterade identifikationsnummer (valfritt)"
+    },
+    "banking": {
+      "title": "Bankuppgifter",
+      "bankName": "Banknamn *",
+      "bankNamePlaceholder": "t.ex. Swedbank",
+      "accountNumber": "Kontonummer *",
+      "accountNumberPlaceholder": "t.ex. 1234567890123456",
+      "accountNumberHelp": "Förvara detta säkert och dela det endast med behörig personal",
+      "ifscSwift": "Clearingnummer / SWIFT-kod *",
+      "ifscSwiftPlaceholder": "t.ex. ESSESESS",
+      "ifscSwiftHelp": "Clearingnummer i Sverige, SWIFT för internationella överföringar",
+      "branchName": "Kontorets namn *",
+      "branchNamePlaceholder": "t.ex. Stockholms kontor"
+    },
+    "social": {
+      "title": "Länkar till sociala medier",
+      "connected": "Ansluten",
+      "addPlatform": "Lägg till {{name}}",
+      "profilePlaceholder": "https://{{platform}}.com/dinprofil",
+      "tip": "💡 Tips: Ange fullständiga URL:er (t.ex. https://facebook.com/dinsida) för att göra dem klickbara"
+    },
+    "hours": {
+      "title": "Öppettider",
+      "closed": "Stängt",
+      "closedDay": "Företaget har stängt denna dag",
+      "openingTime": "Öppettid",
+      "closingTime": "Stängningstid",
+      "tip": "💡 Tips: Ange dina ordinarie öppettider ovan. Markera dagar som \"Stängt\" om du inte har öppet dessa dagar.",
+      "days": {
+        "monday": "Måndag",
+        "tuesday": "Tisdag",
+        "wednesday": "Onsdag",
+        "thursday": "Torsdag",
+        "friday": "Fredag",
+        "saturday": "Lördag",
+        "sunday": "Söndag"
+      }
+    },
+    "description": {
+      "title": "Företagsbeskrivning",
+      "subtitle": "Skriv en säljande beskrivning av ditt företag. Texten används på hela plattformen.",
+      "aboutText": "Om-text",
+      "aboutPlaceholder": "Berätta om ditt företag, er mission, era värderingar och vad som gör er unika...",
+      "guidelinesTitle": "📝 Innehållsriktlinjer:",
+      "guidelineConcise": "• Håll texten kort och engagerande",
+      "guidelineSelling": "• Lyft fram unika säljargument",
+      "guidelineLanguage": "• Använd tydligt, professionellt språk",
+      "guidelineValues": "• Inkludera företagets värderingar eller mission",
+      "guidelineLength": "• Optimal längd: 200–500 ord"
+    },
+    "languages": {
+      "title": "Flerspråksstöd",
+      "addLanguage": "Lägg till språk",
+      "copyTitle": "Kopiera innehåll från ett annat språk:",
+      "copied": "Kopierat",
+      "copyFrom": "Från {{language}}",
+      "companyName": "Företagsnamn",
+      "companyNamePlaceholder": "Ange företagets namn på detta språk",
+      "shortDescription": "Kort beskrivning",
+      "shortDescriptionPlaceholder": "Kort beskrivning av ditt företag",
+      "aboutText": "Om-text",
+      "aboutTextPlaceholder": "Detaljerad om-text för ditt företag",
+      "tipsTitle": "🌍 Lokaliseringstips:",
+      "tipNatural": "• Översätt innehållet naturligt, inte ord för ord",
+      "tipCulture": "• Anpassa budskapet för kulturell relevans",
+      "tipCopy": "• Använd funktionen \"Kopiera\" för att utgå från befintligt innehåll",
+      "tipBrand": "• Håll översättningarna konsekventa med din varumärkesröst",
+      "names": {
+        "en": "Engelska",
+        "es": "Spanska",
+        "fr": "Franska",
+        "de": "Tyska",
+        "it": "Italienska",
+        "pt": "Portugisiska",
+        "nl": "Nederländska",
+        "ja": "Japanska",
+        "zh": "Kinesiska",
+        "ko": "Koreanska",
+        "ru": "Ryska",
+        "ar": "Arabiska",
+        "sv": "Svenska"
+      }
+    },
+    "logoModal": {
+      "title": "Ladda upp företagslogotyp",
+      "dragDrop": "Dra och släpp din logotyp här",
+      "orClick": "eller klicka på knappen nedan",
+      "chooseFile": "Välj fil",
+      "supportedFormats": "Format som stöds:",
+      "formatsValue": "PNG, JPG, SVG",
+      "maxSize": "Maxstorlek:",
+      "maxSizeValue": "5 MB",
+      "recommended": "Rekommenderat:",
+      "recommendedValue": "200x200 px eller större (kvadratisk)",
+      "fileLabel": "Fil:",
+      "change": "Ändra",
+      "upload": "Ladda upp",
+      "invalidFileType": "Ladda upp en bildfil (PNG, JPG, SVG)",
+      "fileTooLarge": "Filstorleken måste vara mindre än 5 MB",
+      "previewAlt": "Förhandsgranskning"
+    }
+  }
+}

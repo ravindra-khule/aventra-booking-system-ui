@@ -3,6 +3,7 @@ import { X, Plus, Trash2, Tag } from 'lucide-react';
 import { CustomerGroup } from '../../types/group.types';
 import { CustomerGroupService } from '../../services/group.service';
 import { SmartGroupBuilder } from './SmartGroupBuilder';
+import { useTranslation } from 'react-i18next';
 import styles from '../styles/GroupForm.module.css';
 
 interface GroupFormProps {
@@ -16,6 +17,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({
   onClose,
   onSubmit,
 }) => {
+  const { t } = useTranslation('admin');
   const [formData, setFormData] = useState<Partial<CustomerGroup>>(
     group || {
       name: '',
@@ -100,7 +102,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({
 
     try {
       if (!formData.name) {
-        setError('Group name is required');
+        setError(t('groupsPage.groupNameRequired'));
         setLoading(false);
         return;
       }
@@ -113,7 +115,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({
 
       onSubmit();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to save group');
+      setError(err instanceof Error ? err.message : t('groupsPage.failedToSaveGroup'));
       setLoading(false);
     }
   };
@@ -125,7 +127,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({
       <div className={styles['form-dialog']}>
         {/* Header */}
         <div className={styles['form-header']}>
-          <h2>{group ? 'Edit Group' : 'Create New Group'}</h2>
+          <h2>{group ? t('editGroup') : t('groupsPage.createNewGroup')}</h2>
           <button className={styles['close-btn']} onClick={onClose}>
             <X size={20} />
           </button>
@@ -137,27 +139,27 @@ export const GroupForm: React.FC<GroupFormProps> = ({
             className={`${styles.tab} ${selectedTab === 'basic' ? styles.active : ''}`}
             onClick={() => setSelectedTab('basic')}
           >
-            Basic Info
+            {t('groupsPage.basicInfo')}
           </button>
           <button
             className={`${styles.tab} ${selectedTab === 'members' ? styles.active : ''}`}
             onClick={() => setSelectedTab('members')}
           >
-            Members
+            {t('groupMembersHeader')}
           </button>
           {formData.type === 'smart' && (
             <button
               className={`${styles.tab} ${selectedTab === 'smart' ? styles.active : ''}`}
               onClick={() => setSelectedTab('smart')}
             >
-              Smart Rules
+              {t('groupsPage.smartRules')}
             </button>
           )}
           <button
             className={`${styles.tab} ${selectedTab === 'pricing' ? styles.active : ''}`}
             onClick={() => setSelectedTab('pricing')}
           >
-            Pricing
+            {t('groupsPage.pricing')}
           </button>
         </div>
 
@@ -168,26 +170,26 @@ export const GroupForm: React.FC<GroupFormProps> = ({
             {selectedTab === 'basic' && (
               <div className={styles['form-section']}>
                 <div className={styles['form-group']}>
-                  <label htmlFor="name">Group Name *</label>
+                  <label htmlFor="name">{t('groupsPage.groupName')} *</label>
                   <input
                     type="text"
                     id="name"
                     name="name"
                     value={formData.name || ''}
                     onChange={handleInputChange}
-                    placeholder="e.g., VIP Customers"
+                    placeholder={t('groupsPage.groupNamePlaceholder')}
                     className={styles['form-input']}
                   />
                 </div>
 
                 <div className={styles['form-group']}>
-                  <label htmlFor="description">Description</label>
+                  <label htmlFor="description">{t('groupsPage.description')}</label>
                   <textarea
                     id="description"
                     name="description"
                     value={formData.description || ''}
                     onChange={handleInputChange}
-                    placeholder="Describe this group..."
+                    placeholder={t('groupsPage.describeGroup')}
                     rows={3}
                     className={styles['form-input']}
                   />
@@ -195,7 +197,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({
 
                 <div className={styles['form-row']}>
                   <div className={styles['form-group']}>
-                    <label htmlFor="type">Group Type</label>
+                    <label htmlFor="type">{t('groupsPage.groupType')}</label>
                     <select
                       id="type"
                       name="type"
@@ -203,13 +205,13 @@ export const GroupForm: React.FC<GroupFormProps> = ({
                       onChange={handleInputChange}
                       className={styles['form-input']}
                     >
-                      <option value="manual">Manual (Select members)</option>
-                      <option value="smart">Smart (Rule-based)</option>
+                      <option value="manual">{t('groupsPage.manualSelectMembers')}</option>
+                      <option value="smart">{t('groupsPage.smartRuleBased')}</option>
                     </select>
                   </div>
 
                   <div className={styles['form-group']}>
-                    <label>Color</label>
+                    <label>{t('groupsPage.color')}</label>
                     <div className={styles['color-picker']}>
                       {colors.map((color) => (
                         <button
@@ -229,7 +231,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({
                 </div>
 
                 <div className={styles['form-group']}>
-                  <label>Tags</label>
+                  <label>{t('groupTagsHeader')}</label>
                   <div className={styles['tag-input']}>
                     <input
                       type="text"
@@ -241,7 +243,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({
                           handleAddTag();
                         }
                       }}
-                      placeholder="Add a tag and press Enter"
+                      placeholder={t('groupsPage.addTagPlaceholder')}
                       className={styles['form-input']}
                     />
                     <button
@@ -278,7 +280,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({
                       checked={formData.isActive ?? true}
                       onChange={handleInputChange}
                     />
-                    <span>Active</span>
+                    <span>{t('active')}</span>
                   </label>
                 </div>
               </div>
@@ -290,21 +292,18 @@ export const GroupForm: React.FC<GroupFormProps> = ({
                 {formData.type === 'manual' ? (
                   <div className={styles['info-box']}>
                     <p>
-                      Manual groups allow you to select specific customers to
-                      include.
+                      {t('groupsPage.manualGroupsInfo')}
                     </p>
                     <p>
                       <em>
-                        Member selection UI will be implemented with customer
-                        search and multi-select functionality.
+                        {t('groupsPage.memberSelectionComing')}
                       </em>
                     </p>
                   </div>
                 ) : (
                   <div className={styles['info-box']}>
                     <p>
-                      Smart groups automatically add customers based on rules
-                      defined in the Smart Rules tab.
+                      {t('groupsPage.smartGroupsInfo')}
                     </p>
                   </div>
                 )}
@@ -325,10 +324,10 @@ export const GroupForm: React.FC<GroupFormProps> = ({
             {selectedTab === 'pricing' && (
               <div className={styles['form-section']}>
                 <div className={styles['form-group']}>
-                  <label>Default Discount</label>
+                  <label>{t('groupsPage.defaultDiscount')}</label>
                   <div className={styles['form-row']}>
                     <div className={`${styles['form-group']} ${styles['flex-1']}`}>
-                      <label htmlFor="discountType">Type</label>
+                      <label htmlFor="discountType">{t('type')}</label>
                       <select
                         id="discountType"
                         name="discountType"
@@ -336,13 +335,13 @@ export const GroupForm: React.FC<GroupFormProps> = ({
                         onChange={handleDiscountChange}
                         className={styles['form-input']}
                       >
-                        <option value="percentage">Percentage (%)</option>
-                        <option value="fixed">Fixed Amount</option>
+                        <option value="percentage">{t('percentage')} (%)</option>
+                        <option value="fixed">{t('fixedAmount')}</option>
                       </select>
                     </div>
 
                     <div className={`${styles['form-group']} ${styles['flex-1']}`}>
-                      <label htmlFor="discountValue">Value</label>
+                      <label htmlFor="discountValue">{t('value')}</label>
                       <input
                         type="number"
                         id="discountValue"
@@ -359,13 +358,11 @@ export const GroupForm: React.FC<GroupFormProps> = ({
 
                 <div className={styles['info-box']}>
                   <p>
-                    This is the default discount applied to all bookings for
-                    members of this group.
+                    {t('groupsPage.discountInfo')}
                   </p>
                   <p>
                     <em>
-                      Tour-specific pricing rules can be added on the management
-                      page.
+                      {t('groupsPage.tourPricingRulesInfo')}
                     </em>
                   </p>
                 </div>
@@ -379,14 +376,14 @@ export const GroupForm: React.FC<GroupFormProps> = ({
           {/* Footer */}
           <div className={styles['form-footer']}>
             <button type="button" onClick={onClose} className={`${styles.btn} ${styles['btn-secondary']}`}>
-              Cancel
+              {t('cancel')}
             </button>
             <button
               type="submit"
               disabled={loading}
               className={`${styles.btn} ${styles['btn-primary']}`}
             >
-              {loading ? 'Saving...' : 'Save Group'}
+              {loading ? t('groupsPage.saving') : t('groupsPage.saveGroup')}
             </button>
           </div>
         </form>

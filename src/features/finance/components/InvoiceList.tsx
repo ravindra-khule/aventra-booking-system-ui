@@ -24,6 +24,7 @@ import { InvoiceService } from '../services/invoice.service';
 import { getActiveCurrency } from '../../../shared/utils';
 import { useCurrency } from '../../../shared/hooks';
 import { useAuth } from '../../../../context/AuthContext';
+import { useTranslation } from 'react-i18next';
 
 interface InvoiceListProps {
   onSelectInvoice?: (invoice: Invoice) => void;
@@ -38,6 +39,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
   onViewInvoice,
   filters: externalFilters,
 }) => {
+  const { t } = useTranslation('admin');
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [loading, setLoading] = useState(true);
   useCurrency(); // re-render when the site currency changes
@@ -111,7 +113,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
     return (
       <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${style.bg} ${style.text}`}>
         <Icon className="w-3 h-3" />
-        {status}
+        {t(`financePage.invoices.status.${status}`, { defaultValue: status })}
       </span>
     );
   };
@@ -154,8 +156,8 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
     try {
       await InvoiceService.sendInvoice(invoice.id, {
         to: invoice.recipient.email,
-        subject: `Invoice ${invoice.invoiceNumber}`,
-        message: 'Please find your invoice attached.',
+        subject: t('financePage.invoices.emailSubjectShort', { number: invoice.invoiceNumber }),
+        message: t('financePage.invoices.emailMessageShort'),
         attachPdf: true,
       });
       loadInvoices();
@@ -164,8 +166,17 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
     }
   };
 
+  const handleDownloadInvoice = async (invoice: Invoice) => {
+    try {
+      await InvoiceService.downloadInvoicePdf(invoice);
+    } catch (error) {
+      console.error('Failed to download invoice:', error);
+      alert(t('financePage.invoices.downloadInvoiceFailed'));
+    }
+  };
+
   const handleDeleteInvoice = async (invoice: Invoice) => {
-    if (!confirm(`Are you sure you want to delete invoice ${invoice.invoiceNumber}?`)) {
+    if (!confirm(t('financePage.invoices.confirmDelete', { number: invoice.invoiceNumber }))) {
       return;
     }
 
@@ -174,7 +185,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
       loadInvoices();
     } catch (error) {
       console.error('Failed to delete invoice:', error);
-      alert('Failed to delete invoice. Only draft invoices can be deleted.');
+      alert(t('financePage.invoices.deleteFailed'));
     }
   };
 
@@ -215,7 +226,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
           <input
             type="text"
-            placeholder="Search invoices by number, customer name, or email..."
+            placeholder={t('financePage.invoices.list.searchPlaceholder')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -228,7 +239,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
           className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
         >
           <Filter className="w-5 h-5" />
-          Filters
+          {t('financePage.invoices.list.filters')}
           {statusFilter.length > 0 && (
             <span className="bg-blue-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
               {statusFilter.length}
@@ -244,14 +255,14 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
               className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2"
             >
               <Send className="w-4 h-4" />
-              Send ({selectedInvoices.size})
+              {t('financePage.invoices.list.sendCount', { count: selectedInvoices.size })}
             </button>
             <button
               onClick={handleBulkExport}
               className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
             >
               <Download className="w-4 h-4" />
-              Export
+              {t('export')}
             </button>
           </div>
         )}
@@ -260,7 +271,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
       {/* Status Filters */}
       {showFilters && (
         <div className="bg-gray-50 p-4 rounded-lg">
-          <h4 className="text-sm font-medium text-gray-700 mb-3">Filter by Status</h4>
+          <h4 className="text-sm font-medium text-gray-700 mb-3">{t('financePage.invoices.list.filterByStatus')}</h4>
           <div className="flex flex-wrap gap-2">
             {Object.values(InvoiceStatus).map((status) => (
               <label key={status} className="flex items-center gap-2 cursor-pointer">
@@ -276,7 +287,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                   }}
                   className="rounded text-blue-600 focus:ring-blue-500"
                 />
-                <span className="text-sm">{status}</span>
+                <span className="text-sm">{t(`financePage.invoices.status.${status}`, { defaultValue: status })}</span>
               </label>
             ))}
           </div>
@@ -285,7 +296,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
               onClick={() => setStatusFilter([])}
               className="mt-3 text-sm text-blue-600 hover:text-blue-700"
             >
-              Clear filters
+              {t('clearFilters')}
             </button>
           )}
         </div>
@@ -295,7 +306,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
       {invoices.length === 0 ? (
         <div className="text-center py-12 bg-gray-50 rounded-lg">
           <FileText className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-          <p className="text-gray-600">No invoices found</p>
+          <p className="text-gray-600">{t('financePage.invoices.list.noInvoicesFound')}</p>
         </div>
       ) : (
         <div className="bg-white rounded-lg shadow overflow-hidden">
@@ -312,25 +323,25 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                     />
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Invoice #
+                    {t('financePage.invoices.list.invoiceNumber')}
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Customer
+                    {t('customer')}
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Issue Date
+                    {t('financePage.invoices.list.issueDate')}
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Due Date
+                    {t('financePage.invoices.list.dueDate')}
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Amount
+                    {t('financePage.invoices.list.amount')}
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Status
+                    {t('status')}
                   </th>
                   <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
+                    {t('actions')}
                   </th>
                 </tr>
               </thead>
@@ -352,7 +363,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                     <td className="px-4 py-4">
                       <div className="font-medium text-gray-900">{invoice.invoiceNumber}</div>
                       {invoice.bookingId && (
-                        <div className="text-xs text-gray-500">Booking: {invoice.bookingId}</div>
+                        <div className="text-xs text-gray-500">{t('financePage.invoices.list.booking')}: {invoice.bookingId}</div>
                       )}
                     </td>
                     <td className="px-4 py-4">
@@ -376,7 +387,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                       </div>
                       {invoice.paidAmount > 0 && invoice.paidAmount < invoice.totalAmount && (
                         <div className="text-xs text-green-600">
-                          Paid: {formatCurrency(invoice.paidAmount, invoice.currency)}
+                          {t('financePage.invoices.list.paidPrefix', { amount: formatCurrency(invoice.paidAmount, invoice.currency) })}
                         </div>
                       )}
                     </td>
@@ -403,7 +414,7 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                                 className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
                               >
                                 <Eye className="w-4 h-4" />
-                                View
+                                {t('view')}
                               </button>
                               
                               {invoice.status === InvoiceStatus.DRAFT && (
@@ -415,11 +426,11 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                                   className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
                                 >
                                   <Edit className="w-4 h-4" />
-                                  Edit
+                                  {t('edit')}
                                 </button>
                               )}
                               
-                              {(invoice.status === InvoiceStatus.DRAFT || invoice.status === InvoiceStatus.SENT) && (
+                              {(invoice.status === InvoiceStatus.DRAFT || invoice.status === InvoiceStatus.SENT || invoice.status === InvoiceStatus.OVERDUE) && (
                                 <button
                                   onClick={() => {
                                     handleSendInvoice(invoice);
@@ -428,19 +439,19 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                                   className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
                                 >
                                   <Send className="w-4 h-4" />
-                                  {invoice.status === InvoiceStatus.DRAFT ? 'Send' : 'Resend'}
+                                  {invoice.status === InvoiceStatus.DRAFT ? t('send') : t('financePage.invoices.list.resend')}
                                 </button>
                               )}
                               
                               <button
                                 onClick={() => {
-                                  // TODO: Download PDF
+                                  handleDownloadInvoice(invoice);
                                   setActionMenuOpen(null);
                                 }}
                                 className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
                               >
                                 <Download className="w-4 h-4" />
-                                Download PDF
+                                {t('financePage.invoices.list.downloadPdf')}
                               </button>
                               
                               {invoice.status === InvoiceStatus.DRAFT && (
@@ -453,10 +464,10 @@ export const InvoiceList: React.FC<InvoiceListProps> = ({
                                     }}
                                     disabled={!isSuperAdmin}
                                     className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
-                                    title={isSuperAdmin ? undefined : "Only Super Admin can delete records"}
+                                    title={isSuperAdmin ? undefined : t('onlySuperAdminCanDelete')}
                                   >
                                     <Trash2 className="w-4 h-4" />
-                                    Delete
+                                    {t('delete')}
                                   </button>
                                 </>
                               )}

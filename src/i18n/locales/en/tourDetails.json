@@ -15,5 +15,7 @@
   "fullyBookedInfo": "This tour is currently full.",
   "joinWaitlistInfo": "Join our waitlist to be notified if a spot becomes available.",
   "joinWaitlist": "Join Waitlist",
-  "tourNotFound": "Tour not found"
+  "tourNotFound": "Tour not found",
+  "meetYourGuide": "Meet your guide",
+  "languages": "Languages"
 }

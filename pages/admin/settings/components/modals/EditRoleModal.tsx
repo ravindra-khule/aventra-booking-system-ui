@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, AlertCircle, Check, Plus } from 'lucide-react';
 import { RolePermissionService } from '../../../../../src/shared/services/role-permission.service';
 import { PermissionCategoryGroup, PermissionFeature, RoleFormData, Role } from '../../../../../types';
+import { useTranslation } from 'react-i18next';
 
 interface EditRoleModalProps {
   isOpen: boolean;
@@ -16,6 +17,7 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
   onClose,
   onSuccess,
 }) => {
+  const { t } = useTranslation('settings');
   const [name, setName] = useState(role.name);
   const [description, setDescription] = useState(role.description);
   const [permissions, setPermissions] = useState<PermissionFeature[]>([...role.permissions]);
@@ -36,7 +38,7 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
       const categoriesData = await RolePermissionService.getPermissionsByCategory();
       setPermissionCategories(categoriesData);
     } catch (err) {
-      setError('Failed to load permissions');
+      setError(t('roles.modal.edit.loadError'));
     }
   };
 
@@ -44,16 +46,16 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
     const errors: Record<string, string> = {};
 
     if (!name.trim()) {
-      errors.name = 'Role name is required';
+      errors.name = t('roles.modal.validation.nameRequired');
     }
     if (name.trim().length < 2) {
-      errors.name = 'Role name must be at least 2 characters';
+      errors.name = t('roles.modal.validation.nameMinLength');
     }
     if (!description.trim()) {
-      errors.description = 'Description is required';
+      errors.description = t('roles.modal.validation.descriptionRequired');
     }
     if (permissions.length === 0) {
-      errors.permissions = 'At least one permission must be selected';
+      errors.permissions = t('roles.modal.validation.permissionsRequired');
     }
 
     setValidationErrors(errors);
@@ -80,7 +82,7 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
       await RolePermissionService.updateRole(role.id, formData);
       onSuccess();
     } catch (err) {
-      setError('Failed to update role. Please try again.');
+      setError(t('roles.modal.edit.updateError'));
       console.error('Error updating role:', err);
     } finally {
       setLoading(false);
@@ -124,7 +126,7 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
       <div className="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-gray-900">Edit Role: {role.name}</h2>
+          <h2 className="text-2xl font-bold text-gray-900">{t('roles.modal.edit.title', { name: role.name })}</h2>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -138,7 +140,7 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
           {role.isBuiltIn && (
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
               <p className="text-sm text-blue-900">
-                This is a built-in role. You can edit permissions but the basic structure is protected.
+                {t('roles.modal.edit.builtInWarning')}
               </p>
             </div>
           )}
@@ -148,7 +150,7 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
             <div className="flex gap-3 bg-red-50 border border-red-200 rounded-lg p-4">
               <AlertCircle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-red-900">Error</h3>
+                <h3 className="font-semibold text-red-900">{t('roles.error')}</h3>
                 <p className="text-red-700 text-sm">{error}</p>
               </div>
             </div>
@@ -157,7 +159,7 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
           {/* Role Name */}
           <div>
             <label className="block text-sm font-semibold text-gray-900 mb-2">
-              Role Name *
+              {t('roles.modal.edit.roleName')}
             </label>
             <input
               type="text"
@@ -176,7 +178,7 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
           {/* Description */}
           <div>
             <label className="block text-sm font-semibold text-gray-900 mb-2">
-              Description *
+              {t('roles.modal.edit.description')}
             </label>
             <textarea
               value={description}
@@ -196,7 +198,7 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
           <div>
             <div className="flex items-center justify-between mb-4">
               <label className="block text-sm font-semibold text-gray-900">
-                Permissions * ({permissions.length} selected)
+                {t('roles.modal.edit.permissionsLabel', { count: permissions.length })}
               </label>
             </div>
 
@@ -229,7 +231,7 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
                       }}
                       className="text-xs px-2 py-1 bg-purple-100 hover:bg-purple-200 text-purple-700 rounded transition-colors"
                     >
-                      Toggle All
+                      {t('roles.modal.edit.toggleAll')}
                     </button>
                   </button>
 
@@ -266,7 +268,7 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
               onClick={onClose}
               className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors"
             >
-              Cancel
+              {t('roles.modal.cancel')}
             </button>
             <button
               type="submit"
@@ -276,12 +278,12 @@ export const EditRoleModal: React.FC<EditRoleModalProps> = ({
               {loading ? (
                 <>
                   <div className="h-4 w-4 border-2 border-white border-r-transparent rounded-full animate-spin"></div>
-                  Saving...
+                  {t('roles.modal.saving')}
                 </>
               ) : (
                 <>
                   <Check className="h-5 w-5" />
-                  Save Changes
+                  {t('roles.modal.edit.submit')}
                 </>
               )}
             </button>

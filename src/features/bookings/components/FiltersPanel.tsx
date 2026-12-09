@@ -8,6 +8,7 @@ import { CalendarFilters, CalendarViewMode } from '../types/calendar.types';
 import { BookingStatus } from '../types/booking.types';
 import { Tour } from '../../tours/types/tour.types';
 import { X, Filter } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import styles from './CalendarFilters.module.css';
 
 interface FiltersPanelProps {
@@ -27,6 +28,7 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
   onViewModeChange,
   onClearFilters,
 }) => {
+  const { t } = useTranslation('admin');
   const [isExpanded, setIsExpanded] = useState(false);
 
   const handleTourToggle = useCallback((tourId: string) => {
@@ -59,7 +61,7 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <Filter size={18} />
-        <span>Filters</span>
+        <span>{t('bookingCal.filters')}</span>
         {activeFilterCount > 0 && (
           <span className={styles.filterBadge}>{activeFilterCount}</span>
         )}
@@ -68,7 +70,7 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
       <div className={`${styles.filterPanel} ${isExpanded ? styles.expanded : ''}`}>
         {/* View Mode Selector */}
         <div className={styles.filterSection}>
-          <h4 className={styles.sectionTitle}>View Mode</h4>
+          <h4 className={styles.sectionTitle}>{t('bookingCal.viewMode')}</h4>
           <div className={styles.viewModeButtons}>
             {['month', 'week', 'day'].map(mode => (
               <button
@@ -76,7 +78,7 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
                 className={`${styles.viewModeBtn} ${viewMode === mode ? styles.active : ''}`}
                 onClick={() => onViewModeChange(mode as CalendarViewMode)}
               >
-                {mode.charAt(0).toUpperCase() + mode.slice(1)}
+                {t(`bookingCal.viewModes.${mode}`)}
               </button>
             ))}
           </div>
@@ -84,7 +86,7 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
 
         {/* Tour Filter */}
         <div className={styles.filterSection}>
-          <h4 className={styles.sectionTitle}>Tours</h4>
+          <h4 className={styles.sectionTitle}>{t('tours')}</h4>
           <div className={styles.filterOptions}>
             {tours.map(tour => (
               <label key={tour.id} className={styles.filterCheckbox}>
@@ -101,7 +103,7 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
 
         {/* Status Filter */}
         <div className={styles.filterSection}>
-          <h4 className={styles.sectionTitle}>Status</h4>
+          <h4 className={styles.sectionTitle}>{t('status')}</h4>
           <div className={styles.filterOptions}>
             {Object.values(BookingStatus).map(status => (
               <label key={status} className={styles.filterCheckbox}>
@@ -110,7 +112,7 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
                   checked={filters.statuses.includes(status)}
                   onChange={() => handleStatusToggle(status)}
                 />
-                <span>{status}</span>
+                <span>{t(status.toLowerCase(), { defaultValue: status })}</span>
               </label>
             ))}
           </div>
@@ -118,11 +120,11 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
 
         {/* Customer Search */}
         <div className={styles.filterSection}>
-          <h4 className={styles.sectionTitle}>Customer</h4>
+          <h4 className={styles.sectionTitle}>{t('customer')}</h4>
           <input
             type="text"
             className={styles.searchInput}
-            placeholder="Search customer name..."
+            placeholder={t('bookingCal.searchCustomer')}
             value={filters.customerSearch || ''}
             onChange={(e) => handleCustomerSearch(e.target.value)}
           />
@@ -132,7 +134,7 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
         {activeFilterCount > 0 && (
           <button className={styles.clearButton} onClick={onClearFilters}>
             <X size={16} />
-            Clear Filters
+            {t('clearFilters')}
           </button>
         )}
       </div>

@@ -4,6 +4,7 @@ import { TourStatusBadge } from './TourStatusBadge';
 import { MapPin, Calendar, Users, Star, Copy, Edit2, Trash2, Eye } from 'lucide-react';
 import { formatCurrency, formatDate } from '../../../shared/utils';
 import { useAuth } from '../../../../context/AuthContext';
+import { useTranslation } from 'react-i18next';
 
 interface TourCardProps {
   tour: Tour;
@@ -21,6 +22,7 @@ export const TourCard: React.FC<TourCardProps> = ({
   onDelete 
 }) => {
   const { isSuperAdmin } = useAuth();
+  const { t } = useTranslation('admin');
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
       {/* Image */}
@@ -37,7 +39,7 @@ export const TourCard: React.FC<TourCardProps> = ({
           <div className="absolute top-2 left-2">
             <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-bold bg-yellow-400 text-yellow-900">
               <Star className="h-3 w-3 mr-1" />
-              Featured
+              {t('toursPage.card.featured')}
             </span>
           </div>
         )}
@@ -61,11 +63,11 @@ export const TourCard: React.FC<TourCardProps> = ({
           </div>
           <div className="flex items-center text-xs text-gray-500">
             <Calendar className="h-3 w-3 mr-1" />
-            {tour.durationDays} days · {tour.difficulty}
+            {tour.durationDays} {t('toursPage.units.days')} · {t(`toursPage.difficulty.${tour.difficulty}`, { defaultValue: tour.difficulty })}
           </div>
           <div className="flex items-center text-xs text-gray-500">
             <Users className="h-3 w-3 mr-1" />
-            {tour.availableSpots} / {tour.maxCapacity} spots
+            {tour.availableSpots} / {tour.maxCapacity} {t('toursPage.units.spots')}
           </div>
         </div>
 
@@ -73,7 +75,7 @@ export const TourCard: React.FC<TourCardProps> = ({
         {tour.totalBookings && tour.totalBookings > 0 && (
           <div className="flex items-center gap-4 mb-3 text-xs text-gray-500 border-t pt-3">
             <div>
-              <span className="font-medium text-gray-900">{tour.totalBookings}</span> bookings
+              <span className="font-medium text-gray-900">{tour.totalBookings}</span> {t('toursPage.card.bookingsLabel')}
             </div>
             {tour.averageRating && (
               <div className="flex items-center">
@@ -91,7 +93,7 @@ export const TourCard: React.FC<TourCardProps> = ({
             <span className="text-2xl font-bold text-gray-900">
               {formatCurrency(tour.price)}
             </span>
-            <span className="text-xs text-gray-500 ml-1">/ person</span>
+            <span className="text-xs text-gray-500 ml-1">{t('toursPage.card.perPerson')}</span>
           </div>
         </div>
 
@@ -100,21 +102,21 @@ export const TourCard: React.FC<TourCardProps> = ({
           <button
             onClick={() => onView(tour)}
             className="flex items-center justify-center px-3 py-2 text-sm bg-blue-50 text-blue-600 rounded hover:bg-blue-100 transition-colors"
-            title="View Details"
+            title={t('viewDetailsTour')}
           >
             <Eye className="h-4 w-4" />
           </button>
           <button
             onClick={() => onEdit(tour)}
             className="flex items-center justify-center px-3 py-2 text-sm bg-purple-50 text-purple-600 rounded hover:bg-purple-100 transition-colors"
-            title="Edit Tour"
+            title={t('editTour')}
           >
             <Edit2 className="h-4 w-4" />
           </button>
           <button
             onClick={() => onDuplicate(tour)}
             className="flex items-center justify-center px-3 py-2 text-sm bg-green-50 text-green-600 rounded hover:bg-green-100 transition-colors"
-            title="Duplicate Tour"
+            title={t('duplicateTour')}
           >
             <Copy className="h-4 w-4" />
           </button>
@@ -122,7 +124,7 @@ export const TourCard: React.FC<TourCardProps> = ({
             onClick={() => onDelete(tour)}
             disabled={!isSuperAdmin}
             className="flex items-center justify-center px-3 py-2 text-sm bg-red-50 text-red-600 rounded hover:bg-red-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-50"
-            title={isSuperAdmin ? "Delete Tour" : "Only Super Admin can delete records"}
+            title={isSuperAdmin ? t('deleteTour') : t('onlySuperAdminCanDelete')}
           >
             <Trash2 className="h-4 w-4" />
           </button>

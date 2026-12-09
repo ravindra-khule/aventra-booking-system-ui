@@ -1,0 +1,82 @@
+{
+  "logs": {
+    "title": "System Logs",
+    "subtitle": "Monitor and analyze system activities, errors, and events",
+    "comingSoon": {
+      "title": "System Logs",
+      "description": "Monitor system activity, errors, and security events with detailed logging.",
+      "features": {
+        "applicationErrors": "Application error logs",
+        "userActivity": "User activity logs",
+        "apiRequests": "API request logs",
+        "authentication": "Authentication logs (login/logout)",
+        "securityEvents": "Security event tracking",
+        "performanceMetrics": "System performance metrics",
+        "databaseQueries": "Database query logs",
+        "searchAndFilter": "Search and filter logs",
+        "retentionPolicies": "Log retention policies",
+        "exportLogs": "Export logs for analysis",
+        "realTimeMonitoring": "Real-time log monitoring"
+      }
+    },
+    "tabs": {
+      "all": "All Logs",
+      "errors": "Application Errors",
+      "activity": "User Activity",
+      "api": "API Requests",
+      "auth": "Authentication",
+      "security": "Security Events",
+      "performance": "Performance",
+      "database": "Database Queries"
+    },
+    "table": {
+      "id": "ID",
+      "timestamp": "Timestamp",
+      "type": "Type",
+      "severity": "Severity",
+      "userSource": "User/Source",
+      "message": "Message",
+      "actions": "Actions",
+      "fullMessage": "Full Message",
+      "details": "Details",
+      "ipAddress": "IP Address",
+      "statusCode": "Status Code",
+      "user": "User"
+    },
+    "pagination": {
+      "showing": "Showing {{from}} to {{to}} of {{total}} logs",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "filters": {
+      "searchPlaceholder": "Search logs by ID, user, IP address, or message...",
+      "dateRange": "Date Range",
+      "last1hour": "Last 1 Hour",
+      "last24hours": "Last 24 Hours",
+      "last7days": "Last 7 Days",
+      "last30days": "Last 30 Days",
+      "customRange": "Custom Range",
+      "severityLevel": "Severity Level",
+      "allLevels": "All Levels",
+      "critical": "Critical",
+      "error": "Error",
+      "warning": "Warning",
+      "info": "Info",
+      "debug": "Debug",
+      "clearFilters": "Clear Filters"
+    },
+    "stats": {
+      "totalEvents": "Total Events",
+      "errors": "Errors",
+      "loginAttempts": "Login Attempts",
+      "securityEvents": "Security Events",
+      "fromLast7Days": "{{change}} from last 7 days"
+    },
+    "export": {
+      "button": "Export",
+      "asCsv": "Export as CSV",
+      "asJson": "Export as JSON",
+      "asPdf": "Export as PDF"
+    }
+  }
+}

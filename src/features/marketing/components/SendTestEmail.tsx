@@ -3,6 +3,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, Send, Mail, CheckCircle, AlertCircle, Globe } from 'lucide-react';
 import { EmailTemplate, TemplateLanguage } from '../types/email.types';
 import { emailTemplateService } from '../services/email.service';
@@ -14,6 +15,7 @@ interface SendTestEmailProps {
 }
 
 export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose }) => {
+  const { t } = useTranslation('admin');
   const [email, setEmail] = useState('');
   const [selectedLanguage, setSelectedLanguage] = useState<TemplateLanguage>('en');
   const [sending, setSending] = useState(false);
@@ -37,7 +39,7 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
     if (!email) {
       setResult({
         type: 'error',
-        message: 'Please enter an email address'
+        message: t('marketingPage.templates.testEmail.emailRequired')
       });
       return;
     }
@@ -47,7 +49,7 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
     if (!emailRegex.test(email)) {
       setResult({
         type: 'error',
-        message: 'Please enter a valid email address'
+        message: t('marketingPage.templates.testEmail.emailInvalid')
       });
       return;
     }
@@ -66,12 +68,12 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
       if (response.success && response.simulated) {
         setResult({
           type: 'warning',
-          message: 'Email was NOT sent - SMTP is not configured on the server. The rendered email was saved to storage/emails instead. Configure SMTP in Settings > Email.'
+          message: t('marketingPage.templates.testEmail.simulatedWarning')
         });
       } else if (response.success) {
         setResult({
           type: 'success',
-          message: response.message || `Test email sent successfully to ${email}`
+          message: response.message || t('marketingPage.templates.testEmail.sentSuccess', { email })
         });
         // Clear email after 3 seconds
         setTimeout(() => {
@@ -81,13 +83,13 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
       } else {
         setResult({
           type: 'error',
-          message: response.error || 'Failed to send test email'
+          message: response.error || t('marketingPage.templates.testEmail.sendFailed')
         });
       }
     } catch (error) {
       setResult({
         type: 'error',
-        message: error instanceof Error ? error.message : 'Failed to send test email'
+        message: error instanceof Error ? error.message : t('marketingPage.templates.testEmail.sendFailed')
       });
     } finally {
       setSending(false);
@@ -104,7 +106,7 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
               <Mail className="w-6 h-6 text-blue-600" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-900">Send Test Email</h2>
+              <h2 className="text-xl font-bold text-gray-900">{t('marketingPage.templates.testEmail.title')}</h2>
               <p className="text-sm text-gray-600 mt-1">
                 {template.name}
               </p>
@@ -124,15 +126,14 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
           <div>
             <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
               <Globe className="w-4 h-4" />
-              Language
+              {t('marketingPage.templates.testEmail.language')}
             </label>
             {availableLanguages.length === 0 ? (
               <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
                 <div className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
                   <p className="text-sm text-amber-800">
-                    This template has no email content yet. Edit the template and add content for at
-                    least one language before sending a test email.
+                    {t('marketingPage.templates.testEmail.noContent')}
                   </p>
                 </div>
               </div>
@@ -144,7 +145,10 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
               >
                 {availableLanguages.map((content) => (
                   <option key={content.language} value={content.language}>
-                    {content.language === 'en' ? '🇬🇧 English' : '🇸🇪 Swedish'} - {content.subject}
+                    {content.language === 'en'
+                      ? `🇬🇧 ${t('marketingPage.templates.english')}`
+                      : `🇸🇪 ${t('marketingPage.templates.swedish')}`}{' '}
+                    - {content.subject}
                   </option>
                 ))}
               </select>
@@ -154,19 +158,19 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
           {/* Email Input */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Recipient Email Address
+              {t('marketingPage.templates.testEmail.recipientLabel')}
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              placeholder="your.email@example.com"
+              placeholder={t('marketingPage.templates.testEmail.recipientPlaceholder')}
               required
               disabled={sending}
             />
             <p className="mt-2 text-xs text-gray-500">
-              The test email will be sent with sample data for all placeholders
+              {t('marketingPage.templates.testEmail.recipientHint')}
             </p>
           </div>
 
@@ -205,37 +209,37 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
           {/* Info Box */}
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <h4 className="text-sm font-semibold text-blue-900 mb-2">
-              What happens when I send a test email?
+              {t('marketingPage.templates.testEmail.infoTitle')}
             </h4>
             <ul className="text-xs text-blue-800 space-y-1 list-disc list-inside">
-              <li>The email will be sent to the address you specify</li>
-              <li>All placeholders will be replaced with sample data</li>
-              <li>You can check how the email looks in your inbox</li>
-              <li>This will not count towards usage statistics</li>
+              <li>{t('marketingPage.templates.testEmail.info1')}</li>
+              <li>{t('marketingPage.templates.testEmail.info2')}</li>
+              <li>{t('marketingPage.templates.testEmail.info3')}</li>
+              <li>{t('marketingPage.templates.testEmail.info4')}</li>
             </ul>
           </div>
 
           {/* Sample Data Preview */}
           <details className="text-sm">
             <summary className="font-medium text-gray-700 cursor-pointer hover:text-gray-900">
-              View sample data that will be used
+              {t('marketingPage.templates.testEmail.sampleDataTitle')}
             </summary>
             <div className="mt-3 p-3 bg-gray-50 rounded-lg border border-gray-200 max-h-48 overflow-y-auto">
               <dl className="space-y-2">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  <dt className="font-medium text-gray-700">Customer Name:</dt>
+                  <dt className="font-medium text-gray-700">{t('marketingPage.templates.testEmail.customerName')}:</dt>
                   <dd className="text-gray-600">John Doe</dd>
-                  
-                  <dt className="font-medium text-gray-700">Booking ID:</dt>
+
+                  <dt className="font-medium text-gray-700">{t('bookingId')}:</dt>
                   <dd className="text-gray-600">BK-2025-001</dd>
-                  
-                  <dt className="font-medium text-gray-700">Tour Name:</dt>
+
+                  <dt className="font-medium text-gray-700">{t('marketingPage.templates.testEmail.tourName')}:</dt>
                   <dd className="text-gray-600">Arctic Aurora Adventure</dd>
-                  
-                  <dt className="font-medium text-gray-700">Tour Date:</dt>
+
+                  <dt className="font-medium text-gray-700">{t('marketingPage.templates.testEmail.tourDate')}:</dt>
                   <dd className="text-gray-600">2025-12-15</dd>
-                  
-                  <dt className="font-medium text-gray-700">Total Amount:</dt>
+
+                  <dt className="font-medium text-gray-700">{t('totalAmount')}:</dt>
                   <dd className="text-gray-600">15,000 SEK</dd>
                 </div>
               </dl>
@@ -251,7 +255,7 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
             className="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
             disabled={sending}
           >
-            Cancel
+            {t('cancel')}
           </button>
           <button
             onClick={handleSend}
@@ -261,12 +265,12 @@ export const SendTestEmail: React.FC<SendTestEmailProps> = ({ template, onClose 
             {sending ? (
               <>
                 <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                Sending...
+                {t('sendingEmails')}
               </>
             ) : (
               <>
                 <Send className="w-4 h-4" />
-                Send Test Email
+                {t('marketingPage.templates.testEmail.title')}
               </>
             )}
           </button>

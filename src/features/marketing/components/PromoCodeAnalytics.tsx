@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   BarChart,
   Bar,
@@ -32,10 +33,11 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
   data,
   isLoading = false,
 }) => {
+  const { t } = useTranslation('admin');
   const [sortBy, setSortBy] = useState<'usage' | 'roi' | 'revenue'>('usage');
 
   if (isLoading) {
-    return <div className={styles.loadingState}>Loading promo analytics...</div>;
+    return <div className={styles.loadingState}>{t('marketingPage.analytics.promo.loading')}</div>;
   }
 
   const sortedCodes = [...data.codes].sort((a, b) => {
@@ -59,12 +61,12 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
 
   const statusData = [
     {
-      name: 'Active',
+      name: t('active'),
       value: data.activeCodesCount,
       color: '#10b981',
     },
     {
-      name: 'Inactive',
+      name: t('inactive'),
       value: data.totalCodesCreated - data.activeCodesCount,
       color: 'var(--color-border)',
     },
@@ -73,7 +75,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h3>Promo Code Analytics</h3>
+        <h3>{t('marketingPage.analytics.promo.title')}</h3>
       </div>
 
       <div className={styles.summaryGrid}>
@@ -82,9 +84,11 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
             <Gift size={24} color="#2563eb" />
           </div>
           <div className={styles.cardContent}>
-            <div className={styles.cardLabel}>Total Codes</div>
+            <div className={styles.cardLabel}>{t('totalCodes')}</div>
             <div className={styles.cardValue}>{data.totalCodesCreated}</div>
-            <div className={styles.cardSubtext}>{data.activeCodesCount} active</div>
+            <div className={styles.cardSubtext}>
+              {t('marketingPage.analytics.promo.activeSubtext', { count: data.activeCodesCount })}
+            </div>
           </div>
         </div>
 
@@ -93,9 +97,11 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
             <Percent size={24} color="#ef4444" />
           </div>
           <div className={styles.cardContent}>
-            <div className={styles.cardLabel}>Total Discount Given</div>
+            <div className={styles.cardLabel}>{t('marketingPage.analytics.promo.totalDiscountGiven')}</div>
             <div className={styles.cardValue}>€{data.totalDiscountGiven.toLocaleString()}</div>
-            <div className={styles.cardSubtext}>Avg ROI: {data.averageRoi.toFixed(1)}%</div>
+            <div className={styles.cardSubtext}>
+              {t('marketingPage.analytics.promo.avgRoi', { roi: data.averageRoi.toFixed(1) })}
+            </div>
           </div>
         </div>
 
@@ -104,7 +110,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
             <TrendingUp size={24} color="#10b981" />
           </div>
           <div className={styles.cardContent}>
-            <div className={styles.cardLabel}>Revenue from Promos</div>
+            <div className={styles.cardLabel}>{t('marketingPage.analytics.promo.revenueFromPromos')}</div>
             <div className={styles.cardValue}>€{data.totalRevenueFromPromos.toLocaleString()}</div>
             <div className={styles.cardSubtext}>
               ROI: €
@@ -119,7 +125,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
 
       <div className={styles.chartsGrid}>
         <div className={styles.chartContainer}>
-          <h4>Code Status Distribution</h4>
+          <h4>{t('marketingPage.analytics.promo.statusDistribution')}</h4>
           <ResponsiveContainer width="100%" height={250}>
             <PieChart>
               <Pie
@@ -129,7 +135,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
                 innerRadius={60}
                 outerRadius={100}
                 dataKey="value"
-                label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
               >
                 {statusData.map((entry) => (
                   <Cell key={entry.name} fill={entry.color} />
@@ -141,7 +147,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
         </div>
 
         <div className={styles.chartContainer}>
-          <h4>Top Promo Codes by Usage</h4>
+          <h4>{t('marketingPage.analytics.promo.topByUsage')}</h4>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={sortedCodes.slice(0, 6)}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
@@ -156,14 +162,14 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
                 }}
                 formatter={(value) => (value as number).toLocaleString()}
               />
-              <Bar dataKey="timesUsed" fill="#2563eb" radius={[8, 8, 0, 0]} />
+              <Bar dataKey="timesUsed" name={t('marketingPage.analytics.promo.series.timesUsed')} fill="#2563eb" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
       <div className={styles.trendChart}>
-        <h4>Promo Usage Trend</h4>
+        <h4>{t('marketingPage.analytics.promo.usageTrend')}</h4>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={data.data}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
@@ -189,6 +195,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
               yAxisId="left"
               type="monotone"
               dataKey="codesUsed"
+              name={t('marketingPage.analytics.promo.series.codesUsed')}
               stroke="#2563eb"
               strokeWidth={2}
               dot={false}
@@ -197,6 +204,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
               yAxisId="right"
               type="monotone"
               dataKey="discountAmount"
+              name={t('marketingPage.analytics.promo.series.discountAmount')}
               stroke="#ef4444"
               strokeWidth={2}
               dot={false}
@@ -205,6 +213,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
               yAxisId="right"
               type="monotone"
               dataKey="revenue"
+              name={t('marketingPage.common.revenue')}
               stroke="#10b981"
               strokeWidth={2}
               dot={false}
@@ -215,19 +224,19 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
 
       <div className={styles.codeTable}>
         <div className={styles.tableHeader}>
-          <h4>All Promo Codes</h4>
+          <h4>{t('marketingPage.analytics.promo.allCodes')}</h4>
           <div className={styles.sortControls}>
             <button
               className={`${styles.sortBtn} ${sortBy === 'usage' ? styles.active : ''}`}
               onClick={() => setSortBy('usage')}
             >
-              Usage
+              {t('usage')}
             </button>
             <button
               className={`${styles.sortBtn} ${sortBy === 'revenue' ? styles.active : ''}`}
               onClick={() => setSortBy('revenue')}
             >
-              Revenue
+              {t('marketingPage.common.revenue')}
             </button>
             <button
               className={`${styles.sortBtn} ${sortBy === 'roi' ? styles.active : ''}`}
@@ -241,13 +250,13 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
         <table className={styles.table}>
           <thead>
             <tr>
-              <th>Code</th>
-              <th>Status</th>
-              <th>Used</th>
-              <th>Discount</th>
-              <th>Revenue</th>
+              <th>{t('code')}</th>
+              <th>{t('status')}</th>
+              <th>{t('marketingPage.analytics.promo.used')}</th>
+              <th>{t('marketingPage.analytics.promo.discount')}</th>
+              <th>{t('marketingPage.common.revenue')}</th>
               <th>ROI</th>
-              <th>Expiry</th>
+              <th>{t('marketingPage.analytics.promo.expiry')}</th>
             </tr>
           </thead>
           <tbody>
@@ -263,7 +272,9 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
                       className={styles.statusDot}
                       style={{ backgroundColor: statusColors[code.status] }}
                     />
-                    {code.status}
+                    {t(`marketingPage.analytics.promo.statusLabels.${code.status}`, {
+                      defaultValue: code.status,
+                    })}
                   </span>
                 </td>
                 <td>{code.timesUsed.toLocaleString()}</td>
@@ -273,7 +284,7 @@ export const PromoCodeAnalyticsComponent: React.FC<PromoCodeAnalyticsProps> = ({
                   {code.roi > 0 ? '+' : ''}
                   {code.roi.toFixed(1)}%
                 </td>
-                <td className={styles.expiry}>{code.expiryDate || 'N/A'}</td>
+                <td className={styles.expiry}>{code.expiryDate || t('marketingPage.analytics.promo.na')}</td>
               </tr>
             ))}
           </tbody>

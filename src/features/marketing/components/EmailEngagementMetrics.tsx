@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   BarChart,
   Bar,
@@ -32,10 +33,11 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
   data,
   isLoading = false,
 }) => {
+  const { t } = useTranslation('admin');
   const [sortBy, setSortBy] = useState<'openRate' | 'ctr' | 'sent'>('openRate');
 
   if (isLoading) {
-    return <div className={styles.loadingState}>Loading email metrics...</div>;
+    return <div className={styles.loadingState}>{t('marketingPage.analytics.email.loading')}</div>;
   }
 
   const sortedCampaigns = [...data.campaigns].sort((a, b) => {
@@ -53,12 +55,12 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
 
   const bounceData = [
     {
-      name: 'Delivered',
+      name: t('marketingPage.analytics.email.delivered'),
       value: data.totalSent - data.campaigns.reduce((sum, c) => sum + c.bounceCount, 0),
       color: '#10b981',
     },
     {
-      name: 'Bounced',
+      name: t('marketingPage.analytics.email.bounced'),
       value: data.campaigns.reduce((sum, c) => sum + c.bounceCount, 0),
       color: '#ef4444',
     },
@@ -67,7 +69,7 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h3>Email Engagement Metrics</h3>
+        <h3>{t('marketingPage.analytics.email.title')}</h3>
       </div>
 
       <div className={styles.metricsGrid}>
@@ -76,7 +78,7 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
             <Send size={24} color="#2563eb" />
           </div>
           <div className={styles.metricContent}>
-            <div className={styles.metricLabel}>Total Sent</div>
+            <div className={styles.metricLabel}>{t('marketingPage.analytics.email.totalSent')}</div>
             <div className={styles.metricValue}>{data.totalSent.toLocaleString()}</div>
           </div>
         </div>
@@ -86,9 +88,13 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
             <Eye size={24} color="#10b981" />
           </div>
           <div className={styles.metricContent}>
-            <div className={styles.metricLabel}>Total Opens</div>
+            <div className={styles.metricLabel}>{t('marketingPage.analytics.email.totalOpens')}</div>
             <div className={styles.metricValue}>{data.totalOpens.toLocaleString()}</div>
-            <div className={styles.metricSubValue}>{data.averageOpenRate.toFixed(2)}% avg open rate</div>
+            <div className={styles.metricSubValue}>
+              {t('marketingPage.analytics.email.avgOpenRate', {
+                rate: data.averageOpenRate.toFixed(2),
+              })}
+            </div>
           </div>
         </div>
 
@@ -97,10 +103,12 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
             <MousePointerClick size={24} color="#f59e0b" />
           </div>
           <div className={styles.metricContent}>
-            <div className={styles.metricLabel}>Total Clicks</div>
+            <div className={styles.metricLabel}>{t('marketingPage.analytics.email.totalClicks')}</div>
             <div className={styles.metricValue}>{data.totalClicks.toLocaleString()}</div>
             <div className={styles.metricSubValue}>
-              {data.averageClickThroughRate.toFixed(2)}% avg CTR
+              {t('marketingPage.analytics.email.avgCtr', {
+                rate: data.averageClickThroughRate.toFixed(2),
+              })}
             </div>
           </div>
         </div>
@@ -108,25 +116,25 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
 
       <div className={styles.chartsGrid}>
         <div className={styles.chartContainer}>
-          <h4>Campaign Performance</h4>
+          <h4>{t('marketingPage.analytics.email.campaignPerformance')}</h4>
           <div className={styles.sortControls}>
             <button
               className={`${styles.sortBtn} ${sortBy === 'openRate' ? styles.active : ''}`}
               onClick={() => setSortBy('openRate')}
             >
-              By Open Rate
+              {t('marketingPage.analytics.email.byOpenRate')}
             </button>
             <button
               className={`${styles.sortBtn} ${sortBy === 'ctr' ? styles.active : ''}`}
               onClick={() => setSortBy('ctr')}
             >
-              By CTR
+              {t('marketingPage.analytics.email.byCtr')}
             </button>
             <button
               className={`${styles.sortBtn} ${sortBy === 'sent' ? styles.active : ''}`}
               onClick={() => setSortBy('sent')}
             >
-              By Volume
+              {t('marketingPage.analytics.email.byVolume')}
             </button>
           </div>
           <ResponsiveContainer width="100%" height={300}>
@@ -154,13 +162,13 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
                   return value;
                 }}
               />
-              <Bar dataKey="openRate" fill="#10b981" radius={[8, 8, 0, 0]} />
+              <Bar dataKey="openRate" name={t('marketingPage.analytics.email.openRate')} fill="#10b981" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className={styles.chartContainer}>
-          <h4>Delivery Status</h4>
+          <h4>{t('marketingPage.analytics.email.deliveryStatus')}</h4>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -171,7 +179,7 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
                 outerRadius={100}
                 dataKey="value"
                 label={({ name, value, percent }) =>
-                  `${name} ${(percent * 100).toFixed(0)}%`
+                  `${name} ${((percent ?? 0) * 100).toFixed(0)}%`
                 }
               >
                 {bounceData.map((entry) => (
@@ -187,7 +195,7 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
       </div>
 
       <div className={styles.trendChart}>
-        <h4>Email Engagement Trend</h4>
+        <h4>{t('marketingPage.analytics.email.trend')}</h4>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={data.data}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
@@ -206,6 +214,7 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
             <Line
               type="monotone"
               dataKey="sent"
+              name={t('sent')}
               stroke="#2563eb"
               strokeWidth={2}
               dot={false}
@@ -213,6 +222,7 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
             <Line
               type="monotone"
               dataKey="opens"
+              name={t('marketingPage.analytics.email.opens')}
               stroke="#10b981"
               strokeWidth={2}
               dot={false}
@@ -220,6 +230,7 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
             <Line
               type="monotone"
               dataKey="clicks"
+              name={t('marketingPage.common.clicks')}
               stroke="#f59e0b"
               strokeWidth={2}
               dot={false}
@@ -229,17 +240,17 @@ export const EmailEngagementMetrics: React.FC<EmailEngagementProps> = ({
       </div>
 
       <div className={styles.campaignTable}>
-        <h4>Detailed Campaign Results</h4>
+        <h4>{t('marketingPage.analytics.email.detailedResults')}</h4>
         <table className={styles.table}>
           <thead>
             <tr>
-              <th>Campaign</th>
-              <th>Sent</th>
-              <th>Opens</th>
-              <th>Open Rate</th>
-              <th>Clicks</th>
+              <th>{t('campaign')}</th>
+              <th>{t('sent')}</th>
+              <th>{t('marketingPage.analytics.email.opens')}</th>
+              <th>{t('marketingPage.analytics.email.openRate')}</th>
+              <th>{t('marketingPage.common.clicks')}</th>
               <th>CTR</th>
-              <th>Unsubscribes</th>
+              <th>{t('marketingPage.analytics.email.unsubscribes')}</th>
             </tr>
           </thead>
           <tbody>

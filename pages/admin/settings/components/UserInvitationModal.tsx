@@ -1,6 +1,18 @@
 import React, { useState } from 'react';
 import { X, Send, Mail, Shield, AlertCircle } from 'lucide-react';
 import { UserRole } from '../types/userManagementTypes';
+import { useTranslation } from 'react-i18next';
+
+// Map UI role labels to translation keys under users.roles.*
+const ROLE_LABEL_KEY: Record<UserRole, string> = {
+  'Super Admin': 'superAdmin',
+  'Admin': 'admin',
+  'Manager': 'manager',
+  'Support': 'support',
+  'Accountant': 'accountant',
+  'Developer': 'developer',
+  'Customer': 'customer',
+};
 
 interface UserInvitationModalProps {
   onSend: (email: string, roles: UserRole[]) => void;
@@ -13,6 +25,7 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
   onSend,
   onClose,
 }) => {
+  const { t } = useTranslation('settings');
   const [email, setEmail] = useState('');
   const [selectedRoles, setSelectedRoles] = useState<Set<UserRole>>(new Set());
   const [showRolesDropdown, setShowRolesDropdown] = useState(false);
@@ -33,14 +46,14 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
     e.preventDefault();
 
     if (!email || selectedRoles.size === 0) {
-      alert('Please enter an email and select at least one role');
+      alert(t('users.errors.emailAndRoleRequired'));
       return;
     }
 
     // Simple email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      alert('Please enter a valid email address');
+      alert(t('users.errors.emailInvalidSimple'));
       return;
     }
 
@@ -67,13 +80,13 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
             <Send className="h-8 w-8 text-green-600" />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Invitation Sent!
+            {t('users.modal.invitationSentTitle')}
           </h2>
           <p className="text-gray-600 mb-2">
-            An invitation has been sent to <span className="font-semibold">{email}</span>
+            {t('users.modal.invitationSentTo', { email })}
           </p>
           <p className="text-sm text-gray-500">
-            The user will receive an email with instructions to create their account.
+            {t('users.modal.invitationSentHint')}
           </p>
         </div>
       </div>
@@ -86,7 +99,7 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200 sticky top-0 bg-white">
           <h2 className="text-2xl font-bold text-gray-900">
-            Invite New Admin User
+            {t('users.modal.inviteAdminTitle')}
           </h2>
           <button
             onClick={onClose}
@@ -100,7 +113,7 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
           {/* Email Input */}
           <div>
             <label className="block text-sm font-semibold text-gray-900 mb-3">
-              Email Address
+              {t('users.modal.emailAddress')}
             </label>
             <div className="relative">
               <Mail className="absolute left-3 top-3 text-gray-400 h-5 w-5" />
@@ -108,20 +121,20 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="user@example.com"
+                placeholder={t('users.modal.emailExamplePlaceholder')}
                 className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 required
               />
             </div>
             <p className="text-xs text-gray-500 mt-2">
-              An invitation link will be sent to this email address.
+              {t('users.modal.inviteLinkHint')}
             </p>
           </div>
 
           {/* Roles Assignment */}
           <div>
             <label className="block text-sm font-semibold text-gray-900 mb-3">
-              Assign Roles
+              {t('users.modal.assignRoles')}
             </label>
             <div className="relative">
               <button
@@ -131,8 +144,8 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
               >
                 <span className="text-gray-700">
                   {selectedRoles.size === 0
-                    ? 'Select roles...'
-                    : `${selectedRoles.size} role(s) selected`}
+                    ? t('users.modal.selectRoles')
+                    : t('users.modal.rolesSelected', { count: selectedRoles.size })}
                 </span>
                 <Shield className="h-5 w-5 text-gray-400" />
               </button>
@@ -150,7 +163,7 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
                         onChange={() => handleRoleToggle(role)}
                         className="w-4 h-4 rounded border-gray-300 text-blue-600 cursor-pointer"
                       />
-                      <span className="text-sm text-gray-700">{role}</span>
+                      <span className="text-sm text-gray-700">{t(`users.roles.${ROLE_LABEL_KEY[role] || 'customer'}`)}</span>
                     </label>
                   ))}
                 </div>
@@ -165,7 +178,7 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
                     key={role}
                     className="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full flex items-center gap-2"
                   >
-                    {role}
+                    {t(`users.roles.${ROLE_LABEL_KEY[role] || 'customer'}`)}
                     <button
                       type="button"
                       onClick={() => handleRoleToggle(role)}
@@ -185,13 +198,13 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
               <AlertCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm font-medium text-blue-900">
-                  What happens next?
+                  {t('users.modal.whatHappensNext')}
                 </p>
                 <ul className="text-sm text-blue-800 mt-2 space-y-1 list-disc list-inside">
-                  <li>User receives invitation email</li>
-                  <li>User clicks link to set up account</li>
-                  <li>User creates password</li>
-                  <li>Account becomes active</li>
+                  <li>{t('users.modal.step1')}</li>
+                  <li>{t('users.modal.step2')}</li>
+                  <li>{t('users.modal.step3')}</li>
+                  <li>{t('users.modal.step4')}</li>
                 </ul>
               </div>
             </div>
@@ -204,7 +217,7 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
               onClick={onClose}
               className="px-6 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium"
             >
-              Cancel
+              {t('users.actions.cancel')}
             </button>
             <button
               type="submit"
@@ -212,7 +225,7 @@ export const UserInvitationModal: React.FC<UserInvitationModalProps> = ({
               className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-blue-400 transition font-medium flex items-center gap-2"
             >
               <Send className="h-4 w-4" />
-              {isSending ? 'Sending...' : 'Send Invitation'}
+              {isSending ? t('users.actions.sending') : t('users.actions.sendInvitation')}
             </button>
           </div>
         </form>

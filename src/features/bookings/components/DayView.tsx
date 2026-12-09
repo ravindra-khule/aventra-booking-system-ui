@@ -5,8 +5,9 @@
 
 import React, { useMemo } from 'react';
 import { CalendarEvent } from '../types/calendar.types';
-import { getEventsForDate, formatDateToString, getMonthName } from '../services/calendar.utils';
+import { getEventsForDate, formatDateToString } from '../services/calendar.utils';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import styles from './CalendarViews.module.css';
 
 interface DayViewProps {
@@ -26,6 +27,7 @@ export const DayView: React.FC<DayViewProps> = ({
   onDateClick,
   onEventClick,
 }) => {
+  const { t } = useTranslation('admin');
   const dayEvents = useMemo(() => {
     return getEventsForDate(currentDate, events).sort(
       (a, b) => a.startDate.getTime() - b.startDate.getTime()
@@ -42,9 +44,9 @@ export const DayView: React.FC<DayViewProps> = ({
           <ChevronLeft size={20} />
         </button>
         <div className={styles.dayViewTitle}>
-          <h2>{currentDate.getDate()} {getMonthName(currentDate.getMonth())} {currentDate.getFullYear()}</h2>
+          <h2>{currentDate.getDate()} {t(`bookingCal.months.${currentDate.getMonth()}`)} {currentDate.getFullYear()}</h2>
           <p className={styles.dayViewSubtitle}>
-            {dayEvents.length} {dayEvents.length === 1 ? 'booking' : 'bookings'}
+            {t('bookingCal.bookingsCount', { count: dayEvents.length })}
           </p>
         </div>
         <button onClick={onNextDay} className={styles.navButton}>
@@ -56,7 +58,7 @@ export const DayView: React.FC<DayViewProps> = ({
       <div className={styles.dayEventsList}>
         {dayEvents.length === 0 ? (
           <div className={styles.noEvents}>
-            <p>No bookings for this date</p>
+            <p>{t('bookingCal.noBookingsForDate')}</p>
           </div>
         ) : (
           dayEvents.map(event => (
@@ -72,16 +74,16 @@ export const DayView: React.FC<DayViewProps> = ({
               <div className={styles.eventCardHeader}>
                 <h3 className={styles.eventTitle}>{event.tour.title}</h3>
                 <span className={styles.eventStatus} style={{ backgroundColor: event.color }}>
-                  {event.booking.status}
+                  {t(event.booking.status.toLowerCase(), { defaultValue: event.booking.status })}
                 </span>
               </div>
               <div className={styles.eventCardDetails}>
-                <p><strong>Booking ID:</strong> {event.booking.id}</p>
-                <p><strong>Customer:</strong> {event.booking.customerName}</p>
-                <p><strong>Participants:</strong> {event.booking.participants}</p>
-                <p><strong>Date Range:</strong> {formatDateToString(event.startDate)} to {formatDateToString(event.endDate)}</p>
-                <p><strong>Total Amount:</strong> {event.booking.totalAmount} {event.booking.payer.country}</p>
-                <p><strong>Payment Status:</strong> {event.booking.paymentStatus}</p>
+                <p><strong>{t('bookingId')}:</strong> {event.booking.id}</p>
+                <p><strong>{t('customer')}:</strong> {event.booking.customerName}</p>
+                <p><strong>{t('participants')}:</strong> {event.booking.participants}</p>
+                <p><strong>{t('bookingCal.dateRange')}:</strong> {formatDateToString(event.startDate)} {t('to')} {formatDateToString(event.endDate)}</p>
+                <p><strong>{t('totalAmount')}:</strong> {event.booking.totalAmount} {event.booking.payer.country}</p>
+                <p><strong>{t('paymentStatus')}:</strong> {t(`bookingsPage.paymentStatuses.${event.booking.paymentStatus}`, { defaultValue: event.booking.paymentStatus })}</p>
               </div>
             </div>
           ))
@@ -90,7 +92,7 @@ export const DayView: React.FC<DayViewProps> = ({
 
       {/* Time slots for the day */}
       <div className={styles.dayTimeSlots}>
-        <h3 className={styles.slotsTitle}>Timeline</h3>
+        <h3 className={styles.slotsTitle}>{t('bookingCal.timeline')}</h3>
         <div className={styles.timelineContainer}>
           {hours.map(hour => {
             const hourEvents = dayEvents.filter(e => e.startDate.getHours() === hour);

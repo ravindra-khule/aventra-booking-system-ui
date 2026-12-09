@@ -3,6 +3,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { GalleryImage } from '../../types/itinerary.types';
 import { Button } from '../../../../shared/components/ui';
 import { Plus, X, Save, Trash2 } from 'lucide-react';
@@ -19,6 +20,7 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
   onSave,
   onCancel
 }) => {
+  const { t } = useTranslation('admin');
   const [galleryImages, setGalleryImages] = useState<GalleryImage[]>(images);
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({
@@ -30,7 +32,7 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
 
   const addImage = () => {
     if (!formData.url.trim() || !formData.alt.trim()) {
-      alert('Please enter image URL and alt text');
+      alert(t('toursDetail.itinerary.gallery.enterUrlAlt'));
       return;
     }
 
@@ -55,13 +57,13 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h4>Manage Photos</h4>
+        <h4>{t('toursDetail.itinerary.gallery.managePhotos')}</h4>
       </div>
 
       {showForm ? (
         <div className={styles.form}>
           <div className={styles.formGroup}>
-            <label>Image URL *</label>
+            <label>{t('imageUrl')} *</label>
             <input
               type="url"
               value={formData.url}
@@ -72,35 +74,35 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
           </div>
 
           <div className={styles.formGroup}>
-            <label>Alt Text *</label>
+            <label>{t('toursDetail.itinerary.gallery.altText')}</label>
             <input
               type="text"
               value={formData.alt}
               onChange={(e) => setFormData(prev => ({ ...prev, alt: e.target.value }))}
               className={styles.input}
-              placeholder="Describe the image"
+              placeholder={t('toursDetail.itinerary.gallery.altPlaceholder')}
             />
           </div>
 
           <div className={styles.formGroup}>
-            <label>Caption (optional)</label>
+            <label>{t('toursDetail.itinerary.gallery.caption')}</label>
             <input
               type="text"
               value={formData.caption}
               onChange={(e) => setFormData(prev => ({ ...prev, caption: e.target.value }))}
               className={styles.input}
-              placeholder="Photo caption"
+              placeholder={t('photoCaption')}
             />
           </div>
 
           <div className={styles.formGroup}>
-            <label>Photographer (optional)</label>
+            <label>{t('toursDetail.itinerary.gallery.photographer')}</label>
             <input
               type="text"
               value={formData.photographer}
               onChange={(e) => setFormData(prev => ({ ...prev, photographer: e.target.value }))}
               className={styles.input}
-              placeholder="Credit the photographer"
+              placeholder={t('toursDetail.itinerary.gallery.photographerPlaceholder')}
             />
           </div>
 
@@ -111,7 +113,7 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
               size="sm"
               icon={<X className="h-4 w-4" />}
             >
-              Cancel
+              {t('cancel')}
             </Button>
             <Button
               onClick={addImage}
@@ -119,7 +121,7 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
               size="sm"
               icon={<Plus className="h-4 w-4" />}
             >
-              Add Photo
+              {t('toursDetail.itinerary.gallery.addPhoto')}
             </Button>
           </div>
         </div>
@@ -131,12 +133,12 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
           icon={<Plus className="h-4 w-4" />}
           className={styles.addButton}
         >
-          Add Photo
+          {t('toursDetail.itinerary.gallery.addPhoto')}
         </Button>
       )}
 
       {galleryImages.length === 0 ? (
-        <p className={styles.empty}>No photos added</p>
+        <p className={styles.empty}>{t('toursDetail.itinerary.day.noPhotos')}</p>
       ) : (
         <div className={styles.gallery}>
           {galleryImages.map((image) => (
@@ -146,7 +148,7 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
                 <button
                   onClick={() => removeImage(image.id)}
                   className={styles.deleteButton}
-                  title="Remove"
+                  title={t('toursDetail.itinerary.gallery.remove')}
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -163,10 +165,10 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
 
       <div className={styles.actions}>
         <Button onClick={onCancel} variant="secondary-dark">
-          Cancel
+          {t('cancel')}
         </Button>
         <Button onClick={() => onSave(galleryImages)} variant="primary" icon={<Save className="h-4 w-4" />}>
-          Save Photos
+          {t('toursDetail.itinerary.gallery.savePhotos')}
         </Button>
       </div>
     </div>

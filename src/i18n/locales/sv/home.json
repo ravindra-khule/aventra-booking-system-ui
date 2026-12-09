@@ -22,5 +22,7 @@
   "searchNow": "Sök nu",
   "clearFilters": "Rensa filter",
   "toursFound": "{{count}} turer hittades",
-  "noToursFound": "Inga turer matchar din sökning. Försök ändra dina filter."
+  "noToursFound": "Inga turer matchar din sökning. Försök ändra dina filter.",
+  "meetTheTeam": "Möt Teamet",
+  "meetTheTeamSubtitle": "Människorna bakom dina äventyr"
 }

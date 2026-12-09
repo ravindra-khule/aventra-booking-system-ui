@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { CreditCard } from 'lucide-react';
 import { StripePaymentForm } from './StripePaymentForm';
 import { Booking } from '../types/booking.types';
-import { PaymentType, calculatePaymentAmounts, formatPaymentType } from '../services/payment.service';
+import { PaymentType, calculatePaymentAmounts } from '../services/payment.service';
 import { EmailService } from '../services/email.service';
 import { getActiveCurrency } from '../../../shared/utils';
+import { useTranslation } from 'react-i18next';
 
 // Stripe is only available when the publishable key is configured
 const STRIPE_CONFIGURED = !!import.meta.env.VITE_REACT_APP_STRIPE_KEY;
@@ -39,6 +40,7 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
   currency = getActiveCurrency(),
   onPaymentSuccess = (result) => {},
 }) => {
+  const { t } = useTranslation('admin');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -75,8 +77,8 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
             </svg>
           </div>
           <div>
-            <h3 className="text-lg font-bold text-gray-900">Payment Successful!</h3>
-            <p className="text-sm text-gray-600">Your payment has been processed and your booking is being confirmed.</p>
+            <h3 className="text-lg font-bold text-gray-900">{t('payForm.successTitle')}</h3>
+            <p className="text-sm text-gray-600">{t('payForm.successBodyLong')}</p>
           </div>
         </div>
       </div>
@@ -89,7 +91,7 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
       <div className="bg-white border border-gray-300 rounded-xl p-6">
         <h3 className="font-bold text-gray-900 text-lg mb-4 flex items-center space-x-2">
           <CreditCard className="h-6 w-6 text-blue-600" />
-          <span>Select Payment Option</span>
+          <span>{t('payForm.selectOption')}</span>
         </h3>
 
         <div className="space-y-3">
@@ -116,14 +118,14 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
                   className="w-5 h-5 mt-0.5 text-blue-600"
                 />
                 <div className="flex-1">
-                  <div className="font-semibold text-gray-900">{formatPaymentType(type)}</div>
+                  <div className="font-semibold text-gray-900">{type === 'FULL' ? t('payForm.fullPayment') : t('payForm.depositPayment')}</div>
                   <div className="text-sm text-gray-600 mt-1">
                     {type === 'FULL'
-                      ? 'Pay full booking amount now'
-                      : `Pay deposit now (${typeCalc.payableAmount} ${currency}), remaining ${typeCalc.remainingBalance} ${currency} due later`}
+                      ? t('payForm.payFullNow')
+                      : t('payForm.depositDesc', { payable: typeCalc.payableAmount, remaining: typeCalc.remainingBalance, currency })}
                   </div>
                   <div className="mt-2 font-semibold text-blue-600 text-lg">
-                    {typeCalc.payableAmount} {currency} {type === 'ADVANCE' && `(of ${booking.totalAmount} ${currency})`}
+                    {typeCalc.payableAmount} {currency} {type === 'ADVANCE' && t('payForm.ofTotal', { total: booking.totalAmount, currency })}
                   </div>
                 </div>
               </label>
@@ -134,7 +136,7 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
 
       {/* Payment Form */}
       <div className="bg-white border border-gray-300 rounded-xl p-6">
-        <h3 className="font-bold text-gray-900 text-lg mb-4">Payment Details</h3>
+        <h3 className="font-bold text-gray-900 text-lg mb-4">{t('paymentDetails')}</h3>
         {error && (
           <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
             {error}
@@ -172,19 +174,19 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
             className="space-y-6"
           >
             <div className="bg-yellow-50 border-2 border-yellow-300 rounded-lg p-4">
-              <p className="text-sm text-yellow-800 font-semibold mb-1">Payment not configured</p>
+              <p className="text-sm text-yellow-800 font-semibold mb-1">{t('payForm.paymentNotConfigured')}</p>
               <p className="text-xs text-yellow-700">
-                Stripe is not set up yet. Click "Complete Booking" to proceed with a simulated payment.
+                {t('payForm.stripeNotSetUp')}
               </p>
             </div>
             <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
               <div className="flex justify-between text-sm font-semibold">
-                <span className="text-gray-900">Amount due now:</span>
+                <span className="text-gray-900">{t('payForm.amountDueNow')}</span>
                 <span className="text-blue-600 text-lg">{payableAmount} {currency}</span>
               </div>
               {remainingBalance > 0 && (
                 <div className="flex justify-between text-sm mt-1">
-                  <span className="text-gray-600">Due later:</span>
+                  <span className="text-gray-600">{t('payForm.dueLater')}</span>
                   <span className="text-gray-700">{remainingBalance} {currency}</span>
                 </div>
               )}
@@ -193,7 +195,7 @@ export const PaymentSection: React.FC<PaymentSectionProps> = ({
               type="submit"
               className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-4 rounded-lg transition"
             >
-              Complete Booking
+              {t('payForm.completeBooking')}
             </button>
           </form>
         )}

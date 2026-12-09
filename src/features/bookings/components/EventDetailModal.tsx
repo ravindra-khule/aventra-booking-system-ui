@@ -7,6 +7,7 @@ import React from 'react';
 import { CalendarEvent } from '../types/calendar.types';
 import { X, Calendar, Users, DollarSign, User, Phone, Mail } from 'lucide-react';
 import { useAuth } from '../../../../context/AuthContext';
+import { useTranslation } from 'react-i18next';
 import styles from './EventDetailModal.module.css';
 
 interface EventDetailModalProps {
@@ -27,6 +28,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
   onReschedule,
 }) => {
   const { isSuperAdmin } = useAuth();
+  const { t } = useTranslation('admin');
   if (!isOpen || !event) return null;
 
   const getStatusColor = (status: string): string => {
@@ -55,7 +57,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
               className={styles.statusBadge}
               style={{ backgroundColor: getStatusColor(event.booking.status) }}
             >
-              {event.booking.status}
+              {t(event.booking.status.toLowerCase(), { defaultValue: event.booking.status })}
             </span>
           </div>
           <button className={styles.closeButton} onClick={onClose}>
@@ -67,56 +69,56 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
         <div className={styles.modalBody}>
           {/* Booking Information */}
           <section className={styles.section}>
-            <h3 className={styles.sectionTitle}>Booking Information</h3>
+            <h3 className={styles.sectionTitle}>{t('bookingCal.bookingInfo')}</h3>
             <div className={styles.infoGrid}>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Booking ID</span>
+                <span className={styles.label}>{t('bookingId')}</span>
                 <span className={styles.value}>{event.booking.id}</span>
               </div>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Booking Date</span>
+                <span className={styles.label}>{t('bookingDate')}</span>
                 <span className={styles.value}>{event.booking.bookingDate}</span>
               </div>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Trip Date</span>
+                <span className={styles.label}>{t('tripDate')}</span>
                 <span className={styles.value}>{event.booking.tripDate}</span>
               </div>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Duration</span>
-                <span className={styles.value}>{event.tour.durationDays} days</span>
+                <span className={styles.label}>{t('bookingCal.duration')}</span>
+                <span className={styles.value}>{t('bookingCal.durationDays', { count: event.tour.durationDays })}</span>
               </div>
             </div>
           </section>
 
           {/* Customer Information */}
           <section className={styles.section}>
-            <h3 className={styles.sectionTitle}>Customer Information</h3>
+            <h3 className={styles.sectionTitle}>{t('bookingCal.customerInfo')}</h3>
             <div className={styles.infoGrid}>
               <div className={styles.infoItem}>
                 <User size={16} />
                 <div>
-                  <span className={styles.label}>Name</span>
+                  <span className={styles.label}>{t('bookingsPage.name')}</span>
                   <span className={styles.value}>{event.booking.customerName}</span>
                 </div>
               </div>
               <div className={styles.infoItem}>
                 <Mail size={16} />
                 <div>
-                  <span className={styles.label}>Email</span>
+                  <span className={styles.label}>{t('bookingsPage.email')}</span>
                   <span className={styles.value}>{event.booking.payer.email}</span>
                 </div>
               </div>
               <div className={styles.infoItem}>
                 <Phone size={16} />
                 <div>
-                  <span className={styles.label}>Phone</span>
+                  <span className={styles.label}>{t('bookingsPage.phone')}</span>
                   <span className={styles.value}>{event.booking.payer.phone}</span>
                 </div>
               </div>
               <div className={styles.infoItem}>
                 <Users size={16} />
                 <div>
-                  <span className={styles.label}>Participants</span>
+                  <span className={styles.label}>{t('participants')}</span>
                   <span className={styles.value}>{event.booking.participants}</span>
                 </div>
               </div>
@@ -125,25 +127,25 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
 
           {/* Payment Information */}
           <section className={styles.section}>
-            <h3 className={styles.sectionTitle}>Payment Information</h3>
+            <h3 className={styles.sectionTitle}>{t('bookingCal.paymentInfo')}</h3>
             <div className={styles.infoGrid}>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Total Amount</span>
+                <span className={styles.label}>{t('totalAmount')}</span>
                 <span className={styles.value}>{event.booking.totalAmount}</span>
               </div>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Paid Amount</span>
+                <span className={styles.label}>{t('paidAmount')}</span>
                 <span className={styles.value}>{event.booking.paidAmount}</span>
               </div>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Remaining</span>
+                <span className={styles.label}>{t('bookingCal.remaining')}</span>
                 <span className={styles.value} style={{ color: '#ef4444' }}>
                   {event.booking.totalAmount - event.booking.paidAmount}
                 </span>
               </div>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Payment Status</span>
-                <span className={styles.value}>{event.booking.paymentStatus}</span>
+                <span className={styles.label}>{t('paymentStatus')}</span>
+                <span className={styles.value}>{t(`bookingsPage.paymentStatuses.${event.booking.paymentStatus}`, { defaultValue: event.booking.paymentStatus })}</span>
               </div>
             </div>
           </section>
@@ -151,25 +153,25 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
           {/* Special Requests */}
           {event.booking.specialRequests && (
             <section className={styles.section}>
-              <h3 className={styles.sectionTitle}>Special Requests</h3>
+              <h3 className={styles.sectionTitle}>{t('bookingCal.specialRequests')}</h3>
               <p className={styles.requestText}>{event.booking.specialRequests}</p>
             </section>
           )}
 
           {/* Tour Details */}
           <section className={styles.section}>
-            <h3 className={styles.sectionTitle}>Tour Details</h3>
+            <h3 className={styles.sectionTitle}>{t('bookingCal.tourDetails')}</h3>
             <div className={styles.infoGrid}>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Location</span>
+                <span className={styles.label}>{t('locationHeader')}</span>
                 <span className={styles.value}>{event.tour.location}</span>
               </div>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Difficulty</span>
+                <span className={styles.label}>{t('difficultyHeader')}</span>
                 <span className={styles.value}>{event.tour.difficulty}</span>
               </div>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Price</span>
+                <span className={styles.label}>{t('priceHeader')}</span>
                 <span className={styles.value}>{event.tour.price}</span>
               </div>
             </div>
@@ -183,7 +185,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
               className={`${styles.button} ${styles.primaryButton}`}
               onClick={() => onReschedule(event)}
             >
-              Reschedule
+              {t('bookingCal.reschedule')}
             </button>
           )}
           {onEdit && (
@@ -191,7 +193,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
               className={`${styles.button} ${styles.secondaryButton}`}
               onClick={() => onEdit(event)}
             >
-              Edit
+              {t('edit')}
             </button>
           )}
           {onDelete && (
@@ -199,16 +201,16 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
               className={`${styles.button} ${styles.dangerButton}`}
               onClick={() => onDelete(event.id)}
               disabled={!isSuperAdmin}
-              title={isSuperAdmin ? undefined : "Only Super Admin can delete records"}
+              title={isSuperAdmin ? undefined : t('onlySuperAdminCanDelete')}
             >
-              Cancel Booking
+              {t('bookingCal.cancelBooking')}
             </button>
           )}
           <button
             className={`${styles.button} ${styles.secondaryButton}`}
             onClick={onClose}
           >
-            Close
+            {t('bookingCal.close')}
           </button>
         </div>
       </div>

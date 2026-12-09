@@ -202,7 +202,7 @@ export const PromoCodeManager = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="pl-4 pr-8 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="ALL">{t('admin:allStatusPromo')}</option>
             <option value={PromoCodeStatus.ACTIVE}>{t('admin:activePromos')}</option>
@@ -343,6 +343,7 @@ interface PromoCodeModalProps {
 }
 
 const PromoCodeModal: React.FC<PromoCodeModalProps> = ({ promoCode, tours, onClose, onSave, isCreating }) => {
+  const { t } = useTranslation();
   const currency = useCurrency();
   const [formData, setFormData] = useState<Partial<PromoCode>>({
     code: promoCode?.code || '',
@@ -365,14 +366,14 @@ const PromoCodeModal: React.FC<PromoCodeModalProps> = ({ promoCode, tours, onClo
   const handleSave = async () => {
     // Validation
     if (!formData.code || !formData.description || !formData.validUntil) {
-      setError('Please fill in all required fields');
+      setError(t('admin:marketingPage.promo.form.fillRequired'));
       return;
     }
 
     // For creating new codes, value is required
     // For editing, value can be undefined (means don't change it)
     if (isCreating && (formData.value === undefined || formData.value <= 0)) {
-      setError('Discount value must be greater than 0');
+      setError(t('admin:marketingPage.promo.form.valuePositive'));
       return;
     }
 
@@ -385,10 +386,10 @@ const PromoCodeModal: React.FC<PromoCodeModalProps> = ({ promoCode, tours, onClo
       } else if (promoCode) {
         await PromoCodeService.update(promoCode.id, formData);
       }
-      alert(`Promo code ${isCreating ? 'created' : 'updated'} successfully!`);
+      alert(isCreating ? t('admin:marketingPage.promo.form.createdSuccess') : t('admin:marketingPage.promo.form.updatedSuccess'));
       onSave();
     } catch (err: any) {
-      setError(err.message || 'Failed to save promo code');
+      setError(err.message || t('admin:marketingPage.promo.form.saveFailed'));
     } finally {
       setIsSaving(false);
     }
@@ -399,7 +400,7 @@ const PromoCodeModal: React.FC<PromoCodeModalProps> = ({ promoCode, tours, onClo
       <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center">
           <h2 className="text-xl font-bold text-gray-900">
-            {isCreating ? 'Create New Promo Code' : 'Edit Promo Code'}
+            {isCreating ? t('admin:marketingPage.promo.form.createTitle') : t('admin:marketingPage.promo.form.editTitle')}
           </h2>
           <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-lg transition">
             <X className="h-5 w-5 text-gray-500" />
@@ -416,53 +417,53 @@ const PromoCodeModal: React.FC<PromoCodeModalProps> = ({ promoCode, tours, onClo
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Code <span className="text-red-500">*</span>
+                {t('admin:code')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
                 value={formData.code}
                 onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
-                className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono"
+                className="w-full border border-gray-300 rounded-lg p-3 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono"
                 placeholder="SUMMER2026"
               />
             </div>
 
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Description <span className="text-red-500">*</span>
+                {t('admin:marketingPage.common.description')} <span className="text-red-500">*</span>
               </label>
               <textarea
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border border-gray-300 rounded-lg p-3 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 rows={2}
-                placeholder="Summer promotion - 10% off all tours"
+                placeholder={t('admin:marketingPage.promo.form.descriptionPlaceholder')}
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Type <span className="text-red-500">*</span>
+                {t('admin:type')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={formData.type}
                 onChange={(e) => setFormData({ ...formData, type: e.target.value as PromoCodeType })}
-                className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border border-gray-300 rounded-lg p-3 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               >
-                <option value={PromoCodeType.PERCENTAGE}>Percentage (%)</option>
-                <option value={PromoCodeType.FIXED_AMOUNT}>Fixed Amount ({currency})</option>
+                <option value={PromoCodeType.PERCENTAGE}>{t('admin:percentage')} (%)</option>
+                <option value={PromoCodeType.FIXED_AMOUNT}>{t('admin:fixedAmount')} ({currency})</option>
               </select>
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Value <span className="text-red-500">*</span>
+                {t('admin:value')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
                 value={formData.value || ''}
                 onChange={(e) => setFormData({ ...formData, value: e.target.value ? parseFloat(e.target.value) : undefined })}
-                className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border border-gray-300 rounded-lg p-3 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder={formData.type === PromoCodeType.PERCENTAGE ? "10" : "500"}
                 step="0.01"
                 min="0"
@@ -472,87 +473,87 @@ const PromoCodeModal: React.FC<PromoCodeModalProps> = ({ promoCode, tours, onClo
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Min Booking Amount ({currency})
+                {t('admin:marketingPage.promo.form.minBookingAmount', { currency })}
               </label>
               <input
                 type="number"
                 value={formData.minBookingAmount || ''}
                 onChange={(e) => setFormData({ ...formData, minBookingAmount: e.target.value ? parseFloat(e.target.value) : undefined })}
-                className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Optional"
+                className="w-full border border-gray-300 rounded-lg p-3 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder={t('admin:optional')}
               />
             </div>
 
             {formData.type === PromoCodeType.PERCENTAGE && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Max Discount ({currency})
+                  {t('admin:marketingPage.promo.form.maxDiscount', { currency })}
                 </label>
                 <input
                   type="number"
                   value={formData.maxDiscount || ''}
                   onChange={(e) => setFormData({ ...formData, maxDiscount: e.target.value ? parseFloat(e.target.value) : undefined })}
-                  className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="Optional"
+                  className="w-full border border-gray-300 rounded-lg p-3 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  placeholder={t('admin:optional')}
                 />
               </div>
             )}
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Usage Limit
+                {t('admin:marketingPage.promo.form.usageLimit')}
               </label>
               <input
                 type="number"
                 value={formData.usageLimit || ''}
                 onChange={(e) => setFormData({ ...formData, usageLimit: e.target.value ? parseInt(e.target.value) : undefined })}
-                className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Unlimited"
+                className="w-full border border-gray-300 rounded-lg p-3 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder={t('admin:marketingPage.promo.form.unlimited')}
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Valid From <span className="text-red-500">*</span>
+                {t('admin:marketingPage.promo.form.validFrom')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="date"
                 value={formData.validFrom}
                 onChange={(e) => setFormData({ ...formData, validFrom: e.target.value })}
-                className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border border-gray-300 rounded-lg p-3 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Valid Until <span className="text-red-500">*</span>
+                {t('admin:marketingPage.promo.form.validUntil')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="date"
                 value={formData.validUntil}
                 onChange={(e) => setFormData({ ...formData, validUntil: e.target.value })}
-                className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border border-gray-300 rounded-lg p-3 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Status <span className="text-red-500">*</span>
+                {t('admin:status')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value as PromoCodeStatus })}
-                className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border border-gray-300 rounded-lg p-3 pr-8 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               >
-                <option value={PromoCodeStatus.ACTIVE}>Active</option>
-                <option value={PromoCodeStatus.INACTIVE}>Inactive</option>
-                <option value={PromoCodeStatus.EXPIRED}>Expired</option>
+                <option value={PromoCodeStatus.ACTIVE}>{t('admin:activePromos')}</option>
+                <option value={PromoCodeStatus.INACTIVE}>{t('admin:inactivePromos')}</option>
+                <option value={PromoCodeStatus.EXPIRED}>{t('admin:expiredPromos')}</option>
               </select>
             </div>
 
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Applicable Tours (Leave empty for all tours)
+                {t('admin:marketingPage.promo.form.applicableTours')}
               </label>
               <div className="space-y-2 max-h-48 overflow-y-auto border border-gray-200 rounded-lg p-3">
                 {tours.map((tour) => (
@@ -581,10 +582,10 @@ const PromoCodeModal: React.FC<PromoCodeModalProps> = ({ promoCode, tours, onClo
         <div className="sticky bottom-0 bg-gray-50 border-t border-gray-200 px-6 py-4 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 transition"
+            className="pl-4 pr-8 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 transition"
             disabled={isSaving}
           >
-            Cancel
+            {t('admin:cancel')}
           </button>
           <button
             onClick={handleSave}
@@ -592,7 +593,7 @@ const PromoCodeModal: React.FC<PromoCodeModalProps> = ({ promoCode, tours, onClo
             className="flex items-center gap-2 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Save className="h-4 w-4" />
-            {isSaving ? 'Saving...' : isCreating ? 'Create' : 'Save Changes'}
+            {isSaving ? t('admin:marketingPage.promo.form.saving') : isCreating ? t('admin:create') : t('admin:saveChanges')}
           </button>
         </div>
       </div>

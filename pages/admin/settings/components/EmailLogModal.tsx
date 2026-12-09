@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { EmailLog } from '../types/emailSettings';
 
 interface EmailLogModalProps {
@@ -8,6 +9,8 @@ interface EmailLogModalProps {
 }
 
 export const EmailLogModal: React.FC<EmailLogModalProps> = ({ isOpen, log, onClose }) => {
+  const { t } = useTranslation('settings');
+
   if (!isOpen) return null;
 
   const getStatusColor = (status: string) => {
@@ -49,7 +52,7 @@ export const EmailLogModal: React.FC<EmailLogModalProps> = ({ isOpen, log, onClo
       <div className="bg-white rounded-lg shadow-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-gray-900">Email Details</h2>
+          <h2 className="text-xl font-semibold text-gray-900">{t('email.logs.modal.title')}</h2>
           <button
             onClick={onClose}
             className="text-gray-500 hover:text-gray-700"
@@ -65,15 +68,18 @@ export const EmailLogModal: React.FC<EmailLogModalProps> = ({ isOpen, log, onClo
           {/* Status Card */}
           <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-semibold text-gray-700">Status</span>
+              <span className="text-sm font-semibold text-gray-700">{t('email.logs.columns.status')}</span>
               <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-semibold ${getStatusColor(log.status)}`}>
-                {getStatusIcon(log.status)} {log.status.charAt(0).toUpperCase() + log.status.slice(1)}
+                {getStatusIcon(log.status)}{' '}
+                {t(`email.logs.statuses.${log.status}`, {
+                  defaultValue: log.status.charAt(0).toUpperCase() + log.status.slice(1),
+                })}
               </span>
             </div>
             {log.errorMessage && (
               <div className="bg-red-50 border border-red-200 rounded p-3">
                 <p className="text-sm text-red-800">
-                  <span className="font-semibold">Error:</span> {log.errorMessage}
+                  <span className="font-semibold">{t('email.logs.modal.errorLabel')}</span> {log.errorMessage}
                 </p>
               </div>
             )}
@@ -82,22 +88,22 @@ export const EmailLogModal: React.FC<EmailLogModalProps> = ({ isOpen, log, onClo
           {/* Email Information */}
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Recipient Email</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">{t('email.logs.modal.recipientEmail')}</label>
               <p className="text-base text-gray-900 font-mono bg-gray-50 rounded p-2">{log.email}</p>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">{t('email.logs.columns.subject')}</label>
               <p className="text-base text-gray-900">{log.subject}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Provider</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">{t('email.logs.columns.provider')}</label>
                 <p className="text-base text-gray-900">{log.provider}</p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Sent Time</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">{t('email.logs.columns.sentTime')}</label>
                 <p className="text-base text-gray-900">{new Date(log.sentTime).toLocaleString()}</p>
               </div>
             </div>
@@ -105,20 +111,20 @@ export const EmailLogModal: React.FC<EmailLogModalProps> = ({ isOpen, log, onClo
 
           {/* Details */}
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <h3 className="font-semibold text-blue-900 mb-3">Additional Information</h3>
+            <h3 className="font-semibold text-blue-900 mb-3">{t('email.logs.modal.additionalInfo')}</h3>
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <dt className="text-blue-800">Log ID:</dt>
+                <dt className="text-blue-800">{t('email.logs.modal.logId')}</dt>
                 <dd className="text-blue-700 font-mono">{log.id}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-blue-800">Timestamp:</dt>
+                <dt className="text-blue-800">{t('email.logs.modal.timestamp')}</dt>
                 <dd className="text-blue-700">{new Date(log.sentTime).toISOString()}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-blue-800">Provider Type:</dt>
+                <dt className="text-blue-800">{t('email.logs.modal.providerType')}</dt>
                 <dd className="text-blue-700">
-                  {log.provider === 'SMTP' ? 'SMTP Server' : 'SendGrid API'}
+                  {log.provider === 'SMTP' ? t('email.provider.smtpServer') : t('email.provider.sendgridApi')}
                 </dd>
               </div>
             </dl>
@@ -127,10 +133,10 @@ export const EmailLogModal: React.FC<EmailLogModalProps> = ({ isOpen, log, onClo
           {/* Actions */}
           <div className="space-y-2">
             <button className="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium text-sm">
-              Resend Email
+              {t('email.logs.modal.resend')}
             </button>
             <button className="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium text-sm">
-              Export Details
+              {t('email.logs.modal.exportDetails')}
             </button>
           </div>
         </div>
@@ -141,7 +147,7 @@ export const EmailLogModal: React.FC<EmailLogModalProps> = ({ isOpen, log, onClo
             onClick={onClose}
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium"
           >
-            Close
+            {t('email.common.close')}
           </button>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { Calendar, TrendingUp, TrendingDown } from 'lucide-react';
 import { ReportFilters, ReportPeriod } from '../types/report.types';
 import { getActiveCurrency } from '../../../shared/utils';
 import { useCurrency } from '../../../shared/hooks';
+import { useTranslation } from 'react-i18next';
 
 interface ReportFiltersProps {
   filters: ReportFilters;
@@ -19,6 +20,7 @@ export const ReportFiltersComponent: React.FC<ReportFiltersProps> = ({
   showCustomerFilter = false,
   showGroupBy = false
 }) => {
+  const { t } = useTranslation('admin');
   const handlePeriodChange = (period: ReportPeriod) => {
     onChange({ ...filters, period });
   };
@@ -35,31 +37,25 @@ export const ReportFiltersComponent: React.FC<ReportFiltersProps> = ({
     <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-6">
       <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
         <Calendar className="h-5 w-5" />
-        Report Filters
+        {t('financePage.reports.filters.title')}
       </h3>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Period Selection */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Period
+            {t('financePage.reports.filters.period')}
           </label>
           <select
             value={filters.period || ReportPeriod.THIS_MONTH}
             onChange={(e) => handlePeriodChange(e.target.value as ReportPeriod)}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
           >
-            <option value={ReportPeriod.TODAY}>Today</option>
-            <option value={ReportPeriod.YESTERDAY}>Yesterday</option>
-            <option value={ReportPeriod.THIS_WEEK}>This Week</option>
-            <option value={ReportPeriod.LAST_WEEK}>Last Week</option>
-            <option value={ReportPeriod.THIS_MONTH}>This Month</option>
-            <option value={ReportPeriod.LAST_MONTH}>Last Month</option>
-            <option value={ReportPeriod.THIS_QUARTER}>This Quarter</option>
-            <option value={ReportPeriod.LAST_QUARTER}>Last Quarter</option>
-            <option value={ReportPeriod.THIS_YEAR}>This Year</option>
-            <option value={ReportPeriod.LAST_YEAR}>Last Year</option>
-            <option value={ReportPeriod.CUSTOM}>Custom Range</option>
+            {Object.values(ReportPeriod).map((period) => (
+              <option key={period} value={period}>
+                {t(`financePage.reports.filters.periods.${period}`, { defaultValue: period })}
+              </option>
+            ))}
           </select>
         </div>
 
@@ -68,7 +64,7 @@ export const ReportFiltersComponent: React.FC<ReportFiltersProps> = ({
           <>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                From Date
+                {t('financePage.reports.filters.fromDate')}
               </label>
               <input
                 type="date"
@@ -80,7 +76,7 @@ export const ReportFiltersComponent: React.FC<ReportFiltersProps> = ({
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                To Date
+                {t('financePage.reports.filters.toDate')}
               </label>
               <input
                 type="date"
@@ -96,20 +92,20 @@ export const ReportFiltersComponent: React.FC<ReportFiltersProps> = ({
         {showGroupBy && (
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Group By
+              {t('financePage.reports.filters.groupBy')}
             </label>
             <select
               value={filters.groupBy || 'month'}
               onChange={(e) => handleGroupByChange(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
             >
-              <option value="day">Day</option>
-              <option value="week">Week</option>
-              <option value="month">Month</option>
-              <option value="quarter">Quarter</option>
-              <option value="year">Year</option>
-              {showTourFilter && <option value="tour">Tour</option>}
-              {showCustomerFilter && <option value="customer">Customer</option>}
+              {(['day', 'week', 'month', 'quarter', 'year'] as const).map((option) => (
+                <option key={option} value={option}>
+                  {t(`financePage.reports.filters.groupByOptions.${option}`, { defaultValue: option })}
+                </option>
+              ))}
+              {showTourFilter && <option value="tour">{t('tour')}</option>}
+              {showCustomerFilter && <option value="customer">{t('customer')}</option>}
             </select>
           </div>
         )}
@@ -124,7 +120,7 @@ export const ReportFiltersComponent: React.FC<ReportFiltersProps> = ({
               className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
             />
             <span className="text-sm font-medium text-gray-700">
-              Compare with previous period
+              {t('financePage.reports.filters.comparePrevious')}
             </span>
           </label>
         </div>
@@ -152,6 +148,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   format = 'number',
   currency = getActiveCurrency()
 }) => {
+  const { t } = useTranslation('admin');
   useCurrency(); // re-render when the site currency changes
   const formatValue = (val: string | number) => {
     if (typeof val === 'string') return val;
@@ -193,7 +190,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
           <span className={`text-sm font-medium ${
             isPositive ? 'text-green-600' : isNegative ? 'text-red-600' : 'text-gray-600'
           }`}>
-            {Math.abs(change).toFixed(1)}% {changeLabel || 'vs previous period'}
+            {Math.abs(change).toFixed(1)}% {changeLabel || t('financePage.reports.filters.vsPreviousPeriod')}
           </span>
         </div>
       )}

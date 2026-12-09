@@ -7,7 +7,8 @@ import { Booking, BookingStatus, PaymentStatus } from '../types';
 import { getSampleBooking } from '../src/features/bookings/services/booking.service';
 import { RemainingPaymentWithStripe } from '../src/features/bookings/components/RemainingPaymentWithStripe';
 import { useCurrency } from '../src/shared/hooks';
-import { Calendar, MapPin, Users, CreditCard, CheckCircle2, Clock, Mail, Phone, User as UserIcon, Download, ChevronDown, ChevronUp } from 'lucide-react';
+import { Calendar, MapPin, Users, CreditCard, CheckCircle2, Clock, Mail, Phone, User as UserIcon, Download, ChevronDown, ChevronUp, FileText } from 'lucide-react';
+import { BookingInvoiceService } from '../src/features/bookings/services/invoice.service';
 
 export const MyPages = () => {
   const { t } = useTranslation();
@@ -81,6 +82,18 @@ export const MyPages = () => {
     } catch (err) {
       console.error('Failed to generate PDF', err);
       alert(t('myPages:pdfError') || 'Failed to generate PDF');
+    }
+  };
+
+  const downloadInvoicePdf = async (bookingId: string | number) => {
+    try {
+      await BookingInvoiceService.downloadInvoicePdf(bookingId);
+    } catch (err) {
+      console.error('Failed to download invoice', err);
+      alert(
+        t('myPages:invoiceError', 'Could not download the invoice for this booking') ||
+          'Could not download the invoice for this booking'
+      );
     }
   };
 
@@ -203,7 +216,7 @@ export const MyPages = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-3 sm:ml-4">
-                          {/* Download PDF button */}
+                          {/* Download booking PDF button */}
                           <button
                             title={t('myPages:downloadPDF')}
                             onClick={(e) => {
@@ -213,6 +226,17 @@ export const MyPages = () => {
                             className="inline-flex items-center justify-center p-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm transition"
                           >
                             <Download className="h-4 w-4" />
+                          </button>
+                          {/* Download invoice PDF button */}
+                          <button
+                            title={t('myPages:downloadInvoice', 'Download invoice')}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              downloadInvoicePdf(booking.id);
+                            }}
+                            className="inline-flex items-center justify-center p-2 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-sm transition"
+                          >
+                            <FileText className="h-4 w-4" />
                           </button>
                           {/* Expand/Collapse Icon */}
                           <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 text-gray-600">

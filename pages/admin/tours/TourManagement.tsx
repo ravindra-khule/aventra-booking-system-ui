@@ -142,11 +142,11 @@ export const TourManagement: React.FC = () => {
       setTours(prev => prev.map(t => t.id === updatedTour.id ? updatedTour : t));
       setIsEditModalOpen(false);
       setSelectedTour(null);
-      toast.success('Tour updated successfully!');
+      toast.success(t('admin:toursPage.messages.tourUpdated'));
     } catch (error) {
       console.error('Failed to update tour:', error);
-      const errorMsg = error instanceof Error ? error.message : 'Unknown error';
-      toast.error(`Failed to update tour: ${errorMsg}`);
+      const errorMsg = error instanceof Error ? error.message : t('admin:toursPage.messages.unknownError');
+      toast.error(t('admin:toursPage.messages.updateFailed', { error: errorMsg }));
     }
   };
 
@@ -154,27 +154,27 @@ export const TourManagement: React.FC = () => {
     try {
       await TourService.duplicate(tour.id);
       await fetchData();
-      toast.success(`Tour "${tour.title}" has been duplicated successfully!`);
+      toast.success(t('admin:toursPage.messages.duplicateSuccess', { title: tour.title }));
     } catch (error) {
       console.error('Failed to duplicate tour:', error);
-      const errorMsg = error instanceof Error ? error.message : 'Unknown error';
-      toast.error(`Failed to duplicate tour: ${errorMsg}`);
+      const errorMsg = error instanceof Error ? error.message : t('admin:toursPage.messages.unknownError');
+      toast.error(t('admin:toursPage.messages.duplicateFailed', { error: errorMsg }));
     }
   };
 
   const handleDelete = async (tour: Tour) => {
-    if (window.confirm(`Are you sure you want to delete "${tour.title}"?`)) {
+    if (window.confirm(t('admin:toursPage.messages.confirmDelete', { title: tour.title }))) {
       try {
         await TourService.delete(tour.id);
         await fetchData();
         if (selectedTour?.id === tour.id) {
           setSelectedTour(null);
         }
-        toast.success('Tour deleted successfully!');
+        toast.success(t('admin:toursPage.messages.deleteSuccess'));
       } catch (error) {
         console.error('Failed to delete tour:', error);
-        const errorMsg = error instanceof Error ? error.message : 'Unknown error';
-        toast.error(`Failed to delete tour: ${errorMsg}`);
+        const errorMsg = error instanceof Error ? error.message : t('admin:toursPage.messages.unknownError');
+        toast.error(t('admin:toursPage.messages.deleteFailed', { error: errorMsg }));
       }
     }
   };
@@ -188,11 +188,11 @@ export const TourManagement: React.FC = () => {
       const createdTour = await TourService.create(newTour);
       setTours(prev => [createdTour, ...prev]);
       setIsCreateModalOpen(false);
-      toast.success(`Tour "${newTour.title}" created successfully!`);
+      toast.success(t('admin:toursPage.messages.createSuccess', { title: newTour.title }));
     } catch (error) {
       console.error('Failed to create tour:', error);
-      const errorMsg = error instanceof Error ? error.message : 'Unknown error';
-      toast.error(`Failed to create tour: ${errorMsg}`);
+      const errorMsg = error instanceof Error ? error.message : t('admin:toursPage.messages.unknownError');
+      toast.error(t('admin:toursPage.messages.createFailed', { error: errorMsg }));
     }
   };
 
@@ -226,7 +226,7 @@ export const TourManagement: React.FC = () => {
             <Button 
               variant="secondary-dark" 
               icon={<Download className="h-4 w-4" />}
-              onClick={() => alert('Export functionality to be implemented')}
+              onClick={() => alert(t('admin:toursPage.messages.exportNotImplemented'))}
             >
               {t('admin:export')}
             </Button>
@@ -431,7 +431,7 @@ export const TourManagement: React.FC = () => {
                         />
                         <div className="ml-3">
                           <div className="text-sm font-medium text-gray-900">{tour.title}</div>
-                          <div className="text-xs text-gray-500">{tour.durationDays} days</div>
+                          <div className="text-xs text-gray-500">{tour.durationDays} {t('admin:toursPage.units.days')}</div>
                         </div>
                       </div>
                     </td>
@@ -443,11 +443,11 @@ export const TourManagement: React.FC = () => {
                       <TourStatusBadge status={tour.status} />
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                      {tour.difficulty}
+                      {t(`admin:toursPage.difficulty.${tour.difficulty}`, { defaultValue: tour.difficulty })}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-gray-900">{formatCurrency(tour.price)}</div>
-                      <div className="text-xs text-gray-500">Deposit: {formatCurrency(tour.depositPrice)}</div>
+                      <div className="text-xs text-gray-500">{t('admin:toursPage.depositLabel', { amount: formatCurrency(tour.depositPrice) })}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                       {tour.availableSpots} / {tour.maxCapacity}
@@ -463,21 +463,21 @@ export const TourManagement: React.FC = () => {
                         <button
                           onClick={() => handleView(tour)}
                           className="text-blue-600 hover:text-blue-900"
-                          title="View"
+                          title={t('admin:view')}
                         >
                           <Eye className="h-5 w-5" />
                         </button>
                         <button
                           onClick={() => handleEdit(tour)}
                           className="text-purple-600 hover:text-purple-900"
-                          title="Edit"
+                          title={t('admin:edit')}
                         >
                           <Edit2 className="h-5 w-5" />
                         </button>
                         <button
                           onClick={() => handleDuplicate(tour)}
                           className="text-green-600 hover:text-green-900"
-                          title="Duplicate"
+                          title={t('admin:duplicateTour')}
                         >
                           <Copy className="h-5 w-5" />
                         </button>
@@ -485,7 +485,7 @@ export const TourManagement: React.FC = () => {
                           onClick={() => handleDelete(tour)}
                           disabled={!isSuperAdmin}
                           className="text-red-600 hover:text-red-900 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-red-600"
-                          title={isSuperAdmin ? "Delete" : "Only Super Admin can delete records"}
+                          title={isSuperAdmin ? t('admin:delete') : t('admin:onlySuperAdminCanDelete')}
                         >
                           <Trash2 className="h-5 w-5" />
                         </button>

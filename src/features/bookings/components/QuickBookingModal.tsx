@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { Tour } from '../../tours/types/tour.types';
 import { X, Plus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   isValidEmail,
   isValidName,
@@ -31,6 +32,7 @@ export const QuickBookingModal: React.FC<QuickBookingModalProps> = ({
   onSubmit,
   tours,
 }) => {
+  const { t } = useTranslation('admin');
   const [tourId, setTourId] = useState('');
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
@@ -50,24 +52,24 @@ export const QuickBookingModal: React.FC<QuickBookingModalProps> = ({
     const next: QuickBookingErrors = {};
 
     if (!isRequired(tourId)) {
-      next.tourId = 'Please select a tour';
+      next.tourId = t('bookingCal.errors.selectTour');
     }
     if (!isRequired(customerName)) {
-      next.customerName = 'Customer name is required';
+      next.customerName = t('bookingCal.errors.nameRequired');
     } else if (!isValidName(customerName)) {
-      next.customerName = 'Enter a valid name';
+      next.customerName = t('bookingCal.errors.nameInvalid');
     }
     if (!isRequired(customerEmail)) {
-      next.customerEmail = 'Email is required';
+      next.customerEmail = t('bookingCal.errors.emailRequired');
     } else if (!isValidEmail(customerEmail.trim())) {
-      next.customerEmail = 'Enter a valid email address';
+      next.customerEmail = t('bookingCal.errors.emailInvalid');
     }
     if (!isRequired(tripDate)) {
-      next.tripDate = 'Trip date is required';
+      next.tripDate = t('bookingCal.errors.dateRequired');
     } else if (!isValidISODate(tripDate)) {
-      next.tripDate = 'Enter a valid date';
+      next.tripDate = t('bookingCal.errors.dateInvalid');
     } else if (!isDateTodayOrFuture(tripDate)) {
-      next.tripDate = 'Trip date cannot be in the past';
+      next.tripDate = t('bookingCal.errors.datePast');
     }
 
     setErrors(next);
@@ -98,12 +100,12 @@ export const QuickBookingModal: React.FC<QuickBookingModalProps> = ({
         <div className={styles.header}>
           <div className={styles.headerContent}>
             <Plus size={24} className={styles.icon} />
-            <h2 className={styles.title}>Quick Booking</h2>
+            <h2 className={styles.title}>{t('bookingCal.quickBooking')}</h2>
           </div>
           <button
             className={styles.closeButton}
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('bookingCal.close')}
           >
             <X size={24} />
           </button>
@@ -114,7 +116,7 @@ export const QuickBookingModal: React.FC<QuickBookingModalProps> = ({
           {/* Tour Selection */}
           <div className={styles.formGroup}>
             <label htmlFor="tour" className={styles.label}>
-              Select Tour *
+              {t('bookingCal.selectTour')} *
             </label>
             <select
               id="tour"
@@ -123,10 +125,10 @@ export const QuickBookingModal: React.FC<QuickBookingModalProps> = ({
               className={`${styles.input} ${errors.tourId ? styles.inputError : ''}`}
               required
             >
-              <option value="">-- Choose a tour --</option>
+              <option value="">{t('bookingCal.chooseTour')}</option>
               {tours.map((tour) => (
                 <option key={tour.id} value={tour.id}>
-                  {tour.title} (Capacity: {tour.maxCapacity})
+                  {tour.title} ({t('bookingCal.capacity', { count: tour.maxCapacity })})
                 </option>
               ))}
             </select>
@@ -136,14 +138,14 @@ export const QuickBookingModal: React.FC<QuickBookingModalProps> = ({
           {/* Customer Name */}
           <div className={styles.formGroup}>
             <label htmlFor="name" className={styles.label}>
-              Customer Name *
+              {t('bookingCal.customerName')} *
             </label>
             <input
               id="name"
               type="text"
               value={customerName}
               onChange={(e) => { setCustomerName(e.target.value); clearError('customerName'); }}
-              placeholder="Full name"
+              placeholder={t('fullName')}
               className={`${styles.input} ${errors.customerName ? styles.inputError : ''}`}
               required
             />
@@ -153,7 +155,7 @@ export const QuickBookingModal: React.FC<QuickBookingModalProps> = ({
           {/* Customer Email */}
           <div className={styles.formGroup}>
             <label htmlFor="email" className={styles.label}>
-              Email Address *
+              {t('bookingCal.emailAddress')} *
             </label>
             <input
               id="email"
@@ -170,7 +172,7 @@ export const QuickBookingModal: React.FC<QuickBookingModalProps> = ({
           {/* Trip Date */}
           <div className={styles.formGroup}>
             <label htmlFor="date" className={styles.label}>
-              Trip Date *
+              {t('tripDate')} *
             </label>
             <input
               id="date"
@@ -190,11 +192,11 @@ export const QuickBookingModal: React.FC<QuickBookingModalProps> = ({
               onClick={onClose}
               className={styles.cancelButton}
             >
-              Cancel
+              {t('cancel')}
             </button>
             <button type="submit" className={styles.submitButton}>
               <Plus size={18} />
-              Create Booking
+              {t('bookingCal.createBooking')}
             </button>
           </div>
         </form>

@@ -3,6 +3,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Activity, ItineraryDayDetails } from '../../types/itinerary.types';
 import { Button } from '../../../../shared/components/ui';
 import { Save, X } from 'lucide-react';
@@ -21,6 +22,7 @@ export const ActivityForm: React.FC<ActivityFormProps> = ({
   onSave,
   onCancel
 }) => {
+  const { t } = useTranslation('admin');
   const [formData, setFormData] = useState<Activity>(
     activity || {
       id: Math.random().toString(36).substr(2, 9),
@@ -47,14 +49,14 @@ export const ActivityForm: React.FC<ActivityFormProps> = ({
 
   const handleSave = () => {
     if (!formData.name.trim() || !formData.startTime || !formData.endTime) {
-      alert('Please fill in name, start time, and end time');
+      alert(t('toursDetail.itinerary.activityForm.fillRequired'));
       return;
     }
 
     const startTime = parseInt(formData.startTime.replace(':', ''));
     const endTime = parseInt(formData.endTime.replace(':', ''));
     if (startTime >= endTime) {
-      alert('End time must be after start time');
+      alert(t('toursDetail.itinerary.activityForm.endAfterStart'));
       return;
     }
 
@@ -81,70 +83,70 @@ export const ActivityForm: React.FC<ActivityFormProps> = ({
   return (
     <div className={styles.form}>
       <div className={styles.formHeader}>
-        <h4>{activity ? 'Edit Activity' : 'Add Activity'}</h4>
+        <h4>{activity ? t('toursDetail.itinerary.activityForm.edit') : t('toursDetail.itinerary.activityForm.add')}</h4>
       </div>
 
       <div className={styles.formContent}>
         <div className={styles.formGroup}>
-          <label>Activity Name *</label>
+          <label>{t('toursDetail.itinerary.activityForm.name')}</label>
           <input
             type="text"
             value={formData.name}
             onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
             className={styles.input}
-            placeholder="e.g., Guided Hike to Summit"
+            placeholder={t('toursDetail.itinerary.activityForm.namePlaceholder')}
           />
         </div>
 
         <div className={styles.formGroup}>
-          <label>Description</label>
+          <label>{t('toursDetail.itinerary.labels.description')}</label>
           <textarea
             value={formData.description}
             onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
             className={styles.textarea}
             rows={3}
-            placeholder="Detailed description of the activity"
+            placeholder={t('toursDetail.itinerary.activityForm.descriptionPlaceholder')}
           />
         </div>
 
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
-            <label>Type</label>
+            <label>{t('toursDetail.itinerary.labels.type')}</label>
             <select
               value={formData.type}
               onChange={(e) => setFormData(prev => ({ ...prev, type: e.target.value as any }))}
               className={styles.select}
             >
-              <option value="hiking">Hiking</option>
-              <option value="sightseeing">Sightseeing</option>
-              <option value="cultural">Cultural</option>
-              <option value="adventure">Adventure</option>
-              <option value="relaxation">Relaxation</option>
-              <option value="wildlife">Wildlife</option>
-              <option value="water">Water Activity</option>
-              <option value="food">Food & Beverage</option>
-              <option value="other">Other</option>
+              <option value="hiking">{t('toursDetail.itinerary.activityTypes.hiking')}</option>
+              <option value="sightseeing">{t('toursDetail.itinerary.activityTypes.sightseeing')}</option>
+              <option value="cultural">{t('toursDetail.itinerary.activityTypes.cultural')}</option>
+              <option value="adventure">{t('toursDetail.itinerary.activityTypes.adventure')}</option>
+              <option value="relaxation">{t('toursDetail.itinerary.activityTypes.relaxation')}</option>
+              <option value="wildlife">{t('toursDetail.itinerary.activityTypes.wildlife')}</option>
+              <option value="water">{t('toursDetail.itinerary.activityTypes.water')}</option>
+              <option value="food">{t('toursDetail.itinerary.activityTypes.food')}</option>
+              <option value="other">{t('toursDetail.itinerary.activityTypes.other')}</option>
             </select>
           </div>
 
           <div className={styles.formGroup}>
-            <label>Difficulty</label>
+            <label>{t('toursDetail.itinerary.activityForm.difficulty')}</label>
             <select
               value={formData.difficulty}
               onChange={(e) => setFormData(prev => ({ ...prev, difficulty: e.target.value as any }))}
               className={styles.select}
             >
-              <option value="easy">Easy</option>
-              <option value="moderate">Moderate</option>
-              <option value="difficult">Difficult</option>
-              <option value="extreme">Extreme</option>
+              <option value="easy">{t('toursDetail.itinerary.difficulties.easy')}</option>
+              <option value="moderate">{t('toursDetail.itinerary.difficulties.moderate')}</option>
+              <option value="difficult">{t('toursDetail.itinerary.difficulties.difficult')}</option>
+              <option value="extreme">{t('toursDetail.itinerary.difficulties.extreme')}</option>
             </select>
           </div>
         </div>
 
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
-            <label>Start Time *</label>
+            <label>{t('toursDetail.itinerary.activityForm.startTime')}</label>
             <input
               type="time"
               value={formData.startTime}
@@ -154,7 +156,7 @@ export const ActivityForm: React.FC<ActivityFormProps> = ({
           </div>
 
           <div className={styles.formGroup}>
-            <label>End Time *</label>
+            <label>{t('toursDetail.itinerary.activityForm.endTime')}</label>
             <input
               type="time"
               value={formData.endTime}
@@ -165,43 +167,43 @@ export const ActivityForm: React.FC<ActivityFormProps> = ({
         </div>
 
         <div className={styles.formGroup}>
-          <label>Location</label>
+          <label>{t('toursDetail.itinerary.labels.location')}</label>
           <input
             type="text"
             value={formData.location || ''}
             onChange={(e) => setFormData(prev => ({ ...prev, location: e.target.value }))}
             className={styles.input}
-            placeholder="Where will this activity take place?"
+            placeholder={t('toursDetail.itinerary.activityForm.locationPlaceholder')}
           />
         </div>
 
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
-            <label>Guide Name (optional)</label>
+            <label>{t('toursDetail.itinerary.activityForm.guideName')}</label>
             <input
               type="text"
               value={formData.guide || ''}
               onChange={(e) => setFormData(prev => ({ ...prev, guide: e.target.value }))}
               className={styles.input}
-              placeholder="Name of the guide"
+              placeholder={t('toursDetail.itinerary.activityForm.guidePlaceholder')}
             />
           </div>
 
           <div className={styles.formGroup}>
-            <label>Group Size (optional)</label>
+            <label>{t('toursDetail.itinerary.activityForm.groupSize')}</label>
             <input
               type="number"
               value={formData.groupSize || ''}
               onChange={(e) => setFormData(prev => ({ ...prev, groupSize: e.target.value ? parseInt(e.target.value) : undefined }))}
               className={styles.input}
-              placeholder="Max participants"
+              placeholder={t('maxParticipants')}
             />
           </div>
         </div>
 
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
-            <label>Cost per Person (optional)</label>
+            <label>{t('toursDetail.itinerary.activityForm.costPerPerson')}</label>
             <input
               type="number"
               step="0.01"
@@ -213,21 +215,21 @@ export const ActivityForm: React.FC<ActivityFormProps> = ({
           </div>
 
           <div className={styles.formGroup}>
-            <label>Physical Level</label>
+            <label>{t('toursDetail.itinerary.activityForm.physicalLevel')}</label>
             <select
               value={formData.physicalLevel || 'moderate'}
               onChange={(e) => setFormData(prev => ({ ...prev, physicalLevel: e.target.value as any }))}
               className={styles.select}
             >
-              <option value="low">Low</option>
-              <option value="moderate">Moderate</option>
-              <option value="high">High</option>
+              <option value="low">{t('toursDetail.itinerary.physicalLevels.low')}</option>
+              <option value="moderate">{t('toursDetail.itinerary.physicalLevels.moderate')}</option>
+              <option value="high">{t('toursDetail.itinerary.physicalLevels.high')}</option>
             </select>
           </div>
         </div>
 
         <div className={styles.formGroup}>
-          <label>Equipment Needed</label>
+          <label>{t('toursDetail.itinerary.activityForm.equipment')}</label>
           <div className={styles.equipmentInput}>
             <input
               type="text"
@@ -235,7 +237,7 @@ export const ActivityForm: React.FC<ActivityFormProps> = ({
               onChange={(e) => setEquipmentInput(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && addEquipment()}
               className={styles.input}
-              placeholder="Add equipment (e.g., hiking boots)"
+              placeholder={t('toursDetail.itinerary.activityForm.equipmentPlaceholder')}
             />
             <button onClick={addEquipment} className={styles.addBtn}>+</button>
           </div>
@@ -252,13 +254,13 @@ export const ActivityForm: React.FC<ActivityFormProps> = ({
         </div>
 
         <div className={styles.formGroup}>
-          <label>Notes</label>
+          <label>{t('toursDetail.itinerary.labels.notes')}</label>
           <textarea
             value={formData.notes || ''}
             onChange={(e) => setFormData(prev => ({ ...prev, notes: e.target.value }))}
             className={styles.textarea}
             rows={2}
-            placeholder="Additional notes or special instructions"
+            placeholder={t('toursDetail.itinerary.activityForm.notesPlaceholder')}
           />
         </div>
 
@@ -269,7 +271,7 @@ export const ActivityForm: React.FC<ActivityFormProps> = ({
               checked={formData.included}
               onChange={(e) => setFormData(prev => ({ ...prev, included: e.target.checked }))}
             />
-            <span>Included in tour price</span>
+            <span>{t('toursDetail.itinerary.labels.includedInPrice')}</span>
           </label>
           <label className={styles.checkbox}>
             <input
@@ -277,17 +279,17 @@ export const ActivityForm: React.FC<ActivityFormProps> = ({
               checked={formData.mandatory}
               onChange={(e) => setFormData(prev => ({ ...prev, mandatory: e.target.checked }))}
             />
-            <span>Mandatory activity</span>
+            <span>{t('toursDetail.itinerary.activityForm.mandatory')}</span>
           </label>
         </div>
       </div>
 
       <div className={styles.formActions}>
         <Button onClick={onCancel} variant="secondary-dark" icon={<X className="h-4 w-4" />}>
-          Cancel
+          {t('cancel')}
         </Button>
         <Button onClick={handleSave} variant="primary" icon={<Save className="h-4 w-4" />}>
-          Save Activity
+          {t('toursDetail.itinerary.activityForm.save')}
         </Button>
       </div>
     </div>

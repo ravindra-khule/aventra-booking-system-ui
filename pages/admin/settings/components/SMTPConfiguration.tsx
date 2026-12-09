@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SMTPConfig, EncryptionType } from '../types/emailSettings';
 
 interface SMTPConfigurationProps {
@@ -7,6 +8,7 @@ interface SMTPConfigurationProps {
 }
 
 export const SMTPConfiguration: React.FC<SMTPConfigurationProps> = ({ config, onChange }) => {
+  const { t } = useTranslation('settings');
   const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (field: keyof SMTPConfig, value: any) => {
@@ -18,31 +20,31 @@ export const SMTPConfiguration: React.FC<SMTPConfigurationProps> = ({ config, on
 
   return (
     <div className="bg-white rounded-lg shadow p-6 mb-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">SMTP Configuration</h3>
+      <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('email.smtp.title')}</h3>
 
       <div className="space-y-6">
         {/* SMTP Host */}
         <div>
           <label htmlFor="smtp-host" className="block text-sm font-medium text-gray-700 mb-2">
-            SMTP Host *
+            {t('email.smtp.host')}
           </label>
           <input
             id="smtp-host"
             type="text"
-            placeholder="e.g., smtp.gmail.com"
+            placeholder={t('email.smtp.hostPlaceholder')}
             value={config.host}
             onChange={(e) => handleChange('host', e.target.value)}
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
           <p className="mt-1 text-sm text-gray-500">
-            The server address for sending emails (e.g., smtp.gmail.com, smtp.office365.com)
+            {t('email.smtp.hostHelp')}
           </p>
         </div>
 
         {/* Port */}
         <div>
           <label htmlFor="smtp-port" className="block text-sm font-medium text-gray-700 mb-2">
-            Port *
+            {t('email.smtp.port')}
           </label>
           <input
             id="smtp-port"
@@ -54,14 +56,14 @@ export const SMTPConfiguration: React.FC<SMTPConfigurationProps> = ({ config, on
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
           <p className="mt-1 text-sm text-gray-500">
-            Common ports: 25 (plain), 465 (SSL), 587 (TLS)
+            {t('email.smtp.portHelp')}
           </p>
         </div>
 
         {/* Encryption */}
         <div>
           <label htmlFor="encryption" className="block text-sm font-medium text-gray-700 mb-2">
-            Encryption Type *
+            {t('email.smtp.encryptionType')}
           </label>
           <select
             id="encryption"
@@ -69,12 +71,12 @@ export const SMTPConfiguration: React.FC<SMTPConfigurationProps> = ({ config, on
             onChange={(e) => handleChange('encryption', e.target.value as EncryptionType)}
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
-            <option value="None">None</option>
+            <option value="None">{t('email.smtp.encryptionNone')}</option>
             <option value="SSL">SSL</option>
             <option value="TLS">TLS</option>
           </select>
           <p className="mt-1 text-sm text-gray-500">
-            Recommended: TLS for port 587, SSL for port 465
+            {t('email.smtp.encryptionHelp')}
           </p>
         </div>
 
@@ -87,10 +89,10 @@ export const SMTPConfiguration: React.FC<SMTPConfigurationProps> = ({ config, on
               onChange={(e) => handleChange('useAuthentication', e.target.checked)}
               className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
             />
-            <span className="text-sm font-medium text-gray-700">Require Authentication</span>
+            <span className="text-sm font-medium text-gray-700">{t('email.smtp.requireAuth')}</span>
           </label>
           <p className="mt-1 text-sm text-gray-500">
-            Most SMTP servers require authentication. Enable this option if your server needs credentials.
+            {t('email.smtp.requireAuthHelp')}
           </p>
         </div>
 
@@ -99,12 +101,12 @@ export const SMTPConfiguration: React.FC<SMTPConfigurationProps> = ({ config, on
           <>
             <div>
               <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">
-                Username *
+                {t('email.smtp.username')}
               </label>
               <input
                 id="username"
                 type="text"
-                placeholder="your@example.com or username"
+                placeholder={t('email.smtp.usernamePlaceholder')}
                 value={config.username}
                 onChange={(e) => handleChange('username', e.target.value)}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -113,13 +115,13 @@ export const SMTPConfiguration: React.FC<SMTPConfigurationProps> = ({ config, on
 
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                Password *
+                {t('email.smtp.password')}
               </label>
               <div className="relative">
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
-                  placeholder="Enter SMTP password"
+                  placeholder={t('email.smtp.passwordPlaceholder')}
                   value={config.password}
                   onChange={(e) => handleChange('password', e.target.value)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -142,7 +144,7 @@ export const SMTPConfiguration: React.FC<SMTPConfigurationProps> = ({ config, on
                 </button>
               </div>
               <p className="mt-1 text-sm text-gray-500">
-                Store this securely. Never share your password.
+                {t('email.smtp.passwordHelp')}
               </p>
             </div>
           </>
@@ -150,7 +152,7 @@ export const SMTPConfiguration: React.FC<SMTPConfigurationProps> = ({ config, on
 
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
           <p className="text-sm text-yellow-800">
-            <span className="font-semibold">Tip:</span> For Gmail, use an App Password instead of your regular password. Enable "Less secure app access" if required.
+            <span className="font-semibold">{t('email.common.tip')}</span> {t('email.smtp.tip')}
           </p>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SendGridConfig } from '../types/emailSettings';
 
 interface SendGridConfigurationProps {
@@ -12,6 +13,7 @@ export const SendGridConfiguration: React.FC<SendGridConfigurationProps> = ({
   onChange,
   onValidateApiKey,
 }) => {
+  const { t } = useTranslation('settings');
   const [showApiKey, setShowApiKey] = useState(false);
   const [isValidating, setIsValidating] = useState(false);
   const [validationStatus, setValidationStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -32,13 +34,13 @@ export const SendGridConfiguration: React.FC<SendGridConfigurationProps> = ({
 
   return (
     <div className="bg-white rounded-lg shadow p-6 mb-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">SendGrid Configuration</h3>
+      <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('email.sendgrid.title')}</h3>
 
       <div className="space-y-6">
         {/* API Key */}
         <div>
           <label htmlFor="sendgrid-api" className="block text-sm font-medium text-gray-700 mb-2">
-            SendGrid API Key *
+            {t('email.sendgrid.apiKey')}
           </label>
           <div className="relative">
             <input
@@ -67,7 +69,7 @@ export const SendGridConfiguration: React.FC<SendGridConfigurationProps> = ({
             </button>
           </div>
           <p className="mt-1 text-sm text-gray-500">
-            Get your API key from SendGrid dashboard → API Keys section
+            {t('email.sendgrid.apiKeyHelp')}
           </p>
         </div>
 
@@ -80,10 +82,10 @@ export const SendGridConfiguration: React.FC<SendGridConfigurationProps> = ({
               onChange={(e) => onChange({ ...config, sandboxMode: e.target.checked })}
               className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
             />
-            <span className="text-sm font-medium text-gray-700">Enable Sandbox Mode</span>
+            <span className="text-sm font-medium text-gray-700">{t('email.sendgrid.sandboxMode')}</span>
           </label>
           <p className="mt-1 text-sm text-gray-500">
-            When enabled, emails won't actually be sent - useful for testing. Disable in production.
+            {t('email.sendgrid.sandboxModeHelp')}
           </p>
         </div>
 
@@ -94,13 +96,13 @@ export const SendGridConfiguration: React.FC<SendGridConfigurationProps> = ({
             disabled={isValidating || !config.apiKey}
             className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
           >
-            {isValidating ? 'Validating...' : 'Validate API Key'}
+            {isValidating ? t('email.sendgrid.validating') : t('email.sendgrid.validate')}
           </button>
 
           {validationStatus === 'success' && (
             <div className="mt-3 bg-green-50 border border-green-200 rounded-lg p-4">
               <p className="text-sm text-green-800">
-                <span className="font-semibold">✓ Success!</span> API key is valid and working.
+                <span className="font-semibold">✓ {t('email.common.success')}</span> {t('email.sendgrid.success')}
               </p>
             </div>
           )}
@@ -108,7 +110,7 @@ export const SendGridConfiguration: React.FC<SendGridConfigurationProps> = ({
           {validationStatus === 'error' && (
             <div className="mt-3 bg-red-50 border border-red-200 rounded-lg p-4">
               <p className="text-sm text-red-800">
-                <span className="font-semibold">✗ Error:</span> API key is invalid or not found.
+                <span className="font-semibold">✗ {t('email.common.error')}</span> {t('email.sendgrid.error')}
               </p>
             </div>
           )}
@@ -116,7 +118,7 @@ export const SendGridConfiguration: React.FC<SendGridConfigurationProps> = ({
 
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
           <p className="text-sm text-blue-800">
-            <span className="font-semibold">Note:</span> SendGrid provides excellent deliverability, analytics, and support. API key should have mail.send permission at minimum.
+            <span className="font-semibold">{t('email.common.note')}</span> {t('email.sendgrid.note')}
           </p>
         </div>
       </div>

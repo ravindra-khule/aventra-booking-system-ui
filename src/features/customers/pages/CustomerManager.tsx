@@ -122,7 +122,18 @@ export const CustomerManager = () => {
     const selected = bulkSelection.getSelectedItems();
     if (selected.length === 0) return;
 
-    const headers = ['ID', 'First Name', 'Last Name', 'Email', 'Phone', 'City', 'Country', 'Total Bookings', 'Total Spent (SEK)', 'Last Booking'];
+    const headers = [
+      t('admin:id'),
+      t('admin:firstName'),
+      t('admin:lastName'),
+      t('admin:email'),
+      t('admin:phone'),
+      t('admin:city'),
+      t('admin:country'),
+      t('admin:totalBookingsLabel'),
+      t('admin:customersPage.csvTotalSpent'),
+      t('admin:lastBooking'),
+    ];
     const rows = selected.map(c => [
       c.id,
       c.firstName,
@@ -495,7 +506,7 @@ export const CustomerManager = () => {
                                   <p className="text-sm text-gray-500">{t('admin:bookingId')}: {booking.id}</p>
                                 </div>
                                 <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(booking.status)}`}>
-                                  {booking.status}
+                                  {t(`admin:${booking.status.toLowerCase()}`, { defaultValue: booking.status })}
                                 </span>
                               </div>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm mt-3">
@@ -521,7 +532,7 @@ export const CustomerManager = () => {
                                 </div>
                                 <div>
                                   <span className="text-gray-500">{t('admin:paymentStatus')}:</span>
-                                  <p className="font-medium">{booking.paymentStatus}</p>
+                                  <p className="font-medium">{t(`admin:customersPage.paymentStatuses.${booking.paymentStatus.toLowerCase()}`, { defaultValue: booking.paymentStatus })}</p>
                                 </div>
                               </div>
                             </div>
@@ -540,7 +551,7 @@ export const CustomerManager = () => {
   };
 
   if (loading) {
-    return <div className="p-4 sm:p-8">Loading customers...</div>;
+    return <div className="p-4 sm:p-8">{t('admin:customersPage.loadingCustomers')}</div>;
   }
 
   return (
@@ -748,7 +759,7 @@ export const CustomerManager = () => {
                         title={isSuperAdmin ? t('admin:deleteCustomer') : t('admin:onlySuperAdminCanDelete')}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
-                        Delete
+                        {t('admin:delete')}
                       </button>
                       </div>
                     </td>

@@ -2,6 +2,7 @@
  * Blackout Dates Component
  */
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BlackoutPeriod } from '../../types/pricing.types';
 import { Plus, Edit2, Trash2, Calendar, AlertCircle, X, Check } from 'lucide-react';
 import { useAuth } from '../../../../../context/AuthContext';
@@ -12,6 +13,7 @@ interface BlackoutDatesProps {
 }
 
 export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate }) => {
+  const { t } = useTranslation('admin');
   const { isSuperAdmin } = useAuth();
   const [isEditingId, setIsEditingId] = useState<string | null>(null);
   const [isAdding, setIsAdding] = useState(false);
@@ -57,13 +59,13 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-900">Blackout Dates</h3>
+        <h3 className="text-lg font-semibold text-gray-900">{t('toursDetail.pricing.blackout.title')}</h3>
         <button
           onClick={handleAdd}
           className="inline-flex items-center px-3 py-2 text-sm bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors"
         >
           <Plus className="h-4 w-4 mr-2" />
-          Add Blackout
+          {t('toursDetail.pricing.blackout.addBlackout')}
         </button>
       </div>
 
@@ -72,7 +74,7 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 space-y-3">
           <input
             type="text"
-            placeholder="Period name (e.g., Maintenance)"
+            placeholder={t('toursDetail.pricing.blackout.periodNamePlaceholder')}
             value={editingPeriod.name}
             onChange={(e) => setEditingPeriod({ ...editingPeriod, name: e.target.value })}
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500"
@@ -80,7 +82,7 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Start Date</label>
+              <label className="block text-xs font-medium text-gray-700 mb-1">{t('toursDetail.pricing.startDate')}</label>
               <input
                 type="date"
                 value={editingPeriod.startDate}
@@ -89,7 +91,7 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">End Date</label>
+              <label className="block text-xs font-medium text-gray-700 mb-1">{t('toursDetail.pricing.endDate')}</label>
               <input
                 type="date"
                 value={editingPeriod.endDate}
@@ -100,7 +102,7 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
           </div>
 
           <textarea
-            placeholder="Reason (e.g., Maintenance, Holidays)"
+            placeholder={t('toursDetail.pricing.blackout.reasonPlaceholder')}
             value={editingPeriod.reason || ''}
             onChange={(e) => setEditingPeriod({ ...editingPeriod, reason: e.target.value })}
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 text-sm"
@@ -117,7 +119,7 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
                 }
                 className="w-4 h-4 rounded border-gray-300"
               />
-              <span className="text-sm font-medium text-gray-700">Blocks all tours</span>
+              <span className="text-sm font-medium text-gray-700">{t('toursDetail.pricing.blackout.blocksAll')}</span>
             </label>
 
             <label className="flex items-center gap-2">
@@ -129,7 +131,7 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
                 }
                 className="w-4 h-4 rounded border-gray-300"
               />
-              <span className="text-sm font-medium text-gray-700">Allow manual override</span>
+              <span className="text-sm font-medium text-gray-700">{t('toursDetail.pricing.blackout.allowOverride')}</span>
             </label>
           </div>
 
@@ -139,7 +141,7 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
               className="flex-1 inline-flex items-center justify-center px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
             >
               <Check className="h-4 w-4 mr-2" />
-              Save
+              {t('save')}
             </button>
             <button
               onClick={() => {
@@ -150,7 +152,7 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
               className="flex-1 inline-flex items-center justify-center px-3 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
             >
               <X className="h-4 w-4 mr-2" />
-              Cancel
+              {t('cancel')}
             </button>
           </div>
         </div>
@@ -172,28 +174,28 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
                   <h4 className="font-semibold text-gray-900">{period.name}</h4>
                   {period.blocksAllTours && (
                     <span className="px-2 py-1 text-xs font-medium bg-red-100 text-red-800 rounded">
-                      All Tours
+                      {t('allTours')}
                     </span>
                   )}
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm text-gray-600 ml-11">
                   <div>
-                    <span className="text-xs text-gray-500">From</span>
+                    <span className="text-xs text-gray-500">{t('toursDetail.pricing.from')}</span>
                     <p className="font-medium text-gray-900">{period.startDate}</p>
                   </div>
                   <div>
-                    <span className="text-xs text-gray-500">To</span>
+                    <span className="text-xs text-gray-500">{t('toursDetail.pricing.to')}</span>
                     <p className="font-medium text-gray-900">{period.endDate}</p>
                   </div>
                   <div>
-                    <span className="text-xs text-gray-500">Duration</span>
+                    <span className="text-xs text-gray-500">{t('toursDetail.pricing.duration')}</span>
                     <p className="font-medium text-gray-900">
-                      {getDaysCount(period.startDate, period.endDate)} days
+                      {t('toursDetail.pricing.daysCount', { count: getDaysCount(period.startDate, period.endDate) })}
                     </p>
                   </div>
                   {period.reason && (
                     <div>
-                      <span className="text-xs text-gray-500">Reason</span>
+                      <span className="text-xs text-gray-500">{t('toursDetail.pricing.blackout.reason')}</span>
                       <p className="font-medium text-gray-900 truncate">{period.reason}</p>
                     </div>
                   )}
@@ -206,7 +208,7 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
                     setEditingPeriod(period);
                   }}
                   className="p-2 text-purple-600 hover:bg-purple-50 rounded-lg transition-colors"
-                  title="Edit"
+                  title={t('edit')}
                 >
                   <Edit2 className="h-4 w-4" />
                 </button>
@@ -214,7 +216,7 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
                   onClick={() => handleDelete(period.id)}
                   disabled={!isSuperAdmin}
                   className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
-                  title={isSuperAdmin ? "Delete" : "Only Super Admin can delete records"}
+                  title={isSuperAdmin ? t('delete') : t('onlySuperAdminCanDelete')}
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -225,8 +227,8 @@ export const BlackoutDates: React.FC<BlackoutDatesProps> = ({ periods, onUpdate 
       ) : (
         <div className="bg-gray-50 border border-dashed border-gray-300 rounded-lg p-8 text-center">
           <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-3" />
-          <p className="text-gray-600">No blackout dates configured</p>
-          <p className="text-sm text-gray-500">Prevent bookings during maintenance or holidays</p>
+          <p className="text-gray-600">{t('toursDetail.pricing.blackout.empty')}</p>
+          <p className="text-sm text-gray-500">{t('toursDetail.pricing.blackout.emptyHint')}</p>
         </div>
       )}
     </div>

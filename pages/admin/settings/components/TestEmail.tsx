@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export const TestEmail: React.FC = () => {
+  const { t } = useTranslation('settings');
   const [testEmail, setTestEmail] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [sendStatus, setSendStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -11,7 +13,7 @@ export const TestEmail: React.FC = () => {
   const handleSendTest = async () => {
     if (!isValidEmail(testEmail)) {
       setSendStatus('error');
-      setErrorMessage('Please enter a valid email address');
+      setErrorMessage(t('email.errors.invalidEmail'));
       return;
     }
 
@@ -26,9 +28,9 @@ export const TestEmail: React.FC = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           to: testEmail,
-          subject: 'Test Email - SMTP Configuration',
+          subject: t('email.testEmail.emailSubject'),
           data: {
-            message: 'This is a test email from your Aventra Booking System.',
+            message: t('email.testEmail.emailMessage'),
             sentAt: new Date().toISOString(),
           },
         }),
@@ -42,13 +44,13 @@ export const TestEmail: React.FC = () => {
       } else {
         setSendStatus('error');
         setErrorMessage(
-          data?.error || `Failed to send test email (HTTP ${response.status})`
+          data?.error || t('email.testEmail.sendFailedHttp', { status: response.status })
         );
       }
     } catch (err) {
       setSendStatus('error');
       setErrorMessage(
-        err instanceof Error ? err.message : 'Failed to send test email. Please check your configuration and try again.'
+        err instanceof Error ? err.message : t('email.testEmail.sendFailed')
       );
     } finally {
       setIsSending(false);
@@ -63,22 +65,22 @@ export const TestEmail: React.FC = () => {
 
   return (
     <div className="bg-white rounded-lg shadow p-6 mb-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Test Email Configuration</h3>
+      <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('email.testEmail.title')}</h3>
 
       <div className="max-w-md space-y-4">
         <p className="text-sm text-gray-600">
-          Send a test email to verify your configuration is working correctly.
+          {t('email.testEmail.description')}
         </p>
 
         {/* Input */}
         <div>
           <label htmlFor="test-email" className="block text-sm font-medium text-gray-700 mb-2">
-            Test Email Address *
+            {t('email.testEmail.address')}
           </label>
           <input
             id="test-email"
             type="email"
-            placeholder="your@email.com"
+            placeholder={t('email.testEmail.placeholder')}
             value={testEmail}
             onChange={(e) => {
               setTestEmail(e.target.value);
@@ -93,7 +95,7 @@ export const TestEmail: React.FC = () => {
             }`}
           />
           {testEmail && !isValidEmail(testEmail) && (
-            <p className="mt-1 text-sm text-red-600">Please enter a valid email address</p>
+            <p className="mt-1 text-sm text-red-600">{t('email.errors.invalidEmail')}</p>
           )}
         </div>
 
@@ -109,10 +111,10 @@ export const TestEmail: React.FC = () => {
                 <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" opacity="0.3" />
                 <path d="M4 12a8 8 0 018-8" stroke="currentColor" strokeWidth="4" fill="none" />
               </svg>
-              Sending...
+              {t('email.testEmail.sending')}
             </span>
           ) : (
-            'Send Test Email'
+            t('email.testEmail.send')
           )}
         </button>
 
@@ -120,7 +122,7 @@ export const TestEmail: React.FC = () => {
         {sendStatus === 'success' && (
           <div className="bg-green-50 border border-green-200 rounded-lg p-4">
             <p className="text-sm text-green-800">
-              <span className="font-semibold">✓ Success!</span> Test email sent successfully. Check your inbox.
+              <span className="font-semibold">✓ {t('email.common.success')}</span> {t('email.testEmail.success')}
             </p>
           </div>
         )}
@@ -129,7 +131,7 @@ export const TestEmail: React.FC = () => {
         {sendStatus === 'error' && (
           <div className="bg-red-50 border border-red-200 rounded-lg p-4">
             <p className="text-sm text-red-800">
-              <span className="font-semibold">✗ Error:</span> {errorMessage}
+              <span className="font-semibold">✗ {t('email.common.error')}</span> {errorMessage}
             </p>
           </div>
         )}
@@ -137,7 +139,7 @@ export const TestEmail: React.FC = () => {
         {/* Info */}
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
           <p className="text-sm text-blue-800">
-            <span className="font-semibold">Note:</span> The test email will use your current configuration settings including sender details, signature, and provider credentials.
+            <span className="font-semibold">{t('email.common.note')}</span> {t('email.testEmail.note')}
           </p>
         </div>
       </div>

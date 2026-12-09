@@ -1,6 +1,18 @@
 import React, { useState } from 'react';
 import { X, AlertCircle, Shield } from 'lucide-react';
 import { useAuth } from '../../../../context/AuthContext';
+import { useTranslation } from 'react-i18next';
+
+// Map UI role labels to translation keys under users.roles.*
+const ROLE_LABEL_KEY: Record<string, string> = {
+  'Super Admin': 'superAdmin',
+  'Admin': 'admin',
+  'Manager': 'manager',
+  'Support': 'support',
+  'Accountant': 'accountant',
+  'Developer': 'developer',
+  'Customer': 'customer',
+};
 
 interface BulkActionsModalProps {
   selectedCount: number;
@@ -16,6 +28,7 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
   onAction,
   onClose,
 }) => {
+  const { t } = useTranslation('settings');
   const { isSuperAdmin } = useAuth();
   const [selectedAction, setSelectedAction] = useState<
     'activate' | 'deactivate' | 'delete' | 'assignRole' | null
@@ -24,12 +37,12 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
 
   const handleSubmit = () => {
     if (!selectedAction) {
-      alert('Please select an action');
+      alert(t('users.errors.selectAction'));
       return;
     }
 
     if (selectedAction === 'assignRole' && !selectedRole) {
-      alert('Please select a role');
+      alert(t('users.errors.selectRole'));
       return;
     }
 
@@ -40,16 +53,18 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
   };
 
   const getConfirmationMessage = () => {
-    const userText = selectedCount === 1 ? 'user' : 'users';
     switch (selectedAction) {
       case 'activate':
-        return `Activate ${selectedCount} ${userText}?`;
+        return t('users.bulk.confirmActivate', { count: selectedCount });
       case 'deactivate':
-        return `Deactivate ${selectedCount} ${userText}?`;
+        return t('users.bulk.confirmDeactivate', { count: selectedCount });
       case 'delete':
-        return `Delete ${selectedCount} ${userText}? This action cannot be undone.`;
+        return t('users.bulk.confirmDelete', { count: selectedCount });
       case 'assignRole':
-        return `Assign ${selectedRole} role to ${selectedCount} ${userText}?`;
+        return t('users.bulk.confirmAssignRole', {
+          count: selectedCount,
+          role: t(`users.roles.${ROLE_LABEL_KEY[selectedRole] || 'customer'}`),
+        });
       default:
         return '';
     }
@@ -58,9 +73,9 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
   const getDangerText = () => {
     switch (selectedAction) {
       case 'delete':
-        return 'This action cannot be undone. The selected users will be permanently deleted.';
+        return t('users.bulk.dangerDelete');
       case 'deactivate':
-        return 'Deactivated users will not be able to access the system.';
+        return t('users.bulk.dangerDeactivate');
       default:
         return '';
     }
@@ -71,7 +86,7 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
       <div className="bg-white rounded-xl shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
-          <h2 className="text-2xl font-bold text-gray-900">Bulk Actions</h2>
+          <h2 className="text-2xl font-bold text-gray-900">{t('users.bulkActions')}</h2>
           <button
             onClick={onClose}
             className="p-1 hover:bg-gray-100 rounded-lg transition"
@@ -85,14 +100,14 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
           {/* Selected Count */}
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <p className="text-sm font-medium text-blue-900">
-              {selectedCount} user{selectedCount !== 1 ? 's' : ''} selected
+              {t('users.selectedCount', { count: selectedCount })}
             </p>
           </div>
 
           {/* Action Selection */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-3">
-              Select Action
+              {t('users.bulk.selectAction')}
             </label>
             <div className="space-y-2">
               <label className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
@@ -104,7 +119,7 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
                   onChange={(e) => setSelectedAction(e.target.value as any)}
                   className="w-4 h-4 text-blue-600"
                 />
-                <span className="text-sm text-gray-700">Activate Users</span>
+                <span className="text-sm text-gray-700">{t('users.bulk.activate')}</span>
               </label>
 
               <label className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
@@ -116,7 +131,7 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
                   onChange={(e) => setSelectedAction(e.target.value as any)}
                   className="w-4 h-4 text-blue-600"
                 />
-                <span className="text-sm text-gray-700">Deactivate Users</span>
+                <span className="text-sm text-gray-700">{t('users.bulk.deactivate')}</span>
               </label>
 
               <label className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
@@ -128,7 +143,7 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
                   onChange={(e) => setSelectedAction(e.target.value as any)}
                   className="w-4 h-4 text-blue-600"
                 />
-                <span className="text-sm text-gray-700">Assign Role</span>
+                <span className="text-sm text-gray-700">{t('users.bulk.assignRole')}</span>
               </label>
 
               <label
@@ -137,7 +152,7 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
                     ? 'hover:bg-red-50 cursor-pointer'
                     : 'opacity-40 cursor-not-allowed'
                 }`}
-                title={isSuperAdmin ? undefined : 'Only Super Admin can delete records'}
+                title={isSuperAdmin ? undefined : t('users.onlySuperAdmin')}
               >
                 <input
                   type="radio"
@@ -148,7 +163,7 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
                   onChange={(e) => setSelectedAction(e.target.value as any)}
                   className="w-4 h-4 text-red-600"
                 />
-                <span className="text-sm text-red-600 font-medium">Delete Users</span>
+                <span className="text-sm text-red-600 font-medium">{t('users.bulk.delete')}</span>
               </label>
             </div>
           </div>
@@ -157,7 +172,7 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
           {selectedAction === 'assignRole' && (
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-3">
-                Select Role
+                {t('users.bulk.selectRole')}
               </label>
               <div className="relative">
                 <Shield className="absolute left-3 top-3 text-gray-400 h-5 w-5" />
@@ -166,11 +181,11 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
                   onChange={(e) => setSelectedRole(e.target.value)}
                   className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="">Select a role...</option>
-                  <option value="Super Admin">Super Admin</option>
-                  <option value="Admin">Admin</option>
-                  <option value="Manager">Manager</option>
-                  <option value="Support">Support</option>
+                  <option value="">{t('users.bulk.selectRolePlaceholder')}</option>
+                  <option value="Super Admin">{t('users.roles.superAdmin')}</option>
+                  <option value="Admin">{t('users.roles.admin')}</option>
+                  <option value="Manager">{t('users.roles.manager')}</option>
+                  <option value="Support">{t('users.roles.support')}</option>
                 </select>
               </div>
             </div>
@@ -200,7 +215,7 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
             onClick={onClose}
             className="px-6 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium"
           >
-            Cancel
+            {t('users.actions.cancel')}
           </button>
           <button
             onClick={handleSubmit}
@@ -211,7 +226,7 @@ export const BulkActionsModal: React.FC<BulkActionsModalProps> = ({
                 : 'bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400'
             }`}
           >
-            Apply Action
+            {t('users.actions.apply')}
           </button>
         </div>
       </div>

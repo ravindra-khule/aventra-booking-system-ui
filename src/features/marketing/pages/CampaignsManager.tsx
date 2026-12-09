@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Plus, Search, Filter, MoreVertical } from 'lucide-react';
 import {
   Campaign,
@@ -20,6 +21,7 @@ import styles from '../components/CampaignsManager.module.css';
 type ViewMode = 'list' | 'details' | 'create' | 'edit' | 'analytics';
 
 export const CampaignsManager: React.FC = () => {
+  const { t } = useTranslation('admin');
   const {
     campaigns,
     selectedCampaign,
@@ -105,8 +107,8 @@ export const CampaignsManager: React.FC = () => {
       {/* Header */}
       <div className={styles.header}>
         <div className={styles.headerContent}>
-          <h1>Marketing Campaigns</h1>
-          <p>Create, manage, and track multi-channel marketing campaigns</p>
+          <h1>{t('marketingCampaignsTitle')}</h1>
+          <p>{t('marketingPage.campaigns.subtitle')}</p>
         </div>
         {viewMode === 'list' && (
           <button
@@ -117,7 +119,7 @@ export const CampaignsManager: React.FC = () => {
             }}
           >
             <Plus className={styles.icon} />
-            New Campaign
+            {t('marketingPage.campaigns.newCampaign')}
           </button>
         )}
       </div>
@@ -138,7 +140,7 @@ export const CampaignsManager: React.FC = () => {
               <Search className={styles.searchIcon} />
               <input
                 type="text"
-                placeholder="Search campaigns..."
+                placeholder={t('marketingPage.campaigns.searchPlaceholder')}
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 className={styles.searchInput}
@@ -152,12 +154,14 @@ export const CampaignsManager: React.FC = () => {
                 onChange={e => setStatusFilter(e.target.value as any)}
                 className={styles.filterSelect}
               >
-                <option value="ALL">All Status</option>
-                <option value={CampaignStatus.DRAFT}>Draft</option>
-                <option value={CampaignStatus.SCHEDULED}>Scheduled</option>
-                <option value={CampaignStatus.ACTIVE}>Active</option>
-                <option value={CampaignStatus.COMPLETED}>Completed</option>
-                <option value={CampaignStatus.PAUSED}>Paused</option>
+                <option value="ALL">{t('allStatus')}</option>
+                {Object.values(CampaignStatus).map((status) => (
+                  <option key={status} value={status}>
+                    {t(`marketingPage.campaigns.statusLabels.${status}`, {
+                      defaultValue: status,
+                    })}
+                  </option>
+                ))}
               </select>
 
               <select
@@ -165,11 +169,14 @@ export const CampaignsManager: React.FC = () => {
                 onChange={e => setChannelFilter(e.target.value as any)}
                 className={styles.filterSelect}
               >
-                <option value="ALL">All Channels</option>
-                <option value={CampaignChannel.EMAIL}>Email</option>
-                <option value={CampaignChannel.SMS}>SMS</option>
-                <option value={CampaignChannel.SOCIAL_MEDIA}>Social Media</option>
-                <option value={CampaignChannel.PUSH_NOTIFICATION}>Push Notification</option>
+                <option value="ALL">{t('marketingPage.campaigns.allChannels')}</option>
+                {Object.values(CampaignChannel).map((channel) => (
+                  <option key={channel} value={channel}>
+                    {t(`marketingPage.campaigns.channelLabels.${channel}`, {
+                      defaultValue: channel,
+                    })}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -191,17 +198,20 @@ export const CampaignsManager: React.FC = () => {
                 onClick={() => loadCampaigns({}, currentPage - 1)}
                 className={styles.paginationBtn}
               >
-                Previous
+                {t('paginationPrevious')}
               </button>
               <span className={styles.pageInfo}>
-                Page {currentPage} of {totalPages}
+                {t('marketingPage.campaigns.pageInfo', {
+                  current: currentPage,
+                  total: totalPages,
+                })}
               </span>
               <button
                 disabled={currentPage === totalPages}
                 onClick={() => loadCampaigns({}, currentPage + 1)}
                 className={styles.paginationBtn}
               >
-                Next
+                {t('paginationNext')}
               </button>
             </div>
           )}
@@ -212,7 +222,7 @@ export const CampaignsManager: React.FC = () => {
       {viewMode === 'create' && (
         <div className={styles.formView}>
           <div className={styles.formHeader}>
-            <h2>Create New Campaign</h2>
+            <h2>{t('marketingPage.campaigns.createTitle')}</h2>
             <button
               className={styles.closeBtn}
               onClick={() => setViewMode('list')}
@@ -232,7 +242,7 @@ export const CampaignsManager: React.FC = () => {
       {viewMode === 'edit' && selectedCampaign && (
         <div className={styles.formView}>
           <div className={styles.formHeader}>
-            <h2>Edit Campaign: {selectedCampaign.name}</h2>
+            <h2>{t('marketingPage.campaigns.editTitle', { name: selectedCampaign.name })}</h2>
             <button
               className={styles.closeBtn}
               onClick={() => setViewMode('list')}
@@ -256,7 +266,9 @@ export const CampaignsManager: React.FC = () => {
             <div className={styles.detailsTitle}>
               <h2>{selectedCampaign.name}</h2>
               <span className={`${styles.status} ${styles[selectedCampaign.status.toLowerCase()]}`}>
-                {selectedCampaign.status}
+                {t(`marketingPage.campaigns.statusLabels.${selectedCampaign.status}`, {
+                  defaultValue: selectedCampaign.status,
+                })}
               </span>
             </div>
             <div className={styles.detailsActions}>
@@ -264,13 +276,13 @@ export const CampaignsManager: React.FC = () => {
                 className={styles.actionBtn}
                 onClick={() => handleEditCampaign(selectedCampaign)}
               >
-                Edit
+                {t('edit')}
               </button>
               <button
                 className={styles.actionBtn}
                 onClick={() => setViewMode('analytics')}
               >
-                Analytics
+                {t('analytics')}
               </button>
               <button
                 className={styles.closeBtn}
@@ -287,38 +299,54 @@ export const CampaignsManager: React.FC = () => {
           <div className={styles.detailsContent}>
             {selectedCampaign.description && (
               <div className={styles.section}>
-                <h3>Description</h3>
+                <h3>{t('marketingPage.common.description')}</h3>
                 <p>{selectedCampaign.description}</p>
               </div>
             )}
 
             <div className={styles.twoColumn}>
               <div className={styles.section}>
-                <h3>Campaign Details</h3>
+                <h3>{t('marketingPage.campaigns.campaignDetails')}</h3>
                 <dl className={styles.details}>
-                  <dt>Status</dt>
-                  <dd>{selectedCampaign.status}</dd>
-                  <dt>Channels</dt>
-                  <dd>{selectedCampaign.channels.join(', ')}</dd>
-                  <dt>Audience Size</dt>
-                  <dd>{selectedCampaign.audienceSize.toLocaleString()} recipients</dd>
-                  <dt>Start Date</dt>
+                  <dt>{t('status')}</dt>
+                  <dd>
+                    {t(`marketingPage.campaigns.statusLabels.${selectedCampaign.status}`, {
+                      defaultValue: selectedCampaign.status,
+                    })}
+                  </dd>
+                  <dt>{t('marketingPage.campaigns.channels')}</dt>
+                  <dd>
+                    {selectedCampaign.channels
+                      .map((channel) =>
+                        t(`marketingPage.campaigns.channelLabels.${channel}`, {
+                          defaultValue: channel,
+                        })
+                      )
+                      .join(', ')}
+                  </dd>
+                  <dt>{t('marketingPage.campaigns.audienceSize')}</dt>
+                  <dd>
+                    {t('marketingPage.campaigns.recipients', {
+                      count: selectedCampaign.audienceSize,
+                    })}
+                  </dd>
+                  <dt>{t('marketingPage.common.startDate')}</dt>
                   <dd>{new Date(selectedCampaign.startDate).toLocaleString()}</dd>
-                  <dt>End Date</dt>
+                  <dt>{t('marketingPage.common.endDate')}</dt>
                   <dd>{new Date(selectedCampaign.endDate).toLocaleString()}</dd>
                 </dl>
               </div>
 
               <div className={styles.section}>
-                <h3>Performance Metrics</h3>
+                <h3>{t('marketingPage.campaigns.performanceMetrics')}</h3>
                 <dl className={styles.details}>
-                  <dt>Sent</dt>
+                  <dt>{t('sent')}</dt>
                   <dd>{selectedCampaign.metrics.sent.toLocaleString()}</dd>
-                  <dt>Delivered</dt>
+                  <dt>{t('marketingPage.common.delivered')}</dt>
                   <dd>{selectedCampaign.metrics.delivered.toLocaleString()}</dd>
-                  <dt>Conversion Rate</dt>
+                  <dt>{t('conversionRate')}</dt>
                   <dd>{selectedCampaign.metrics.conversionRate.toFixed(2)}%</dd>
-                  <dt>Revenue</dt>
+                  <dt>{t('marketingPage.common.revenue')}</dt>
                   <dd>${selectedCampaign.metrics.revenue.toFixed(2)}</dd>
                   <dt>ROI</dt>
                   <dd className={styles.positive}>
@@ -330,7 +358,7 @@ export const CampaignsManager: React.FC = () => {
 
             {selectedCampaign.notes && (
               <div className={styles.section}>
-                <h3>Notes</h3>
+                <h3>{t('notes')}</h3>
                 <p>{selectedCampaign.notes}</p>
               </div>
             )}
@@ -346,9 +374,9 @@ export const CampaignsManager: React.FC = () => {
               className={styles.backBtn}
               onClick={() => setViewMode('details')}
             >
-              ← Back
+              {t('marketingPage.campaigns.back')}
             </button>
-            <h2>{selectedCampaign.name} - Analytics</h2>
+            <h2>{t('marketingPage.campaigns.analyticsTitle', { name: selectedCampaign.name })}</h2>
           </div>
           <CampaignAnalyticsDashboard
             campaign={selectedCampaign}

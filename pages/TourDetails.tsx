@@ -4,7 +4,7 @@ import { Tour } from '../types';
 import { TourService } from '../services/api';
 import { useTranslation } from 'react-i18next';
 import { WaitlistForm } from '../components/WaitlistForm';
-import { ArrowLeft, Check, Calendar, Users, Shield, AlertCircle } from 'lucide-react';
+import { ArrowLeft, Check, Calendar, Users, Shield, AlertCircle, UserRound } from 'lucide-react';
 import { Button, Badge, Card } from '../src/shared/components/ui';
 import { formatCurrency, formatDate } from '../src/shared/utils';
 import { useCurrency } from '../src/shared/hooks';
@@ -28,6 +28,32 @@ export const TourDetails = () => {
     };
     fetchTour();
   }, [id]);
+
+  // Set SEO meta tags from tour data
+  useEffect(() => {
+    if (!tour) return;
+
+    const previousTitle = document.title;
+    document.title = tour.seoTitle || tour.title || previousTitle;
+
+    const setMeta = (name: string, content?: string) => {
+      if (!content) return;
+      let tag = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute('name', name);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', content);
+    };
+
+    setMeta('description', tour.seoDescription || tour.shortDescription);
+    setMeta('keywords', (tour.seoKeywords || []).join(', '));
+
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [tour]);
 
   if (loading) return <div className="min-h-screen flex items-center justify-center">{t('common:loading')}</div>;
   if (!tour) return <div className="min-h-screen flex items-center justify-center">{t('tourDetails:tourNotFound')}</div>;
@@ -111,6 +137,35 @@ export const TourDetails = () => {
                ))}
             </div>
           </section>
+
+          {tour.guide && (
+            <section>
+              <h3 className="text-xl font-bold mb-4" style={{ color: 'var(--color-text-primary)' }}>{t('tourDetails:meetYourGuide')}</h3>
+              <div className="flex items-start gap-4 rounded-xl border p-5" style={{ borderColor: 'var(--color-border)', backgroundColor: 'var(--color-surface)' }}>
+                {tour.guide.photoUrl ? (
+                  <img src={tour.guide.photoUrl} alt={tour.guide.name} className="w-20 h-20 rounded-full object-cover flex-shrink-0" />
+                ) : (
+                  <div className="w-20 h-20 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(255,27,0,0.12)' }}>
+                    <UserRound className="w-9 h-9" style={{ color: '#ff1b00' }} />
+                  </div>
+                )}
+                <div>
+                  <h4 className="font-bold text-lg" style={{ color: 'var(--color-text-primary)' }}>{tour.guide.name}</h4>
+                  {tour.guide.title && (
+                    <p className="text-sm font-medium mb-1" style={{ color: '#ff1b00' }}>{tour.guide.title}</p>
+                  )}
+                  {tour.guide.languages && tour.guide.languages.length > 0 && (
+                    <p className="text-xs mb-2" style={{ color: 'var(--color-text-muted)' }}>
+                      {t('tourDetails:languages')}: {tour.guide.languages.join(', ')}
+                    </p>
+                  )}
+                  {tour.guide.bio && (
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--color-text-muted)' }}>{tour.guide.bio}</p>
+                  )}
+                </div>
+              </div>
+            </section>
+          )}
         </div>
 
         {/* Sidebar / Booking Card */}

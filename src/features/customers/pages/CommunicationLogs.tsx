@@ -270,7 +270,7 @@ export const CommunicationLogs = () => {
                 <CommunicationDetails
                   communication={selectedCommunication}
                   onClose={() => setSelectedCommunication(null)}
-                  onReply={() => alert('Reply feature coming soon')}
+                  onReply={() => alert(t('admin:commsPage.replyComingSoon'))}
                 />
               ) : filteredCommunications.length > 0 ? (
                 <div className="space-y-3">
@@ -279,7 +279,7 @@ export const CommunicationLogs = () => {
                       key={comm.id}
                       communication={comm}
                       onClick={() => handleSelectCommunication(comm.id)}
-                      isSelected={selectedCommunication?.id === comm.id}
+                      isSelected={false}
                     />
                   ))}
                 </div>
@@ -320,7 +320,10 @@ export const CommunicationLogs = () => {
                     id: c.id,
                     type: c.type,
                     timestamp: c.timestamp,
-                    title: c.subject || `${c.type.charAt(0).toUpperCase() + c.type.slice(1)} with ${c.recipient.name}`,
+                    title: c.subject || t('admin:commsPage.typeWithName', {
+                      type: t(`admin:commsPage.types.${c.type}`, { defaultValue: c.type }),
+                      name: c.recipient.name,
+                    }),
                     preview: c.content.substring(0, 80) + (c.content.length > 80 ? '...' : ''),
                     status: c.status,
                     tags: c.tags,

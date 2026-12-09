@@ -5,8 +5,9 @@
 
 import React, { useMemo } from 'react';
 import { CalendarEvent } from '../types/calendar.types';
-import { getWeekDateRange, getShortDayName, getEventsForDate, formatDateToString } from '../services/calendar.utils';
+import { getWeekDateRange, getEventsForDate, formatDateToString } from '../services/calendar.utils';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import styles from './CalendarViews.module.css';
 
 interface WeekViewProps {
@@ -28,6 +29,7 @@ export const WeekView: React.FC<WeekViewProps> = ({
   onEventClick,
   selectedDate,
 }) => {
+  const { t } = useTranslation('admin');
   const { start, end } = getWeekDateRange(currentDate);
 
   const weekDays = useMemo(() => {
@@ -50,7 +52,7 @@ export const WeekView: React.FC<WeekViewProps> = ({
           <ChevronLeft size={20} />
         </button>
         <h2 className={styles.weekTitle}>
-          Week of {start.toLocaleDateString()} - {end.toLocaleDateString()}
+          {t('bookingCal.weekOf', { start: start.toLocaleDateString(), end: end.toLocaleDateString() })}
         </h2>
         <button onClick={onNextWeek} className={styles.navButton}>
           <ChevronRight size={20} />
@@ -66,7 +68,7 @@ export const WeekView: React.FC<WeekViewProps> = ({
             className={`${styles.dayHeader} ${selectedDate?.toDateString() === day.toDateString() ? styles.selected : ''}`}
             onClick={() => onDateClick(day)}
           >
-            <div className={styles.dayName}>{getShortDayName(day.getDay())}</div>
+            <div className={styles.dayName}>{t(`bookingCal.weekdaysShort.${day.getDay()}`)}</div>
             <div className={styles.dayDate}>{day.getDate()}</div>
           </div>
         ))}

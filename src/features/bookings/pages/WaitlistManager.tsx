@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Waitlist } from '../types/booking.types';
 import { WaitlistService, BookingService } from '../services/booking.service';
-import { Users, Mail, Phone, MessageSquare, X, Edit2, Save, Search, ListFilter, CheckSquare, Square, Trash2 } from 'lucide-react';
+import { Users, Mail, Phone, MessageSquare, X, Edit2, Save, Search, ListFilter, CheckSquare, Square, Trash2, MoreHorizontal, Eye } from 'lucide-react';
 import { Button, Badge, Input, Select } from '../../../shared/components/ui';
 import { BulkActionsToolbar } from '../../../shared/components/BulkActionsToolbar';
 import { Pagination } from '../../../shared/components/Pagination';
@@ -19,6 +19,7 @@ export const WaitlistManager = () => {
   const [selectedTour, setSelectedTour] = useState<string>('ALL');
   const [selectedStatus, setSelectedStatus] = useState<string>('ALL');
   const [selectedEntry, setSelectedEntry] = useState<Waitlist | null>(null);
+const [openActionMenu, setOpenActionMenu] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -117,6 +118,16 @@ export const WaitlistManager = () => {
     }
   };
 
+  const getStatusLabel = (status: string) => {
+    switch(status) {
+      case 'PENDING': return t('admin:waitlistPending');
+      case 'CONTACTED': return t('admin:waitlistContacted');
+      case 'CONVERTED': return t('admin:convertedShort');
+      case 'CANCELLED': return t('admin:waitlistCancelled');
+      default: return status;
+    }
+  };
+
   const handleUpdateEntry = async (id: string, updates: Partial<Waitlist>) => {
     try {
       // Update using updateStatus if status is being changed
@@ -184,7 +195,7 @@ export const WaitlistManager = () => {
                         handleUpdateEntry(entry.bookingId || entry.id, { status: newStatus });
                       }
                     }}
-                    className="w-full border border-gray-300 rounded-lg p-3 bg-white"
+                    className="w-full border border-gray-300 rounded-lg p-3 pr-8 bg-white"
                   >
                     <option value="PENDING">{t('admin:waitlistPending')}</option>
                     <option value="CONTACTED">{t('admin:waitlistContacted')}</option>
@@ -394,7 +405,7 @@ export const WaitlistManager = () => {
           <div className="flex items-center gap-2 flex-1">
             <ListFilter className="h-5 w-5 text-gray-400" />
             <select
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="flex-1 border border-gray-300 rounded-lg pl-3 pr-8 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-500"
               value={selectedTour}
               onChange={(e) => setSelectedTour(e.target.value)}
             >
@@ -406,7 +417,7 @@ export const WaitlistManager = () => {
           </div>
           <div className="flex-1">
             <select
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full border border-gray-300 rounded-lg pl-3 pr-8 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-500"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
             >
@@ -513,22 +524,59 @@ export const WaitlistManager = () => {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <span className={'px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full border ' + getStatusColor(entry.status)}>
-                      {entry.status}
+                      {getStatusLabel(entry.status)}
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap sticky right-0 bg-white border-l border-gray-200">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleDeleteEntry(entry);
-                      }}
-                      disabled={!isSuperAdmin}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red-600"
-                      title={isSuperAdmin ? t('admin:deleteWaitlistEntry') : t('admin:onlySuperAdminCanDelete')}
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      Delete
-                    </button>
+                    <div className="relative inline-block text-left">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setOpenActionMenu(openActionMenu === entry.id ? null : entry.id);
+                        }}
+                        className="p-1.5 text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+                        title={t('admin:actions')}
+                      >
+                        <MoreHorizontal className="h-5 w-5" />
+                      </button>
+                      {openActionMenu === entry.id && (
+                        <>
+                          <div
+                            className="fixed inset-0 z-10"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setOpenActionMenu(null);
+                            }}
+                          />
+                          <div className="absolute right-0 z-20 mt-1 w-44 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                            <button
+                              className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setOpenActionMenu(null);
+                                setSelectedEntry(entry);
+                              }}
+                            >
+                              <Eye className="h-4 w-4 text-blue-500" />
+                              {t('admin:view')}
+                            </button>
+                            <button
+                              disabled={!isSuperAdmin}
+                              className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                              title={isSuperAdmin ? undefined : t('admin:onlySuperAdminCanDelete')}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setOpenActionMenu(null);
+                                handleDeleteEntry(entry);
+                              }}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                              {t('admin:delete')}
+                            </button>
+                          </div>
+                        </>
+                      )}
+                    </div>
                   </td>
                 </tr>
               )) : (

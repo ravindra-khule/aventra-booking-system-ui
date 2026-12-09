@@ -1,0 +1,122 @@
+{
+  "toursPage": {
+    "units": {
+      "days": "days",
+      "spots": "spots"
+    },
+    "difficulty": {
+      "easy": "Easy",
+      "moderate": "Moderate",
+      "hard": "Hard"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "DRAFT": "Draft",
+      "ARCHIVED": "Archived"
+    },
+    "messages": {
+      "tourUpdated": "Tour updated successfully!",
+      "updateFailed": "Failed to update tour: {{error}}",
+      "duplicateSuccess": "Tour \"{{title}}\" has been duplicated successfully!",
+      "duplicateFailed": "Failed to duplicate tour: {{error}}",
+      "confirmDelete": "Are you sure you want to delete \"{{title}}\"?",
+      "deleteSuccess": "Tour deleted successfully!",
+      "deleteFailed": "Failed to delete tour: {{error}}",
+      "createSuccess": "Tour \"{{title}}\" created successfully!",
+      "createFailed": "Failed to create tour: {{error}}",
+      "unknownError": "Unknown error",
+      "exportNotImplemented": "Export functionality to be implemented"
+    },
+    "depositLabel": "Deposit: {{amount}}",
+    "card": {
+      "featured": "Featured",
+      "bookingsLabel": "bookings",
+      "perPerson": "/ person"
+    },
+    "filters": {
+      "label": "Filters:",
+      "allDifficulty": "All Difficulty"
+    },
+    "detail": {
+      "tabs": {
+        "overview": "Overview",
+        "details": "Details",
+        "itinerary": "Itinerary",
+        "pricing": "Pricing",
+        "media": "Media",
+        "seo": "SEO"
+      },
+      "duration": "Duration",
+      "total": "total",
+      "revenue": "Revenue",
+      "title": "Title",
+      "highlights": "Highlights",
+      "notAvailable": "N/A",
+      "included": "Included",
+      "excluded": "Excluded",
+      "itineraryComingSoon": "Itinerary editor - Coming soon",
+      "itineraryComingSoonDesc": "This will allow you to manage day-by-day itinerary",
+      "revenueStats": "Revenue Statistics",
+      "primaryImage": "Primary Image",
+      "seoTitlePlaceholder": "Leave empty to use tour title",
+      "seoDescriptionPlaceholder": "Leave empty to use short description",
+      "autoConfirm": "Auto Confirm"
+    },
+    "form": {
+      "createNewTour": "Create New Tour",
+      "tabs": {
+        "basic": "Basic Info",
+        "pricing": "Pricing & Capacity"
+      },
+      "basicInformation": "Basic Information",
+      "tourTitle": "Tour Title",
+      "tourTitlePlaceholder": "e.g., Bestig Kilimanjaro",
+      "slug": "Slug",
+      "slugPlaceholder": "Auto-generated from title",
+      "shortDescription": "Short Description",
+      "shortDescriptionPlaceholder": "Brief summary (1-2 sentences)",
+      "fullDescription": "Full Description",
+      "fullDescriptionPlaceholder": "Detailed tour description",
+      "description": "Description",
+      "primaryImageUrl": "Primary Image URL",
+      "imagePreviewAlt": "Preview",
+      "locationPlaceholder": "e.g., Kilimanjaro",
+      "countryPlaceholder": "e.g., Tanzania",
+      "region": "Region",
+      "regionPlaceholder": "e.g., East Africa",
+      "durationDays": "Duration (Days)",
+      "assignedGuide": "Assigned Guide",
+      "noGuideAssigned": "No guide assigned",
+      "categories": "Categories",
+      "tags": "Tags",
+      "pricing": "Pricing",
+      "pricePerPerson": "Price per Person",
+      "depositPrice": "Deposit Price",
+      "currency": "Currency",
+      "maxCapacity": "Max Capacity",
+      "minCapacity": "Min Capacity",
+      "availableSpots": "Available Spots",
+      "nextDepartureDate": "Next Departure Date",
+      "tourSettings": "Tour Settings",
+      "featuredTour": "Featured Tour",
+      "allowWaitlist": "Allow Waitlist",
+      "autoConfirmBookings": "Auto-Confirm Bookings",
+      "requireApproval": "Require Approval",
+      "defaultLanguage": "Default Language",
+      "swedish": "Swedish (Svenska)",
+      "english": "English",
+      "seo": "SEO",
+      "seoTitle": "SEO Title",
+      "seoTitlePlaceholder": "e.g., Bestig Kilimanjaro | 10-day Expedition (max 60 characters)",
+      "seoTitleHelp": "{{count}}/60 recommended. Falls back to tour title if empty.",
+      "seoDescription": "SEO Description",
+      "seoDescriptionPlaceholder": "Meta description shown in search results (max 160 characters recommended)",
+      "seoDescriptionHelp": "{{count}}/160 recommended. Falls back to short description if empty.",
+      "seoKeywords": "SEO Keywords",
+      "seoKeywordsPlaceholder": "e.g., kilimanjaro, trekking, expedition (comma separated)",
+      "saving": "Saving...",
+      "updateTour": "Update Tour"
+    }
+  }
+}

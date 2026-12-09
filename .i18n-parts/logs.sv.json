@@ -1,0 +1,82 @@
+{
+  "logs": {
+    "title": "Systemloggar",
+    "subtitle": "Övervaka och analysera systemaktiviteter, fel och händelser",
+    "comingSoon": {
+      "title": "Systemloggar",
+      "description": "Övervaka systemaktivitet, fel och säkerhetshändelser med detaljerad loggning.",
+      "features": {
+        "applicationErrors": "Loggar för applikationsfel",
+        "userActivity": "Loggar för användaraktivitet",
+        "apiRequests": "Loggar för API-förfrågningar",
+        "authentication": "Autentiseringsloggar (inloggning/utloggning)",
+        "securityEvents": "Spårning av säkerhetshändelser",
+        "performanceMetrics": "Prestandamätvärden för systemet",
+        "databaseQueries": "Loggar för databasfrågor",
+        "searchAndFilter": "Sök och filtrera loggar",
+        "retentionPolicies": "Lagringspolicyer för loggar",
+        "exportLogs": "Exportera loggar för analys",
+        "realTimeMonitoring": "Loggövervakning i realtid"
+      }
+    },
+    "tabs": {
+      "all": "Alla loggar",
+      "errors": "Applikationsfel",
+      "activity": "Användaraktivitet",
+      "api": "API-förfrågningar",
+      "auth": "Autentisering",
+      "security": "Säkerhetshändelser",
+      "performance": "Prestanda",
+      "database": "Databasfrågor"
+    },
+    "table": {
+      "id": "ID",
+      "timestamp": "Tidsstämpel",
+      "type": "Typ",
+      "severity": "Nivå",
+      "userSource": "Användare/Källa",
+      "message": "Meddelande",
+      "actions": "Åtgärder",
+      "fullMessage": "Fullständigt meddelande",
+      "details": "Detaljer",
+      "ipAddress": "IP-adress",
+      "statusCode": "Statuskod",
+      "user": "Användare"
+    },
+    "pagination": {
+      "showing": "Visar {{from}} till {{to}} av {{total}} loggar",
+      "previous": "Föregående",
+      "next": "Nästa"
+    },
+    "filters": {
+      "searchPlaceholder": "Sök loggar efter ID, användare, IP-adress eller meddelande...",
+      "dateRange": "Datumintervall",
+      "last1hour": "Senaste timmen",
+      "last24hours": "Senaste 24 timmarna",
+      "last7days": "Senaste 7 dagarna",
+      "last30days": "Senaste 30 dagarna",
+      "customRange": "Anpassat intervall",
+      "severityLevel": "Nivå",
+      "allLevels": "Alla nivåer",
+      "critical": "Kritisk",
+      "error": "Fel",
+      "warning": "Varning",
+      "info": "Info",
+      "debug": "Debug",
+      "clearFilters": "Rensa filter"
+    },
+    "stats": {
+      "totalEvents": "Totalt antal händelser",
+      "errors": "Fel",
+      "loginAttempts": "Inloggningsförsök",
+      "securityEvents": "Säkerhetshändelser",
+      "fromLast7Days": "{{change}} jämfört med senaste 7 dagarna"
+    },
+    "export": {
+      "button": "Exportera",
+      "asCsv": "Exportera som CSV",
+      "asJson": "Exportera som JSON",
+      "asPdf": "Exportera som PDF"
+    }
+  }
+}

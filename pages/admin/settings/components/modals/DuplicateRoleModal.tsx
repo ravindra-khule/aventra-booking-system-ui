@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, AlertCircle, Check, Copy } from 'lucide-react';
 import { RolePermissionService } from '../../../../../src/shared/services/role-permission.service';
 import { Role } from '../../../../../types';
+import { Trans, useTranslation } from 'react-i18next';
 
 interface DuplicateRoleModalProps {
   isOpen: boolean;
@@ -16,7 +17,10 @@ export const DuplicateRoleModal: React.FC<DuplicateRoleModalProps> = ({
   onClose,
   onSuccess,
 }) => {
-  const [newName, setNewName] = useState(`Copy of ${role.name}`);
+  const { t } = useTranslation('settings');
+  const [newName, setNewName] = useState(() =>
+    t('roles.modal.duplicate.copyOf', { name: role.name })
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -25,12 +29,12 @@ export const DuplicateRoleModal: React.FC<DuplicateRoleModalProps> = ({
     setValidationError(null);
 
     if (!newName.trim()) {
-      setValidationError('Role name is required');
+      setValidationError(t('roles.modal.validation.nameRequired'));
       return;
     }
 
     if (newName.trim().length < 2) {
-      setValidationError('Role name must be at least 2 characters');
+      setValidationError(t('roles.modal.validation.nameMinLength'));
       return;
     }
 
@@ -38,10 +42,10 @@ export const DuplicateRoleModal: React.FC<DuplicateRoleModalProps> = ({
       setLoading(true);
       setError(null);
       await RolePermissionService.duplicateRole(role.id, newName.trim());
-      setNewName(`Copy of ${role.name}`);
+      setNewName(t('roles.modal.duplicate.copyOf', { name: role.name }));
       onSuccess();
     } catch (err) {
-      setError('Failed to duplicate role. Please try again.');
+      setError(t('roles.modal.duplicate.error'));
       console.error('Error duplicating role:', err);
     } finally {
       setLoading(false);
@@ -55,7 +59,7 @@ export const DuplicateRoleModal: React.FC<DuplicateRoleModalProps> = ({
       <div className="bg-white rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="bg-white border-b border-gray-200 p-6 flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-gray-900">Duplicate Role</h2>
+          <h2 className="text-2xl font-bold text-gray-900">{t('roles.modal.duplicate.title')}</h2>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -68,7 +72,12 @@ export const DuplicateRoleModal: React.FC<DuplicateRoleModalProps> = ({
           {/* Info */}
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <p className="text-sm text-blue-900">
-              Creating a copy of <strong>{role.name}</strong> with all {role.permissions.length} permissions.
+              <Trans
+                i18nKey="roles.modal.duplicate.info"
+                ns="settings"
+                values={{ name: role.name, count: role.permissions.length }}
+                components={{ strong: <strong /> }}
+              />
             </p>
           </div>
 
@@ -83,7 +92,7 @@ export const DuplicateRoleModal: React.FC<DuplicateRoleModalProps> = ({
           {/* Name Input */}
           <div>
             <label className="block text-sm font-semibold text-gray-900 mb-2">
-              New Role Name *
+              {t('roles.modal.duplicate.newRoleName')}
             </label>
             <input
               type="text"
@@ -106,11 +115,11 @@ export const DuplicateRoleModal: React.FC<DuplicateRoleModalProps> = ({
           {/* Details */}
           <div className="space-y-2 bg-gray-50 border border-gray-200 rounded-lg p-3">
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Permissions to copy:</span>
+              <span className="text-gray-600">{t('roles.modal.duplicate.permissionsToCopy')}</span>
               <span className="font-semibold text-gray-900">{role.permissions.length}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Source role:</span>
+              <span className="text-gray-600">{t('roles.modal.duplicate.sourceRole')}</span>
               <span className="font-semibold text-gray-900">{role.name}</span>
             </div>
           </div>
@@ -121,7 +130,7 @@ export const DuplicateRoleModal: React.FC<DuplicateRoleModalProps> = ({
               onClick={onClose}
               className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors"
             >
-              Cancel
+              {t('roles.modal.cancel')}
             </button>
             <button
               onClick={handleDuplicate}
@@ -131,12 +140,12 @@ export const DuplicateRoleModal: React.FC<DuplicateRoleModalProps> = ({
               {loading ? (
                 <>
                   <div className="h-4 w-4 border-2 border-white border-r-transparent rounded-full animate-spin"></div>
-                  Duplicating...
+                  {t('roles.modal.duplicating')}
                 </>
               ) : (
                 <>
                   <Copy className="h-5 w-5" />
-                  Duplicate
+                  {t('roles.modal.duplicate.submit')}
                 </>
               )}
             </button>

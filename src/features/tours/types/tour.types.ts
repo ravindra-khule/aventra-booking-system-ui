@@ -2,6 +2,8 @@
  * Tour Types - Tour management and display
  */
 
+import { Guide } from '../../people/types/people.types';
+
 // Tour Status
 export enum TourStatus {
   ACTIVE = 'ACTIVE',
@@ -94,7 +96,11 @@ export interface Tour {
   location: string;
   country: string;
   region?: string;
-  
+
+  // Assigned guide (optional)
+  guideId?: string | null;
+  guide?: Guide | null;
+
   // Capacity & Availability
   maxCapacity: number;
   minCapacity: number;

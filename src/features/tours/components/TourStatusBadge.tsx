@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { TourStatus } from '../types/tour.types';
 import { Badge } from '../../../shared/components/ui';
 
@@ -8,6 +9,7 @@ interface TourStatusBadgeProps {
 }
 
 export const TourStatusBadge: React.FC<TourStatusBadgeProps> = ({ status, size = 'sm' }) => {
+  const { t } = useTranslation('admin');
   const getVariant = (status: TourStatus): 'success' | 'warning' | 'danger' | 'info' | 'default' => {
     switch(status) {
       case TourStatus.ACTIVE: return 'success';
@@ -20,7 +22,7 @@ export const TourStatusBadge: React.FC<TourStatusBadgeProps> = ({ status, size =
 
   return (
     <Badge variant={getVariant(status)} size={size}>
-      {status}
+      {t(`toursPage.status.${status}`, { defaultValue: status })}
     </Badge>
   );
 };

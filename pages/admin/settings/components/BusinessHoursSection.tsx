@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { BusinessHour } from '../types/companyInfo';
 import { Clock, X } from 'lucide-react';
 
@@ -8,19 +9,21 @@ interface BusinessHoursProps {
 }
 
 const daysOfWeek = [
-  { value: 'monday', label: 'Monday' },
-  { value: 'tuesday', label: 'Tuesday' },
-  { value: 'wednesday', label: 'Wednesday' },
-  { value: 'thursday', label: 'Thursday' },
-  { value: 'friday', label: 'Friday' },
-  { value: 'saturday', label: 'Saturday' },
-  { value: 'sunday', label: 'Sunday' },
+  { value: 'monday' },
+  { value: 'tuesday' },
+  { value: 'wednesday' },
+  { value: 'thursday' },
+  { value: 'friday' },
+  { value: 'saturday' },
+  { value: 'sunday' },
 ] as const;
 
 export const BusinessHoursSection: React.FC<BusinessHoursProps> = ({
   data,
   onChange,
 }) => {
+  const { t } = useTranslation('settings');
+
   const handleTimeChange = (
     day: BusinessHour['day'],
     field: 'openingTime' | 'closingTime',
@@ -64,11 +67,11 @@ export const BusinessHoursSection: React.FC<BusinessHoursProps> = ({
     <div className="bg-white rounded-lg shadow-sm p-6">
       <h3 className="text-lg font-semibold text-gray-900 mb-6 flex items-center gap-2">
         <Clock size={20} className="text-orange-500" />
-        Business Hours
+        {t('company.hours.title')}
       </h3>
 
       <div className="space-y-3">
-        {daysOfWeek.map(({ value, label }) => {
+        {daysOfWeek.map(({ value }) => {
           const dayData = data.find(h => h.day === value);
 
           if (!dayData) return null;
@@ -79,7 +82,7 @@ export const BusinessHoursSection: React.FC<BusinessHoursProps> = ({
               className="border border-gray-200 rounded-lg p-4 hover:border-gray-300 transition"
             >
               <div className="flex items-center justify-between mb-3">
-                <h4 className="font-medium text-gray-900 w-24">{label}</h4>
+                <h4 className="font-medium text-gray-900 w-24">{t(`company.hours.days.${value}`)}</h4>
 
                 <label className="flex items-center gap-2 ml-auto">
                   <input
@@ -90,7 +93,7 @@ export const BusinessHoursSection: React.FC<BusinessHoursProps> = ({
                     }
                     className="w-4 h-4 text-red-500 rounded cursor-pointer"
                   />
-                  <span className="text-sm text-gray-600">Closed</span>
+                  <span className="text-sm text-gray-600">{t('company.hours.closed')}</span>
                 </label>
               </div>
 
@@ -98,7 +101,7 @@ export const BusinessHoursSection: React.FC<BusinessHoursProps> = ({
                 <div className="flex gap-4">
                   <div className="flex-1">
                     <label className="block text-xs text-gray-600 mb-1">
-                      Opening Time
+                      {t('company.hours.openingTime')}
                     </label>
                     <input
                       type="time"
@@ -116,7 +119,7 @@ export const BusinessHoursSection: React.FC<BusinessHoursProps> = ({
 
                   <div className="flex-1">
                     <label className="block text-xs text-gray-600 mb-1">
-                      Closing Time
+                      {t('company.hours.closingTime')}
                     </label>
                     <input
                       type="time"
@@ -142,7 +145,7 @@ export const BusinessHoursSection: React.FC<BusinessHoursProps> = ({
 
               {dayData.isClosed && (
                 <p className="text-sm text-red-600 italic">
-                  This day the business is closed
+                  {t('company.hours.closedDay')}
                 </p>
               )}
             </div>
@@ -152,7 +155,7 @@ export const BusinessHoursSection: React.FC<BusinessHoursProps> = ({
 
       <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
         <p className="text-sm text-gray-700">
-          <strong>💡 Tip:</strong> Set your regular business hours above. Mark days as "Closed" if you don't operate on those days.
+          {t('company.hours.tip')}
         </p>
       </div>
     </div>

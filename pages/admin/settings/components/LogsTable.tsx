@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Eye, Copy } from 'lucide-react';
 
 interface LogsTableProps {
@@ -7,6 +8,7 @@ interface LogsTableProps {
 }
 
 export const LogsTable: React.FC<LogsTableProps> = ({ activeTab, filters }) => {
+  const { t } = useTranslation('settings');
   const [expandedRow, setExpandedRow] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -81,13 +83,13 @@ export const LogsTable: React.FC<LogsTableProps> = ({ activeTab, filters }) => {
         <table className="w-full">
           <thead className="bg-gray-50 border-b border-gray-200">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">ID</th>
-              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">Timestamp</th>
-              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">Type</th>
-              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">Severity</th>
-              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">User/Source</th>
-              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">Message</th>
-              <th className="px-6 py-3 text-center text-xs font-semibold text-gray-700">Actions</th>
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">{t('logs.table.id')}</th>
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">{t('logs.table.timestamp')}</th>
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">{t('logs.table.type')}</th>
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">{t('logs.table.severity')}</th>
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">{t('logs.table.userSource')}</th>
+              <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700">{t('logs.table.message')}</th>
+              <th className="px-6 py-3 text-center text-xs font-semibold text-gray-700">{t('logs.table.actions')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
@@ -121,17 +123,17 @@ export const LogsTable: React.FC<LogsTableProps> = ({ activeTab, filters }) => {
                       <div className="space-y-3">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
-                            <p className="text-xs font-semibold text-gray-700 mb-1">Full Message</p>
+                            <p className="text-xs font-semibold text-gray-700 mb-1">{t('logs.table.fullMessage')}</p>
                             <p className="text-sm text-gray-600 bg-white p-3 rounded border border-gray-200">{log.message}</p>
                           </div>
                           <div>
-                            <p className="text-xs font-semibold text-gray-700 mb-1">Details</p>
+                            <p className="text-xs font-semibold text-gray-700 mb-1">{t('logs.table.details')}</p>
                             <p className="text-sm text-gray-600 bg-white p-3 rounded border border-gray-200">{log.details}</p>
                           </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                           <div>
-                            <p className="text-xs font-semibold text-gray-700 mb-1">IP Address</p>
+                            <p className="text-xs font-semibold text-gray-700 mb-1">{t('logs.table.ipAddress')}</p>
                             <div className="flex items-center gap-2">
                               <code className="text-sm bg-white p-2 rounded border border-gray-200 flex-1">{log.ipAddress}</code>
                               <button
@@ -143,11 +145,11 @@ export const LogsTable: React.FC<LogsTableProps> = ({ activeTab, filters }) => {
                             </div>
                           </div>
                           <div>
-                            <p className="text-xs font-semibold text-gray-700 mb-1">Status Code</p>
+                            <p className="text-xs font-semibold text-gray-700 mb-1">{t('logs.table.statusCode')}</p>
                             <code className="text-sm bg-white p-2 rounded border border-gray-200 block">{log.statusCode}</code>
                           </div>
                           <div>
-                            <p className="text-xs font-semibold text-gray-700 mb-1">User</p>
+                            <p className="text-xs font-semibold text-gray-700 mb-1">{t('logs.table.user')}</p>
                             <code className="text-sm bg-white p-2 rounded border border-gray-200 block">{log.user}</code>
                           </div>
                         </div>
@@ -163,14 +165,14 @@ export const LogsTable: React.FC<LogsTableProps> = ({ activeTab, filters }) => {
 
       {/* Pagination */}
       <div className="flex items-center justify-between px-6 py-4 bg-gray-50 border-t border-gray-200">
-        <p className="text-sm text-gray-600">Showing 1 to 4 of 24,582 logs</p>
+        <p className="text-sm text-gray-600">{t('logs.pagination.showing', { from: 1, to: 4, total: '24,582' })}</p>
         <div className="flex gap-2">
           <button className="px-3 py-2 border border-gray-300 rounded hover:bg-gray-100 transition text-sm">
-            Previous
+            {t('logs.pagination.previous')}
           </button>
           <button className="px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition text-sm">1</button>
           <button className="px-3 py-2 border border-gray-300 rounded hover:bg-gray-100 transition text-sm">2</button>
-          <button className="px-3 py-2 border border-gray-300 rounded hover:bg-gray-100 transition text-sm">Next</button>
+          <button className="px-3 py-2 border border-gray-300 rounded hover:bg-gray-100 transition text-sm">{t('logs.pagination.next')}</button>
         </div>
       </div>
     </div>

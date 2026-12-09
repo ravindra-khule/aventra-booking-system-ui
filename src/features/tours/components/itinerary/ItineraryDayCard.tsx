@@ -3,6 +3,7 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ItineraryDayDetails, Activity, Meal } from '../../types/itinerary.types';
 import {
   Clock, MapPin, Users, Utensils, Building2, Truck,
@@ -15,6 +16,7 @@ interface ItineraryDayCardProps {
 }
 
 export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day }) => {
+  const { t } = useTranslation('admin');
   const sortedActivities = [...day.activities].sort((a, b) => {
     const timeA = parseInt(a.startTime.replace(':', ''));
     const timeB = parseInt(b.startTime.replace(':', ''));
@@ -42,11 +44,11 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day }) => {
         <div className={styles.column}>
           <h3 className={styles.sectionTitle}>
             <Clock className="h-5 w-5" />
-            Activities ({sortedActivities.length})
+            {t('toursDetail.itinerary.counts.activities', { count: sortedActivities.length })}
           </h3>
           <div className={styles.sectionContent}>
             {sortedActivities.length === 0 ? (
-              <p className={styles.empty}>No activities added yet</p>
+              <p className={styles.empty}>{t('toursDetail.itinerary.day.noActivities')}</p>
             ) : (
               <div className={styles.activitiesList}>
                 {sortedActivities.map((activity) => (
@@ -67,13 +69,13 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day }) => {
                       )}
                       <div className={styles.tags}>
                         <span className={`${styles.tag} ${styles[activity.difficulty]}`}>
-                          {activity.difficulty}
+                          {t(`toursDetail.itinerary.difficulties.${activity.difficulty}`, { defaultValue: activity.difficulty })}
                         </span>
                         {!activity.included && (
-                          <span className={styles.paidTag}>Paid</span>
+                          <span className={styles.paidTag}>{t('toursDetail.itinerary.day.paid')}</span>
                         )}
                         {activity.mandatory && (
-                          <span className={styles.mandatoryTag}>Required</span>
+                          <span className={styles.mandatoryTag}>{t('toursDetail.itinerary.day.required')}</span>
                         )}
                       </div>
                     </div>
@@ -89,13 +91,13 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day }) => {
           {/* Accommodation */}
           <h3 className={styles.sectionTitle}>
             <Building2 className="h-5 w-5" />
-            Accommodation
+            {t('toursDetail.itinerary.sections.accommodation')}
           </h3>
           <div className={styles.sectionContent}>
             {day.accommodation ? (
               <div className={styles.accommodationCard}>
                 <h4>{day.accommodation.name}</h4>
-                <p className={styles.type}>{day.accommodation.type}</p>
+                <p className={styles.type}>{t(`toursDetail.itinerary.accommodationTypes.${day.accommodation.type}`, { defaultValue: day.accommodation.type })}</p>
                 <p className={styles.location}>{day.accommodation.location}</p>
                 {day.accommodation.amenities.length > 0 && (
                   <div className={styles.amenities}>
@@ -106,23 +108,23 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day }) => {
                 )}
               </div>
             ) : (
-              <p className={styles.empty}>No accommodation specified</p>
+              <p className={styles.empty}>{t('toursDetail.itinerary.day.noAccommodation')}</p>
             )}
           </div>
 
           {/* Transportation */}
           <h3 className={styles.sectionTitle}>
             <Truck className="h-5 w-5" />
-            Transportation ({day.transportation.length})
+            {t('toursDetail.itinerary.counts.transportation', { count: day.transportation.length })}
           </h3>
           <div className={styles.sectionContent}>
             {day.transportation.length === 0 ? (
-              <p className={styles.empty}>No transportation info added</p>
+              <p className={styles.empty}>{t('toursDetail.itinerary.day.noTransportation')}</p>
             ) : (
               <div className={styles.transportationList}>
                 {day.transportation.map((transport) => (
                   <div key={transport.id} className={styles.transportItem}>
-                    <div className={styles.transportType}>{transport.type}</div>
+                    <div className={styles.transportType}>{t(`toursDetail.itinerary.transportTypes.${transport.type}`, { defaultValue: transport.type })}</div>
                     <p>{transport.description}</p>
                     <p className={styles.route}>
                       {transport.departureLocation} → {transport.arrivalLocation}
@@ -144,22 +146,22 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day }) => {
           {/* Meals */}
           <h3 className={styles.sectionTitle}>
             <Utensils className="h-5 w-5" />
-            Meals ({day.meals.length})
+            {t('toursDetail.itinerary.counts.meals', { count: day.meals.length })}
           </h3>
           <div className={styles.sectionContent}>
             {day.meals.length === 0 ? (
-              <p className={styles.empty}>No meals specified</p>
+              <p className={styles.empty}>{t('toursDetail.itinerary.day.noMealsSpecified')}</p>
             ) : (
               <div className={styles.mealsList}>
                 {day.meals.map((meal) => (
                   <div key={meal.id} className={styles.mealItem}>
-                    <span className={styles.mealType}>{meal.type}</span>
+                    <span className={styles.mealType}>{t(`toursDetail.itinerary.mealTypes.${meal.type}`, { defaultValue: meal.type })}</span>
                     <h4>{meal.name}</h4>
                     {meal.restaurant && (
                       <p className={styles.restaurant}>{meal.restaurant}</p>
                     )}
                     {!meal.included && (
-                      <span className={styles.paidTag}>Paid</span>
+                      <span className={styles.paidTag}>{t('toursDetail.itinerary.day.paid')}</span>
                     )}
                   </div>
                 ))}
@@ -170,11 +172,11 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day }) => {
           {/* Gallery */}
           <h3 className={styles.sectionTitle}>
             <ImageIcon className="h-5 w-5" />
-            Photos ({day.galleryImages.length})
+            {t('toursDetail.itinerary.counts.photos', { count: day.galleryImages.length })}
           </h3>
           <div className={styles.sectionContent}>
             {day.galleryImages.length === 0 ? (
-              <p className={styles.empty}>No photos added</p>
+              <p className={styles.empty}>{t('toursDetail.itinerary.day.noPhotos')}</p>
             ) : (
               <div className={styles.gallery}>
                 {day.galleryImages.map((image) => (
@@ -194,8 +196,8 @@ export const ItineraryDayCard: React.FC<ItineraryDayCardProps> = ({ day }) => {
       {/* Day Footer */}
       {(day.distance || day.elevation) && (
         <div className={styles.dayFooter}>
-          {day.distance && <span>Distance: {day.distance}</span>}
-          {day.elevation && <span>Elevation: {day.elevation}</span>}
+          {day.distance && <span>{t('toursDetail.itinerary.day.distanceLabel', { value: day.distance })}</span>}
+          {day.elevation && <span>{t('toursDetail.itinerary.day.elevationLabel', { value: day.elevation })}</span>}
         </div>
       )}
     </div>

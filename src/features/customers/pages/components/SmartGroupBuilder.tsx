@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Plus, Trash2, ChevronDown } from 'lucide-react';
 import { SmartGroupRule } from '../../types/group.types';
+import { useTranslation } from 'react-i18next';
 import styles from '../styles/SmartGroupBuilder.module.css';
 
 interface SmartGroupBuilderProps {
@@ -12,13 +13,14 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
   rules,
   onChange,
 }) => {
+  const { t } = useTranslation('admin');
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
 
   const templates = [
     {
       id: 'vip',
-      name: 'VIP Customers',
-      description: 'High-value customers (spent > $5000)',
+      name: t('groupsPage.templates.vip.name'),
+      description: t('groupsPage.templates.vip.description'),
       rules: [
         {
           id: 'r1',
@@ -30,8 +32,8 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
     },
     {
       id: 'frequent',
-      name: 'Frequent Travelers',
-      description: 'Customers with 5+ bookings',
+      name: t('groupsPage.templates.frequent.name'),
+      description: t('groupsPage.templates.frequent.description'),
       rules: [
         {
           id: 'r1',
@@ -43,8 +45,8 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
     },
     {
       id: 'recent',
-      name: 'Recent Bookers',
-      description: 'Active in the last 30 days',
+      name: t('groupsPage.templates.recent.name'),
+      description: t('groupsPage.templates.recent.description'),
       rules: [
         {
           id: 'r1',
@@ -58,8 +60,8 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
     },
     {
       id: 'inactive',
-      name: 'Inactive Customers',
-      description: 'No bookings in last 6 months',
+      name: t('groupsPage.templates.inactive.name'),
+      description: t('groupsPage.templates.inactive.description'),
       rules: [
         {
           id: 'r1',
@@ -101,30 +103,30 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
   };
 
   const fieldOptions = [
-    { value: 'totalBookings', label: 'Total Bookings' },
-    { value: 'totalSpent', label: 'Total Spent' },
-    { value: 'lastBookingDate', label: 'Last Booking Date' },
-    { value: 'registrationDate', label: 'Registration Date' },
-    { value: 'country', label: 'Country' },
-    { value: 'tags', label: 'Tags' },
+    { value: 'totalBookings', label: t('groupsPage.fields.totalBookings') },
+    { value: 'totalSpent', label: t('groupsPage.fields.totalSpent') },
+    { value: 'lastBookingDate', label: t('groupsPage.fields.lastBookingDate') },
+    { value: 'registrationDate', label: t('groupsPage.fields.registrationDate') },
+    { value: 'country', label: t('groupsPage.fields.country') },
+    { value: 'tags', label: t('groupsPage.fields.tags') },
   ];
 
   const operatorOptions = [
-    { value: 'equals', label: 'Equals' },
-    { value: 'gt', label: 'Greater Than' },
-    { value: 'gte', label: 'Greater Than or Equal' },
-    { value: 'lt', label: 'Less Than' },
-    { value: 'lte', label: 'Less Than or Equal' },
-    { value: 'between', label: 'Between' },
-    { value: 'contains', label: 'Contains' },
-    { value: 'in', label: 'In List' },
+    { value: 'equals', label: t('groupsPage.operators.equals') },
+    { value: 'gt', label: t('groupsPage.operators.gt') },
+    { value: 'gte', label: t('groupsPage.operators.gte') },
+    { value: 'lt', label: t('groupsPage.operators.lt') },
+    { value: 'lte', label: t('groupsPage.operators.lte') },
+    { value: 'between', label: t('groupsPage.operators.between') },
+    { value: 'contains', label: t('groupsPage.operators.contains') },
+    { value: 'in', label: t('groupsPage.operators.in') },
   ];
 
   return (
     <div className={styles['smart-group-builder']}>
       {/* Templates */}
       <div className={styles['templates-section']}>
-        <h3>Quick Templates</h3>
+        <h3>{t('groupsPage.quickTemplates')}</h3>
         <div className={styles['templates-grid']}>
           {templates.map((template) => (
             <button
@@ -144,16 +146,16 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
       {/* Rules Section */}
       <div className={styles['rules-section']}>
         <div className={styles['section-header']}>
-          <h3>Custom Rules</h3>
+          <h3>{t('groupsPage.customRules')}</h3>
           <button className={`${styles.btn} ${styles['btn-secondary']} ${styles['btn-sm']}`} onClick={addRule}>
             <Plus size={16} />
-            Add Rule
+            {t('groupsPage.addRule')}
           </button>
         </div>
 
         {rules.length === 0 ? (
           <div className={styles['no-rules']}>
-            <p>No rules configured. Create a rule or select a template above.</p>
+            <p>{t('groupsPage.noRules')}</p>
           </div>
         ) : (
           <div className={styles['rules-list']}>
@@ -170,8 +172,8 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
                       }
                       className={styles['operator-select']}
                     >
-                      <option value="AND">AND</option>
-                      <option value="OR">OR</option>
+                      <option value="AND">{t('groupsPage.logic.and')}</option>
+                      <option value="OR">{t('groupsPage.logic.or')}</option>
                     </select>
                   </div>
                 )}
@@ -213,7 +215,7 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
                     <div className={styles['range-inputs']}>
                       <input
                         type="number"
-                        placeholder="Min"
+                        placeholder={t('groupsPage.min')}
                         defaultValue={
                           typeof rule.value === 'object' && 'min' in rule.value
                             ? rule.value.min
@@ -229,10 +231,10 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
                         }
                         className={styles['form-input']}
                       />
-                      <span className={styles['range-separator']}>to</span>
+                      <span className={styles['range-separator']}>{t('to')}</span>
                       <input
                         type="number"
-                        placeholder="Max"
+                        placeholder={t('max')}
                         defaultValue={
                           typeof rule.value === 'object' && 'max' in rule.value
                             ? rule.value.max
@@ -257,9 +259,9 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
                           ? 'number'
                           : 'text'
                       }
-                      placeholder={`Enter ${
-                        fieldOptions.find((f) => f.value === rule.field)?.label
-                      } value`}
+                      placeholder={t('groupsPage.enterFieldValue', {
+                        field: fieldOptions.find((f) => f.value === rule.field)?.label,
+                      })}
                       value={
                         typeof rule.value === 'string' ||
                         typeof rule.value === 'number'
@@ -284,7 +286,7 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
                   type="button"
                   className={styles['delete-rule-btn']}
                   onClick={() => removeRule(rule.id)}
-                  title="Delete rule"
+                  title={t('deleteRule')}
                 >
                   <Trash2 size={16} />
                 </button>
@@ -297,9 +299,7 @@ export const SmartGroupBuilder: React.FC<SmartGroupBuilderProps> = ({
       {/* Info */}
       <div className={styles['builder-info']}>
         <p>
-          <strong>How it works:</strong> Create rules to automatically segment
-          customers. Each rule is evaluated against customer data, and multiple
-          rules can be combined with AND/OR logic.
+          <strong>{t('groupsPage.howItWorks')}</strong> {t('groupsPage.howItWorksText')}
         </p>
       </div>
     </div>

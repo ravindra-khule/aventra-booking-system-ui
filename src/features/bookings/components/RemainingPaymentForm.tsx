@@ -8,6 +8,7 @@ import { Booking } from '../../../../types';
 import { formatCurrency, getActiveCurrency } from '../../../shared/utils';
 import { EmailService } from '../services/email.service';
 import { Loader, AlertCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface RemainingPaymentFormProps {
   booking: Booking;
@@ -26,6 +27,7 @@ export const RemainingPaymentForm: React.FC<RemainingPaymentFormProps> = ({
   onError,
   onProcessing,
 }) => {
+  const { t } = useTranslation('admin');
   const stripe = useStripe();
   const elements = useElements();
   const [isLoading, setIsLoading] = useState(false);
@@ -50,16 +52,16 @@ export const RemainingPaymentForm: React.FC<RemainingPaymentFormProps> = ({
       >
         <div className="bg-yellow-50 border-2 border-yellow-300 rounded-lg p-4">
           <p className="text-sm text-yellow-800 font-semibold mb-2">
-            🧪 Development Mode: Mock Payment
+            🧪 {t('payForm.devMockTitle')}
           </p>
           <p className="text-xs text-yellow-700">
-            Click "Pay Now" to simulate a successful remaining balance payment.
+            {t('payForm.devMockBody')}
           </p>
         </div>
 
         <div className="bg-gray-50 rounded-lg p-4 space-y-2 border border-gray-200">
           <div className="flex justify-between text-sm">
-            <span className="text-gray-600">Amount to Pay:</span>
+            <span className="text-gray-600">{t('payForm.amountToPay')}</span>
             <span className="font-semibold">{formatCurrency(remainingAmount, currency)}</span>
           </div>
         </div>
@@ -72,10 +74,10 @@ export const RemainingPaymentForm: React.FC<RemainingPaymentFormProps> = ({
           {isLoading ? (
             <>
               <Loader className="h-4 w-4 animate-spin" />
-              Processing...
+              {t('payForm.processing')}
             </>
           ) : (
-            `Pay Now ${formatCurrency(remainingAmount, currency)}`
+            t('payForm.payNowAmount', { amount: formatCurrency(remainingAmount, currency) })
           )}
         </button>
       </form>
@@ -87,7 +89,7 @@ export const RemainingPaymentForm: React.FC<RemainingPaymentFormProps> = ({
     return (
       <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 text-center">
         <Loader className="h-8 w-8 animate-spin text-gray-400 mx-auto mb-2" />
-        <p className="text-gray-600">Loading payment form...</p>
+        <p className="text-gray-600">{t('payForm.loadingForm')}</p>
       </div>
     );
   }
@@ -99,9 +101,9 @@ export const RemainingPaymentForm: React.FC<RemainingPaymentFormProps> = ({
     setCompletePaymentError(null);
 
     if (!stripe || !elements) {
-      setCompletePaymentError('Payment system not initialized');
+      setCompletePaymentError(t('payForm.systemNotInitialized'));
       setIsLoading(false);
-      onError('Payment system not initialized');
+      onError(t('payForm.systemNotInitialized'));
       return;
     }
 
@@ -121,7 +123,7 @@ export const RemainingPaymentForm: React.FC<RemainingPaymentFormProps> = ({
       });
 
       if (error) {
-        const errorMsg = error.message || 'Payment failed';
+        const errorMsg = error.message || t('payForm.paymentFailed');
         setCompletePaymentError(errorMsg);
         onError(errorMsg);
       } else if (paymentIntent && paymentIntent.client_secret) {
@@ -145,7 +147,7 @@ export const RemainingPaymentForm: React.FC<RemainingPaymentFormProps> = ({
         onSuccess(paymentIntent.id);
       }
     } catch (err) {
-      const errorMsg = err instanceof Error ? err.message : 'Payment processing failed';
+      const errorMsg = err instanceof Error ? err.message : t('payForm.processingFailed');
       setCompletePaymentError(errorMsg);
       onError(errorMsg);
     } finally {
@@ -185,7 +187,7 @@ export const RemainingPaymentForm: React.FC<RemainingPaymentFormProps> = ({
       {/* Amount to Pay */}
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
         <div className="flex justify-between items-center">
-          <span className="text-blue-900 font-semibold">Total Amount to Pay:</span>
+          <span className="text-blue-900 font-semibold">{t('payForm.totalToPay')}</span>
           <span className="text-2xl font-bold text-blue-600">{formatCurrency(remainingAmount, currency)}</span>
         </div>
       </div>
@@ -199,16 +201,16 @@ export const RemainingPaymentForm: React.FC<RemainingPaymentFormProps> = ({
         {isLoading ? (
           <>
             <Loader className="h-5 w-5 animate-spin" />
-            Processing Payment...
+            {t('payForm.processingPayment')}
           </>
         ) : (
-          `Pay ${formatCurrency(remainingAmount, currency)}`
+          t('payForm.payAmount', { amount: formatCurrency(remainingAmount, currency) })
         )}
       </button>
 
       {/* Security Message */}
       <p className="text-xs text-gray-500 text-center">
-        🔒 This is a secure, PCI-DSS compliant payment processed by Stripe
+        🔒 {t('payForm.secureNote')}
       </p>
     </form>
   );

@@ -2,6 +2,7 @@ import React from 'react';
 import { CommunicationTimelineEntry } from '../types/communication.types';
 import { Mail, MessageSquare, Phone, FileText, Check, AlertCircle, Clock } from 'lucide-react';
 import { formatDate } from '../../../shared/utils';
+import { useTranslation } from 'react-i18next';
 
 interface CommunicationTimelineProps {
   entries: CommunicationTimelineEntry[];
@@ -50,11 +51,12 @@ const getTypeColor = (type: string): Record<string, string> => {
  * Displays communication history in chronological order
  */
 export const CommunicationTimeline: React.FC<CommunicationTimelineProps> = ({ entries, onEntryClick, selectedId }) => {
+  const { t } = useTranslation('admin');
   if (entries.length === 0) {
     return (
       <div className="text-center py-12">
         <Mail className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-        <p className="text-gray-600">No communications found</p>
+        <p className="text-gray-600">{t('noCommunicationsFound')}</p>
       </div>
     );
   }

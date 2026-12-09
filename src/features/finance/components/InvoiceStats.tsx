@@ -17,12 +17,14 @@ import { InvoiceStats as StatsType, InvoiceStatus } from '../types/invoice.types
 import { InvoiceService } from '../services/invoice.service';
 import { getActiveCurrency } from '../../../shared/utils';
 import { useCurrency } from '../../../shared/hooks';
+import { useTranslation } from 'react-i18next';
 
 interface InvoiceStatsProps {
   onFilterByStatus?: (status: InvoiceStatus) => void;
 }
 
 export const InvoiceStats: React.FC<InvoiceStatsProps> = ({ onFilterByStatus }) => {
+  const { t } = useTranslation('admin');
   const [stats, setStats] = useState<StatsType | null>(null);
   const [loading, setLoading] = useState(true);
   useCurrency(); // re-render when the site currency changes
@@ -66,7 +68,7 @@ export const InvoiceStats: React.FC<InvoiceStatsProps> = ({ onFilterByStatus }) 
 
   const statusCards = [
     {
-      title: 'Draft',
+      title: t('financePage.invoices.status.DRAFT', { defaultValue: 'Draft' }),
       value: stats.draft,
       icon: FileText,
       color: 'gray',
@@ -76,7 +78,7 @@ export const InvoiceStats: React.FC<InvoiceStatsProps> = ({ onFilterByStatus }) 
       status: InvoiceStatus.DRAFT,
     },
     {
-      title: 'Sent',
+      title: t('financePage.invoices.status.SENT', { defaultValue: 'Sent' }),
       value: stats.sent,
       icon: Send,
       color: 'blue',
@@ -86,7 +88,7 @@ export const InvoiceStats: React.FC<InvoiceStatsProps> = ({ onFilterByStatus }) 
       status: InvoiceStatus.SENT,
     },
     {
-      title: 'Paid',
+      title: t('financePage.invoices.status.PAID', { defaultValue: 'Paid' }),
       value: stats.paid,
       icon: CheckCircle,
       color: 'green',
@@ -96,7 +98,7 @@ export const InvoiceStats: React.FC<InvoiceStatsProps> = ({ onFilterByStatus }) 
       status: InvoiceStatus.PAID,
     },
     {
-      title: 'Overdue',
+      title: t('financePage.invoices.status.OVERDUE', { defaultValue: 'Overdue' }),
       value: stats.overdue,
       icon: AlertCircle,
       color: 'red',
@@ -109,44 +111,44 @@ export const InvoiceStats: React.FC<InvoiceStatsProps> = ({ onFilterByStatus }) 
 
   const revenueCards = [
     {
-      title: 'Total Revenue',
+      title: t('totalRevenue'),
       value: formatCurrency(stats.totalRevenue),
       icon: DollarSign,
       color: 'purple',
       bgColor: 'bg-purple-100',
       textColor: 'text-purple-700',
       iconColor: 'text-purple-600',
-      subtitle: `${stats.total} invoices`,
+      subtitle: t('financePage.invoices.stats.invoicesCount', { count: stats.total }),
     },
     {
-      title: 'Paid Revenue',
+      title: t('financePage.invoices.stats.paidRevenue'),
       value: formatCurrency(stats.paidRevenue),
       icon: CheckCircle,
       color: 'green',
       bgColor: 'bg-green-100',
       textColor: 'text-green-700',
       iconColor: 'text-green-600',
-      subtitle: `${Math.round((stats.paidRevenue / stats.totalRevenue) * 100)}% collected`,
+      subtitle: t('financePage.invoices.stats.percentCollected', { percent: Math.round((stats.paidRevenue / stats.totalRevenue) * 100) }),
     },
     {
-      title: 'Outstanding',
+      title: t('financePage.invoices.stats.outstanding'),
       value: formatCurrency(stats.outstandingRevenue),
       icon: Clock,
       color: 'orange',
       bgColor: 'bg-orange-100',
       textColor: 'text-orange-700',
       iconColor: 'text-orange-600',
-      subtitle: `${stats.sent + stats.overdue} invoices`,
+      subtitle: t('financePage.invoices.stats.invoicesCount', { count: stats.sent + stats.overdue }),
     },
     {
-      title: 'Overdue Amount',
+      title: t('financePage.invoices.stats.overdueAmount'),
       value: formatCurrency(stats.overdueRevenue),
       icon: AlertCircle,
       color: 'red',
       bgColor: 'bg-red-100',
       textColor: 'text-red-700',
       iconColor: 'text-red-600',
-      subtitle: `${stats.overdue} invoices`,
+      subtitle: t('financePage.invoices.stats.invoicesCount', { count: stats.overdue }),
     },
   ];
 
@@ -154,7 +156,7 @@ export const InvoiceStats: React.FC<InvoiceStatsProps> = ({ onFilterByStatus }) 
     <div className="space-y-6">
       {/* Status Overview */}
       <div>
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Invoice Status</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('financePage.invoices.stats.invoiceStatus')}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {statusCards.map((card) => {
             const Icon = card.icon;
@@ -181,7 +183,7 @@ export const InvoiceStats: React.FC<InvoiceStatsProps> = ({ onFilterByStatus }) 
 
       {/* Revenue Overview */}
       <div>
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Revenue Overview</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('financePage.invoices.stats.revenueOverview')}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {revenueCards.map((card) => {
             const Icon = card.icon;
@@ -210,7 +212,7 @@ export const InvoiceStats: React.FC<InvoiceStatsProps> = ({ onFilterByStatus }) 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="bg-white rounded-lg shadow p-6">
           <div className="flex items-center justify-between mb-3">
-            <h4 className="text-sm font-medium text-gray-600">Average Invoice Value</h4>
+            <h4 className="text-sm font-medium text-gray-600">{t('financePage.invoices.stats.avgInvoiceValue')}</h4>
             <div className="bg-indigo-100 p-2 rounded-lg">
               <TrendingUp className="w-5 h-5 text-indigo-600" />
             </div>
@@ -218,31 +220,31 @@ export const InvoiceStats: React.FC<InvoiceStatsProps> = ({ onFilterByStatus }) 
           <p className="text-2xl font-bold text-indigo-700">
             {formatCurrency(stats.averageInvoiceValue)}
           </p>
-          <p className="text-xs text-gray-500 mt-1">Per invoice</p>
+          <p className="text-xs text-gray-500 mt-1">{t('financePage.invoices.stats.perInvoice')}</p>
         </div>
 
         <div className="bg-white rounded-lg shadow p-6">
           <div className="flex items-center justify-between mb-3">
-            <h4 className="text-sm font-medium text-gray-600">Average Payment Time</h4>
+            <h4 className="text-sm font-medium text-gray-600">{t('financePage.invoices.stats.avgPaymentTime')}</h4>
             <div className="bg-cyan-100 p-2 rounded-lg">
               <Clock className="w-5 h-5 text-cyan-600" />
             </div>
           </div>
           <p className="text-2xl font-bold text-cyan-700">
-            {Math.round(stats.averagePaymentTime)} days
+            {t('financePage.invoices.stats.days', { count: Math.round(stats.averagePaymentTime) })}
           </p>
-          <p className="text-xs text-gray-500 mt-1">From issue to payment</p>
+          <p className="text-xs text-gray-500 mt-1">{t('financePage.invoices.stats.fromIssueToPayment')}</p>
         </div>
       </div>
 
       {/* Collection Rate Chart */}
       <div className="bg-white rounded-lg shadow p-6">
-        <h4 className="text-sm font-medium text-gray-900 mb-4">Collection Progress</h4>
+        <h4 className="text-sm font-medium text-gray-900 mb-4">{t('financePage.invoices.stats.collectionProgress')}</h4>
         <div className="relative pt-1">
           <div className="flex mb-2 items-center justify-between">
             <div>
               <span className="text-xs font-semibold inline-block text-green-600">
-                {formatCurrency(stats.paidRevenue)} collected
+                {t('financePage.invoices.stats.collected', { amount: formatCurrency(stats.paidRevenue) })}
               </span>
             </div>
             <div className="text-right">
@@ -264,15 +266,15 @@ export const InvoiceStats: React.FC<InvoiceStatsProps> = ({ onFilterByStatus }) 
           <div className="flex justify-between text-xs text-gray-600">
             <span className="flex items-center gap-1">
               <span className="w-3 h-3 bg-green-500 rounded"></span>
-              Paid: {formatCurrency(stats.paidRevenue)}
+              {t('financePage.invoices.stats.paid')}: {formatCurrency(stats.paidRevenue)}
             </span>
             <span className="flex items-center gap-1">
               <span className="w-3 h-3 bg-red-500 rounded"></span>
-              Overdue: {formatCurrency(stats.overdueRevenue)}
+              {t('financePage.invoices.stats.overdue')}: {formatCurrency(stats.overdueRevenue)}
             </span>
             <span className="flex items-center gap-1">
               <span className="w-3 h-3 bg-gray-300 rounded"></span>
-              Pending: {formatCurrency(stats.outstandingRevenue - stats.overdueRevenue)}
+              {t('financePage.invoices.stats.pending')}: {formatCurrency(stats.outstandingRevenue - stats.overdueRevenue)}
             </span>
           </div>
         </div>

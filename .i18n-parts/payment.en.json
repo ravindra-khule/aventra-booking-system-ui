@@ -1,0 +1,95 @@
+{
+  "payment": {
+    "tabs": {
+      "apiKeys": "API Keys",
+      "accountSetup": "Account Setup",
+      "webhooks": "Webhooks",
+      "currencies": "Currencies",
+      "connectionStatus": "Connection Status"
+    },
+    "stripe": {
+      "title": "Stripe Payment Details",
+      "subtitle": "Configure and manage your Stripe API keys and payment settings",
+      "saving": "Saving...",
+      "confirmDiscard": "Are you sure you want to discard all changes?",
+      "validation": {
+        "testPublishableKeyRequired": "Test Publishable Key is required",
+        "businessNameRequired": "Business Name is required",
+        "pleaseFix": "Please fix: {{errors}}"
+      },
+      "messages": {
+        "saveSuccess": "Stripe settings saved successfully!",
+        "saveFailed": "Failed to save Stripe settings. Please try again.",
+        "saveFailedGeneric": "Failed to save. Please try again.",
+        "testSuccess": "✓ Stripe connection test successful!",
+        "testInvalid": "✗ Invalid Stripe keys. Please check your configuration.",
+        "testFailed": "Connection test failed. Please try again.",
+        "invalidKeyFormat": "Invalid key format"
+      },
+      "mode": {
+        "test": "Test Mode",
+        "live": "Live Mode",
+        "testUpper": "TEST MODE",
+        "liveUpper": "LIVE MODE"
+      },
+      "keys": {
+        "noteTitle": "Note:",
+        "noteText": "Keep your Secret Keys secure. Never share them or commit them to version control. For security, secret keys are only displayed once when created.",
+        "businessName": "Business Name",
+        "businessNamePlaceholder": "Your business name",
+        "accountType": "Account Type",
+        "copyToClipboard": "Copy to clipboard",
+        "testModeKeys": "Test Mode Keys",
+        "testPublishableKey": "Test Publishable Key",
+        "testPublishablePlaceholder": "pk_test_...",
+        "testSecretKey": "Test Secret Key",
+        "testSecretPlaceholder": "sk_test_... (keep empty if not needed)",
+        "liveModeKeys": "Live Mode Keys",
+        "liveKeysNote": "Only enable live keys when you're ready to process real payments.",
+        "livePublishableKey": "Live Publishable Key",
+        "livePublishablePlaceholder": "pk_live_... (optional)",
+        "liveSecretKey": "Live Secret Key",
+        "liveSecretPlaceholder": "sk_live_... (optional)"
+      },
+      "account": {
+        "readOnlyNote": "These are your Stripe account details. They are read-only and controlled through your Stripe dashboard.",
+        "accountId": "Account ID",
+        "currentMode": "Current Mode",
+        "defaultCurrency": "Default Currency",
+        "status": "Status",
+        "enabled": "ENABLED",
+        "disabled": "DISABLED",
+        "enablePayments": "Enable Stripe Payments"
+      },
+      "webhook": {
+        "description": "Webhooks allow Stripe to send real-time notifications to your system about payment events.",
+        "endpoint": "Webhook Endpoint",
+        "endpointUrl": "Endpoint URL",
+        "eventsSubscribed": "Events Subscribed",
+        "status": "Status",
+        "active": "ACTIVE",
+        "inactive": "INACTIVE",
+        "createdAt": "Created At",
+        "noEndpoint": "No webhook endpoint configured yet.",
+        "createEndpoint": "Create Webhook Endpoint"
+      },
+      "currency": {
+        "descriptionPart1": "Enable the currencies your business accepts. The currency marked as",
+        "default": "Default",
+        "descriptionPart2": "is the site currency - it is used for all prices and transactions across the website."
+      },
+      "status": {
+        "connected": "Connected to Stripe",
+        "notConnected": "Not Connected",
+        "connectionError": "Connection Error",
+        "lastUpdated": "Last Updated",
+        "mode": "Mode",
+        "testConnection": "Test Stripe Connection"
+      },
+      "actions": {
+        "reset": "Reset",
+        "saveChanges": "Save Changes"
+      }
+    }
+  }
+}

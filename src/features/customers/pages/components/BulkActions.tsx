@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, AlertCircle, Check } from 'lucide-react';
 import { CustomerGroupService } from '../../services/group.service';
 import { useAuth } from '../../../../../context/AuthContext';
+import { useTranslation } from 'react-i18next';
 import styles from '../styles/BulkActions.module.css';
 
 interface BulkActionsDialogProps {
@@ -14,6 +15,7 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
   onClose,
 }) => {
   const { isSuperAdmin } = useAuth();
+  const { t } = useTranslation('admin');
   const [action, setAction] = useState<
     'activate' | 'deactivate' | 'delete' | 'addTag' | 'applyDiscount' | null
   >(null);
@@ -54,7 +56,7 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
         onClose();
       }, 1500);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Action failed');
+      setError(err instanceof Error ? err.message : t('customersPage.actionFailed'));
       setLoading(false);
     }
   };
@@ -67,8 +69,8 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
             <div className={styles['success-icon']}>
               <Check size={32} />
             </div>
-            <h3>Success!</h3>
-            <p>Action completed for {groupIds.length} group(s)</p>
+            <h3>{t('customersPage.successTitle')}</h3>
+            <p>{t('customersPage.actionCompleted', { count: groupIds.length })}</p>
           </div>
         </div>
       </div>
@@ -78,15 +80,18 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
   const getActionDescription = () => {
     switch (action) {
       case 'activate':
-        return `Activate ${groupIds.length} group(s)`;
+        return t('customersPage.activateGroups', { count: groupIds.length });
       case 'deactivate':
-        return `Deactivate ${groupIds.length} group(s)`;
+        return t('customersPage.deactivateGroups', { count: groupIds.length });
       case 'delete':
-        return `Delete ${groupIds.length} group(s) permanently`;
+        return t('customersPage.deleteGroupsPermanently', { count: groupIds.length });
       case 'addTag':
-        return `Add tag "${tagInput}" to ${groupIds.length} group(s)`;
+        return t('customersPage.addTagToGroups', { tag: tagInput, count: groupIds.length });
       case 'applyDiscount':
-        return `Apply ${discountData.type === 'percentage' ? `${discountData.value}%` : `$${discountData.value}`} discount to ${groupIds.length} group(s)`;
+        return t('customersPage.applyDiscountToGroups', {
+          discount: discountData.type === 'percentage' ? `${discountData.value}%` : `$${discountData.value}`,
+          count: groupIds.length,
+        });
       default:
         return null;
     }
@@ -97,7 +102,7 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
       <div className={styles['bulk-dialog']}>
         {/* Header */}
         <div className={styles['dialog-header']}>
-          <h2>Bulk Actions</h2>
+          <h2>{t('bulkActions')}</h2>
           <button className={styles['close-btn']} onClick={onClose}>
             <X size={20} />
           </button>
@@ -113,8 +118,8 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
                   onClick={() => setAction('activate')}
                 >
                   <div className={`${styles['action-icon']} ${styles.activate}`}>✓</div>
-                  <div className={styles['action-name']}>Activate</div>
-                  <div className={styles['action-desc']}>Enable groups</div>
+                  <div className={styles['action-name']}>{t('customersPage.activate')}</div>
+                  <div className={styles['action-desc']}>{t('customersPage.activateDesc')}</div>
                 </button>
 
                 <button
@@ -123,8 +128,8 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
                   onClick={() => setAction('deactivate')}
                 >
                   <div className={`${styles['action-icon']} ${styles.deactivate}`}>✕</div>
-                  <div className={styles['action-name']}>Deactivate</div>
-                  <div className={styles['action-desc']}>Disable groups</div>
+                  <div className={styles['action-name']}>{t('customersPage.deactivate')}</div>
+                  <div className={styles['action-desc']}>{t('customersPage.deactivateDesc')}</div>
                 </button>
 
                 <button
@@ -133,8 +138,8 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
                   onClick={() => setAction('addTag')}
                 >
                   <div className={`${styles['action-icon']} ${styles.addTag}`}>#</div>
-                  <div className={styles['action-name']}>Add Tag</div>
-                  <div className={styles['action-desc']}>Tag groups</div>
+                  <div className={styles['action-name']}>{t('customersPage.addTag')}</div>
+                  <div className={styles['action-desc']}>{t('customersPage.addTagDesc')}</div>
                 </button>
 
                 <button
@@ -143,8 +148,8 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
                   onClick={() => setAction('applyDiscount')}
                 >
                   <div className={`${styles['action-icon']} ${styles.discount}`}>$</div>
-                  <div className={styles['action-name']}>Discount</div>
-                  <div className={styles['action-desc']}>Apply discount</div>
+                  <div className={styles['action-name']}>{t('customersPage.discount')}</div>
+                  <div className={styles['action-desc']}>{t('customersPage.discountDesc')}</div>
                 </button>
 
                 <button
@@ -153,11 +158,11 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
                   onClick={() => setAction('delete')}
                   disabled={!isSuperAdmin}
                   style={!isSuperAdmin ? { opacity: 0.4, cursor: 'not-allowed' } : undefined}
-                  title={isSuperAdmin ? undefined : 'Only Super Admin can delete records'}
+                  title={isSuperAdmin ? undefined : t('onlySuperAdminCanDelete')}
                 >
                   <div className={`${styles['action-icon']} ${styles.delete}`}>🗑</div>
-                  <div className={styles['action-name']}>Delete</div>
-                  <div className={styles['action-desc']}>Remove groups</div>
+                  <div className={styles['action-name']}>{t('delete')}</div>
+                  <div className={styles['action-desc']}>{t('customersPage.removeGroups')}</div>
                 </button>
               </div>
             ) : (
@@ -171,20 +176,20 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
                       setError(null);
                     }}
                   >
-                    ← Back
+                    ← {t('customersPage.back')}
                   </button>
                   <h3>{getActionDescription()}</h3>
                 </div>
 
                 {action === 'addTag' && (
                   <div className={styles['form-group']}>
-                    <label htmlFor="tag">Tag Name</label>
+                    <label htmlFor="tag">{t('customersPage.tagName')}</label>
                     <input
                       type="text"
                       id="tag"
                       value={tagInput}
                       onChange={(e) => setTagInput(e.target.value)}
-                      placeholder="Enter tag name"
+                      placeholder={t('customersPage.enterTagName')}
                       className={styles['form-input']}
                       autoFocus
                     />
@@ -193,10 +198,10 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
 
                 {action === 'applyDiscount' && (
                   <div className={styles['form-group']}>
-                    <label>Discount Settings</label>
+                    <label>{t('customersPage.discountSettings')}</label>
                     <div className={styles['form-row']}>
                       <div className={styles['form-col']}>
-                        <label htmlFor="discountType">Type</label>
+                        <label htmlFor="discountType">{t('type')}</label>
                         <select
                           id="discountType"
                           value={discountData.type}
@@ -208,12 +213,12 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
                           }
                           className={styles['form-input']}
                         >
-                          <option value="percentage">Percentage (%)</option>
-                          <option value="fixed">Fixed Amount ($)</option>
+                          <option value="percentage">{t('percentage')} (%)</option>
+                          <option value="fixed">{t('fixedAmount')} ($)</option>
                         </select>
                       </div>
                       <div className={styles['form-col']}>
-                        <label htmlFor="discountValue">Value</label>
+                        <label htmlFor="discountValue">{t('value')}</label>
                         <input
                           type="number"
                           id="discountValue"
@@ -238,9 +243,9 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
                   <div className={styles['warning-box']}>
                     <AlertCircle size={20} />
                     <div>
-                      <strong>This action cannot be undone</strong>
+                      <strong>{t('customersPage.cannotBeUndone')}</strong>
                       <p>
-                        {groupIds.length} group(s) will be permanently deleted.
+                        {t('customersPage.groupsWillBeDeleted', { count: groupIds.length })}
                       </p>
                     </div>
                   </div>
@@ -262,7 +267,7 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
                 }}
                 className={`${styles.btn} ${styles['btn-secondary']}`}
               >
-                Cancel
+                {t('cancel')}
               </button>
               <button
                 type="submit"
@@ -275,7 +280,7 @@ export const BulkActionsDialog: React.FC<BulkActionsDialogProps> = ({
                   action === 'delete' ? styles['btn-danger'] : styles['btn-primary']
                 }`}
               >
-                {loading ? 'Processing...' : 'Confirm'}
+                {loading ? t('customersPage.processing') : t('customersPage.confirm')}
               </button>
             </div>
           )}

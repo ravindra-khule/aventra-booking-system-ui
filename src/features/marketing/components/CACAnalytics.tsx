@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   BarChart,
   Bar,
@@ -30,10 +31,11 @@ export const CACTrackingAnalytics: React.FC<CACAnalyticsProps> = ({
   data,
   isLoading = false,
 }) => {
+  const { t } = useTranslation('admin');
   const [viewMode, setViewMode] = useState<'channels' | 'trend'>('channels');
 
   if (isLoading) {
-    return <div className={styles.loadingState}>Loading CAC data...</div>;
+    return <div className={styles.loadingState}>{t('marketingPage.analytics.cac.loading')}</div>;
   }
 
   const sortedChannels = [...data.channels].sort((a, b) => a.cac - b.cac);
@@ -41,34 +43,34 @@ export const CACTrackingAnalytics: React.FC<CACAnalyticsProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h3>Customer Acquisition Cost (CAC)</h3>
+        <h3>{t('marketingPage.analytics.cac.title')}</h3>
         <div className={styles.controls}>
           <button
             className={`${styles.viewToggle} ${viewMode === 'channels' ? styles.active : ''}`}
             onClick={() => setViewMode('channels')}
           >
-            By Channel
+            {t('marketingPage.analytics.cac.byChannel')}
           </button>
           <button
             className={`${styles.viewToggle} ${viewMode === 'trend' ? styles.active : ''}`}
             onClick={() => setViewMode('trend')}
           >
-            Trend
+            {t('marketingPage.common.trend')}
           </button>
         </div>
       </div>
 
       <div className={styles.summaryCards}>
         <div className={styles.summaryCard}>
-          <div className={styles.cardLabel}>Total Spend</div>
+          <div className={styles.cardLabel}>{t('marketingPage.analytics.cac.totalSpend')}</div>
           <div className={styles.cardValue}>€{data.totalSpend.toLocaleString()}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.cardLabel}>Total Acquisitions</div>
+          <div className={styles.cardLabel}>{t('marketingPage.analytics.cac.totalAcquisitions')}</div>
           <div className={styles.cardValue}>{data.totalAcquisitions.toLocaleString()}</div>
         </div>
         <div className={styles.summaryCard}>
-          <div className={styles.cardLabel}>Average CAC</div>
+          <div className={styles.cardLabel}>{t('marketingPage.analytics.cac.averageCac')}</div>
           <div className={styles.cardValue}>€{data.averageCAC.toFixed(2)}</div>
         </div>
       </div>
@@ -96,8 +98,8 @@ export const CACTrackingAnalytics: React.FC<CACAnalyticsProps> = ({
                 }}
               />
               <Legend />
-              <Bar yAxisId="left" dataKey="cac" fill="#ef4444" radius={[8, 8, 0, 0]} />
-              <Line yAxisId="right" type="monotone" dataKey="roi" stroke="#10b981" strokeWidth={2} />
+              <Bar yAxisId="left" dataKey="cac" name="CAC" fill="#ef4444" radius={[8, 8, 0, 0]} />
+              <Line yAxisId="right" type="monotone" dataKey="roi" name="ROI" stroke="#10b981" strokeWidth={2} />
             </ComposedChart>
           </ResponsiveContainer>
 
@@ -105,9 +107,9 @@ export const CACTrackingAnalytics: React.FC<CACAnalyticsProps> = ({
             <table className={styles.table}>
               <thead>
                 <tr>
-                  <th>Channel</th>
-                  <th>Spend</th>
-                  <th>Acquisitions</th>
+                  <th>{t('marketingPage.analytics.cac.channel')}</th>
+                  <th>{t('marketingPage.analytics.cac.spend')}</th>
+                  <th>{t('marketingPage.analytics.cac.acquisitions')}</th>
                   <th>CAC</th>
                   <th>ROI</th>
                 </tr>
@@ -153,6 +155,7 @@ export const CACTrackingAnalytics: React.FC<CACAnalyticsProps> = ({
             <Line
               type="monotone"
               dataKey="spend"
+              name={t('marketingPage.analytics.cac.spend')}
               stroke="#3b82f6"
               strokeWidth={2}
               dot={false}
@@ -160,6 +163,7 @@ export const CACTrackingAnalytics: React.FC<CACAnalyticsProps> = ({
             <Line
               type="monotone"
               dataKey="acquisitions"
+              name={t('marketingPage.analytics.cac.acquisitions')}
               stroke="#10b981"
               strokeWidth={2}
               dot={false}
@@ -169,19 +173,19 @@ export const CACTrackingAnalytics: React.FC<CACAnalyticsProps> = ({
       )}
 
       <div className={styles.insights}>
-        <h4>Insights</h4>
+        <h4>{t('marketingPage.analytics.cac.insights')}</h4>
         <ul className={styles.insightsList}>
           <li>
-            Most efficient channel:{' '}
+            {t('marketingPage.analytics.cac.mostEfficient')}{' '}
             <strong>
               {sortedChannels[0]?.channel} (€{sortedChannels[0]?.cac.toFixed(2)})
             </strong>
           </li>
           <li>
-            Highest ROI: <strong>{sortedChannels.find(c => c.roi === Math.max(...sortedChannels.map(ch => ch.roi)))?.channel}</strong>
+            {t('marketingPage.analytics.cac.highestRoi')} <strong>{sortedChannels.find(c => c.roi === Math.max(...sortedChannels.map(ch => ch.roi)))?.channel}</strong>
           </li>
           <li>
-            Average CAC across all channels: <strong>€{data.averageCAC.toFixed(2)}</strong>
+            {t('marketingPage.analytics.cac.averageAcross')} <strong>€{data.averageCAC.toFixed(2)}</strong>
           </li>
         </ul>
       </div>

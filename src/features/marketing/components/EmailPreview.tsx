@@ -3,6 +3,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Monitor, Smartphone, X, Globe, RefreshCw } from 'lucide-react';
 import { EmailTemplate, TemplateLanguage } from '../types/email.types';
 import { SAMPLE_TEMPLATE_DATA, replacePlaceholders } from '../constants/email.constants';
@@ -16,6 +17,7 @@ interface EmailPreviewProps {
 type ViewMode = 'desktop' | 'mobile';
 
 export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose }) => {
+  const { t } = useTranslation('admin');
   const [viewMode, setViewMode] = useState<ViewMode>('desktop');
   const [selectedLanguage, setSelectedLanguage] = useState<TemplateLanguage>('en');
   const [previewContent, setPreviewContent] = useState<{
@@ -66,7 +68,7 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
         <div className="flex items-center justify-between p-4 border-b border-gray-200">
           <div>
             <h2 className="text-xl font-bold text-gray-900">{template.name}</h2>
-            <p className="text-sm text-gray-600 mt-1">Preview with sample data</p>
+            <p className="text-sm text-gray-600 mt-1">{t('marketingPage.templates.preview.subtitle')}</p>
           </div>
           
           <div className="flex items-center gap-3">
@@ -80,7 +82,9 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
               >
                 {templateContent.map((content) => (
                   <option key={content.language} value={content.language}>
-                    {content.language === 'en' ? '🇬🇧 English' : '🇸🇪 Swedish'}
+                    {content.language === 'en'
+                      ? `🇬🇧 ${t('marketingPage.templates.english')}`
+                      : `🇸🇪 ${t('marketingPage.templates.swedish')}`}
                   </option>
                 ))}
               </select>
@@ -95,7 +99,7 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
                     ? 'bg-white text-blue-600 shadow-sm'
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
-                title="Desktop View"
+                title={t('desktopView')}
               >
                 <Monitor className="w-4 h-4" />
               </button>
@@ -106,7 +110,7 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
                     ? 'bg-white text-blue-600 shadow-sm'
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
-                title="Mobile View"
+                title={t('mobileView')}
               >
                 <Smartphone className="w-4 h-4" />
               </button>
@@ -116,7 +120,7 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
             <button
               onClick={loadPreview}
               className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
-              title="Refresh Preview"
+              title={t('refreshPreview')}
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             </button>
@@ -137,13 +141,13 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
             <div className="flex items-center justify-center h-full">
               <div className="text-center">
                 <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
-                <p className="text-gray-600">Loading preview...</p>
+                <p className="text-gray-600">{t('marketingPage.templates.preview.loading')}</p>
               </div>
             </div>
           ) : !previewContent ? (
             <div className="flex items-center justify-center h-full">
               <div className="text-center">
-                <p className="text-gray-600">No preview available</p>
+                <p className="text-gray-600">{t('marketingPage.templates.preview.none')}</p>
               </div>
             </div>
           ) : (
@@ -156,7 +160,7 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
               >
                 {/* Email Header - Subject Line */}
                 <div className="border-b border-gray-200 bg-gray-50 p-4">
-                  <div className="text-xs text-gray-500 mb-1">Subject:</div>
+                  <div className="text-xs text-gray-500 mb-1">{t('marketingPage.templates.preview.subject')}</div>
                   <div className="font-semibold text-gray-900">{previewContent.subject}</div>
                 </div>
 
@@ -171,7 +175,7 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
                 {/* Email Footer - Typical email client footer */}
                 <div className="border-t border-gray-200 bg-gray-50 p-4">
                   <p className="text-xs text-gray-500 text-center">
-                    This is a preview of how your email will appear to recipients
+                    {t('marketingPage.templates.preview.footerNote')}
                   </p>
                 </div>
               </div>
@@ -184,19 +188,22 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
           <div className="flex items-center justify-between text-sm">
             <div className="space-y-1">
               <div className="text-gray-600">
-                <span className="font-medium">Template:</span> {template.name}
+                <span className="font-medium">{t('marketingPage.templates.preview.template')}</span> {template.name}
               </div>
               <div className="text-gray-600">
-                <span className="font-medium">Category:</span> {template.category}
+                <span className="font-medium">{t('category')}:</span>{' '}
+                {t(`marketingPage.templates.categoryLabels.${template.category}`, {
+                  defaultValue: template.category,
+                })}
               </div>
             </div>
             
             <div className="text-right space-y-1">
               <div className="text-gray-600">
-                <span className="font-medium">Version:</span> {template.version}
+                <span className="font-medium">{t('templateVersion')}:</span> {template.version}
               </div>
               <div className="text-gray-600">
-                <span className="font-medium">Status:</span>{' '}
+                <span className="font-medium">{t('status')}:</span>{' '}
                 <span
                   className={`inline-flex px-2 py-0.5 text-xs font-medium rounded ${
                     template.status === 'ACTIVE'
@@ -206,7 +213,9 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
                       : 'bg-gray-100 text-gray-800'
                   }`}
                 >
-                  {template.status}
+                  {t(`marketingPage.templates.statusLabels.${template.status}`, {
+                    defaultValue: template.status,
+                  })}
                 </span>
               </div>
             </div>
@@ -214,8 +223,8 @@ export const EmailPreview: React.FC<EmailPreviewProps> = ({ template, onClose })
 
           <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
             <p className="text-xs text-blue-800">
-              <strong>Note:</strong> This preview uses sample data for placeholders. 
-              Actual emails will use real customer and booking information.
+              <strong>{t('marketingPage.templates.preview.note')}</strong>{' '}
+              {t('marketingPage.templates.preview.noteText')}
             </p>
           </div>
         </div>

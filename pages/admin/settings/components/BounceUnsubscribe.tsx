@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { BounceUnsubscribeSettings, BounceHandlingMethod } from '../types/emailSettings';
 
 interface BounceUnsubscribeComponentProps {
@@ -10,6 +11,8 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
   settings,
   onChange,
 }) => {
+  const { t } = useTranslation('settings');
+
   const handleBounceChange = (field: string, value: any) => {
     onChange({
       ...settings,
@@ -32,18 +35,18 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
 
   return (
     <div className="bg-white rounded-lg shadow p-6 mb-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-6">Bounce & Unsubscribe Management</h3>
+      <h3 className="text-lg font-semibold text-gray-900 mb-6">{t('email.bounce.title')}</h3>
 
       <div className="space-y-8">
         {/* Bounce Handling Section */}
         <div className="border-b border-gray-200 pb-6">
-          <h4 className="font-semibold text-gray-900 mb-4">Bounce Handling</h4>
+          <h4 className="font-semibold text-gray-900 mb-4">{t('email.bounce.handling')}</h4>
 
           <div className="space-y-4">
             {/* Bounce Method */}
             <div>
               <label htmlFor="bounce-method" className="block text-sm font-medium text-gray-700 mb-2">
-                Bounce Handling Method
+                {t('email.bounce.method')}
               </label>
               <select
                 id="bounce-method"
@@ -52,17 +55,17 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
                 <option value="automatic">
-                  Automatic - Bounce tracking handled by system
+                  {t('email.bounce.methodAutomatic')}
                 </option>
                 <option value="webhook">
-                  Webhook - Receive bounce notifications
+                  {t('email.bounce.methodWebhook')}
                 </option>
                 <option value="manual">
-                  Manual - Review bounces manually
+                  {t('email.bounce.methodManual')}
                 </option>
               </select>
               <p className="mt-1 text-sm text-gray-500">
-                Choose how to handle hard bounces (permanent delivery failures)
+                {t('email.bounce.methodHelp')}
               </p>
             </div>
 
@@ -70,7 +73,7 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
             {settings.bounceHandling.method === 'automatic' && (
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                 <p className="text-sm text-blue-800">
-                  <span className="font-semibold">Automatic Handling:</span> The system will automatically manage bounce lists and mark invalid emails as undeliverable.
+                  <span className="font-semibold">{t('email.bounce.automaticTitle')}</span> {t('email.bounce.automaticInfo')}
                 </p>
               </div>
             )}
@@ -78,7 +81,7 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
             {settings.bounceHandling.method === 'webhook' && (
               <div className="bg-green-50 border border-green-200 rounded-lg p-4 space-y-3">
                 <p className="text-sm text-green-800">
-                  <span className="font-semibold">Webhook Configuration:</span> Your email provider will send bounce notifications to our system.
+                  <span className="font-semibold">{t('email.bounce.webhookTitle')}</span> {t('email.bounce.webhookInfo')}
                 </p>
                 <div className="bg-white rounded p-3 font-mono text-xs text-gray-700">
                   https://api.swettbooking.com/webhooks/email/bounce
@@ -89,7 +92,7 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
             {settings.bounceHandling.method === 'manual' && (
               <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
                 <p className="text-sm text-yellow-800">
-                  <span className="font-semibold">Manual Review:</span> You'll need to regularly check the email logs and remove bounced addresses manually.
+                  <span className="font-semibold">{t('email.bounce.manualTitle')}</span> {t('email.bounce.manualInfo')}
                 </p>
               </div>
             )}
@@ -104,11 +107,11 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
                   className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
                 />
                 <span className="text-sm font-medium text-gray-700">
-                  Notify me when emails bounce
+                  {t('email.bounce.notify')}
                 </span>
               </label>
               <p className="mt-1 text-sm text-gray-500">
-                Receive email alerts when bounce rates exceed acceptable thresholds
+                {t('email.bounce.notifyHelp')}
               </p>
             </div>
           </div>
@@ -116,7 +119,7 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
 
         {/* Unsubscribe Section */}
         <div>
-          <h4 className="font-semibold text-gray-900 mb-4">Unsubscribe Management</h4>
+          <h4 className="font-semibold text-gray-900 mb-4">{t('email.bounce.unsubscribeTitle')}</h4>
 
           <div className="space-y-4">
             {/* Enable Unsubscribe */}
@@ -129,11 +132,11 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
                   className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
                 />
                 <span className="text-sm font-medium text-gray-700">
-                  Enable Unsubscribe Feature
+                  {t('email.bounce.enableUnsubscribe')}
                 </span>
               </label>
               <p className="mt-1 text-sm text-gray-500">
-                Allow recipients to easily unsubscribe from emails
+                {t('email.bounce.enableUnsubscribeHelp')}
               </p>
             </div>
 
@@ -142,7 +145,7 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
                 {/* Custom Unsubscribe URL */}
                 <div>
                   <label htmlFor="unsubscribe-url" className="block text-sm font-medium text-gray-700 mb-2">
-                    Custom Unsubscribe Page URL
+                    {t('email.bounce.customUrl')}
                   </label>
                   <input
                     id="unsubscribe-url"
@@ -153,13 +156,13 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   />
                   <p className="mt-1 text-sm text-gray-500">
-                    Link where users can manage their subscription preferences
+                    {t('email.bounce.customUrlHelp')}
                   </p>
                 </div>
 
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                   <p className="text-sm text-blue-800 mb-2">
-                    <span className="font-semibold">Unsubscribe Header:</span> The following header will be added to all emails:
+                    <span className="font-semibold">{t('email.bounce.headerTitle')}</span> {t('email.bounce.headerInfo')}
                   </p>
                   <div className="bg-white rounded p-2 font-mono text-xs text-gray-700 overflow-x-auto">
                     List-Unsubscribe: &lt;{'{URL}'}&gt;
@@ -172,19 +175,19 @@ export const BounceUnsubscribeComponent: React.FC<BounceUnsubscribeComponentProp
 
         {/* Compliance Info */}
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-          <h4 className="font-semibold text-gray-900 mb-3">Compliance Requirements</h4>
+          <h4 className="font-semibold text-gray-900 mb-3">{t('email.bounce.complianceTitle')}</h4>
           <ul className="space-y-2 text-sm text-gray-700">
             <li className="flex items-start gap-2">
               <span className="text-blue-600 font-bold">✓</span>
-              <span><strong>CAN-SPAM:</strong> Unsubscribe must be easy and honored within 10 days</span>
+              <span><strong>CAN-SPAM:</strong> {t('email.bounce.canSpam')}</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-blue-600 font-bold">✓</span>
-              <span><strong>GDPR:</strong> Users can withdraw consent to marketing emails anytime</span>
+              <span><strong>GDPR:</strong> {t('email.bounce.gdpr')}</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-blue-600 font-bold">✓</span>
-              <span><strong>DKIM/SPF:</strong> Properly manage bounce addresses for authentication</span>
+              <span><strong>DKIM/SPF:</strong> {t('email.bounce.dkimSpf')}</span>
             </li>
           </ul>
         </div>

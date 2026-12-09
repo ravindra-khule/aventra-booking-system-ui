@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, AlertCircle, AlertTriangle, Trash2 } from 'lucide-react';
 import { RolePermissionService } from '../../../../../src/shared/services/role-permission.service';
 import { Role } from '../../../../../types';
+import { Trans, useTranslation } from 'react-i18next';
 
 interface ConfirmDeleteModalProps {
   isOpen: boolean;
@@ -16,13 +17,14 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
   onClose,
   onSuccess,
 }) => {
+  const { t } = useTranslation('settings');
   const [confirmText, setConfirmText] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleDelete = async () => {
     if (confirmText !== role.name) {
-      setError('Please type the role name to confirm deletion');
+      setError(t('roles.modal.delete.confirmError'));
       return;
     }
 
@@ -32,7 +34,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
       await RolePermissionService.deleteRole(role.id);
       onSuccess();
     } catch (err) {
-      setError('Failed to delete role. Please try again.');
+      setError(t('roles.modal.delete.deleteError'));
       console.error('Error deleting role:', err);
     } finally {
       setLoading(false);
@@ -50,7 +52,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
             <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
               <AlertTriangle className="h-6 w-6 text-red-600" />
             </div>
-            <h2 className="text-xl font-bold text-red-900">Delete Role</h2>
+            <h2 className="text-xl font-bold text-red-900">{t('roles.modal.delete.title')}</h2>
           </div>
           <button
             onClick={onClose}
@@ -63,19 +65,29 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
         <div className="p-6 space-y-4">
           {/* Warning Message */}
           <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-            <h3 className="font-semibold text-yellow-900 mb-2">Warning</h3>
+            <h3 className="font-semibold text-yellow-900 mb-2">{t('roles.modal.delete.warningTitle')}</h3>
             <p className="text-sm text-yellow-800">
-              You are about to permanently delete the <strong>{role.name}</strong> role.
+              <Trans
+                i18nKey="roles.modal.delete.warningMessage"
+                ns="settings"
+                values={{ name: role.name }}
+                components={{ strong: <strong /> }}
+              />
             </p>
           </div>
 
           {/* Info */}
           <div className="space-y-2">
             <p className="text-gray-600 text-sm">
-              <strong>{role.userCount}</strong> {role.userCount === 1 ? 'user has' : 'users have'} this role assigned.
+              <Trans
+                i18nKey="roles.modal.delete.usersAssigned"
+                ns="settings"
+                count={role.userCount}
+                components={{ strong: <strong /> }}
+              />
             </p>
             <p className="text-gray-600 text-sm">
-              This action cannot be undone.
+              {t('roles.modal.delete.cannotUndo')}
             </p>
           </div>
 
@@ -90,17 +102,17 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
           {/* Confirmation Input */}
           <div>
             <label className="block text-sm font-semibold text-gray-900 mb-2">
-              Type the role name to confirm
+              {t('roles.modal.delete.confirmLabel')}
             </label>
             <input
               type="text"
               value={confirmText}
               onChange={(e) => setConfirmText(e.target.value)}
-              placeholder={`Type "${role.name}" to confirm`}
+              placeholder={t('roles.modal.delete.confirmPlaceholder', { name: role.name })}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
             />
             <p className="text-xs text-gray-500 mt-1">
-              This helps prevent accidental deletion
+              {t('roles.modal.delete.confirmHint')}
             </p>
           </div>
 
@@ -110,7 +122,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
               onClick={onClose}
               className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors"
             >
-              Cancel
+              {t('roles.modal.cancel')}
             </button>
             <button
               onClick={handleDelete}
@@ -120,12 +132,12 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
               {loading ? (
                 <>
                   <div className="h-4 w-4 border-2 border-white border-r-transparent rounded-full animate-spin"></div>
-                  Deleting...
+                  {t('roles.modal.deleting')}
                 </>
               ) : (
                 <>
                   <Trash2 className="h-5 w-5" />
-                  Delete Role
+                  {t('roles.modal.delete.submit')}
                 </>
               )}
             </button>

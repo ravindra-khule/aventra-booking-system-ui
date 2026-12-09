@@ -3,6 +3,7 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { CompleteItinerary } from '../../types/itinerary.types';
 import { MapPin, Clock, Users, Utensils, Building2, Truck, Image as ImageIcon } from 'lucide-react';
 import styles from './ItineraryPreview.module.css';
@@ -12,6 +13,7 @@ interface ItineraryPreviewProps {
 }
 
 export const ItineraryPreview: React.FC<ItineraryPreviewProps> = ({ itinerary }) => {
+  const { t } = useTranslation('admin');
   return (
     <div className={styles.preview}>
       {/* Itinerary Header */}
@@ -21,7 +23,7 @@ export const ItineraryPreview: React.FC<ItineraryPreviewProps> = ({ itinerary })
           <p className={styles.description}>{itinerary.description}</p>
         )}
         <div className={styles.meta}>
-          <span>{itinerary.days.length} Days</span>
+          <span>{t('toursDetail.itinerary.counts.days', { count: itinerary.days.length })}</span>
           {itinerary.totalDistance && <span>{itinerary.totalDistance}</span>}
           {itinerary.totalElevation && <span>{itinerary.totalElevation}</span>}
         </div>
@@ -30,7 +32,7 @@ export const ItineraryPreview: React.FC<ItineraryPreviewProps> = ({ itinerary })
       {/* Highlights */}
       {itinerary.highlights.length > 0 && (
         <div className={styles.section}>
-          <h2>Highlights</h2>
+          <h2>{t('toursDetail.itinerary.preview.highlights')}</h2>
           <ul className={styles.highlights}>
             {itinerary.highlights.map((highlight, i) => (
               <li key={i}>{highlight}</li>
@@ -41,11 +43,11 @@ export const ItineraryPreview: React.FC<ItineraryPreviewProps> = ({ itinerary })
 
       {/* Days */}
       <div className={styles.daysSection}>
-        <h2>Daily Itinerary</h2>
+        <h2>{t('toursDetail.itinerary.preview.dailyItinerary')}</h2>
         {itinerary.days.map((day) => (
           <div key={day.id} className={styles.dayBlock}>
             <div className={styles.dayHeader}>
-              <h3>Day {day.day}: {day.title}</h3>
+              <h3>{t('toursDetail.itinerary.preview.dayTitle', { number: day.day, title: day.title })}</h3>
               {(day.distance || day.elevation) && (
                 <div className={styles.dayStats}>
                   {day.distance && <span>{day.distance}</span>}
@@ -60,7 +62,7 @@ export const ItineraryPreview: React.FC<ItineraryPreviewProps> = ({ itinerary })
 
             {day.highlightText && (
               <div className={styles.highlight}>
-                <strong>Highlight:</strong> {day.highlightText}
+                <strong>{t('toursDetail.itinerary.day.highlight')}</strong> {day.highlightText}
               </div>
             )}
 
@@ -70,7 +72,7 @@ export const ItineraryPreview: React.FC<ItineraryPreviewProps> = ({ itinerary })
                 <div className={styles.section}>
                   <h4 className={styles.sectionTitle}>
                     <Clock className="h-5 w-5" />
-                    Activities
+                    {t('toursDetail.itinerary.sections.activities')}
                   </h4>
                   <div className={styles.activitiesList}>
                     {[...day.activities]
@@ -109,12 +111,12 @@ export const ItineraryPreview: React.FC<ItineraryPreviewProps> = ({ itinerary })
                 <div className={styles.section}>
                   <h4 className={styles.sectionTitle}>
                     <Utensils className="h-5 w-5" />
-                    Meals
+                    {t('toursDetail.itinerary.sections.meals')}
                   </h4>
                   <div className={styles.mealsList}>
                     {day.meals.map((meal) => (
                       <div key={meal.id} className={styles.mealBlock}>
-                        <span className={styles.mealType}>{meal.type}</span>
+                        <span className={styles.mealType}>{t(`toursDetail.itinerary.mealTypes.${meal.type}`, { defaultValue: meal.type })}</span>
                         <h5>{meal.name}</h5>
                         {meal.restaurant && (
                           <p className={styles.restaurant}>{meal.restaurant}</p>
@@ -130,11 +132,11 @@ export const ItineraryPreview: React.FC<ItineraryPreviewProps> = ({ itinerary })
                 <div className={styles.section}>
                   <h4 className={styles.sectionTitle}>
                     <Building2 className="h-5 w-5" />
-                    Accommodation
+                    {t('toursDetail.itinerary.sections.accommodation')}
                   </h4>
                   <div className={styles.accommodationBlock}>
                     <h5>{day.accommodation.name}</h5>
-                    <p className={styles.accommodationType}>{day.accommodation.type}</p>
+                    <p className={styles.accommodationType}>{t(`toursDetail.itinerary.accommodationTypes.${day.accommodation.type}`, { defaultValue: day.accommodation.type })}</p>
                     <p>{day.accommodation.location}</p>
                     {day.accommodation.amenities.length > 0 && (
                       <div className={styles.amenities}>
@@ -152,7 +154,7 @@ export const ItineraryPreview: React.FC<ItineraryPreviewProps> = ({ itinerary })
                 <div className={styles.section}>
                   <h4 className={styles.sectionTitle}>
                     <Truck className="h-5 w-5" />
-                    Transportation
+                    {t('toursDetail.itinerary.sections.transportation')}
                   </h4>
                   <div className={styles.transportationList}>
                     {day.transportation.map((transport) => (
@@ -179,7 +181,7 @@ export const ItineraryPreview: React.FC<ItineraryPreviewProps> = ({ itinerary })
                 <div className={styles.section}>
                   <h4 className={styles.sectionTitle}>
                     <ImageIcon className="h-5 w-5" />
-                    Photos
+                    {t('toursDetail.itinerary.sections.photos')}
                   </h4>
                   <div className={styles.gallery}>
                     {day.galleryImages.map((image) => (

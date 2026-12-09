@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { BusinessRegistration } from '../types/companyInfo';
 import { FileText } from 'lucide-react';
 
@@ -11,6 +12,8 @@ export const BusinessRegistrationSection: React.FC<BusinessRegistrationProps> = 
   data,
   onChange,
 }) => {
+  const { t } = useTranslation('settings');
+
   const handleRegistrationNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange({
       ...data,
@@ -36,57 +39,57 @@ export const BusinessRegistrationSection: React.FC<BusinessRegistrationProps> = 
     <div className="bg-white rounded-lg shadow-sm p-6">
       <h3 className="text-lg font-semibold text-gray-900 mb-6 flex items-center gap-2">
         <FileText size={20} className="text-blue-500" />
-        Business Registration Details
+        {t('company.registration.title')}
       </h3>
 
       {/* Business Registration Number */}
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Business Registration Number *
+          {t('company.registration.registrationNumber')}
         </label>
         <input
           type="text"
           value={data.businessRegistrationNumber}
           onChange={handleRegistrationNumberChange}
-          placeholder="e.g., BR-123456789"
+          placeholder={t('company.registration.registrationNumberPlaceholder')}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
         />
         <p className="text-xs text-gray-500 mt-1">
-          Official business registration or incorporation number
+          {t('company.registration.registrationNumberHelp')}
         </p>
       </div>
 
       {/* VAT / Tax ID */}
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          VAT / Tax ID *
+          {t('company.registration.vatTaxId')}
         </label>
         <input
           type="text"
           value={data.vatTaxId}
           onChange={handleVatTaxIdChange}
-          placeholder="e.g., VAT-987654321"
+          placeholder={t('company.registration.vatTaxIdPlaceholder')}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
         />
         <p className="text-xs text-gray-500 mt-1">
-          Value Added Tax or Tax Identification Number
+          {t('company.registration.vatTaxIdHelp')}
         </p>
       </div>
 
       {/* Additional Statutory IDs */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Additional Statutory IDs (Optional)
+          {t('company.registration.additionalIds')}
         </label>
         <textarea
           value={data.additionalStatutoryIds || ''}
           onChange={handleAdditionalIdsChange}
-          placeholder="e.g., PAN: XXXX-XXXX-XXXX, GST: XXXXX&#10;One per line"
+          placeholder={t('company.registration.additionalIdsPlaceholder')}
           rows={3}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition resize-none"
         />
         <p className="text-xs text-gray-500 mt-1">
-          Any additional legal or tax identification numbers (optional)
+          {t('company.registration.additionalIdsHelp')}
         </p>
       </div>
     </div>

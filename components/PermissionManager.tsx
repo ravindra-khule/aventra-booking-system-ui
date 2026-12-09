@@ -36,6 +36,7 @@ import {
   DEFAULT_ROLE_PERMISSIONS,
 } from '../src/shared/types/permissions.types';
 import { UserRole } from '../src/shared/types/common.types';
+import { useTranslation } from 'react-i18next';
 
 interface PermissionManagerProps {
   selectedRole: UserRole;
@@ -73,6 +74,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
   mode = 'create',
   userId,
 }) => {
+  const { t } = useTranslation('admin');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showTemporaryAccess, setShowTemporaryAccess] = useState(false);
   const [temporaryAccessForm, setTemporaryAccessForm] = useState({
@@ -111,7 +113,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
   // Grant temporary access
   const handleGrantTemporaryAccess = () => {
     if (!temporaryAccessForm.module || !temporaryAccessForm.reason) {
-      alert('Please select a module and provide a reason');
+      alert(t('sharedAdmin.moduleReasonRequired'));
       return;
     }
 
@@ -156,9 +158,9 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
       {/* Header */}
       <div className="flex flex-wrap gap-3 items-center justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-gray-900">Permission Management</h3>
+          <h3 className="text-lg font-semibold text-gray-900">{t('sharedAdmin.permissionManagement')}</h3>
           <p className="text-sm text-gray-600 mt-1">
-            Select which modules this {selectedRole.toLowerCase().replace('_', ' ')} can access
+            {t('sharedAdmin.selectModulesForRole', { role: selectedRole.toLowerCase().replace('_', ' ') })}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -167,14 +169,14 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
             onClick={selectDefaultPermissions}
             className="text-xs px-3 py-1.5 bg-blue-50 text-blue-600 rounded-md hover:bg-blue-100 transition-colors"
           >
-            Use Default for {selectedRole}
+            {t('sharedAdmin.useDefaultForRole', { role: selectedRole })}
           </button>
           <button
             type="button"
             onClick={clearAllPermissions}
             className="text-xs px-3 py-1.5 bg-gray-50 text-gray-600 rounded-md hover:bg-gray-100 transition-colors"
           >
-            Clear All
+            {t('clearAll')}
           </button>
         </div>
       </div>
@@ -185,7 +187,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
           <div className="flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
             <div className="text-xs text-blue-700">
-              <strong>Default for {selectedRole}:</strong>{' '}
+              <strong>{t('sharedAdmin.defaultForRole', { role: selectedRole })}</strong>{' '}
               {defaultPermissions.map(m => MODULE_METADATA[m].label).join(', ')}
             </div>
           </div>
@@ -231,7 +233,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
                     </h4>
                     {isDefault && (
                       <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded">
-                        Default
+                        {t('defaultTemplate')}
                       </span>
                     )}
                   </div>
@@ -262,7 +264,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
       {selectedModules.length > 0 && (
         <div className="bg-gray-50 rounded-lg p-4">
           <h4 className="text-sm font-semibold text-gray-900 mb-2">
-            Selected Modules ({selectedModules.length})
+            {t('sharedAdmin.selectedModules', { count: selectedModules.length })}
           </h4>
           <div className="flex flex-wrap gap-2">
             {selectedModules.map((module) => {
@@ -296,7 +298,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
             onClick={() => setShowAdvanced(!showAdvanced)}
             className="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-gray-900"
           >
-            {showAdvanced ? '▼' : '▶'} Advanced Options
+            {showAdvanced ? '▼' : '▶'} {t('sharedAdmin.advancedOptions')}
           </button>
 
           {showAdvanced && (
@@ -307,10 +309,10 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
                   <div>
                     <h4 className="text-sm font-semibold text-amber-900 flex items-center gap-2">
                       <Clock className="w-4 h-4" />
-                      Grant Temporary Access
+                      {t('sharedAdmin.grantTemporaryAccess')}
                     </h4>
                     <p className="text-xs text-amber-700 mt-1">
-                      Give time-limited access to specific modules
+                      {t('sharedAdmin.temporaryAccessDesc')}
                     </p>
                   </div>
                   <button
@@ -319,7 +321,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
                     className="text-xs px-3 py-1.5 bg-amber-600 text-white rounded-md hover:bg-amber-700"
                   >
                     <Plus className="w-3 h-3 inline mr-1" />
-                    Add
+                    {t('sharedAdmin.add')}
                   </button>
                 </div>
 
@@ -327,7 +329,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
                   <div className="bg-white rounded-lg p-3 space-y-3">
                     <div>
                       <label className="block text-xs font-medium text-gray-700 mb-1">
-                        Module
+                        {t('sharedAdmin.module')}
                       </label>
                       <select
                         value={temporaryAccessForm.module}
@@ -337,7 +339,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
                         })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm"
                       >
-                        <option value="">Select module...</option>
+                        <option value="">{t('sharedAdmin.selectModule')}</option>
                         {Object.values(PermissionModule).map((module) => (
                           <option key={module} value={module}>
                             {MODULE_METADATA[module].label}
@@ -348,7 +350,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
 
                     <div>
                       <label className="block text-xs font-medium text-gray-700 mb-1">
-                        Duration (hours)
+                        {t('sharedAdmin.durationHours')}
                       </label>
                       <input
                         type="number"
@@ -365,7 +367,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
 
                     <div>
                       <label className="block text-xs font-medium text-gray-700 mb-1">
-                        Reason (required)
+                        {t('sharedAdmin.reasonRequired')}
                       </label>
                       <textarea
                         value={temporaryAccessForm.reason}
@@ -375,7 +377,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
                         })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm"
                         rows={2}
-                        placeholder="Why is this temporary access needed?"
+                        placeholder={t('sharedAdmin.reasonPlaceholder')}
                       />
                     </div>
 
@@ -385,14 +387,14 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
                         onClick={handleGrantTemporaryAccess}
                         className="flex-1 px-4 py-2 bg-amber-600 text-white rounded-md text-sm font-medium hover:bg-amber-700"
                       >
-                        Grant Access
+                        {t('sharedAdmin.grantAccess')}
                       </button>
                       <button
                         type="button"
                         onClick={() => setShowTemporaryAccess(false)}
                         className="px-4 py-2 bg-gray-100 text-gray-700 rounded-md text-sm font-medium hover:bg-gray-200"
                       >
-                        Cancel
+                        {t('cancel')}
                       </button>
                     </div>
                   </div>
@@ -402,7 +404,7 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
                 {customPermissions.length > 0 && (
                   <div className="mt-3 space-y-2">
                     <p className="text-xs font-medium text-amber-900">
-                      Active Temporary Permissions:
+                      {t('sharedAdmin.activeTempPermissions')}
                     </p>
                     {customPermissions.map((perm, index) => (
                       <div
@@ -417,13 +419,13 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
                               </span>
                               {perm.expiresAt && (
                                 <span className="text-xs text-amber-700">
-                                  Expires: {new Date(perm.expiresAt).toLocaleString()}
+                                  {t('sharedAdmin.expires')} {new Date(perm.expiresAt).toLocaleString()}
                                 </span>
                               )}
                             </div>
                             {perm.reason && (
                               <p className="text-xs text-gray-600">
-                                Reason: {perm.reason}
+                                {t('sharedAdmin.reason')} {perm.reason}
                               </p>
                             )}
                           </div>
@@ -448,13 +450,13 @@ export const PermissionManager: React.FC<PermissionManagerProps> = ({
       {/* Permission Guidelines */}
       <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
         <h4 className="text-sm font-semibold text-gray-900 mb-2">
-          💡 Permission Guidelines
+          💡 {t('sharedAdmin.permissionGuidelines')}
         </h4>
         <ul className="text-xs text-gray-600 space-y-1">
-          <li>• Grant only the modules needed for the user's role and responsibilities</li>
-          <li>• Use temporary access for short-term needs instead of permanent changes</li>
-          <li>• Review and audit permissions regularly</li>
-          <li>• Document the reason for any custom or temporary permissions</li>
+          <li>• {t('sharedAdmin.guideline1')}</li>
+          <li>• {t('sharedAdmin.guideline2')}</li>
+          <li>• {t('sharedAdmin.guideline3')}</li>
+          <li>• {t('sharedAdmin.guideline4')}</li>
         </ul>
       </div>
     </div>

@@ -1,0 +1,122 @@
+{
+  "toursPage": {
+    "units": {
+      "days": "dagar",
+      "spots": "platser"
+    },
+    "difficulty": {
+      "easy": "Lätt",
+      "moderate": "Medel",
+      "hard": "Svår"
+    },
+    "status": {
+      "ACTIVE": "Aktiv",
+      "INACTIVE": "Inaktiv",
+      "DRAFT": "Utkast",
+      "ARCHIVED": "Arkiverad"
+    },
+    "messages": {
+      "tourUpdated": "Turen har uppdaterats!",
+      "updateFailed": "Kunde inte uppdatera turen: {{error}}",
+      "duplicateSuccess": "Turen \"{{title}}\" har duplicerats!",
+      "duplicateFailed": "Kunde inte duplicera turen: {{error}}",
+      "confirmDelete": "Är du säker på att du vill ta bort \"{{title}}\"?",
+      "deleteSuccess": "Turen har tagits bort!",
+      "deleteFailed": "Kunde inte ta bort turen: {{error}}",
+      "createSuccess": "Turen \"{{title}}\" har skapats!",
+      "createFailed": "Kunde inte skapa turen: {{error}}",
+      "unknownError": "Okänt fel",
+      "exportNotImplemented": "Exportfunktionen är inte implementerad ännu"
+    },
+    "depositLabel": "Deposition: {{amount}}",
+    "card": {
+      "featured": "Utvald",
+      "bookingsLabel": "bokningar",
+      "perPerson": "/ person"
+    },
+    "filters": {
+      "label": "Filter:",
+      "allDifficulty": "Alla svårighetsgrader"
+    },
+    "detail": {
+      "tabs": {
+        "overview": "Översikt",
+        "details": "Detaljer",
+        "itinerary": "Resplan",
+        "pricing": "Prissättning",
+        "media": "Media",
+        "seo": "SEO"
+      },
+      "duration": "Längd",
+      "total": "totalt",
+      "revenue": "Intäkter",
+      "title": "Titel",
+      "highlights": "Höjdpunkter",
+      "notAvailable": "–",
+      "included": "Ingår",
+      "excluded": "Ingår ej",
+      "itineraryComingSoon": "Resplansredigerare – kommer snart",
+      "itineraryComingSoonDesc": "Här kommer du att kunna hantera resplanen dag för dag",
+      "revenueStats": "Intäktsstatistik",
+      "primaryImage": "Huvudbild",
+      "seoTitlePlaceholder": "Lämna tomt för att använda turens titel",
+      "seoDescriptionPlaceholder": "Lämna tomt för att använda den korta beskrivningen",
+      "autoConfirm": "Bekräfta automatiskt"
+    },
+    "form": {
+      "createNewTour": "Skapa ny tur",
+      "tabs": {
+        "basic": "Grundinfo",
+        "pricing": "Pris & kapacitet"
+      },
+      "basicInformation": "Grundläggande information",
+      "tourTitle": "Turens titel",
+      "tourTitlePlaceholder": "t.ex. Bestig Kilimanjaro",
+      "slug": "Slug",
+      "slugPlaceholder": "Genereras automatiskt från titeln",
+      "shortDescription": "Kort beskrivning",
+      "shortDescriptionPlaceholder": "Kort sammanfattning (1–2 meningar)",
+      "fullDescription": "Fullständig beskrivning",
+      "fullDescriptionPlaceholder": "Detaljerad beskrivning av turen",
+      "description": "Beskrivning",
+      "primaryImageUrl": "URL till huvudbild",
+      "imagePreviewAlt": "Förhandsvisning",
+      "locationPlaceholder": "t.ex. Kilimanjaro",
+      "countryPlaceholder": "t.ex. Tanzania",
+      "region": "Region",
+      "regionPlaceholder": "t.ex. Östafrika",
+      "durationDays": "Längd (dagar)",
+      "assignedGuide": "Tilldelad guide",
+      "noGuideAssigned": "Ingen guide tilldelad",
+      "categories": "Kategorier",
+      "tags": "Taggar",
+      "pricing": "Prissättning",
+      "pricePerPerson": "Pris per person",
+      "depositPrice": "Depositionspris",
+      "currency": "Valuta",
+      "maxCapacity": "Maxkapacitet",
+      "minCapacity": "Minsta kapacitet",
+      "availableSpots": "Tillgängliga platser",
+      "nextDepartureDate": "Nästa avresedatum",
+      "tourSettings": "Turinställningar",
+      "featuredTour": "Utvald tur",
+      "allowWaitlist": "Tillåt väntelista",
+      "autoConfirmBookings": "Bekräfta bokningar automatiskt",
+      "requireApproval": "Kräv godkännande",
+      "defaultLanguage": "Standardspråk",
+      "swedish": "Svenska",
+      "english": "Engelska",
+      "seo": "SEO",
+      "seoTitle": "SEO-titel",
+      "seoTitlePlaceholder": "t.ex. Bestig Kilimanjaro | 10-dagars expedition (max 60 tecken)",
+      "seoTitleHelp": "{{count}}/60 rekommenderas. Turens titel används om fältet lämnas tomt.",
+      "seoDescription": "SEO-beskrivning",
+      "seoDescriptionPlaceholder": "Metabeskrivning som visas i sökresultat (max 160 tecken rekommenderas)",
+      "seoDescriptionHelp": "{{count}}/160 rekommenderas. Den korta beskrivningen används om fältet lämnas tomt.",
+      "seoKeywords": "SEO-nyckelord",
+      "seoKeywordsPlaceholder": "t.ex. kilimanjaro, vandring, expedition (kommaseparerade)",
+      "saving": "Sparar...",
+      "updateTour": "Uppdatera tur"
+    }
+  }
+}
