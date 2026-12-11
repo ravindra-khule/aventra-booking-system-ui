@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Save, AlertCircle, CheckCircle, X } from 'lucide-react';
 import { SettingsService, SETTINGS_CATEGORIES } from '../../../src/shared/services/settings.service';
+import { refreshCompanyLogo } from '../../../src/shared/services/logo.service';
 import { CompanyInformationData } from './types/companyInfo';
 import { CompanyIdentity } from './components/CompanyIdentitySection';
 import { ContactInformationSection } from './components/ContactInformationSection';
@@ -221,6 +222,7 @@ export const CompanyInformationSettings: React.FC = () => {
       const success = await SettingsService.updateMultiple(updates);
 
       if (success) {
+        refreshCompanyLogo();
         setSaveStatus('success');
         setSaveMessage(t('company.messages.saved'));
         setTimeout(() => {

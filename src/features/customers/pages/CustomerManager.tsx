@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Customer } from '../types/customer.types';
-import { Booking } from '../../bookings/types/booking.types';
+import { Booking, BookingStatus } from '../../bookings/types/booking.types';
 import { CustomerService } from '../services/customer.service';
+import { BookingService } from '../../bookings/services/booking.service';
 import { Search, User, Mail, Phone, MapPin, DollarSign, ShoppingBag, Calendar, Edit2, Save, X, Eye, ChevronDown, ChevronUp, CheckSquare, Square, Trash2 } from 'lucide-react';
 import { Button, Badge, Card, Input } from '../../../shared/components/ui';
 import { BulkActionsToolbar } from '../../../shared/components/BulkActionsToolbar';
@@ -20,6 +21,18 @@ export const CustomerManager = () => {
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [filteredCustomers, setFilteredCustomers] = useState<Customer[]>([]);
   const [search, setSearch] = useState('');
+  const [bookingsFilter, setBookingsFilter] = useState<string>('ALL');
+  const [activityFilter, setActivityFilter] = useState<string>('ALL');
+  const [tripFilter, setTripFilter] = useState<string>('ALL');
+  const [countryFilter, setCountryFilter] = useState<string>('ALL');
+  const [tourFilter, setTourFilter] = useState<string>('ALL');
+  const [dateField, setDateField] = useState<'LAST_BOOKING' | 'REGISTERED'>('LAST_BOOKING');
+  const [dateFromFilter, setDateFromFilter] = useState<string>('');
+  const [dateToFilter, setDateToFilter] = useState<string>('');
+  const [minSpent, setMinSpent] = useState<string>('');
+  const [maxSpent, setMaxSpent] = useState<string>('');
+  const [sortBy, setSortBy] = useState<string>('DEFAULT');
+  const [allBookings, setAllBookings] = useState<Booking[]>([]);
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
   const [customerBookings, setCustomerBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
@@ -48,23 +61,135 @@ export const CustomerManager = () => {
 
   useEffect(() => {
     fetchCustomers();
+    BookingService.getAll()
+      .then(setAllBookings)
+      .catch(err => console.error('Failed to fetch bookings for filters', err));
   }, []);
 
+  const uniqueCountries = useMemo(
+    () => Array.from(new Set(customers.map(c => c.country).filter(Boolean))).sort(),
+    [customers]
+  );
+
+  const customerBookingsMap = useMemo(() => {
+    const map = new Map<string, Booking[]>();
+    allBookings.forEach(b => {
+      const key = String(b.customerId);
+      if (!map.has(key)) map.set(key, []);
+      map.get(key)!.push(b);
+    });
+    return map;
+  }, [allBookings]);
+
+  const uniqueTours = useMemo(
+    () => Array.from(new Set(
+      allBookings.filter(b => b.status !== BookingStatus.CANCELLED).map(b => b.tourTitle)
+    )).sort(),
+    [allBookings]
+  );
+
+  const hasActiveFilters = bookingsFilter !== 'ALL' || activityFilter !== 'ALL' || tripFilter !== 'ALL' ||
+    countryFilter !== 'ALL' || tourFilter !== 'ALL' || dateFromFilter !== '' || dateToFilter !== '' ||
+    minSpent !== '' || maxSpent !== '' || sortBy !== 'DEFAULT';
+
+  const clearFilters = () => {
+    setBookingsFilter('ALL');
+    setActivityFilter('ALL');
+    setTripFilter('ALL');
+    setCountryFilter('ALL');
+    setTourFilter('ALL');
+    setDateFromFilter('');
+    setDateToFilter('');
+    setMinSpent('');
+    setMaxSpent('');
+    setSortBy('DEFAULT');
+  };
+
   useEffect(() => {
+    let result = customers;
+
     if (search) {
       const q = search.toLowerCase();
-      const result = customers.filter(c =>
+      result = result.filter(c =>
         c.firstName.toLowerCase().includes(q) ||
         c.lastName.toLowerCase().includes(q) ||
         c.email.toLowerCase().includes(q) ||
         c.phone.toLowerCase().includes(q) ||
-        c.id.toLowerCase().includes(q)
+        c.id.toLowerCase().includes(q) ||
+        c.city.toLowerCase().includes(q) ||
+        c.country.toLowerCase().includes(q)
       );
-      setFilteredCustomers(result);
-    } else {
-      setFilteredCustomers(customers);
     }
-  }, [search, customers]);
+
+    if (bookingsFilter === 'WITH_BOOKINGS') {
+      result = result.filter(c => c.totalBookings > 0);
+    } else if (bookingsFilter === 'NO_BOOKINGS') {
+      result = result.filter(c => c.totalBookings === 0);
+    } else if (bookingsFilter === 'REPEAT') {
+      result = result.filter(c => c.totalBookings >= 2);
+    }
+
+    if (activityFilter !== 'ALL') {
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - 90);
+      const cutoffStr = cutoff.toISOString().slice(0, 10);
+      result = activityFilter === 'ACTIVE'
+        ? result.filter(c => !!c.lastBookingDate && c.lastBookingDate.slice(0, 10) >= cutoffStr)
+        : result.filter(c => !c.lastBookingDate || c.lastBookingDate.slice(0, 10) < cutoffStr);
+    }
+
+    if (tripFilter !== 'ALL') {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const hasUpcoming = (c: Customer) =>
+        (customerBookingsMap.get(c.id) || []).some(
+          b => b.tripDate >= todayStr && b.status !== BookingStatus.CANCELLED && b.status !== BookingStatus.COMPLETED
+        );
+      result = result.filter(c => (tripFilter === 'UPCOMING') === hasUpcoming(c));
+    }
+
+    if (countryFilter !== 'ALL') {
+      result = result.filter(c => c.country === countryFilter);
+    }
+
+    if (tourFilter !== 'ALL') {
+      result = result.filter(c =>
+        (customerBookingsMap.get(c.id) || []).some(
+          b => b.tourTitle === tourFilter && b.status !== BookingStatus.CANCELLED
+        )
+      );
+    }
+
+    const dateValue = (c: Customer) =>
+      (dateField === 'REGISTERED' ? c.createdDate : c.lastBookingDate) || '';
+    if (dateFromFilter) {
+      result = result.filter(c => dateValue(c).slice(0, 10) >= dateFromFilter);
+    }
+    if (dateToFilter) {
+      result = result.filter(c => dateValue(c).slice(0, 10) <= dateToFilter);
+    }
+
+    if (minSpent !== '') {
+      result = result.filter(c => c.totalSpent >= Number(minSpent));
+    }
+    if (maxSpent !== '') {
+      result = result.filter(c => c.totalSpent <= Number(maxSpent));
+    }
+
+    if (sortBy !== 'DEFAULT') {
+      result = [...result].sort((a, b) => {
+        switch (sortBy) {
+          case 'NAME': return `${a.firstName} ${a.lastName}`.localeCompare(`${b.firstName} ${b.lastName}`);
+          case 'BOOKINGS': return b.totalBookings - a.totalBookings;
+          case 'SPENT': return b.totalSpent - a.totalSpent;
+          case 'RECENT_BOOKING': return (b.lastBookingDate || '').localeCompare(a.lastBookingDate || '');
+          case 'NEWEST': return (b.createdDate || '').localeCompare(a.createdDate || '');
+          default: return 0;
+        }
+      });
+    }
+
+    setFilteredCustomers(result);
+  }, [search, bookingsFilter, activityFilter, tripFilter, countryFilter, tourFilter, dateField, dateFromFilter, dateToFilter, minSpent, maxSpent, sortBy, customers, customerBookingsMap]);
 
   // Pagination over the filtered result set (resets to page 1 when search changes)
   const {
@@ -79,7 +204,7 @@ export const CustomerManager = () => {
     setPerPage,
   } = usePagination(filteredCustomers, {
     perPage: 10,
-    resetDeps: [search],
+    resetDeps: [search, bookingsFilter, activityFilter, tripFilter, countryFilter, tourFilter, dateFromFilter, dateToFilter, minSpent, maxSpent, sortBy],
   });
 
   const handleViewCustomer = async (customer: Customer) => {
@@ -561,17 +686,132 @@ export const CustomerManager = () => {
         <p className="text-gray-600">{t('admin:manageCustomerProfilesDesc')}</p>
       </div>
 
-      {/* Search Bar */}
+      {/* Search & Filters */}
       <div className="mb-6 bg-white p-4 rounded-xl shadow-sm border">
-        <div className="relative mb-4">
-          <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+        <div className="flex flex-wrap gap-3 items-center mb-4">
+          <div className="relative flex-1 min-w-[200px]">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <input
+              type="text"
+              placeholder={t('admin:searchCustomers')}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-10 pr-3 py-2 w-full border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm"
+            />
+          </div>
+
+          {/* Filters */}
+          <select
+            className="border border-gray-300 rounded-lg pl-2.5 pr-8 py-2 text-sm bg-white"
+            value={bookingsFilter}
+            onChange={(e) => setBookingsFilter(e.target.value)}
+          >
+            <option value="ALL">{t('admin:allCustomers')}</option>
+            <option value="WITH_BOOKINGS">{t('admin:withBookings')}</option>
+            <option value="NO_BOOKINGS">{t('admin:noBookings')}</option>
+            <option value="REPEAT">{t('admin:repeatCustomers')}</option>
+          </select>
+          <select
+            className="border border-gray-300 rounded-lg pl-2.5 pr-8 py-2 text-sm bg-white"
+            value={activityFilter}
+            onChange={(e) => setActivityFilter(e.target.value)}
+          >
+            <option value="ALL">{t('admin:allActivity')}</option>
+            <option value="ACTIVE">{t('admin:activeLast90Days')}</option>
+            <option value="INACTIVE">{t('admin:inactive90Days')}</option>
+          </select>
+          <select
+            className="border border-gray-300 rounded-lg pl-2.5 pr-8 py-2 text-sm bg-white"
+            value={tripFilter}
+            onChange={(e) => setTripFilter(e.target.value)}
+          >
+            <option value="ALL">{t('admin:allTrips')}</option>
+            <option value="UPCOMING">{t('admin:upcomingTrip')}</option>
+            <option value="NONE">{t('admin:noUpcomingTrip')}</option>
+          </select>
+          <select
+            className="border border-gray-300 rounded-lg pl-2.5 pr-8 py-2 text-sm bg-white"
+            value={countryFilter}
+            onChange={(e) => setCountryFilter(e.target.value)}
+          >
+            <option value="ALL">{t('admin:allCountries')}</option>
+            {uniqueCountries.map(country => <option key={country} value={country}>{country}</option>)}
+          </select>
+          <select
+            className="border border-gray-300 rounded-lg pl-2.5 pr-8 py-2 text-sm bg-white"
+            value={tourFilter}
+            onChange={(e) => setTourFilter(e.target.value)}
+          >
+            <option value="ALL">{t('admin:allTours')}</option>
+            {uniqueTours.map(tour => <option key={tour} value={tour}>{tour}</option>)}
+          </select>
+
+          {/* Date Range */}
+          <select
+            className="border border-gray-300 rounded-lg pl-2.5 pr-8 py-2 text-sm bg-white"
+            value={dateField}
+            onChange={(e) => setDateField(e.target.value as 'LAST_BOOKING' | 'REGISTERED')}
+          >
+            <option value="LAST_BOOKING">{t('admin:lastBooking')}</option>
+            <option value="REGISTERED">{t('admin:registeredDate')}</option>
+          </select>
           <input
-            type="text"
-            placeholder={t('admin:searchCustomers')}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            type="date"
+            value={dateFromFilter}
+            onChange={(e) => setDateFromFilter(e.target.value)}
+            className="border border-gray-300 rounded-lg px-2 py-2 text-sm w-[130px]"
           />
+          <span className="text-gray-400">{t('admin:to')}</span>
+          <input
+            type="date"
+            value={dateToFilter}
+            onChange={(e) => setDateToFilter(e.target.value)}
+            className="border border-gray-300 rounded-lg px-2 py-2 text-sm w-[130px]"
+          />
+
+          {/* Spend Range */}
+          <input
+            type="number"
+            min="0"
+            placeholder={t('admin:minSpent')}
+            value={minSpent}
+            onChange={(e) => setMinSpent(e.target.value)}
+            className="border border-gray-300 rounded-lg px-2 py-2 text-sm w-[110px]"
+          />
+          <input
+            type="number"
+            min="0"
+            placeholder={t('admin:maxSpent')}
+            value={maxSpent}
+            onChange={(e) => setMaxSpent(e.target.value)}
+            className="border border-gray-300 rounded-lg px-2 py-2 text-sm w-[110px]"
+          />
+
+          {/* Sort */}
+          <select
+            className="border border-gray-300 rounded-lg pl-2.5 pr-8 py-2 text-sm bg-white"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            title={t('admin:sortBy')}
+          >
+            <option value="DEFAULT">{t('admin:sortDefault')}</option>
+            <option value="NAME">{t('admin:sortNameAZ')}</option>
+            <option value="BOOKINGS">{t('admin:sortMostBookings')}</option>
+            <option value="SPENT">{t('admin:sortHighestSpent')}</option>
+            <option value="RECENT_BOOKING">{t('admin:sortRecentBooking')}</option>
+            <option value="NEWEST">{t('admin:sortNewestCustomer')}</option>
+          </select>
+
+          {hasActiveFilters && (
+            <Button
+              onClick={clearFilters}
+              variant="secondary-dark"
+              size="sm"
+              className="text-xs"
+            >
+              {t('admin:clearFilters')}
+            </Button>
+          )}
         </div>
         
         {/* Bulk Actions Toolbar */}

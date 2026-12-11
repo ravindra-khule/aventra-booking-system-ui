@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { UserRole } from '../types';
 import { LogOut, Globe, User as UserIcon, Search, X, ArrowLeft } from 'lucide-react';
 import { ThemeToggle } from '../src/shared/components/ui/ThemeToggle';
+import { useCompanyLogo } from '../src/shared/hooks';
 import Sidebar from './Sidebar';
 import { MobileSidebar, MenuButton } from './MobileSidebar';
 import AdminSearch from './AdminSearch';
@@ -16,6 +17,7 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const logo = useCompanyLogo();
 
   const handleLogin = async (email: string, password: string, role: UserRole) => {
     await login(email, password, role);
@@ -66,7 +68,7 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
                 
                 {/* Logo - visible on mobile when sidebar is hidden */}
                 <div className="lg:hidden">
-                  <img src="/logo.png" alt="Booking by PrismaDot" className="h-8 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
+                  <img src={logo} alt="Booking by PrismaDot" className="h-8 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
                 </div>
               </div>
 

@@ -14,5 +14,6 @@ export { useBulkSelection } from './useBulkSelection';
 export { usePagination } from './usePagination';
 export type { UsePaginationOptions, UsePaginationResult } from './usePagination';
 export { useCurrency } from './useCurrency';
+export { useCompanyLogo } from './useCompanyLogo';
 export { useTheme } from './useTheme';
 export type { Theme } from './useTheme';
