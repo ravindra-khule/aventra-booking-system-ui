@@ -1251,13 +1251,14 @@ body {
 
 /* ========================================
    CUSTOM SELECT CHEVRON
-   The native select dropdown arrow sits flush
-   against the right edge in some browsers and
-   can't be recoloured - hide it and draw an
-   inset chevron that adapts to the theme.
+   Applied to every <select> site-wide. The
+   native dropdown arrow sits flush against the
+   right edge in some browsers and can't be
+   recoloured - hide it and draw an inset
+   chevron that adapts to the theme.
    ======================================== */
 
-.select-chevron {
+select:not([multiple]):not([size]) {
   appearance: none;
   -webkit-appearance: none;
   padding-right: 2.5rem;
@@ -1267,11 +1268,11 @@ body {
   background-size: 1rem;
 }
 
-.select-chevron::-ms-expand {
+select:not([multiple]):not([size])::-ms-expand {
   display: none;
 }
 
-.dark .select-chevron {
+.dark select:not([multiple]):not([size]) {
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
 }
 
