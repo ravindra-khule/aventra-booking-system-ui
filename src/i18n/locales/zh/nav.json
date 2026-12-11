@@ -1,0 +1,16 @@
+{
+  "tours": "旅游",
+  "myPages": "我的页面",
+  "adminPanel": "行政小组",
+  "dashboard": "电线板",
+  "crm": "CRM 预订( B)",
+  "signIn": "签名",
+  "switchGuest": "切换到来宾",
+  "switchAdmin": "Demo: 登录为管理员",
+  "loggedInAs": "登录为",
+  "switchToSwedish": "斯文斯卡( SV) Name",
+  "switchToEnglish": "英语( EN)",
+  "toggleTheme": "切换主题",
+  "lightMode": "轻型模式",
+  "darkMode": "黑暗模式"
+}

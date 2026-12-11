@@ -1,0 +1,26 @@
+{
+  "title": "Demo Login",
+  "subtitle": "Seleccionar papel y login para explorar",
+  "selectRole": "Seleccionar función",
+  "emailAddress": "Dirección de correo electrónico",
+  "password": "Contraseña",
+  "demoMode": "Modo de demostración",
+  "demoModeText": "Credenciales auto-poblar cuando se selecciona un papel. Todas las contraseñas siguen el formato:",
+  "loginAs": "Iniciar sesión",
+  "loggingIn": "Entrando...",
+  "loginFailed": "Iniciar sesión falló. Por favor, inténtalo de nuevo.",
+  "roles": {
+    "superAdmin": "Super Admin",
+    "superAdminDesc": "Acceso completo al sistema - Control del nivel del propietario",
+    "admin": "Admin",
+    "adminDesc": "Acceso administrativo - Administrar operaciones & usuarios",
+    "support": "Apoyo",
+    "supportDesc": "Atención al cliente - Gestión del cliente",
+    "accountant": "Contable",
+    "accountantDesc": "Acceso financiero - Presentación de informes sobre operaciones financieras",
+    "developer": "Desarrollador",
+    "developerDesc": "Acceso técnico - Herramientas de desarrollo de registros de sistemas",
+    "customer": "Invitado / Cliente",
+    "customerDesc": "Vista al cliente - Reservar tours & ver reservas"
+  }
+}

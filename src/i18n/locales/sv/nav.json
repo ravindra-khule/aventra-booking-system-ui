@@ -4,13 +4,13 @@
   "adminPanel": "Adminpanel",
   "dashboard": "Panel",
   "crm": "Bokningar & CRM",
-  "signIn": "Logga in",
-  "switchGuest": "Byt till gäst",
-  "switchAdmin": "Demo: Logga in som Admin",
-  "loggedInAs": "Inloggad som",
+  "signIn": "Logga In",
+  "switchGuest": "Byt Till Gäst",
+  "switchAdmin": "Demo: Logga In Som Admin",
+  "loggedInAs": "Inloggad Som",
   "switchToSwedish": "Svenska (SV)",
   "switchToEnglish": "Engelska (EN)",
-  "toggleTheme": "Växla tema",
-  "lightMode": "Ljust läge",
-  "darkMode": "Mörkt läge"
+  "toggleTheme": "Växla Tema",
+  "lightMode": "Ljust Läge",
+  "darkMode": "Mörkt Läge"
 }

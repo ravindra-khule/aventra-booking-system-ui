@@ -1,0 +1,18 @@
+{
+  "loading": "Wird geladen...",
+  "next": "Weiter",
+  "back": "Zurück",
+  "submit": "Senden",
+  "cancel": "Abbrechen",
+  "pay": "Zahlen",
+  "details": "Details",
+  "close": "Schließen",
+  "processing": "Verarbeitung...",
+  "error": "Fehler",
+  "logout": "Ausloggen",
+  "paginationShowing": "{start}–{end} von {total} Ergebnissen werden angezeigt",
+  "paginationPageOf": "Seite {current} von {total}",
+  "paginationPerPage": "pro Seite",
+  "paginationPrevious": "Vorherige",
+  "paginationNext": "Weiter"
+}

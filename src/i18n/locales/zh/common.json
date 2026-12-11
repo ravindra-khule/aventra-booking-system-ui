@@ -1,0 +1,18 @@
+{
+  "loading": "正在装入...",
+  "next": "下一个",
+  "back": "回来",
+  "submit": "提交",
+  "cancel": "取消",
+  "pay": "报酬",
+  "details": "细节",
+  "close": "关闭",
+  "processing": "正在处理...",
+  "error": "错误",
+  "logout": "注销",
+  "paginationShowing": "显示{total} 的 { start} end} 结果",
+  "paginationPageOf": "页面 {当前} 共}",
+  "paginationPerPage": "每页",
+  "paginationPrevious": "上一个",
+  "paginationNext": "下一个"
+}

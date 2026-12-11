@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CornerDownLeft, Search, SearchX, X } from 'lucide-react';
+import { CornerDownLeft, Globe, Search, SearchX, X } from 'lucide-react';
 import { AdminMenuItem, useAdminMenu } from './adminMenu';
+import { getLanguages, subscribeLanguages, AppLanguage } from '../src/shared/utils/language.utils';
 
 interface SearchResult extends AdminMenuItem {
   category: string | null;
@@ -33,6 +34,10 @@ const AdminSearch: React.FC<AdminSearchProps> = ({ autoFocus = false, onNavigate
   const navigate = useNavigate();
   const { dashboardItem, visibleCategories } = useAdminMenu();
 
+  // All languages (enabled + disabled) - reactive to admin changes
+  const [allLanguages, setAllLanguages] = useState<AppLanguage[]>(() => getLanguages());
+  useEffect(() => subscribeLanguages(() => setAllLanguages(getLanguages())), []);
+
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -47,8 +52,36 @@ const AdminSearch: React.FC<AdminSearchProps> = ({ autoFocus = false, onNavigate
         items.push({ ...item, category: category.label });
       });
     });
+    // Language tab values: every language (enabled AND disabled) findable by
+    // name, native name, code or status; every translation namespace too.
+    const canSeeSettings = visibleCategories.some((c) =>
+      c.items.some((i) => i.path === '/admin/settings/languages')
+    );
+    if (canSeeSettings) {
+      allLanguages.forEach((lang) => {
+        items.push({
+          label: `${lang.name} (${lang.native_name})`,
+          path: '/admin/settings/languages',
+          icon: <Globe className="w-4 h-4" />,
+          keywords: [
+            lang.code,
+            lang.name,
+            lang.native_name,
+            'language',
+            'languages',
+            'translation',
+            'translations',
+            'språk',
+            'översättning',
+            lang.is_enabled ? 'enabled' : 'disabled',
+            lang.is_default ? 'default' : '',
+          ].filter(Boolean),
+          category: t('admin:languages'),
+        });
+      });
+    }
     return items;
-  }, [dashboardItem, visibleCategories]);
+  }, [dashboardItem, visibleCategories, allLanguages, t]);
 
   const trimmedQuery = query.trim();
 
@@ -166,7 +199,7 @@ const AdminSearch: React.FC<AdminSearchProps> = ({ autoFocus = false, onNavigate
             >
               {results.map((result, index) => (
                 <li
-                  key={result.path}
+                  key={`${result.path}::${result.label}`}
                   id={`admin-search-option-${index}`}
                   data-index={index}
                   role="option"

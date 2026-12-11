@@ -3,16 +3,17 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { UserRole } from '../types';
-import { LogOut, Globe, User as UserIcon, Search, X, ArrowLeft } from 'lucide-react';
+import { LogOut, User as UserIcon, Search, X, ArrowLeft } from 'lucide-react';
 import { ThemeToggle } from '../src/shared/components/ui/ThemeToggle';
 import { useCompanyLogo } from '../src/shared/hooks';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import Sidebar from './Sidebar';
 import { MobileSidebar, MenuButton } from './MobileSidebar';
 import AdminSearch from './AdminSearch';
 
 export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
   const { user, logout, login } = useAuth();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
@@ -33,14 +34,6 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
   const handleLogout = () => {
     logout();
     navigate('/');
-  };
-
-  // resolvedLanguage is normalized to 'en' or 'sv' even when the browser reports
-  // regional codes like 'en-US' or 'sv-SE'
-  const isSwedish = (i18n.resolvedLanguage || i18n.language || 'en').startsWith('sv');
-
-  const toggleLanguage = () => {
-    i18n.changeLanguage(isSwedish ? 'en' : 'sv');
   };
 
   return (
@@ -103,15 +96,8 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
                 {/* Theme Toggle */}
                 <ThemeToggle />
 
-                {/* Language Toggle */}
-                <button
-                  onClick={toggleLanguage}
-                  className="btn btn-secondary-dark btn-sm"
-                  title={isSwedish ? t('admin:switchToEnglish') : t('admin:switchToSwedish')}
-                >
-                  <Globe className="h-4 w-4" />
-                  <span className="hidden sm:inline">{isSwedish ? 'SV' : 'EN'}</span>
-                </button>
+                {/* Language Selector */}
+                <LanguageSwitcher />
 
                 {/* User Info */}
                 {user && (

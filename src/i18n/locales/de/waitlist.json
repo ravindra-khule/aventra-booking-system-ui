@@ -1,0 +1,12 @@
+{
+  "title": "Join Waitlist",
+  "infoTitle": "Tour derzeit voll.",
+  "infoText": "Wir werden Sie benachrichtigen, sobald ein Platz verfügbar ist.",
+  "participants": "Zahl der Teilnehmer",
+  "preferredDate": "Bevorzugtes Datum (optional)",
+  "message": "Zusätzliche Meldung (fakultativ)",
+  "messagePlaceholder": "Erzählen Sie uns von Ihren Vorlieben oder Fragen...",
+  "submitBtn": "Antrag einreichen",
+  "successTitle": "Du bist auf der Liste!",
+  "successMessage": "Wir werden Sie benachrichtigen, wenn sich ein Platz für diese Tour öffnet."
+}

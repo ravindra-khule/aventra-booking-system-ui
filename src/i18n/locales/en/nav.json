@@ -5,12 +5,12 @@
   "dashboard": "Dashboard",
   "crm": "CRM & Bookings",
   "signIn": "Sign In",
-  "switchGuest": "Switch to Guest",
-  "switchAdmin": "Demo: Login as Admin",
-  "loggedInAs": "Logged in as",
+  "switchGuest": "Switch To Guest",
+  "switchAdmin": "Demo: Login As Admin",
+  "loggedInAs": "Logged In As",
   "switchToSwedish": "Svenska (SV)",
   "switchToEnglish": "English (EN)",
-  "toggleTheme": "Toggle theme",
+  "toggleTheme": "Toggle Theme",
   "lightMode": "Light Mode",
   "darkMode": "Dark Mode"
 }

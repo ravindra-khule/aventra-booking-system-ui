@@ -1,0 +1,26 @@
+{
+  "title": "Demo Login",
+  "subtitle": "Wählen Sie Rolle und Login zum Erkunden",
+  "selectRole": "Rolle auswählen",
+  "emailAddress": "E-Mail-Adresse",
+  "password": "Passwort",
+  "demoMode": "Demo-Modus",
+  "demoModeText": "Anmeldeinformationen werden automatisch ausgefüllt, wenn Sie eine Rolle auswählen. Alle Passwörter folgen dem Format:",
+  "loginAs": "Login als",
+  "loggingIn": "Anmeldung ...",
+  "loginFailed": "Login ist fehlgeschlagen. Bitte versuchen Sie es noch einmal.",
+  "roles": {
+    "superAdmin": "Super Admin",
+    "superAdminDesc": "Vollständiger Systemzugriff - Owner Level Control",
+    "admin": "Admin",
+    "adminDesc": "Administrativer Zugriff - Verwalten von Operationen & Benutzern",
+    "support": "Unterstützung",
+    "supportDesc": "Kundenbetreuung - Buchungen & Kundenmanagement",
+    "accountant": "Buchhalter",
+    "accountantDesc": "Finanzzugang - Finanzoperationen & Reporting",
+    "developer": "Entwickler",
+    "developerDesc": "Technischer Zugang - Systemprotokolle & Entwicklertools",
+    "customer": "Gast / Kunde",
+    "customerDesc": "Kundenansicht - Touren buchen & Buchungen ansehen"
+  }
+}

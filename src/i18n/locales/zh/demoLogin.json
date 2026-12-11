@@ -1,0 +1,26 @@
+{
+  "title": "演示登录",
+  "subtitle": "选择要探索的角色和登录",
+  "selectRole": "选择角色",
+  "emailAddress": "电子邮件地址",
+  "password": "密码",
+  "demoMode": "演示模式",
+  "demoModeText": "选择角色时会自动进行身份验证。 所有密码都遵循格式 :",
+  "loginAs": "登录为",
+  "loggingIn": "正在登录...",
+  "loginFailed": "登录失败 。 请再试一次.",
+  "roles": {
+    "superAdmin": "超级管理员",
+    "superAdminDesc": "全系统访问 - 所有者级别控制",
+    "admin": "管理员",
+    "adminDesc": "行政访问 - 管理操作和用户",
+    "support": "支助",
+    "supportDesc": "客户支助-预订和客户管理",
+    "accountant": "会计师",
+    "accountantDesc": "资金获取----财务业务和报告",
+    "developer": "开发者",
+    "developerDesc": "技术访问 - 系统日志和开发工具",
+    "customer": "来宾/客户",
+    "customerDesc": "客户视图 - 图书游览和阅览"
+  }
+}
