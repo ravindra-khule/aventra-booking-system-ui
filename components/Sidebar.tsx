@@ -3,11 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LayoutDashboard, ChevronDown, ChevronRight, ArrowLeft } from 'lucide-react';
 import { AdminMenuItem, useAdminMenu } from './adminMenu';
+import { useCompanyLogo } from '../src/shared/hooks';
 
 const Sidebar: React.FC = () => {
   const location = useLocation();
   const { t } = useTranslation();
   const { visibleCategories } = useAdminMenu();
+  const logo = useCompanyLogo();
   const [expandedCategories, setExpandedCategories] = useState<string[]>([
     t('admin:bookings'),
     t('admin:marketing'),
@@ -33,7 +35,7 @@ const Sidebar: React.FC = () => {
     <aside className="w-64 bg-white border-r border-gray-200 min-h-screen flex flex-col">
       {/* Header */}
       <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-        <img src="/logo.png" alt="Booking by PrismaDot" className="h-9 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
+        <img src={logo} alt="Booking by PrismaDot" className="h-9 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
         <p className="text-sm mt-1 text-gray-500 dark:text-gray-400">{t('admin:managementPortal')}</p>
       </div>
 

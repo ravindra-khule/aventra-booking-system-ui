@@ -164,7 +164,7 @@ export const Home = () => {
                   <select
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-lg border-0 text-sm text-gray-900 bg-white"
+                    className="w-full pl-4 py-2.5 rounded-lg border-0 text-sm text-gray-900 bg-white"
                   >
                     <option value="">{t('home:allDestinations')}</option>
                     {destinations.map(d => <option key={d} value={d}>{d}</option>)}
@@ -175,7 +175,7 @@ export const Home = () => {
                   <select
                     value={year}
                     onChange={(e) => setYear(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-lg border-0 text-sm text-gray-900 bg-white"
+                    className="w-full pl-4 py-2.5 rounded-lg border-0 text-sm text-gray-900 bg-white"
                   >
                     <option value="">{t('home:allYears')}</option>
                     {years.map(y => <option key={y} value={y}>{y}</option>)}
@@ -186,7 +186,7 @@ export const Home = () => {
                   <select
                     value={month}
                     onChange={(e) => setMonth(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-lg border-0 text-sm text-gray-900 bg-white"
+                    className="w-full pl-4 py-2.5 rounded-lg border-0 text-sm text-gray-900 bg-white"
                   >
                     <option value="">{t('home:allMonths')}</option>
                     {monthNames.map((name, i) => (
@@ -199,7 +199,7 @@ export const Home = () => {
                   <select
                     value={difficulty}
                     onChange={(e) => setDifficulty(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-lg border-0 text-sm text-gray-900 bg-white"
+                    className="w-full pl-4 py-2.5 rounded-lg border-0 text-sm text-gray-900 bg-white"
                   >
                     <option value="">{t('home:allDifficulties')}</option>
                     {difficulties.map(d => (

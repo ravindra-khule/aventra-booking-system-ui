@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { X, Mail, Lock, Shield, Crown, Headphones, Calculator, Code, User, ChevronDown } from 'lucide-react';
+import { X, Mail, Lock, Shield, Crown, Headphones, Calculator, Code, User } from 'lucide-react';
 import { UserRole } from '../src/shared/types/common.types';
 import { useTranslation } from 'react-i18next';
 
@@ -152,7 +152,7 @@ export const DemoLoginModal: React.FC<DemoLoginModalProps> = ({ isOpen, onClose,
               <select
                 value={selectedRole.role}
                 onChange={(e) => handleRoleChange(e.target.value)}
-                className="w-full px-4 py-3 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent appearance-none bg-white cursor-pointer"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent bg-white cursor-pointer"
               >
                 {roleOptions.map((role) => (
                   <option key={role.role} value={role.role}>
@@ -160,7 +160,6 @@ export const DemoLoginModal: React.FC<DemoLoginModalProps> = ({ isOpen, onClose,
                   </option>
                 ))}
               </select>
-              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
             </div>
           </div>
 

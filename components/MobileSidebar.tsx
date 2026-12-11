@@ -10,6 +10,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { AdminMenuItem, useAdminMenu } from './adminMenu';
+import { useCompanyLogo } from '../src/shared/hooks';
 
 interface MobileSidebarProps {
   isOpen: boolean;
@@ -20,6 +21,7 @@ const MobileSidebar: React.FC<MobileSidebarProps> = ({ isOpen, onClose }) => {
   const location = useLocation();
   const { t } = useTranslation();
   const { visibleCategories } = useAdminMenu();
+  const logo = useCompanyLogo();
   const [expandedCategories, setExpandedCategories] = useState<string[]>([
     t('admin:bookings'),
     t('admin:marketing'),
@@ -56,7 +58,7 @@ const MobileSidebar: React.FC<MobileSidebarProps> = ({ isOpen, onClose }) => {
         {/* Header */}
         <div className="p-6 border-b border-gray-200 flex items-center justify-between">
           <div>
-            <img src="/logo.png" alt="Booking by PrismaDot" className="h-9 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
+            <img src={logo} alt="Booking by PrismaDot" className="h-9 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t('admin:managementPortal')}</p>
           </div>
           <button

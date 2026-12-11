@@ -6,9 +6,11 @@ import { UserRole } from '../types';
 import { Menu, X, User as UserIcon, LogOut, Globe, LayoutDashboard } from 'lucide-react';
 import { DemoLoginModal } from './DemoLoginModal';
 import { ThemeToggle } from '../src/shared/components/ui/ThemeToggle';
+import { useCompanyLogo } from '../src/shared/hooks';
 
 export const Layout = ({ children }: { children?: React.ReactNode }) => {
   const { user, logout, login, isAdmin } = useAuth();
+  const logo = useCompanyLogo();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -60,7 +62,7 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
           <div className="flex justify-between h-16">
             <div className="flex">
               <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => navigate('/')}>
-                <img src="/logo.png" alt="Booking by PrismaDot" className="h-10 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
+                <img src={logo} alt="Booking by PrismaDot" className="h-10 w-auto rounded-md dark:bg-white dark:px-2 dark:py-1" />
               </div>
               <div className="hidden sm:ml-6 sm:flex sm:space-x-8">
                 {user?.role === UserRole.CUSTOMER && (
@@ -188,7 +190,7 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
         <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <img src="/logo.png" alt="Booking by PrismaDot" className="h-9 w-auto mb-4 rounded-md bg-white dark:bg-white px-2 py-1" />
+              <img src={logo} alt="Booking by PrismaDot" className="h-9 w-auto mb-4 rounded-md bg-white dark:bg-white px-2 py-1" />
               <p className="text-sm" style={{ color: '#9ca3af' }}>
                 {t('footer:tagline')}
               </p>

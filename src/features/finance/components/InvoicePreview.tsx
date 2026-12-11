@@ -6,6 +6,7 @@ import React, { useRef } from 'react';
 import { Download, Send, X, Printer } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Invoice } from '../types/invoice.types';
+import { useCompanyLogo } from '../../../shared/hooks';
 
 interface InvoicePreviewProps {
   invoice: Invoice;
@@ -21,6 +22,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
   onDownload,
 }) => {
   const { t } = useTranslation('admin');
+  const logo = useCompanyLogo();
   const printRef = useRef<HTMLDivElement>(null);
 
   const formatCurrency = (amount: number) => {
@@ -90,7 +92,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
           <div className="max-w-3xl mx-auto bg-white">
             {/* Company Header */}
             <div className="mb-8">
-              <img src="/logo.png" alt={t('financePage.invoices.preview.logoAlt')} className="h-12 w-auto mb-2" />
+              <img src={logo} alt={t('financePage.invoices.preview.logoAlt')} className="h-12 w-auto mb-2" />
               <p className="text-gray-600">{t('financePage.invoices.preview.tagline')}</p>
             </div>
 
