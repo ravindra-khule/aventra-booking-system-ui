@@ -7,11 +7,12 @@ import { Menu, X, User as UserIcon, LogOut, Globe, LayoutDashboard } from 'lucid
 import { DemoLoginModal } from './DemoLoginModal';
 import { ThemeToggle } from '../src/shared/components/ui/ThemeToggle';
 import { useCompanyLogo } from '../src/shared/hooks';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 export const Layout = ({ children }: { children?: React.ReactNode }) => {
   const { user, logout, login, isAdmin } = useAuth();
   const logo = useCompanyLogo();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const [showLoginModal, setShowLoginModal] = React.useState(false);
@@ -46,14 +47,6 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
     navigate('/');
   };
 
-  // resolvedLanguage is normalized to 'en' or 'sv' even when the browser reports
-  // regional codes like 'en-US' or 'sv-SE'
-  const isSwedish = (i18n.resolvedLanguage || i18n.language || 'en').startsWith('sv');
-
-  const toggleLanguage = () => {
-    i18n.changeLanguage(isSwedish ? 'en' : 'sv');
-  };
-
   return (
     <div className="min-h-screen flex flex-col">
       {/* Navigation */}
@@ -85,15 +78,8 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
                {/* Theme Toggle */}
                <ThemeToggle />
 
-               {/* Language Toggle */}
-               <button 
-                 onClick={toggleLanguage}
-                 className="btn btn-secondary-dark btn-sm"
-                 title={isSwedish ? t('admin:switchToEnglish') : t('admin:switchToSwedish')}
-               >
-                 <Globe className="h-4 w-4" />
-                 <span className="font-semibold">{isSwedish ? 'SV' : 'EN'}</span>
-               </button>
+               {/* Language Selector */}
+               <LanguageSwitcher />
 
                {user ? (
                  <div className="flex items-center space-x-3">
@@ -141,13 +127,10 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
                   {t('nav:adminPanel')}
                 </Link>
               )}
-              <button 
-                onClick={toggleLanguage} 
-                className="w-full text-left border-transparent border-l-4 pl-3 pr-4 py-2 text-base font-medium flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400"
-              >
+              <div className="flex items-center gap-2 pl-3 pt-2 text-base font-medium text-gray-500 dark:text-gray-400">
                 <Globe className="h-4 w-4" />
-                {isSwedish ? t('nav:switchToEnglish') : t('nav:switchToSwedish')}
-              </button>
+              </div>
+              <LanguageSwitcher variant="inline" />
               <div className="border-transparent border-l-4 pl-3 pr-4 py-2">
                 <ThemeToggle />
               </div>

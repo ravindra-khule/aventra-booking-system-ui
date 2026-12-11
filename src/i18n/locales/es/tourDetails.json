@@ -1,0 +1,21 @@
+{
+  "about": "Sobre esta aventura",
+  "highlights": "Aspectos destacados",
+  "itinerary": "Itinerario",
+  "day": "Día",
+  "bookCardTitle": "Reserve este tour",
+  "nextDeparture": "Siguiente Salida",
+  "securePayment": "Pago seguro vía Stripe",
+  "freeCancel": "Cancelación gratuita hasta 30 días",
+  "bookNow": "Reserva ahora",
+  "startingFrom": "Empezando desde",
+  "maxPeople": "Max 12 personas",
+  "guideIncluded": "Guía profesional incluida",
+  "fullyBooked": "Completamente reservado",
+  "fullyBookedInfo": "Este tour está actualmente lleno.",
+  "joinWaitlistInfo": "Únete a nuestra lista de espera para ser notificado si un lugar está disponible.",
+  "joinWaitlist": "Join Waitlist",
+  "tourNotFound": "Tour no encontrado",
+  "meetYourGuide": "Conoce a tu guía",
+  "languages": "Idiomas"
+}

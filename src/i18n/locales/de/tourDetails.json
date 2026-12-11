@@ -1,0 +1,21 @@
+{
+  "about": "Über dieses Abenteuer",
+  "highlights": "Highlights",
+  "itinerary": "Reiseroute",
+  "day": "Tag",
+  "bookCardTitle": "Buchen Sie diese Tour",
+  "nextDeparture": "Nächster Abflug",
+  "securePayment": "Sichere Zahlung über Stripe",
+  "freeCancel": "Kostenlose Stornierung bis zu 30 Tagen",
+  "bookNow": "Jetzt Buchen",
+  "startingFrom": "Beginnend mit",
+  "maxPeople": "Max 12 Personen",
+  "guideIncluded": "Professioneller Guide inklusive",
+  "fullyBooked": "Voll ausgebucht",
+  "fullyBookedInfo": "Diese Tour ist derzeit voll.",
+  "joinWaitlistInfo": "Treten sie unserer warteliste bei, um benachrichtigt zu werden, wenn ein platz verfügbar wird.",
+  "joinWaitlist": "Join Waitlist",
+  "tourNotFound": "Tour nicht gefunden",
+  "meetYourGuide": "Treffen Sie Ihren Guide",
+  "languages": "Sprachen"
+}

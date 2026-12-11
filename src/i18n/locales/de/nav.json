@@ -1,0 +1,16 @@
+{
+  "tours": "Touren",
+  "myPages": "Meine Seiten",
+  "adminPanel": "Admin Panel",
+  "dashboard": "Dashboard",
+  "crm": "CRM & Buchungen",
+  "signIn": "Zeichen",
+  "switchGuest": "Wechsel Zu Gast",
+  "switchAdmin": "Demo: Login Als Admin",
+  "loggedInAs": "Angemeldet Als",
+  "switchToSwedish": "Svenska (SV)",
+  "switchToEnglish": "Englisch (EN)",
+  "toggleTheme": "Toggle-Thema",
+  "lightMode": "Lichtmodus",
+  "darkMode": "Dunkelmodus"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Join Waitlist",
+  "infoTitle": "Tour actualmente lleno.",
+  "infoText": "Te avisamos en cuanto esté disponible.",
+  "participants": "Número de participantes",
+  "preferredDate": "Fecha preferida (opcional)",
+  "message": "Mensaje adicional (opcional)",
+  "messagePlaceholder": "Háblanos de tus preferencias o preguntas...",
+  "submitBtn": "Solicitud",
+  "successTitle": "¡Estás en la lista!",
+  "successMessage": "Te avisamos si se abre un lugar para esta gira."
+}
