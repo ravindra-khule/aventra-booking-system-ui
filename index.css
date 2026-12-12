@@ -39,10 +39,16 @@
   --component-padding-lg: var(--spacing-lg);  /* 24px */
 
   /* Brand Color Variables - Updated for Client Theme */
+  /* These can be overridden at runtime by Admin > Settings > Branding
+     (custom brand colors injected via #aventra-brand-theme <style>) */
   --color-primary: #ff1b00;           /* Primary Red */
   --color-primary-hover: #e61800;     /* Darker Red for hover */
   --color-secondary: #000000;         /* Black */
+  --color-secondary-hover: #1a1a1a;   /* Lighter black for hover */
   --color-tertiary: #ffffff;          /* White */
+  --color-accent: #f59e0b;            /* Accent (amber) */
+  --color-btn-primary-text: #ffffff;  /* Text on primary buttons */
+  --brand-primary-rgb: 255 27 0;      /* Primary as RGB channels for rgba() */
   
   /* Background Colors */
   --color-bg-primary: #ffffff;
@@ -1526,7 +1532,7 @@ li {
   line-height: 23px;
   letter-spacing: 0.5px;
   background-color: var(--color-primary);
-  color: var(--color-tertiary);
+  color: var(--color-btn-primary-text, var(--color-tertiary));
   border-radius: var(--radius-xl);
   padding: 7px 25px;
 }
@@ -1534,7 +1540,7 @@ li {
 .btn-primary:hover:not(:disabled) {
   background-color: var(--color-primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(255, 27, 0, 0.3);
+  box-shadow: 0 4px 12px rgb(var(--brand-primary-rgb, 255 27 0) / 0.3);
 }
 
 .btn-primary:active:not(:disabled) {
@@ -1595,7 +1601,7 @@ li {
 }
 
 .btn-tertiary:hover:not(:disabled) {
-  background-color: #1a1a1a;
+  background-color: var(--color-secondary-hover, #1a1a1a);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
@@ -1702,11 +1708,13 @@ textarea:focus-visible {
 .text-primary { color: var(--color-primary); }
 .text-secondary { color: var(--color-secondary); }
 .text-tertiary { color: var(--color-tertiary); }
+.text-accent { color: var(--color-accent); }
 .text-muted { color: var(--color-text-muted); }
 
 /* Background Colors */
 .bg-primary { background-color: var(--color-primary); }
 .bg-secondary { background-color: var(--color-bg-secondary); }
+.bg-accent { background-color: var(--color-accent); }
 .bg-dark { background-color: var(--color-bg-dark); }
 .bg-light { background-color: var(--color-bg-primary); }
 
@@ -1724,6 +1732,7 @@ textarea:focus-visible {
 /* Border Colors */
 .border-primary { border-color: var(--color-primary); }
 .border-secondary { border-color: var(--color-border); }
+.border-accent { border-color: var(--color-accent); }
 
 /* ========================================
    ADMIN DASHBOARD SPECIFIC STYLES

@@ -21,7 +21,7 @@ const highlightMatch = (text: string, query: string) => {
   return (
     <>
       {text.slice(0, index)}
-      <span className="font-semibold" style={{ color: '#ff1b00' }}>
+      <span className="font-semibold" style={{ color: 'var(--color-primary)' }}>
         {text.slice(index, index + query.length)}
       </span>
       {text.slice(index + query.length)}
@@ -211,12 +211,12 @@ const AdminSearch: React.FC<AdminSearchProps> = ({ autoFocus = false, onNavigate
                     onMouseEnter={() => setActiveIndex(index)}
                     className="w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors"
                     style={
-                      index === activeIndex ? { backgroundColor: 'rgba(255,27,0,0.1)' } : undefined
+                      index === activeIndex ? { backgroundColor: 'rgb(var(--brand-primary-rgb, 255 27 0) / 0.1)' } : undefined
                     }
                   >
                     <span
                       className="flex-shrink-0"
-                      style={{ color: index === activeIndex ? '#ff1b00' : 'var(--color-text-muted)' }}
+                      style={{ color: index === activeIndex ? 'var(--color-primary)' : 'var(--color-text-muted)' }}
                     >
                       {result.icon}
                     </span>

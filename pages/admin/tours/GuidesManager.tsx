@@ -198,7 +198,7 @@ export const GuidesManager: React.FC = () => {
                           <img src={guide.photoUrl} alt={guide.name} className="w-10 h-10 rounded-full object-cover" />
                         ) : (
                           <div className="w-10 h-10 rounded-full bg-red-50 dark:bg-red-500/15 flex items-center justify-center">
-                            <UserRound className="w-5 h-5" style={{ color: '#ff1b00' }} />
+                            <UserRound className="w-5 h-5" style={{ color: 'var(--color-primary)' }} />
                           </div>
                         )}
                         <div>

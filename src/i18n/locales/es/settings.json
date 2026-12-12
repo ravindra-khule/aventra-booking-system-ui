@@ -1,4 +1,47 @@
 {
+  "branding": {
+    "title": "Tema de marca",
+    "subtitle": "Personalice los colores del sistema de reservas para que coincidan con la marca de su sitio web. Funciona junto con el modo claro y oscuro.",
+    "enable": "Activar colores de marca personalizados",
+    "samplePreset": "Cargar paleta de ejemplo",
+    "reset": "Restablecer a predeterminado",
+    "accentSection": "Colores de acento de la marca",
+    "accentSectionHint": "Se aplica en modo claro y oscuro.",
+    "surfaceSection": "Superficies, texto y bordes",
+    "surfaceSectionHint": "Se aplica en modo claro. El modo oscuro conserva su paleta de contraste optimizada.",
+    "fields": {
+      "primary": "Color primario",
+      "secondary": "Color secundario",
+      "accent": "Color de acento",
+      "buttonText": "Color de texto del botón",
+      "background": "Fondo de página",
+      "backgroundAlt": "Fondo de sección",
+      "surface": "Tarjeta / superficie",
+      "textPrimary": "Texto primario",
+      "textMuted": "Texto atenuado",
+      "border": "Color de borde"
+    },
+    "preview": {
+      "title": "Vista previa",
+      "sitePreview": "Vista previa en el sitio",
+      "stopSitePreview": "Detener vista previa",
+      "hint": "La tarjeta de abajo siempre refleja sus colores de borrador. \"Vista previa en el sitio\" los aplica temporalmente en toda la interfaz hasta que guarde o salga de esta página.",
+      "tours": "Tours",
+      "about": "Acerca de",
+      "contact": "Contacto",
+      "cardTitle": "Aventura de auroras boreales",
+      "cardSub": "24 dic – 28 dic · 8 invitados",
+      "inputPlaceholder": "Nombre completo",
+      "bookNow": "Reservar ahora",
+      "details": "Detalles",
+      "badge": "Más vendido",
+      "alert": "¡Solo quedan 3 plazas en esta salida!"
+    },
+    "save": "Guardar cambios",
+    "saved": "Colores de marca guardados.",
+    "saveError": "No se pudo guardar. Inténtelo de nuevo.",
+    "unsaved": "Cambios sin guardar"
+  },
   "company": {
     "title": "Company Information",
     "subtitle": "Manage your company profile, contact details, and business settings",
