@@ -239,7 +239,7 @@ export const Home = () => {
             )}
             {loading ? (
               <div className="flex justify-center items-center h-64">
-                <Loader2 className="h-10 w-10 animate-spin" style={{ color: '#ff1b00' }} />
+                <Loader2 className="h-10 w-10 animate-spin" style={{ color: 'var(--color-primary)' }} />
               </div>
             ) : filteredTours.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-64 text-center rounded-xl border" style={{ borderColor: 'var(--color-border)', backgroundColor: 'var(--color-surface)' }}>
@@ -315,7 +315,7 @@ export const Home = () => {
                     <Link 
                       to={`/tour/${tour.id}`} 
                       className="inline-flex items-center font-semibold"
-                      style={{ color: '#ff1b00' }}
+                      style={{ color: 'var(--color-primary)' }}
                     >
                       {t('common:details')} <ArrowRight className="h-4 w-4 ml-1" />
                     </Link>
@@ -357,13 +357,13 @@ export const Home = () => {
                   {member.photoUrl ? (
                     <img src={member.photoUrl} alt={member.name} className="w-24 h-24 rounded-full object-cover mx-auto mb-4" />
                   ) : (
-                    <div className="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ backgroundColor: 'rgba(255,27,0,0.12)' }}>
-                      <UserRound className="w-10 h-10" style={{ color: '#ff1b00' }} />
+                    <div className="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ backgroundColor: 'rgb(var(--brand-primary-rgb, 255 27 0) / 0.12)' }}>
+                      <UserRound className="w-10 h-10" style={{ color: 'var(--color-primary)' }} />
                     </div>
                   )}
                   <h3 className="font-bold" style={{ color: 'var(--color-text-primary)' }}>{member.name}</h3>
                   {member.role && (
-                    <p className="text-sm font-medium" style={{ color: '#ff1b00' }}>{member.role}</p>
+                    <p className="text-sm font-medium" style={{ color: 'var(--color-primary)' }}>{member.role}</p>
                   )}
                   {member.bio && (
                     <p className="text-sm mt-2 line-clamp-3" style={{ color: 'var(--color-text-muted)' }}>{member.bio}</p>

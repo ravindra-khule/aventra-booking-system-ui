@@ -1,4 +1,47 @@
 {
+  "branding": {
+    "title": "Varumärkestema",
+    "subtitle": "Anpassa bokningssystemets färger så att de matchar din webbplats varumärke. Fungerar tillsammans med ljust och mörkt läge.",
+    "enable": "Aktivera anpassade varumärkesfärger",
+    "samplePreset": "Ladda exempelpalett",
+    "reset": "Återställ till standard",
+    "accentSection": "Varumärkets accentfärger",
+    "accentSectionHint": "Tillämpas i både ljust och mörkt läge.",
+    "surfaceSection": "Ytor, text och kanter",
+    "surfaceSectionHint": "Tillämpas i ljust läge. Mörkt läge behåller sin optimerade kontrastpalett.",
+    "fields": {
+      "primary": "Primärfärg",
+      "secondary": "Sekundärfärg",
+      "accent": "Accentfärg",
+      "buttonText": "Knapptextfärg",
+      "background": "Sidbakgrund",
+      "backgroundAlt": "Sektionsbakgrund",
+      "surface": "Kort / yta",
+      "textPrimary": "Primär text",
+      "textMuted": "Dämpad text",
+      "border": "Kantfärg"
+    },
+    "preview": {
+      "title": "Förhandsvisning",
+      "sitePreview": "Förhandsgranska på sidan",
+      "stopSitePreview": "Stoppa förhandsvisning",
+      "hint": "Kortet nedan visar alltid dina utkastfärger. \"Förhandsgranska på sidan\" tillämpar dem tillfälligt i hela gränssnittet tills du sparar eller lämnar sidan.",
+      "tours": "Turer",
+      "about": "Om oss",
+      "contact": "Kontakt",
+      "cardTitle": "Norrskensäventyr",
+      "cardSub": "24 dec – 28 dec · 8 gäster",
+      "inputPlaceholder": "Fullständigt namn",
+      "bookNow": "Boka nu",
+      "details": "Detaljer",
+      "badge": "Bästsäljare",
+      "alert": "Bara 3 platser kvar på denna avgång!"
+    },
+    "save": "Spara ändringar",
+    "saved": "Varumärkesfärger sparade.",
+    "saveError": "Det gick inte att spara. Försök igen.",
+    "unsaved": "Osparade ändringar"
+  },
   "company": {
     "title": "Företagsinformation",
     "subtitle": "Hantera företagsprofil, kontaktuppgifter och företagsinställningar",

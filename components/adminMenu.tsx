@@ -29,6 +29,7 @@ import {
   FileBarChart,
   CreditCard,
   Globe,
+  Palette,
 } from 'lucide-react';
 
 export interface AdminMenuItem {
@@ -235,6 +236,12 @@ export const useAdminMenu = () => {
             path: '/admin/settings/payment',
             icon: <CreditCard className="w-4 h-4" />,
             keywords: ['payment', 'stripe', 'betalningsuppgifter'],
+          },
+          {
+            label: t('admin:branding'),
+            path: '/admin/settings/branding',
+            icon: <Palette className="w-4 h-4" />,
+            keywords: ['branding', 'brand', 'theme', 'colors', 'varumärke', 'färger'],
           },
           {
             label: t('admin:languages'),

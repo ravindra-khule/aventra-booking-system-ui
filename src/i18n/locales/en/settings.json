@@ -1,4 +1,47 @@
 {
+  "branding": {
+    "title": "Brand Theme",
+    "subtitle": "Customize the booking system colors to match your website branding. Works alongside Light and Dark mode.",
+    "enable": "Enable custom brand colors",
+    "samplePreset": "Load sample palette",
+    "reset": "Reset to default",
+    "accentSection": "Brand accent colors",
+    "accentSectionHint": "Applied in both Light and Dark mode.",
+    "surfaceSection": "Surfaces, text & borders",
+    "surfaceSectionHint": "Applied in Light mode. Dark mode keeps its optimized contrast palette.",
+    "fields": {
+      "primary": "Primary color",
+      "secondary": "Secondary color",
+      "accent": "Accent color",
+      "buttonText": "Button text color",
+      "background": "Page background",
+      "backgroundAlt": "Section background",
+      "surface": "Card / surface",
+      "textPrimary": "Primary text",
+      "textMuted": "Muted text",
+      "border": "Border color"
+    },
+    "preview": {
+      "title": "Live preview",
+      "sitePreview": "Preview on site",
+      "stopSitePreview": "Stop site-wide preview",
+      "hint": "The card below always reflects your draft colors. \"Preview on site\" temporarily applies them across the whole UI until you save or leave this page.",
+      "tours": "Tours",
+      "about": "About",
+      "contact": "Contact",
+      "cardTitle": "Northern Lights Adventure",
+      "cardSub": "Dec 24 – Dec 28 · 8 guests",
+      "inputPlaceholder": "Full name",
+      "bookNow": "Book Now",
+      "details": "Details",
+      "badge": "Best seller",
+      "alert": "Only 3 seats left on this departure!"
+    },
+    "save": "Save changes",
+    "saved": "Brand colors saved.",
+    "saveError": "Failed to save. Please try again.",
+    "unsaved": "Unsaved changes"
+  },
   "company": {
     "title": "Company Information",
     "subtitle": "Manage your company profile, contact details, and business settings",

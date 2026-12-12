@@ -109,7 +109,7 @@ export const AdminLayout = ({ children }: { children?: React.ReactNode }) => {
                     
                     {/* User Avatar - hidden on phones to keep the header from overflowing */}
                     <div className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center bg-red-50 dark:bg-red-500/15">
-                      <UserIcon className="w-4 h-4" style={{ color: '#ff1b00' }} />
+                      <UserIcon className="w-4 h-4" style={{ color: 'var(--color-primary)' }} />
                     </div>
 
                     {/* Logout Button */}

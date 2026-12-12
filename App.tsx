@@ -32,10 +32,12 @@ import { EmailSettings } from './pages/admin/settings/EmailSettings';
 import { Logs } from './pages/admin/settings/components/Logs';
 import { StripePaymentSettings } from './pages/admin/settings/StripeSettings';
 import { LanguageSettings } from './pages/admin/settings/LanguageSettings';
+import { BrandSettings } from './pages/admin/settings/BrandSettings';
 import { MyPages } from './pages/MyPages';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './src/shared/context/ToastContext';
 import { ThemeProvider } from './src/shared/context/ThemeContext';
+import { BrandThemeProvider } from './src/shared/context/BrandThemeContext';
 import { ensureCurrencyLoaded } from './src/shared/services/currency.service';
 import { UserRole } from './types';
 
@@ -218,6 +220,11 @@ const AppRoutes = () => {
                     <AdminLayout><StripePaymentSettings /></AdminLayout>
                 </ProtectedRoute>
             } />
+            <Route path="/admin/settings/branding" element={
+                <ProtectedRoute requiredRole={UserRole.ADMIN}>
+                    <AdminLayout><BrandSettings /></AdminLayout>
+                </ProtectedRoute>
+            } />
             <Route path="/admin/settings/languages" element={
                 <ProtectedRoute requiredRole={UserRole.ADMIN}>
                     <AdminLayout><LanguageSettings /></AdminLayout>
@@ -243,14 +250,16 @@ function App() {
 
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <ToastProvider>
-          <Router>
-              <ScrollToTop />
-              <AppRoutes />
-          </Router>
-        </ToastProvider>
-      </AuthProvider>
+      <BrandThemeProvider>
+        <AuthProvider>
+          <ToastProvider>
+            <Router>
+                <ScrollToTop />
+                <AppRoutes />
+            </Router>
+          </ToastProvider>
+        </AuthProvider>
+      </BrandThemeProvider>
     </ThemeProvider>
   );
 }

@@ -124,12 +124,12 @@ export const TourDetails = () => {
 
           <section>
             <h3 className="text-xl font-bold mb-4" style={{ color: 'var(--color-text-primary)' }}>{t('tourDetails:itinerary')}</h3>
-            <div className="border-l-2 pl-8 space-y-8" style={{ borderColor: 'rgba(255,27,0,0.25)' }}>
+            <div className="border-l-2 pl-8 space-y-8" style={{ borderColor: 'rgb(var(--brand-primary-rgb, 255 27 0) / 0.25)' }}>
                {/* Mock Itinerary */}
                {[1, 2, 3].map((day) => (
                  <div key={day} className="relative">
-                   <div className="absolute -left-[41px] p-1.5 rounded-full border-4" style={{ backgroundColor: 'rgba(255,27,0,0.15)', borderColor: 'var(--color-surface)' }}>
-                      <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#ff1b00' }}></div>
+                   <div className="absolute -left-[41px] p-1.5 rounded-full border-4" style={{ backgroundColor: 'rgb(var(--brand-primary-rgb, 255 27 0) / 0.15)', borderColor: 'var(--color-surface)' }}>
+                      <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'var(--color-primary)' }}></div>
                    </div>
                    <h4 className="font-bold" style={{ color: 'var(--color-text-primary)' }}>{t('tourDetails:day')} {day}</h4>
                    <p className="text-sm mt-1" style={{ color: 'var(--color-text-muted)' }}>Hiking through the valley, setting up camp, and dinner by the fire.</p>
@@ -145,14 +145,14 @@ export const TourDetails = () => {
                 {tour.guide.photoUrl ? (
                   <img src={tour.guide.photoUrl} alt={tour.guide.name} className="w-20 h-20 rounded-full object-cover flex-shrink-0" />
                 ) : (
-                  <div className="w-20 h-20 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(255,27,0,0.12)' }}>
-                    <UserRound className="w-9 h-9" style={{ color: '#ff1b00' }} />
+                  <div className="w-20 h-20 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgb(var(--brand-primary-rgb, 255 27 0) / 0.12)' }}>
+                    <UserRound className="w-9 h-9" style={{ color: 'var(--color-primary)' }} />
                   </div>
                 )}
                 <div>
                   <h4 className="font-bold text-lg" style={{ color: 'var(--color-text-primary)' }}>{tour.guide.name}</h4>
                   {tour.guide.title && (
-                    <p className="text-sm font-medium mb-1" style={{ color: '#ff1b00' }}>{tour.guide.title}</p>
+                    <p className="text-sm font-medium mb-1" style={{ color: 'var(--color-primary)' }}>{tour.guide.title}</p>
                   )}
                   {tour.guide.languages && tour.guide.languages.length > 0 && (
                     <p className="text-xs mb-2" style={{ color: 'var(--color-text-muted)' }}>

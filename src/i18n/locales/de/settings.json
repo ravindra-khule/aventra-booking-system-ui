@@ -1,4 +1,47 @@
 {
+  "branding": {
+    "title": "Markenthema",
+    "subtitle": "Passen Sie die Farben des Buchungssystems an das Branding Ihrer Website an. Funktioniert zusammen mit dem Hell- und Dunkelmodus.",
+    "enable": "Benutzerdefinierte Markenfarben aktivieren",
+    "samplePreset": "Beispielpalette laden",
+    "reset": "Auf Standard zurücksetzen",
+    "accentSection": "Marken-Akzentfarben",
+    "accentSectionHint": "Wird im Hell- und Dunkelmodus angewendet.",
+    "surfaceSection": "Oberflächen, Text und Rahmen",
+    "surfaceSectionHint": "Wird im Hellmodus angewendet. Der Dunkelmodus behält seine optimierte Kontrastpalette.",
+    "fields": {
+      "primary": "Primärfarbe",
+      "secondary": "Sekundärfarbe",
+      "accent": "Akzentfarbe",
+      "buttonText": "Schaltflächentextfarbe",
+      "background": "Seitenhintergrund",
+      "backgroundAlt": "Abschnittshintergrund",
+      "surface": "Karte / Oberfläche",
+      "textPrimary": "Primärer Text",
+      "textMuted": "Gedämpfter Text",
+      "border": "Rahmenfarbe"
+    },
+    "preview": {
+      "title": "Live-Vorschau",
+      "sitePreview": "Auf der Seite anzeigen",
+      "stopSitePreview": "Vorschau beenden",
+      "hint": "Die Karte unten zeigt immer Ihre Entwurfsfarben. \"Auf der Seite anzeigen\" wendet sie vorübergehend auf die gesamte Oberfläche an, bis Sie speichern oder die Seite verlassen.",
+      "tours": "Touren",
+      "about": "Über uns",
+      "contact": "Kontakt",
+      "cardTitle": "Polarlicht-Abenteuer",
+      "cardSub": "24. Dez – 28. Dez · 8 Gäste",
+      "inputPlaceholder": "Vollständiger Name",
+      "bookNow": "Jetzt buchen",
+      "details": "Details",
+      "badge": "Bestseller",
+      "alert": "Nur noch 3 Plätze bei dieser Abfahrt verfügbar!"
+    },
+    "save": "Änderungen speichern",
+    "saved": "Markenfarben gespeichert.",
+    "saveError": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "unsaved": "Ungespeicherte Änderungen"
+  },
   "company": {
     "title": "Unternehmensinformationen",
     "subtitle": "Verwalten Sie Ihr Unternehmensprofil, Ihre Kontaktdaten und Geschäftseinstellungen",

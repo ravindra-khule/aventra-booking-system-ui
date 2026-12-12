@@ -240,6 +240,7 @@ export const SettingsService = {
 // Settings categories
 export const SETTINGS_CATEGORIES = {
   COMPANY: 'Company',
+  BRANDING: 'Branding',
   EMAIL: 'Email',
   PAYMENT: 'Payment',
   INTEGRATION: 'Integration',

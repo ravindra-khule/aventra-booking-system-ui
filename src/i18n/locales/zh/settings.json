@@ -1,4 +1,47 @@
 {
+  "branding": {
+    "title": "品牌主题",
+    "subtitle": "自定义预订系统颜色以匹配您网站的品牌形象。可与浅色和深色模式同时使用。",
+    "enable": "启用自定义品牌颜色",
+    "samplePreset": "加载示例调色板",
+    "reset": "重置为默认",
+    "accentSection": "品牌强调色",
+    "accentSectionHint": "在浅色和深色模式下均适用。",
+    "surfaceSection": "表面、文本和边框",
+    "surfaceSectionHint": "在浅色模式下应用。深色模式保留其优化的对比度调色板。",
+    "fields": {
+      "primary": "主色",
+      "secondary": "辅助色",
+      "accent": "强调色",
+      "buttonText": "按钮文字颜色",
+      "background": "页面背景",
+      "backgroundAlt": "区块背景",
+      "surface": "卡片 / 表面",
+      "textPrimary": "主要文本",
+      "textMuted": "次要文本",
+      "border": "边框颜色"
+    },
+    "preview": {
+      "title": "实时预览",
+      "sitePreview": "在网站上预览",
+      "stopSitePreview": "停止预览",
+      "hint": "下方卡片始终显示您的草稿颜色。“在网站上预览”会将它们临时应用到整个界面，直到您保存或离开此页面。",
+      "tours": "旅行",
+      "about": "关于我们",
+      "contact": "联系我们",
+      "cardTitle": "北极光探险",
+      "cardSub": "12月24日 – 12月28日 · 8位客人",
+      "inputPlaceholder": "全名",
+      "bookNow": "立即预订",
+      "details": "详情",
+      "badge": "热销",
+      "alert": "本次出发仅剩3个座位！"
+    },
+    "save": "保存更改",
+    "saved": "品牌颜色已保存。",
+    "saveError": "保存失败，请重试。",
+    "unsaved": "未保存的更改"
+  },
   "company": {
     "title": "企业信息",
     "subtitle": "管理您的公司简介、 联系方式和商务设置",

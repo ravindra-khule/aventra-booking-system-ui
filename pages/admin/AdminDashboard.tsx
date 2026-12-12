@@ -34,7 +34,7 @@ const StatCard = ({ title, value, change, icon: Icon, color, trend }: any) => {
     <div className="flex items-center justify-between mb-4">
       <p className="text-sm font-medium text-gray-600">{title}</p>
       <div className={`p-2.5 rounded-full ${color} bg-opacity-10`}>
-        <Icon className={`h-5 w-5`} style={{ color: color === 'bg-primary' ? '#ff1b00' : color === 'bg-success' ? '#16a34a' : color === 'bg-warning' ? '#f59e0b' : '#3b82f6' }} />
+        <Icon className={`h-5 w-5`} style={{ color: color === 'bg-primary' ? 'var(--color-primary)' : color === 'bg-success' ? '#16a34a' : color === 'bg-warning' ? '#f59e0b' : '#3b82f6' }} />
       </div>
     </div>
     <div>
@@ -525,7 +525,7 @@ export const AdminDashboard = () => {
       {/* Quick Actions */}
       <div className="mb-8">
         <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-          <Zap className="h-5 w-5" style={{ color: '#ff1b00' }} />
+          <Zap className="h-5 w-5" style={{ color: 'var(--color-primary)' }} />
           {t('admin:quickActions')}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
